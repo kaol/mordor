@@ -16,7 +16,7 @@ from pysat.solvers import Cadical153
 from pysat.card import CardEnc
 from planted_lat import lattices                       # tight_probe corpora plus `planted H M SEED CNT k`
 from rstages import a_of
-MODE = sys.argv[1]; FL = {a for a in sys.argv[2:] if a in ('min3', 'TbA', 'TbM', 'two')}; args = [a for a in sys.argv[2:] if a not in FL]; MIN3 = 'min3' in FL
+MODE = sys.argv[1]; FL = {a for a in sys.argv[2:] if a in ('min3', 'TbA', 'TbM', 'two', 'noCGc', 'noTbc', 'noPJland', 'noNF', 'noUnb')}; args = [a for a in sys.argv[2:] if a not in FL]; MIN3 = 'min3' in FL
 MAXN = None
 if 'maxn' in args: k = args.index('maxn'); MAXN = int(args[k + 1]); args = args[:k] + args[k + 2:]
 MEAN = {'all': 'colour atoms unbounded in Z, ColourGain at every row of Z, no mu-fixed atom (CGall fails)',
@@ -65,7 +65,8 @@ for L in lattices(args):
     for c in atoms:                                       # col(c) <-> Z(c) and exists w with phi(w) = c
         col[c] = v('col', c); add([-col[c], Z(c)]); add([-col[c]] + [f(bot, w, c) for w in range(n)])
         for w in range(n): add([-Z(c), -f(bot, w, c), col[c]])
-    for z in low: add([-Z(z)] + [col[c] for c in atoms if not le[c][z]])   # unbounded
+    if 'noUnb' not in FL:
+        for z in low: add([-Z(z)] + [col[c] for c in atoms if not le[c][z]])   # unbounded
     it = lambda x, j, z: v('it', x, j, z)
     lam = {}
     for x in low:
@@ -84,12 +85,12 @@ for L in lattices(args):
             for t in ts: add([-t, lam[x, p]])
             add([-lam[x, p]] + ts)
         if MODE not in ('pairself', 'pairselfM'): add([-Z(x)] + [lam[x, p] for p in low])   # rows of Z land
-        if h[x] == 1:                                                        # NoFix
+        if h[x] == 1 and 'noNF' not in FL:                                  # NoFix
             for p in low: add([-Z(x), -lam[x, p], Z(p), -f(bot, p, x)])
         for p in low:                                                        # ColourGain
             cands = [col[c] for c in atoms if le[c][p] and not le[c][x]]
             if MODE == 'all': add([-Z(x), -lam[x, p]] + cands)
-            elif h[x] == 1 and MODE != 'h2': add([-col[x], -lam[x, p]] + cands)
+            elif h[x] == 1 and MODE != 'h2' and 'noCGc' not in FL: add([-col[x], -lam[x, p]] + cands)
             if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv', 'pls') and h[x] == 2 and MODE == 'pairself' and le[p][x]: add([-v('pj', x), -lam[x, p]])
             if MODE in ('col2', 'h2') and h[x] == 2: add([-Z(x), -lam[x, p]] + cands)
             if MODE == 'colbot' and x == bot: add([-lam[x, p]] + cands)
@@ -102,8 +103,8 @@ for L in lattices(args):
                 for (c, c2) in prs:
                     t = v('pjw', x, c, c2); ts.append(t); add([-t, col[c]]); add([-t, col[c2]]); add([-Z(x), -col[c], -col[c2], pj])
                 add([-pj] + ts)
-                add([-pj] + [lam[x, p] for p in low])                        # pair-join rows land
-            if h[x] == 1:                                                    # Tb at colour rows
+                if 'noPJland' not in FL: add([-pj] + [lam[x, p] for p in low])   # pair-join rows land
+            if h[x] == 1 and 'noTbc' not in FL:                              # Tb at colour rows
                 for y in range(n):
                     if h[y] > 2:
                         for u in range(n):
@@ -202,9 +203,10 @@ for L in lattices(args):
         ok = a_of(L, F, bot) == bot and all(h[z] <= 2 for z in Zs) and any(h[z] == 2 for z in Zs)
         PJ = [z for z in Zs if h[z] == 2 and sum(1 for c in cols if le[c][z]) >= 2]
         landrows = (cols + PJ) if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv', 'pls') else Zs
-        ok = ok and all(lamf(x) is not None for x in landrows) and not any(all(le[c][z] for c in cols) for z in Zs)
+        if 'noPJland' in FL: landrows = cols
+        ok = ok and all(lamf(x) is not None for x in landrows) and ('noUnb' in FL or not any(all(le[c][z] for c in cols) for z in Zs))
         if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv', 'pls'):
-            ok = ok and len(PJ) > 0 and all(not le[F[c][y]][c] for c in cols for y in range(n) if h[y] > 2)
+            ok = ok and len(PJ) > 0 and ('noTbc' in FL or all(not le[F[c][y]][c] for c in cols for y in range(n) if h[y] > 2))
             if MODE == 'pairself': ok = ok and all(not le[lamf(m)][m] for m in PJ)
             if MODE == 'pls':
                 Cp = lambda m_: {F[bot][X] for X in range(n) if h[X] > 2 and h[F[bot][X]] == 1 and le[F[bot][X]][m_]}
@@ -219,8 +221,8 @@ for L in lattices(args):
                 ok = ok and any(c0 != c1 and h[L.join[c0][c1]] == 2 and lamf(c0) == L.join[c0][c1] and L.join[c0][c1] in Zs and le[c0][lamf(c1)] and lamf(L.join[c0][c1]) != L.join[c0][c1] and ('two' not in FL or sum(le[c][L.join[c0][c1]] for c in cols) == 2) for c0 in cols for c1 in cols)
             if MODE in ('d2p', 'd2pM'):
                 ok = ok and any(lamf(c0) in PJ and lamf(lamf(c0)) != lamf(c0) and (MODE == 'd2pM' or all(le[c0][lamf(z)] for z in cols + PJ)) for c0 in cols)
-        ok = ok and not any(h[q] == 1 and lamf(q) is not None and lamf(q) not in Zs and phi[lamf(q)] == q for q in Zs)
-        rows = Zs if MODE == 'all' else ([] if MODE == 'h2' else cols) + ([z for z in Zs if h[z] == 2] if MODE in ('col2', 'h2') else []) + ([bot] if MODE == 'colbot' else [])
+        ok = ok and ('noNF' in FL or not any(h[q] == 1 and lamf(q) is not None and lamf(q) not in Zs and phi[lamf(q)] == q for q in Zs))
+        rows = [] if 'noCGc' in FL else Zs if MODE == 'all' else ([] if MODE == 'h2' else cols) + ([z for z in Zs if h[z] == 2] if MODE in ('col2', 'h2') else []) + ([bot] if MODE == 'colbot' else [])
         ok = ok and all(any(le[c][lamf(x)] and not le[c][x] for c in cols) for x in rows)
         ok = ok and (not MIN3 or len(cols) >= 3)
         hi_ = [y for y in range(n) if h[y] > 2]

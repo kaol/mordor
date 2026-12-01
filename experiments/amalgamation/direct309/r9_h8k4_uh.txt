@@ -1,0 +1,14 @@
+uc_probe ['V0', 'UH'] corpus ['planted', '8', '4', '7', '10', '4'] part None | per lattice: exists F | SAT = the column has a model:
+  V0: guards ['H']
+  UH: guards ['H', 'Q']
+  #0 n=32 H=8 enc 1s V0:SAT(1s N2 hd1 |C(m)|2 viol[15] onCorner[True]) UH:unsat(19s)
+  #1 n=33 H=8 enc 0s V0:SAT(1s N2 hd1 |C(m)|2 viol[10] onCorner[True]) UH:unsat(33s)
+  #2 n=32 H=8 enc 0s V0:SAT(1s N2 hd2 |C(m)|2 viol[12] onCorner[True]) UH:unsat(37s)
+  #3 n=26 H=8 enc 0s V0:SAT(2s N2 hd1 |C(m)|3 viol[17] onCorner[True]) UH:unsat(0s)
+  #4 n=24 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[9] onCorner[True]) UH:unsat(3s)
+  #5 n=23 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) UH:unsat(1s)
+  #6 n=39 H=8 enc 1s V0:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) UH:unsat(80s)
+  #7 n=18 H=8 enc 0s V0:unsat(0s) UH:unsat(0s)
+  #8 n=21 H=8 enc 0s V0:unsat(0s) UH:unsat(0s)
+  #9 n=27 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[9] onCorner[True]) UH:unsat(17s)
+TOTAL ['V0', 'UH'] ['planted', '8', '4', '7', '10', '4'] None {'V0': {'SAT': 8, 'UNSAT': 2}, 'UH': {'UNSAT': 10}}

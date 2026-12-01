@@ -1,0 +1,51 @@
+brief_probe | per lattice and column: exists F | corpus ['planted', '6', '5', '3', '30', '3'] maxn None
+  column PV: SAT = W+ has a model (vacuity)
+  column PH: SAT = W+ and hint fails
+  column PL: SAT = W+ + hint fails + DpL
+  column PUp: SAT = W+ + hint fails + DpUp
+  column PU: SAT = W+ + DpL + DpUp (PairSelfLoc+ fails)
+  column PJ: SAT = W+ + JoinDp (JoinDp+ fails)
+  column PC: SAT = W+ + hint fails + UnionCornerDp (UnionCornerDp+ fails)
+  lattice n=21 h=6 (1s): PV:SAT[viol [(7, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(10, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(6, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(7, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=25 h=6 (12s): PV:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand'))] |cols| 4 hJ 2](0s) PH:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(11, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 3](0s) PUp:SAT[viol [(11, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 4](1s) PU:unsat(2s) PJ:unsat(2s) PC:unsat(6s)
+  lattice n=19 h=6 (0s): PV:SAT[viol [(10, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:unsat(0s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=21 h=6 (2s): PV:SAT[viol [(12, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:unsat(1s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=20 h=6 (2s): PV:SAT[viol [(6, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 4 hJ 2](0s) PUp:SAT[viol [(7, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=25 h=6 (8s): PV:SAT[viol [(13, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](1s) PL:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(11, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 5](1s) PU:unsat(2s) PJ:unsat(1s) PC:unsat(3s)
+  lattice n=17 h=6 (0s): PV:SAT[viol [(6, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:unsat(0s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=21 h=6 (0s): PV:unsat(0s) PH:unsat(0s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=24 h=6 (8s): PV:SAT[viol [(11, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) PL:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(11, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) PU:unsat(2s) PJ:unsat(1s) PC:unsat(4s)
+  lattice n=19 h=6 (1s): PV:SAT[viol [(5, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(5, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(6, ('PJ', 'self', '<=J', 'corner'))] |cols| 4 hJ 2](0s) PUp:SAT[viol [(6, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](1s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=18 h=6 (1s): PV:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(6, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=17 h=6 (1s): PV:SAT[viol [(10, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(5, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(5, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(6, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=25 h=6 (21s): PV:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand'))] |cols| 4 hJ 2](0s) PH:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 5 hJ 2](0s) PL:SAT[viol [(7, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](1s) PUp:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 3](1s) PU:unsat(3s) PJ:unsat(2s) PC:unsat(13s)
+  lattice n=18 h=6 (2s): PV:SAT[viol [(5, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(5, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(5, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(5, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 3](0s) PU:unsat(1s) PJ:unsat(0s) PC:unsat(1s)
+  lattice n=21 h=6 (2s): PV:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:unsat(1s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=21 h=6 (2s): PV:SAT[viol [(11, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](1s) PL:SAT[viol [(8, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 5](1s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=25 h=6 (6s): PV:SAT[viol [(10, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(14, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 2](1s) PL:SAT[viol [(14, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](1s) PUp:SAT[viol [(11, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 3](1s) PU:unsat(1s) PJ:unsat(0s) PC:unsat(3s)
+  lattice n=21 h=6 (2s): PV:SAT[viol [(14, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 4](1s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(1s)
+  lattice n=20 h=6 (4s): PV:SAT[viol [(7, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(8, ('PJ', 'self', '<=J', 'corner'))] |cols| 4 hJ 2](0s) PUp:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](1s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(2s)
+  lattice n=17 h=6 (0s): PV:unsat(0s) PH:unsat(0s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=23 h=6 (7s): PV:SAT[viol [(16, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(10, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PL:SAT[viol [(10, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(11, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](2s) PU:unsat(1s) PJ:unsat(0s) PC:unsat(3s)
+  lattice n=15 h=6 (0s): PV:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:unsat(0s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=22 h=6 (2s): PV:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 3](0s) PH:SAT[viol [(7, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 2](0s) PL:SAT[viol [(12, ('PJ', 'self', '<=J', 'corner'))] |cols| 4 hJ 2](0s) PUp:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(1s)
+  lattice n=25 h=6 (7s): PV:SAT[viol [(12, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 3](0s) PH:SAT[viol [(12, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 3](0s) PL:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) PUp:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 5](1s) PU:unsat(2s) PJ:unsat(1s) PC:unsat(3s)
+  lattice n=18 h=6 (0s): PV:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:unsat(0s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=17 h=6 (0s): PV:unsat(0s) PH:unsat(0s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=16 h=6 (1s): PV:SAT[viol [(10, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(6, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 2](0s) PL:SAT[viol [(6, ('PJ', 'self', '<=J', 'corner'))] |cols| 4 hJ 3](0s) PUp:SAT[viol [(7, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+  lattice n=21 h=6 (2s): PV:SAT[viol [(12, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(12, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 2](0s) PL:SAT[viol [(12, ('PJ', 'self', '<=J', 'corner'))] |cols| 4 hJ 2](0s) PUp:SAT[viol [(7, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 3](1s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(1s)
+  lattice n=24 h=6 (2s): PV:SAT[viol [(15, ('PJ', 'self', '<=J', 'colLand'))] |cols| 3 hJ 2](0s) PH:SAT[viol [(15, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 2](0s) PL:SAT[viol [(15, ('PJ', 'self', '<=J', 'corner'))] |cols| 4 hJ 3](0s) PUp:SAT[viol [(15, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 5](0s) PU:unsat(1s) PJ:unsat(0s) PC:unsat(1s)
+  lattice n=16 h=6 (0s): PV:unsat(0s) PH:unsat(0s) PL:unsat(0s) PUp:unsat(0s) PU:unsat(0s) PJ:unsat(0s) PC:unsat(0s)
+TOTALS corpus ['planted', '6', '5', '3', '30', '3'] (98s)
+  PV   SAT  26 /  30   (W+ has a model (vacuity))
+  PH   SAT  20 /  30   (W+ and hint fails)
+  PL   SAT  20 /  30   (W+ + hint fails + DpL)
+  PUp  SAT  20 /  30   (W+ + hint fails + DpUp)
+  PU   SAT   0 /  30   (W+ + DpL + DpUp (PairSelfLoc+ fails))
+  PJ   SAT   0 /  30   (W+ + JoinDp (JoinDp+ fails))
+  PC   SAT   0 /  30   (W+ + hint fails + UnionCornerDp (UnionCornerDp+ fails))
+  anatomy (column, D_p-violator tags): ('PH', (('PJ', 'self', '<=J', 'colLand', 'corner'),)) 18
+  anatomy (column, D_p-violator tags): ('PH', (('PJ', 'self', '<=J', 'corner'),)) 2
+  anatomy (column, D_p-violator tags): ('PL', (('PJ', 'self', '<=J', 'corner'),)) 20
+  anatomy (column, D_p-violator tags): ('PUp', (('PJ', 'self', '<=J', 'colLand', 'corner'),)) 20
+  anatomy (column, D_p-violator tags): ('PV', (('PJ', 'self', '<=J', 'colLand'),)) 26

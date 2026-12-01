@@ -1,0 +1,314 @@
+r"""§34.3z³⁰⁹ (worker): second, independent encoding of brief run 25's probes (brief309/brief.md §6).
+Written from the statements in the brief, not from brief309/probes/brief_probe.py or hint_probe.py.
+
+ENCODING (order / down-set; hint_probe.py and brief_probe.py use one-hot values):
+  rows x of height <= 2: b(x,y,u) <-> u <= F(x,y); {u : b(x,y,u)} is a principal ideal (contains bot, down-closed along
+    covers, closed under binary joins).  Monotone: b(x,y,u) -> b(x,y',u) for y' covering y, -> b(x',y,u) for x' covering x.
+  rows of height >= 3 are the constant top (WLOG: no hypothesis mentions them; top keeps monotonicity).
+  descents: D(x,j,u) <-> u <= d_j(x), d_0 = top, d_{j+1} = F(x,d_j), j <= h(top); e(x,j,z) <-> d_j = z is read off D
+    (z in D, no upper cover of z in D); D(x,j+1,u) <-> b(x,z,u) under e(x,j,z).
+  low(x,j) <-> no height-3 element below d_j; lands(x) <-> low(x,h(top)); LD(x,u) <-> x lands and u <= lambda(x).
+WORLD W (brief §1): a(bot) = bot (no y != bot with y <= phi(y)); ZT; n1; h(top) >= 3; colour = atom of Z that is a
+  phi-value; colours unbounded in Z; some pair-join (height-2 element of Z above two colours); colour rows land, Tb
+  (F(c,y) not <= c at every high y), ColourGain (a colour d != c below lambda(c)); pair-join rows land; NoFix (no atom q of
+  Z landing at p outside Z with phi(p) = q).
+  W+ adds: every row of Z lands; Tb at every row of Z other than bot and the pair-joins; ColourGain at every non-PJ row of Z.
+D_p at m: m lands and lambda(m) not <= m.  bad pair: colours c != c' with no colour below both landings (hint fails there).
+COLUMNS (per lattice: exists F; SAT = the column's hypotheses have a model):
+  V0  W, hint fails                                           (vacuity of UC's world)
+  M1  W, hint fails, D_p at every height-2 element of Z that is a colour-row landing and whose row lands (DpL, §308 form)
+  M2  W, DpL, D_p at every pair-join above a colour-row atom landing (PairSelfLoc; refuted at H 8 in §308)
+  UC  W, hint fails, D_p at every pair-join that is a staircase corner d_j(c) meet d_k(c'), j <= i(c), k <= i(c'),
+      of SOME bad pair (c, c')                                (SAT = UC fails)
+  PS  W, D_p at every pair-join                               (SAT = PairSelf fails)
+  JD  W, D_p at every pair-join below the join of all colour-row landings   (SAT = JoinDp fails)
+  PH  W+, hint fails                                          (SAT = hint fails in W+)
+  PC  W+, hint fails, UC                                      (SAT = UC fails in W+)
+  UH  W, hint fails, D_p at every pair-join that is d_j(c) meet d_k(c') with j < i(c), k < i(c') (both high) for a bad
+      pair, or is the landing of a colour in a bad pair      (SAT = UH fails; UH is a sub-family of UC, §309 anatomy)
+Every definition variable that a hypothesis consumes is two-sided or forced true by its condition; every SAT model is
+replayed by `check` below (plain Python on the full table F, from the definitions) and a mismatch aborts.
+  python3 uc_probe.py COLS corpus... [part I P] [tag T] [maxn N] [Nge K]    COLS e.g. V0,M1,UC,PS
+  python3 uc_probe.py replay FILE.json COL                  replay stored models (key 'sets', 'F') for column COL"""
+import sys, itertools, json, time, collections, os
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'separation'))
+from pysat.solvers import Cadical153
+from planted_lat import lattices
+import tight_probe as tp
+ss = tp.ss
+
+# ---------------------------------------------------------------- replay (definitions, no SAT)
+def check(L, F):
+    n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
+    phi = F[bot]; Z = [y for y in range(n) if phi[y] == bot]; Zs = set(Z)
+    def desc(x):
+        z = top; s = []
+        while z not in s: s.append(z); z = F[x][z]
+        return s
+    def lidx(x): return next((j for j, z in enumerate(desc(x)) if h[z] <= 2), None)
+    def lam(x):
+        j = lidx(x); return None if j is None else desc(x)[j]
+    atoms = [x for x in range(n) if h[x] == 1]; hi = [y for y in range(n) if h[y] > 2]
+    mono = all(le[F[x][y]][F[x2][y2]] for x in range(n) for x2 in range(n) if le[x][x2] for y in range(n) for y2 in range(n) if le[y][y2])
+    abot = not any(y != bot and le[y][phi[y]] for y in range(n))       # a(bot) = gfp phi = bot
+    cols = [c for c in atoms if c in Zs and any(phi[w] == c for w in range(n))]
+    PJ = [m for m in Z if h[m] == 2 and sum(le[c][m] for c in cols) >= 2]
+    def tb(x): return all(not le[F[x][y]][x] for y in hi)
+    def cg(x): return lam(x) is not None and any(le[d][lam(x)] and not le[d][x] for d in cols)
+    def dp(m): return lam(m) is not None and not le[lam(m)][m]
+    W = (mono and abot and h[top] >= 3 and all(h[z] <= 2 for z in Z) and any(h[z] == 2 for z in Z)
+         and not any(all(le[c][z] for c in cols) for z in Z) and len(PJ) > 0
+         and all(lam(c) is not None and tb(c) and cg(c) for c in cols) and all(lam(m) is not None for m in PJ)
+         and not any(h[q] == 1 and lam(q) is not None and lam(q) not in Zs and phi[lam(q)] == q for q in Z))
+    Wp = W and all(lam(x) is not None for x in Z) and all(tb(x) for x in Z if x != bot and x not in PJ) \
+        and all(cg(x) for x in Z if x not in PJ)
+    if not all(lam(c) is not None for c in cols):
+        return {c: False for c in COLS_ALL}, dict(note='a colour row does not land')
+    K = {c: {d for d in cols if le[d][lam(c)]} for c in cols}
+    bad = [(c, c2) for c, c2 in itertools.combinations(cols, 2) if not (K[c] & K[c2])]
+    corners = set()
+    for c, c2 in bad:
+        u = desc(c)[:lidx(c) + 1]; v = desc(c2)[:lidx(c2) + 1]
+        corners |= {L.meet[a][b] for a in u for b in v}
+    hcorners = set()
+    for c, c2 in bad:
+        u = desc(c)[:lidx(c)]; v_ = desc(c2)[:lidx(c2)]
+        hcorners |= {L.meet[a][b] for a in u for b in v_} | {lam(c), lam(c2)}
+    colland = {lam(c) for c in cols}
+    atomland = {t for t in colland if h[t] == 1}
+    J = bot
+    for t in colland: J = L.join[J][t]
+    DpL = all(lam(m) is None or dp(m) for m in colland if m in Zs and h[m] == 2)   # §308 form: free if row m does not land
+    DpUp = all(dp(m) for m in PJ if any(le[t][m] for t in atomland))
+    st = dict(W=W, Wp=Wp, hintfail=bool(bad), DpL=DpL, DpUp=DpUp, PS=all(dp(m) for m in PJ),
+              UC=all(dp(m) for m in PJ if m in corners), UH=all(dp(m) for m in PJ if m in hcorners), JD=all(dp(m) for m in PJ if le[m][J]))
+    col = dict(V0=W and st['hintfail'], M1=W and st['hintfail'] and DpL, M2=W and DpL and DpUp,
+               UC=W and st['hintfail'] and st['UC'], PS=W and st['PS'], JD=W and st['JD'],
+               PH=Wp and st['hintfail'], PC=Wp and st['hintfail'] and st['UC'], UH=W and st['hintfail'] and st['UH'])
+    viol = [m for m in Z if h[m] == 2 and lam(m) is not None and le[lam(m)][m]]
+    tb_ = desc(bot); nz = [t for t in tb_ if t != bot]; d = nz[-1] if nz else None
+    info = dict(st=st, cols=cols, PJ=PJ, lam={c: lam(c) for c in cols}, bad=bad, viol=viol, J=J,
+                violOnCorner=[m in corners for m in viol], N=tb_.index(d) if d is not None else None,
+                hd=h[d] if d is not None else None,
+                Cm=max((sum(le[c][m] for c in cols) for m in PJ), default=0))
+    return col, info
+
+COLS_ALL = ('V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH')
+GUARDS = dict(UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
+
+def encode(L, need, nge=None):
+    n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
+    S = Cadical153(); V = {}
+    def v(*k):
+        if k not in V: V[k] = len(V) + 1
+        return V[k]
+    add = S.add_clause
+    low = [x for x in range(n) if h[x] <= 2]; hi = [y for y in range(n) if h[y] > 2]; h3 = [y for y in range(n) if h[y] == 3]
+    atoms = [x for x in range(n) if h[x] == 1]; two = [x for x in range(n) if h[x] == 2]
+    g = {k: v('guard', k) for k in 'HLUCPJXQ'}
+    T = v('true'); add([T])
+    def b(x, y, u):
+        if h[x] > 2: return T
+        if u == bot: return T
+        return v('b', x, y, u)
+    for x in low:                                               # principal ideals, monotone
+        for y in range(n):
+            for u in range(n):
+                if u == bot: continue
+                for u2 in L.covers_dn[u]:
+                    if u2 != bot: add([-b(x, y, u), b(x, y, u2)])
+                for y2 in L.covers_up[y]: add([-b(x, y, u), b(x, y2, u)])
+                for x2 in L.covers_up[x]:
+                    if h[x2] <= 2: add([-b(x, y, u), b(x2, y, u)])
+            for u, u2 in itertools.combinations(range(1, n), 2):
+                if not le[u][u2] and not le[u2][u]: add([-b(x, y, u), -b(x, y, u2), b(x, y, L.join[u][u2])])
+    def eqv(x, y, p):                                           # F(x,y) = p
+        k = ('eq', x, y, p)
+        if k not in V:
+            e = v(*k); ups = [b(x, y, p2) for p2 in L.covers_up[p]]
+            add([-e, b(x, y, p)]); [add([-e, -w]) for w in ups]; add([e, -b(x, y, p)] + ups)
+        return V[k]
+    def Z(y): return v('Z', y)
+    for y in range(n):                                          # Z(y) <-> no atom below phi(y)
+        add([v('Z', y)] + [b(bot, y, a) for a in atoms])
+        for a in atoms: add([-v('Z', y), -b(bot, y, a)])
+        if y != bot: add([-b(bot, y, y)])                       # a(bot) = bot
+        if h[y] > 2: add([-Z(y)])                               # ZT
+    add([Z(y) for y in two])                                    # n1
+    col = {}
+    for c in atoms:                                             # colours
+        col[c] = v('col', c); ws = [eqv(bot, w, c) for w in range(n)]
+        add([-col[c], Z(c)]); add([-col[c]] + ws); [add([col[c], -Z(c), -w]) for w in ws]
+    for z in low: add([-Z(z)] + [col[c] for c in atoms if not le[c][z]])      # unbounded
+    pj = {}
+    for m in two:
+        pj[m] = v('pj', m); ws = []
+        for c, c2 in itertools.combinations([a for a in atoms if le[a][m]], 2):
+            w = v('pjw', m, c, c2); ws.append(w); add([-w, col[c]]); add([-w, col[c2]]); add([pj[m], -Z(m), -col[c], -col[c2]])
+        add([-pj[m], Z(m)]); add([-pj[m]] + ws)
+    add(list(pj.values()) or [-T])                              # some pair-join
+    NJ = h[top]
+    def D(x, j, u):
+        if j == 0 or u == bot: return T
+        return v('D', x, j, u)
+    def e(x, j, z):
+        k = ('e', x, j, z)
+        if k not in V:
+            w = v(*k); ups = [D(x, j, z2) for z2 in L.covers_up[z]]
+            add([-w, D(x, j, z)]); [add([-w, -q]) for q in ups]; add([w, -D(x, j, z)] + ups)
+        return V[k]
+    for x in low:
+        for j in range(NJ):
+            for u in range(1, n):
+                for u2 in L.covers_dn[u]:
+                    if u2 != bot: add([-D(x, j + 1, u), D(x, j + 1, u2)])
+            for z in range(n):
+                ez = e(x, j, z)
+                for u in range(1, n): add([-ez, -b(x, z, u), D(x, j + 1, u)]); add([-ez, b(x, z, u), -D(x, j + 1, u)])
+    def lowv(x, j):
+        k = ('low', x, j)
+        if k not in V:
+            w = v(*k); ds = [D(x, j, u) for u in h3]; [add([-w, -q]) for q in ds]; add([w] + ds)
+        return V[k]
+    def lands(x): return lowv(x, NJ)
+    def first(x, j):
+        k = ('first', x, j)
+        if k not in V:
+            w = v(*k)
+            if j == 0: add([-w])
+            else: add([-w, lowv(x, j)]); add([-w, -lowv(x, j - 1)]); add([w, -lowv(x, j), lowv(x, j - 1)])
+        return V[k]
+    def LD(x, u):                                               # x lands and u <= lambda(x)
+        k = ('LD', x, u)
+        if k not in V:
+            w = v(*k); add([-w, lands(x)])
+            for j in range(1, NJ + 1):
+                f = first(x, j); add([-f, -D(x, j, u), w]); add([-f, D(x, j, u), -w])
+        return V[k]
+    def lam(x, p):                                              # lambda(x) = p
+        k = ('lam', x, p)
+        if k not in V:
+            w = v(*k); ups = [LD(x, p2) for p2 in L.covers_up[p]]
+            add([-w, LD(x, p)]); [add([-w, -q]) for q in ups]; add([w, -LD(x, p)] + ups)
+        return V[k]
+    def pre(x, j): return T if j == 0 else -lowv(x, j - 1)     # j <= i(x)
+    def KK(x, d):                                               # colour d below lambda(x)
+        k = ('K', x, d)
+        if k not in V:
+            w = v(*k); add([-w, col[d]]); add([-w, LD(x, d)]); add([w, -col[d], -LD(x, d)])
+        return V[k]
+    def notle(x, y, m): return [b(x, y, u) for u in range(n) if not le[u][m]]        # F(x,y) not <= m
+    for c in atoms:                                             # colour rows: land, Tb, ColourGain
+        add([-col[c], lands(c)])
+        for y in hi: add([-col[c]] + notle(c, y, c))
+        add([-col[c]] + [KK(c, d) for d in atoms if d != c])
+    for m in two: add([-pj[m], lands(m)])                       # pair-join rows land
+    for q in atoms:                                             # NoFix
+        for p in range(n):
+            if h[p] <= 2: add([-Z(q), -lam(q, p), Z(p), -eqv(bot, p, q)])
+    def dp(m, cond):                                            # cond -> m lands and lambda(m) not <= m
+        add(cond + [lands(m)]); add(cond + [LD(m, u) for u in range(n) if not le[u][m]])
+    # W+ (guard X)
+    for x in low:
+        add([-g['X'], -Z(x), lands(x)])
+        if x != bot:
+            for y in hi: add([-g['X'], -Z(x)] + ([pj[x]] if x in pj else []) + notle(x, y, x))
+        add([-g['X'], -Z(x)] + ([pj[x]] if x in pj else []) + [KK(x, d) for d in atoms if not le[d][x]])
+    # hint fails (guard H)
+    sel = []; bad = {}
+    for c, c2 in itertools.combinations(atoms, 2):
+        s = v('sel', c, c2); sel.append(s); add([-s, col[c]]); add([-s, col[c2]])
+        for d in atoms: add([-s, -KK(c, d), -KK(c2, d)])
+        bad[c, c2] = v('bad', c, c2)                            # forced: bad pair -> bad
+        add([bad[c, c2], -col[c], -col[c2]] + [v('both', c, c2, d) for d in atoms])
+        for d in atoms: add([-v('both', c, c2, d), KK(c, d)]); add([-v('both', c, c2, d), KK(c2, d)])
+    add([-g['H']] + sel)
+    # DpL (guard L), DpUp (guard U), PairSelf (guard P)
+    for m in two:
+        for c in atoms: add([-g['L'], -Z(m), -col[c], -lam(c, m), -lands(m)] + [LD(m, u) for u in range(n) if not le[u][m]])
+        for t in atoms:
+            if le[t][m]:
+                for c in atoms: dp(m, [-g['U'], -pj[m], -col[c], -lam(c, t)])
+        dp(m, [-g['P'], -pj[m]])
+    def Mv(c, c2, j, k, u):                                     # u <= d_j(c) meet d_k(c')
+        kk = ('M', c, c2, j, k, u)
+        if kk not in V:
+            w = v(*kk); add([-w, D(c, j, u)]); add([-w, D(c2, k, u)]); add([w, -D(c, j, u), -D(c2, k, u)])
+        return V[kk]
+    # UC (guard C): ucd(z) forced true when z = d_j(c) meet d_k(c'), j <= i(c), k <= i(c'), (c, c') bad
+    if 'C' in need:
+        for (c, c2), bb in bad.items():
+            for j in range(NJ + 1):
+                for k in range(NJ + 1):
+                    M = lambda u, c=c, c2=c2, j=j, k=k: Mv(c, c2, j, k, u)
+                    for z in two:
+                        add([v('ucd', z), -bb, -pre(c, j), -pre(c2, k), -M(z)] + [M(z2) for z2 in L.covers_up[z]])
+        for z in two: dp(z, [-g['C'], -v('ucd', z), -pj[z]])
+    if 'Q' in need:                                             # UH: high-high corners and bad-colour landings
+        for (c, c2), bb in bad.items():
+            for j in range(NJ):
+                for k in range(NJ):
+                    for z in two:
+                        add([v('uhd', z), -bb, -pre(c, j + 1), -pre(c2, k + 1), -Mv(c, c2, j, k, z)] + [Mv(c, c2, j, k, z2) for z2 in L.covers_up[z]])
+            for z in two:
+                for x in (c, c2): add([v('uhd', z), -bb, -lam(x, z)])
+        for z in two: dp(z, [-g['Q'], -v('uhd', z), -pj[z]])
+    # JoinDp (guard J): ub(e) -> e above every colour-row landing; bJ(m) forced unless some ub(e) with m not <= e
+    if 'J' in need:
+        for e_ in range(n):
+            for c in atoms:
+                for u in range(n):
+                    if not le[u][e_]: add([-v('ub', e_), -col[c], -LD(c, u)])
+        for m in two:
+            add([v('bJ', m)] + [v('ub', e_) for e_ in range(n) if not le[m][e_]])
+            dp(m, [-g['J'], -v('bJ', m), -pj[m]])
+    if nge is not None: add([D(bot, nge, a) for a in atoms] if nge <= NJ else [-T])   # N >= nge: t_nge != bot
+    def readF(model):
+        Ms = set(l for l in model if l > 0)
+        def val(x, y):
+            if h[x] > 2: return top
+            ins = [u for u in range(n) if u == bot or V[('b', x, y, u)] in Ms]
+            return max(ins, key=lambda u: h[u])
+        return [[val(x, y) for y in range(n)] for x in range(n)]
+    return S, g, readF
+
+def main():
+    a = sys.argv[1:]
+    if a[0] == 'replay':
+        Ms = json.load(open(a[1])); Ms = Ms if isinstance(Ms, list) else [Ms]; cnt = collections.Counter()
+        for m in Ms:
+            F = json.loads(m['F']) if isinstance(m['F'], str) else m['F']
+            colv, info = check(ss.Lat(m['sets']), F); cnt[colv[a[2]]] += 1
+            print(f"  |L| {len(m['sets'])}: {a[2]} = {colv[a[2]]}  all {colv}  info {info}")
+        print('replay', a[1], a[2], dict(cnt)); return
+    COLS = a[0].split(','); args = a[1:]; part = None; tag = ''
+    if 'part' in args: i = args.index('part'); part = (int(args[i + 1]), int(args[i + 2])); args = args[:i] + args[i + 3:]
+    if 'tag' in args: i = args.index('tag'); tag = args[i + 1]; args = args[:i] + args[i + 2:]
+    maxn = None; nge = None
+    if 'Nge' in args: i = args.index('Nge'); nge = int(args[i + 1]); args = args[:i] + args[i + 2:]
+    if 'maxn' in args: i = args.index('maxn'); maxn = int(args[i + 1]); args = args[:i] + args[i + 2:]
+    print(f'uc_probe {COLS} corpus {args} part {part} maxn {maxn} N>={nge} | per lattice: exists F | SAT = the column has a model:', flush=True)
+    for c in COLS: print(f'  {c}: guards {sorted(GUARDS[c])}', flush=True)
+    tot = {c: collections.Counter() for c in COLS}; dump = collections.defaultdict(list); br = collections.Counter()
+    for li, L in enumerate(lattices(args)):
+        if part and li % part[1] != part[0]: continue
+        if L.rank[L.top] < 3 or (maxn and L.n > maxn): continue
+        need = set().union(*(GUARDS[c] for c in COLS)); t0 = time.time()
+        S, g, readF = encode(L, need, nge); te = time.time() - t0; row = []
+        for c in COLS:
+            t1 = time.time(); r = S.solve(assumptions=[g[k] for k in GUARDS[c]]); dt = time.time() - t1
+            if r:
+                F = readF(S.get_model()); colv, info = check(L, F)
+                assert colv[c] and (nge is None or info['N'] >= nge), ('SAT/replay mismatch', c, colv, info)
+                tot[c]['SAT'] += 1; dump[c].append(dict(sets=L.S, F=F, lattice=li, info=repr(info)))
+                row.append(f"{c}:SAT({dt:.0f}s N{info['N']} hd{info['hd']} |C(m)|{info['Cm']} viol{info['viol']} onCorner{info['violOnCorner']})")
+            else:
+                tot[c]['UNSAT'] += 1; row.append(f'{c}:unsat({dt:.0f}s)')
+        S.delete()
+        print(f'  #{li} n={L.n} H={L.height} enc {te:.0f}s ' + ' '.join(row), flush=True)
+    print('TOTAL', COLS, args, part, {c: dict(tot[c]) for c in COLS}, flush=True)
+    for c, ms in dump.items():
+        json.dump(ms, open(f'uc_{c}_{"_".join(args)}{"_p" + str(part[0]) if part else ""}{tag}.json', 'w'))
+
+if __name__ == '__main__':
+    main()

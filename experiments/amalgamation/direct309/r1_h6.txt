@@ -1,0 +1,40 @@
+uc_probe ['V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC'] corpus ['planted', '6', '5', '3', '30', '3'] part None | per lattice: exists F | SAT = the column has a model:
+  V0: guards ['H']
+  M1: guards ['H', 'L']
+  M2: guards ['L', 'U']
+  UC: guards ['C', 'H']
+  PS: guards ['P']
+  JD: guards ['J']
+  PH: guards ['H', 'X']
+  PC: guards ['C', 'H', 'X']
+  #0 n=21 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) PC:unsat(0s)
+  #1 n=25 H=6 enc 0s V0:SAT(0s N2 hd2 |C(m)|2 viol[11] onCorner[True]) M1:SAT(1s N2 hd1 |C(m)|2 viol[6] onCorner[True]) M2:unsat(1s) UC:unsat(2s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) PC:unsat(0s)
+  #2 n=19 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+  #3 n=21 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+  #4 n=20 H=6 enc 0s V0:SAT(0s N3 hd1 |C(m)|2 viol[9] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[9] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd1 |C(m)|2 viol[9] onCorner[True]) PC:unsat(0s)
+  #5 n=25 H=6 enc 0s V0:SAT(0s N2 hd2 |C(m)|2 viol[10] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[10] onCorner[True]) M2:unsat(2s) UC:unsat(2s) PS:unsat(0s) JD:unsat(1s) PH:SAT(0s N2 hd2 |C(m)|2 viol[11] onCorner[True]) PC:unsat(1s)
+  #6 n=17 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+  #7 n=21 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+  #8 n=24 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) M1:SAT(0s N3 hd1 |C(m)|2 viol[9] onCorner[True]) M2:unsat(1s) UC:unsat(2s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd2 |C(m)|2 viol[10] onCorner[True]) PC:unsat(0s)
+  #9 n=19 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|3 viol[6] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|3 viol[6] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd1 |C(m)|3 viol[6] onCorner[True]) PC:unsat(0s)
+  #10 n=18 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) M2:unsat(0s) UC:unsat(1s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd2 |C(m)|2 viol[9] onCorner[True]) PC:unsat(0s)
+  #11 n=17 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[5] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[5] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd1 |C(m)|2 viol[10] onCorner[True]) PC:unsat(0s)
+  #12 n=25 H=6 enc 0s V0:SAT(0s N2 hd2 |C(m)|2 viol[14] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[14] onCorner[True]) M2:unsat(2s) UC:unsat(5s) PS:unsat(0s) JD:unsat(1s) PH:SAT(0s N2 hd2 |C(m)|2 viol[11] onCorner[True]) PC:unsat(0s)
+  #13 n=18 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd2 |C(m)|3 viol[8] onCorner[True]) PC:unsat(0s)
+  #14 n=21 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+  #15 n=21 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd1 |C(m)|2 viol[11] onCorner[True]) PC:unsat(0s)
+  #16 n=25 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|3 viol[14] onCorner[True]) M2:unsat(1s) UC:unsat(1s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N3 hd1 |C(m)|2 viol[14] onCorner[True]) PC:unsat(1s)
+  #17 n=21 H=6 enc 0s V0:SAT(0s N2 hd2 |C(m)|2 viol[9] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[9] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd2 |C(m)|2 viol[9] onCorner[True]) PC:unsat(0s)
+  #18 n=20 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) M2:unsat(0s) UC:unsat(1s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) PC:unsat(0s)
+  #19 n=17 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+  #20 n=23 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[11] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[12] onCorner[True]) M2:unsat(1s) UC:unsat(1s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd2 |C(m)|2 viol[10] onCorner[True]) PC:unsat(0s)
+  #21 n=15 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+  #22 n=22 H=6 enc 0s V0:SAT(0s N2 hd2 |C(m)|3 viol[12] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[12] onCorner[True]) M2:unsat(0s) UC:unsat(1s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd2 |C(m)|2 viol[12] onCorner[True]) PC:unsat(0s)
+  #23 n=25 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[7] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[8] onCorner[True]) M2:unsat(1s) UC:unsat(2s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd2 |C(m)|2 viol[9] onCorner[True]) PC:unsat(0s)
+  #24 n=18 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+  #25 n=17 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+  #26 n=16 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|3 viol[6] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) PC:unsat(0s)
+  #27 n=21 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[10] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[12] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd1 |C(m)|2 viol[10] onCorner[True]) PC:unsat(0s)
+  #28 n=24 H=6 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) M1:SAT(0s N2 hd1 |C(m)|2 viol[6] onCorner[True]) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:SAT(0s N2 hd2 |C(m)|3 viol[6] onCorner[True]) PC:unsat(0s)
+  #29 n=16 H=6 enc 0s V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) UC:unsat(0s) PS:unsat(0s) JD:unsat(0s) PH:unsat(0s) PC:unsat(0s)
+TOTAL ['V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC'] ['planted', '6', '5', '3', '30', '3'] None {'V0': {'SAT': 20, 'UNSAT': 10}, 'M1': {'SAT': 20, 'UNSAT': 10}, 'M2': {'UNSAT': 30}, 'UC': {'UNSAT': 30}, 'PS': {'UNSAT': 30}, 'JD': {'UNSAT': 30}, 'PH': {'SAT': 20, 'UNSAT': 10}, 'PC': {'UNSAT': 30}}

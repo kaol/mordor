@@ -1,0 +1,10 @@
+uc_probe ['V0', 'UH'] corpus ['planted', '12', '4', '4', '6', '3'] part None maxn None N>=None | per lattice: exists F | SAT = the column has a model:
+  V0: guards ['H']
+  UH: guards ['H', 'Q']
+  #0 n=36 H=12 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[14] onCorner[True]) UH:unsat(16s)
+  #1 n=48 H=12 enc 2s V0:SAT(2s N3 hd1 |C(m)|2 viol[10] onCorner[True]) UH:unsat(329s)
+  #2 n=26 H=12 enc 0s V0:unsat(0s) UH:unsat(0s)
+  #3 n=40 H=12 enc 1s V0:SAT(1s N2 hd1 |C(m)|2 viol[9] onCorner[True]) UH:unsat(122s)
+  #4 n=38 H=12 enc 1s V0:SAT(3s N2 hd2 |C(m)|2 viol[8] onCorner[True]) UH:unsat(98s)
+  #5 n=38 H=12 enc 0s V0:SAT(1s N2 hd1 |C(m)|2 viol[6] onCorner[True]) UH:unsat(20s)
+TOTAL ['V0', 'UH'] ['planted', '12', '4', '4', '6', '3'] None {'V0': {'SAT': 5, 'UNSAT': 1}, 'UH': {'UNSAT': 6}}

@@ -1,0 +1,33 @@
+brief_probe | per lattice and column: exists F | corpus ['planted', '8', '4', '7', '10', '4'] maxn None
+  column V0: SAT = W and hint fails
+  column M1: SAT = W + hint fails + DpL (mutant DpL survives)
+  column M2: SAT = W + DpL + DpUp (mutant PairSelfLoc fails)
+  column PH: SAT = W+ and hint fails
+  column PU: SAT = W+ + DpL + DpUp (PairSelfLoc+ fails)
+  column UC: SAT = W + hint fails + D_p at every PJ corner of every hint-failing staircase (UnionCornerDp fails)
+  column PS: SAT = W + D_p at every pair-join has a model (PairSelf fails)
+  lattice n=32 h=8 (48s): V0:SAT[viol [(20, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](1s) M1:SAT[viol [(20, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) M2:unsat(9s) PH:SAT[viol [(15, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 2](0s) PU:unsat(2s) UC:unsat(35s) PS:unsat(1s)
+  lattice n=33 h=8 (113s): V0:SAT[viol [(17, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 2](1s) M1:SAT[viol [(17, ('PJ', 'self', '<=J', 'corner'))] |cols| 4 hJ 2](0s) M2:SAT[viol [(10, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 4](13s) PH:SAT[viol [(17, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 2](0s) PU:SAT[viol [(10, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 4](1s) UC:unsat(96s) PS:unsat(1s)
+  lattice n=32 h=8 (106s): V0:SAT[viol [(12, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) M1:SAT[viol [(12, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) M2:unsat(15s) PH:SAT[viol [(20, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](1s) PU:unsat(4s) UC:unsat(85s) PS:unsat(1s)
+  lattice n=26 h=8 (4s): V0:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](1s) M1:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) M2:unsat(1s) PH:SAT[viol [(9, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 2](0s) PU:unsat(0s) UC:unsat(2s) PS:unsat(0s)
+  lattice n=24 h=8 (8s): V0:SAT[viol [(10, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](1s) M1:SAT[viol [(10, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) M2:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 5](1s) PH:SAT[viol [(10, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 3](0s) PU:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 5](0s) UC:unsat(5s) PS:unsat(0s)
+  lattice n=23 h=8 (5s): V0:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 3](1s) M1:SAT[viol [(8, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 3](1s) M2:unsat(1s) PH:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) PU:unsat(0s) UC:unsat(2s) PS:unsat(0s)
+  lattice n=39 h=8 (308s): V0:SAT[viol [(6, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) M1:SAT[viol [(22, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](1s) M2:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 4](18s) PH:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 4](0s) PU:SAT[viol [(9, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 4](0s) UC:unsat(286s) PS:unsat(2s)
+  lattice n=18 h=8 (0s): V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) PH:unsat(0s) PU:unsat(0s) UC:unsat(0s) PS:unsat(0s)
+  lattice n=21 h=8 (0s): V0:unsat(0s) M1:unsat(0s) M2:unsat(0s) PH:unsat(0s) PU:unsat(0s) UC:unsat(0s) PS:unsat(0s)
+  lattice n=27 h=8 (49s): V0:SAT[viol [(8, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 3 hJ 2](0s) M1:SAT[viol [(8, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 2](0s) M2:SAT[viol [(10, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 5](4s) PH:SAT[viol [(10, ('PJ', 'self', '<=J', 'colLand', 'corner'))] |cols| 4 hJ 3](0s) PU:SAT[viol [(10, ('PJ', 'self', '<=J', 'corner'))] |cols| 3 hJ 5](0s) UC:unsat(43s) PS:unsat(1s)
+TOTALS corpus ['planted', '8', '4', '7', '10', '4'] (642s)
+  V0   SAT   8 /  10   (W and hint fails)
+  M1   SAT   8 /  10   (W + hint fails + DpL (mutant DpL survives))
+  M2   SAT   4 /  10   (W + DpL + DpUp (mutant PairSelfLoc fails))
+  PH   SAT   8 /  10   (W+ and hint fails)
+  PU   SAT   4 /  10   (W+ + DpL + DpUp (PairSelfLoc+ fails))
+  UC   SAT   0 /  10   (W + hint fails + D_p at every PJ corner of every hint-failing staircase (UnionCornerDp fails))
+  PS   SAT   0 /  10   (W + D_p at every pair-join has a model (PairSelf fails))
+  anatomy (column, D_p-violator tags): ('M1', (('PJ', 'self', '<=J', 'corner'),)) 8
+  anatomy (column, D_p-violator tags): ('M2', (('PJ', 'self', '<=J', 'corner'),)) 4
+  anatomy (column, D_p-violator tags): ('PH', (('PJ', 'self', '<=J', 'colLand', 'corner'),)) 7
+  anatomy (column, D_p-violator tags): ('PH', (('PJ', 'self', '<=J', 'corner'),)) 1
+  anatomy (column, D_p-violator tags): ('PU', (('PJ', 'self', '<=J', 'corner'),)) 4
+  anatomy (column, D_p-violator tags): ('V0', (('PJ', 'self', '<=J', 'colLand', 'corner'),)) 7
+  anatomy (column, D_p-violator tags): ('V0', (('PJ', 'self', '<=J', 'corner'),)) 1

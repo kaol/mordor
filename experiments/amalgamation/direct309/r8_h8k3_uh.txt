@@ -1,0 +1,19 @@
+uc_probe ['V0', 'UH'] corpus ['planted', '8', '5', '5', '15', '3'] part None | per lattice: exists F | SAT = the column has a model:
+  V0: guards ['H']
+  UH: guards ['H', 'Q']
+  #0 n=35 H=8 enc 1s V0:SAT(0s N3 hd1 |C(m)|3 viol[12] onCorner[True]) UH:unsat(78s)
+  #1 n=24 H=8 enc 0s V0:unsat(0s) UH:unsat(0s)
+  #2 n=29 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[11] onCorner[True]) UH:unsat(10s)
+  #3 n=31 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|3 viol[15] onCorner[True]) UH:unsat(15s)
+  #4 n=38 H=8 enc 1s V0:SAT(2s N2 hd1 |C(m)|2 viol[11] onCorner[True]) UH:unsat(111s)
+  #5 n=30 H=8 enc 0s V0:SAT(1s N2 hd1 |C(m)|2 viol[9] onCorner[True]) UH:unsat(8s)
+  #6 n=35 H=8 enc 1s V0:SAT(0s N2 hd1 |C(m)|2 viol[12] onCorner[True]) UH:unsat(62s)
+  #7 n=30 H=8 enc 0s V0:SAT(1s N2 hd2 |C(m)|2 viol[15] onCorner[True]) UH:unsat(13s)
+  #8 n=38 H=8 enc 1s V0:SAT(2s N2 hd1 |C(m)|2 viol[14] onCorner[True]) UH:unsat(120s)
+  #9 n=23 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[5] onCorner[True]) UH:unsat(1s)
+  #10 n=33 H=8 enc 0s V0:SAT(2s N2 hd2 |C(m)|2 viol[7] onCorner[True]) UH:unsat(23s)
+  #11 n=30 H=8 enc 1s V0:SAT(2s N2 hd2 |C(m)|2 viol[12] onCorner[True]) UH:unsat(6s)
+  #12 n=29 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|3 viol[15] onCorner[True]) UH:unsat(4s)
+  #13 n=37 H=8 enc 1s V0:SAT(3s N2 hd2 |C(m)|3 viol[17] onCorner[True]) UH:unsat(39s)
+  #14 n=26 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|3 viol[11] onCorner[True]) UH:unsat(5s)
+TOTAL ['V0', 'UH'] ['planted', '8', '5', '5', '15', '3'] None {'V0': {'SAT': 14, 'UNSAT': 1}, 'UH': {'UNSAT': 15}}

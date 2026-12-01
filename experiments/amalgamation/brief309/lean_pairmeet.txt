@@ -1,0 +1,2 @@
+lake env lean ../amr_run34/brief/PairMeet.lean (scratch project = repo lean/ at 44c1260, built)
+'Mordor.OrbitHeight.certAtom_of_pairMeet' depends on axioms: [propext, Classical.choice, Quot.sound]

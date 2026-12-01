@@ -1,0 +1,8 @@
+lam_census | per stored phi: FOR ALL landing choices in Lam(phi) | reports phis where NoTriangle-min / hint-min fail | dropped none
+2173 distinct (lattice, phi) pairs
+  progress 0/2173 {'world_ok': 1}
+  progress 500/2173 {'world_ok': 478, 'room_zat': 227, 'room_all': 240, 'world': 23, 'pj': 223, 'HINTFAIL_col': 96, 'HINTFAIL_zat': 96, 'HINTFAIL_all': 96, 'room_col': 65}
+  progress 1000/2173 {'world_ok': 978, 'room_zat': 500, 'room_all': 521, 'world': 23, 'pj': 478, 'HINTFAIL_col': 162, 'HINTFAIL_zat': 162, 'HINTFAIL_all': 162, 'room_col': 195}
+  progress 1500/2173 {'world_ok': 1459, 'room_zat': 837, 'room_all': 868, 'world': 42, 'pj': 869, 'HINTFAIL_col': 332, 'HINTFAIL_zat': 332, 'HINTFAIL_all': 332, 'room_col': 487}
+  progress 2000/2173 {'world_ok': 1959, 'room_zat': 1109, 'room_all': 1147, 'world': 42, 'pj': 1259, 'HINTFAIL_col': 420, 'HINTFAIL_zat': 420, 'HINTFAIL_all': 420, 'room_col': 699}
+{'world_ok': 2090, 'room_zat': 1134, 'room_all': 1177, 'world': 83, 'pj': 1273, 'HINTFAIL_col': 429, 'HINTFAIL_zat': 429, 'HINTFAIL_all': 429, 'room_col': 702}

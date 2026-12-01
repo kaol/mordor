@@ -1,0 +1,12 @@
+lam_census | per stored phi: FOR ALL landing choices in Lam(phi) | reports phis where NoTriangle-min / hint-min fail | dropped ['noZT']
+2173 distinct (lattice, phi) pairs
+  progress 0/2173 {'world_ok': 1}
+  progress 500/2173 {'world_ok': 488, 'room_zat': 230, 'room_all': 244, 'pj': 226, 'HINTFAIL_col': 99, 'HINTFAIL_zat': 99, 'HINTFAIL_all': 99, 'world': 13, 'room_col': 65, 'TRI_zat': 1, 'TRI_all': 1}
+  progress 1000/2173 {'world_ok': 988, 'room_zat': 503, 'room_all': 525, 'pj': 481, 'HINTFAIL_col': 165, 'HINTFAIL_zat': 165, 'HINTFAIL_all': 165, 'world': 13, 'room_col': 195, 'TRI_zat': 1, 'TRI_all': 1}
+  progress 1500/2173 {'world_ok': 1477, 'room_zat': 844, 'room_all': 876, 'pj': 874, 'HINTFAIL_col': 337, 'HINTFAIL_zat': 337, 'HINTFAIL_all': 337, 'world': 24, 'room_col': 487, 'TRI_zat': 1, 'TRI_all': 1}
+  progress 2000/2173 {'world_ok': 1977, 'room_zat': 1116, 'room_all': 1155, 'pj': 1264, 'HINTFAIL_col': 425, 'HINTFAIL_zat': 425, 'HINTFAIL_all': 425, 'world': 24, 'room_col': 699, 'TRI_zat': 1, 'TRI_all': 1}
+{'world_ok': 2119, 'room_zat': 1146, 'room_all': 1191, 'pj': 1280, 'HINTFAIL_col': 435, 'HINTFAIL_zat': 435, 'HINTFAIL_all': 435, 'world': 54, 'room_col': 703, 'TRI_zat': 2, 'TRI_all': 2}
+   ('tri_zat', 'bare_kl3_par_min18.json', 105, [([3, 4], [2, 3], [2, 4])], 18, 5)
+   ('tri_all', 'bare_kl3_par_min18.json', 105, [([3, 4], [2, 3], [2, 4])], 18, 5)
+   ('tri_zat', 'i0_icok_A2_plt_xlt_min13.json', 2041, [([1, 4], [1, 2], [2, 4])], 13, 4)
+   ('tri_all', 'i0_icok_A2_plt_xlt_min13.json', 2041, [([1, 4], [1, 2], [2, 4])], 13, 4)

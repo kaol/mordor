@@ -167,3 +167,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁰³: brief run 23 archived in `brief303/`. `planted_lat.py` (the briefer's `planted H M SEED CNT k` generator: a height-2 element above exactly k atoms; room in |C(m)|), now the corpus source of `cgall_probe.py`, which gains modes `tri` (NoTriangle) and `nouniv` (its mutant); `direct303/`. Bank `s303_nsl_h6`.
 - §34.3z³⁰⁴: `cgall_probe.py` mode `pls` (PLS, worker's encoding); `direct304/`.
 - §34.3z³⁰⁵: `cgall_probe.py` sharpness flags `noCGc` / `noTbc` / `noPJland` / `noNF` / `noUnb`; NoTriangle-min; `direct305/`.
+- §34.3z³⁰⁶: brief run 24 archived in `brief306/` (probes, runs with every SAT model, cex, free census).

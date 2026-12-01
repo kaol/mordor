@@ -1,0 +1,1 @@
+{"sets": [0, 2, 4, 8, 16, 6, 18, 20, 24, 33, 26, 35, 37, 49, 55, 63], "n": 16, "H": 4, "width": 7, "phi": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "ats": [2, 4, 9], "ps": [7, 12, 13], "J": 14, "abot": 0, "zt_fail": [10, 14, 15], "hJ": 3, "statement_refuted": "TriGamma without ZT (FAILS)", "source": "runs/r1/trig_tri_noZT_closure_6_12_1_40.json"}

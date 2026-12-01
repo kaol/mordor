@@ -1,0 +1,23 @@
+     1  W g_inZ=False h(g)=5 #cols(g)=4 pj=False lam(g)<=g=False lands=False
+   195  W g_inZ=True h(g)=0 #cols(g)=0 pj=False lam(g)<=g=False lands=True
+    79  W g_inZ=True h(g)=1 #cols(g)=1 pj=False lam(g)<=g=False lands=True
+     2  W g_inZ=True h(g)=2 #cols(g)=2 pj=True lam(g)<=g=False lands=True
+    25  W g_inZ=True h(g)=2 #cols(g)=2 pj=True lam(g)<=g=True lands=True
+   844  Wlike
+   211  hintfail_W
+   264  hintfail_models
+    53  hintfail_other
+  2158  models
+     2  o g_inZ=False h(g)=3 #cols(g)=3 pj=False lam(g)<=g=False lands=False
+    17  o g_inZ=True h(g)=0 #cols(g)=0 pj=False lam(g)<=g=False lands=True
+    36  o g_inZ=True h(g)=1 #cols(g)=1 pj=False lam(g)<=g=False lands=True
+     7  o g_inZ=True h(g)=2 #cols(g)=2 pj=True lam(g)<=g=False lands=False
+    13  o g_inZ=True h(g)=2 #cols(g)=2 pj=True lam(g)<=g=False lands=True
+  ex ('/home/user/mordor/experiments/amalgamation/bank/s303_nsl_h6.json', 2, 3, 6, 5, 12, 2, [2], 6)
+  ex ('/home/user/mordor/experiments/amalgamation/brief300/runs/run4_pairself_w1.json', 2, 5, 5, 2, 10, 0, [], 2)
+  ex ('/home/user/mordor/experiments/amalgamation/brief300/runs/run4_pairself_w1.json', 2, 6, 5, 2, 10, 0, [], 2)
+  ex ('/home/user/mordor/experiments/amalgamation/brief302/cex/bd_min.json', 1, 3, 2, 1, 6, 0, [], 6)
+  ex ('/home/user/mordor/experiments/amalgamation/brief302/cex/bd_min.json', 2, 3, 10, 1, 15, 2, [2], 10)
+  ex ('/home/user/mordor/experiments/amalgamation/brief302/cex/breakCornerSelf_min.json', 4, 5, 1, 16, 22, 5, [5], 16)
+  ex ('/home/user/mordor/experiments/amalgamation/brief302/cex/caseB_min.json', 1, 2, 7, 9, 21, 10, [2, 3], 10)
+  ex ('/home/user/mordor/experiments/amalgamation/brief302/cex/caseB_min.json', 2, 3, 9, 7, 21, 10, [2, 3], 10)

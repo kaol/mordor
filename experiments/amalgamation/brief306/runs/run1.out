@@ -1,0 +1,729 @@
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZT | extra none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 confs=2: UNSAT (0.0s)
+  [1] n=29 H=6 w=10 confs=5: UNSAT (0.0s)
+  [2] n=22 H=5 w=7 confs=2: UNSAT (0.0s)
+  [3] n=15 H=5 w=4: no room (no configuration in the lattice)
+  [4] n=27 H=6 w=8 confs=2: UNSAT (0.0s)
+  [5] n=27 H=5 w=9 confs=5: UNSAT (0.0s)
+  [6] n=31 H=6 w=10 confs=6: UNSAT (0.0s)
+  [7] n=37 H=6 w=9 confs=4: UNSAT (0.0s)
+  [8] n=36 H=6 w=11 confs=8: UNSAT (0.0s)
+  [9] n=33 H=6 w=11 confs=8: UNSAT (0.0s)
+  [10] n=30 H=6 w=11 confs=6: UNSAT (0.0s)
+  [11] n=25 H=6 w=7: no room (no configuration in the lattice)
+  [12] n=26 H=6 w=9 confs=5: UNSAT (0.0s)
+  [13] n=25 H=6 w=8 confs=2: UNSAT (0.0s)
+  [14] n=29 H=5 w=9 confs=5: UNSAT (0.0s)
+  [15] n=21 H=6 w=5 confs=1: UNSAT (0.0s)
+  [16] n=32 H=6 w=10 confs=6: UNSAT (0.0s)
+  [17] n=20 H=5 w=6 confs=1: UNSAT (0.0s)
+  [18] n=22 H=5 w=6: no room (no configuration in the lattice)
+  [19] n=21 H=6 w=6 confs=2: UNSAT (0.0s)
+  [20] n=20 H=6 w=6: no room (no configuration in the lattice)
+  [21] n=20 H=5 w=6 confs=1: UNSAT (0.0s)
+  [22] n=22 H=5 w=7 confs=1: UNSAT (0.0s)
+  [23] n=22 H=6 w=8 confs=5: UNSAT (0.0s)
+  [24] n=28 H=6 w=8 confs=3: UNSAT (0.0s)
+  [25] n=17 H=6 w=4: no room (no configuration in the lattice)
+  [26] n=36 H=5 w=12 confs=10: UNSAT (0.0s)
+  [27] n=27 H=5 w=9 confs=4: UNSAT (0.0s)
+  [28] n=23 H=5 w=7 confs=2: UNSAT (0.0s)
+  [29] n=22 H=5 w=7 confs=2: UNSAT (0.0s)
+  [30] n=25 H=6 w=8 confs=2: UNSAT (0.0s)
+  [31] n=23 H=6 w=6: no room (no configuration in the lattice)
+  [32] n=29 H=6 w=9 confs=5: UNSAT (0.0s)
+  [33] n=21 H=5 w=6 confs=3: UNSAT (0.0s)
+  [34] n=21 H=5 w=7 confs=2: UNSAT (0.0s)
+  [35] n=24 H=6 w=8 confs=3: UNSAT (0.0s)
+  [36] n=16 H=6 w=5: no room (no configuration in the lattice)
+  [37] n=21 H=5 w=7 confs=2: UNSAT (0.0s)
+  [38] n=38 H=6 w=11 confs=8: UNSAT (0.0s)
+  [39] n=16 H=4 w=7 confs=4: UNSAT (0.0s)
+tri ZT [] ['closure', '6', '12', '1', '40'] {'SAT': 0, 'UNSAT': 33, 'noroom': 7}
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form noZT | extra none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 confs=2: SAT (0.0s) atoms [2, 4, 5] ps [9, 10, 11] J 19 h(J) 4 a(bot) 0 ZT-fails [12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+  [1] n=29 H=6 w=10 confs=5: SAT (0.0s) atoms [2, 5, 6] ps [11, 14, 16] J 23 h(J) 3 a(bot) 0 ZT-fails [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  [2] n=22 H=5 w=7 confs=2: SAT (0.0s) atoms [2, 3, 5] ps [6, 10, 11] J 18 h(J) 4 a(bot) 0 ZT-fails [13, 14, 15, 16, 17, 18, 19, 20, 21]
+  [3] n=15 H=5 w=4: no room (no configuration in the lattice)
+  [4] n=27 H=6 w=8 confs=2: SAT (0.0s) atoms [1, 2, 5] ps [6, 11, 12] J 18 h(J) 3 a(bot) 0 ZT-fails [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  [5] n=27 H=5 w=9 confs=5: SAT (0.0s) atoms [4, 5, 6] ps [13, 14, 15] J 21 h(J) 3 a(bot) 0 ZT-fails [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  [6] n=31 H=6 w=10 confs=6: SAT (0.0s) atoms [2, 5, 6] ps [11, 13, 16] J 23 h(J) 3 a(bot) 0 ZT-fails [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+  [7] n=37 H=6 w=9 confs=4: SAT (0.0s) atoms [1, 4, 5] ps [10, 12, 14] J 19 h(J) 3 a(bot) 0 ZT-fails [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+  [8] n=36 H=6 w=11 confs=8: SAT (0.0s) atoms [4, 5, 6] ps [13, 16, 17] J 27 h(J) 3 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+  [9] n=33 H=6 w=11 confs=8: SAT (0.0s) atoms [2, 4, 5] ps [11, 13, 14] J 21 h(J) 3 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+  [10] n=30 H=6 w=11 confs=6: SAT (0.0s) atoms [4, 5, 6] ps [13, 16, 17] J 25 h(J) 3 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  [11] n=25 H=6 w=7: no room (no configuration in the lattice)
+  [12] n=26 H=6 w=9 confs=5: SAT (0.0s) atoms [2, 3, 4] ps [8, 10, 11] J 24 h(J) 5 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+  [13] n=25 H=6 w=8 confs=2: SAT (0.0s) atoms [2, 3, 4] ps [7, 8, 9] J 15 h(J) 3 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  [14] n=29 H=5 w=9 confs=5: SAT (0.0s) atoms [4, 5, 6] ps [11, 14, 15] J 23 h(J) 3 a(bot) 0 ZT-fails [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  [15] n=21 H=6 w=5 confs=1: SAT (0.0s) atoms [1, 2, 3] ps [4, 7, 8] J 13 h(J) 3 a(bot) 0 ZT-fails [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  [16] n=32 H=6 w=10 confs=6: SAT (0.0s) atoms [3, 4, 5] ps [10, 13, 14] J 21 h(J) 3 a(bot) 0 ZT-fails [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+  [17] n=20 H=5 w=6 confs=1: SAT (0.0s) atoms [2, 3, 4] ps [7, 9, 10] J 14 h(J) 3 a(bot) 0 ZT-fails [12, 13, 14, 15, 16, 17, 18, 19]
+  [18] n=22 H=5 w=6: no room (no configuration in the lattice)
+  [19] n=21 H=6 w=6 confs=2: SAT (0.0s) atoms [1, 3, 4] ps [6, 7, 9] J 13 h(J) 3 a(bot) 0 ZT-fails [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  [20] n=20 H=6 w=6: no room (no configuration in the lattice)
+  [21] n=20 H=5 w=6 confs=1: SAT (0.0s) atoms [1, 2, 4] ps [6, 9, 10] J 18 h(J) 4 a(bot) 0 ZT-fails [12, 13, 14, 15, 16, 17, 18, 19]
+  [22] n=22 H=5 w=7 confs=1: SAT (0.0s) atoms [1, 3, 5] ps [6, 11, 12] J 15 h(J) 3 a(bot) 0 ZT-fails [13, 14, 15, 16, 17, 18, 19, 20, 21]
+  [23] n=22 H=6 w=8 confs=5: SAT (0.0s) atoms [3, 4, 5] ps [9, 12, 13] J 19 h(J) 4 a(bot) 0 ZT-fails [14, 15, 16, 17, 18, 19, 20, 21]
+  [24] n=28 H=6 w=8 confs=3: SAT (0.0s) atoms [3, 4, 5] ps [10, 12, 13] J 20 h(J) 3 a(bot) 0 ZT-fails [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  [25] n=17 H=6 w=4: no room (no configuration in the lattice)
+  [26] n=36 H=5 w=12 confs=10: SAT (0.0s) atoms [4, 5, 6] ps [13, 17, 18] J 34 h(J) 4 a(bot) 0 ZT-fails [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+  [27] n=27 H=5 w=9 confs=4: SAT (0.0s) atoms [2, 4, 6] ps [9, 13, 15] J 22 h(J) 3 a(bot) 0 ZT-fails [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  [28] n=23 H=5 w=7 confs=2: SAT (0.0s) atoms [3, 4, 6] ps [13, 10, 11] J 18 h(J) 3 a(bot) 0 ZT-fails [14, 15, 16, 17, 18, 19, 20, 21, 22]
+  [29] n=22 H=5 w=7 confs=2: SAT (0.0s) atoms [1, 2, 4] ps [6, 9, 11] J 15 h(J) 3 a(bot) 0 ZT-fails [12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+  [30] n=25 H=6 w=8 confs=2: SAT (0.0s) atoms [3, 5, 6] ps [10, 13, 14] J 18 h(J) 3 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  [31] n=23 H=6 w=6: no room (no configuration in the lattice)
+  [32] n=29 H=6 w=9 confs=5: SAT (0.0s) atoms [3, 4, 5] ps [10, 13, 14] J 26 h(J) 4 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  [33] n=21 H=5 w=6 confs=3: SAT (0.0s) atoms [2, 3, 5] ps [12, 9, 10] J 15 h(J) 3 a(bot) 0 ZT-fails [13, 14, 15, 16, 17, 18, 19, 20]
+  [34] n=21 H=5 w=7 confs=2: SAT (0.0s) atoms [1, 2, 4] ps [6, 9, 11] J 15 h(J) 3 a(bot) 0 ZT-fails [13, 14, 15, 16, 17, 18, 19, 20]
+  [35] n=24 H=6 w=8 confs=3: SAT (0.0s) atoms [3, 4, 5] ps [9, 12, 13] J 18 h(J) 3 a(bot) 0 ZT-fails [14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  [36] n=16 H=6 w=5: no room (no configuration in the lattice)
+  [37] n=21 H=5 w=7 confs=2: SAT (0.0s) atoms [2, 5, 6] ps [10, 11, 13] J 19 h(J) 3 a(bot) 0 ZT-fails [14, 15, 16, 17, 18, 19, 20]
+  [38] n=38 H=6 w=11 confs=8: SAT (0.0s) atoms [4, 5, 6] ps [13, 16, 17] J 27 h(J) 3 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
+  [39] n=16 H=4 w=7 confs=4: SAT (0.0s) atoms [2, 4, 9] ps [7, 12, 13] J 14 h(J) 3 a(bot) 0 ZT-fails [10, 14, 15]
+tri noZT ['noZT'] ['closure', '6', '12', '1', '40'] {'SAT': 33, 'UNSAT': 0, 'noroom': 7}
+saved trig_tri_noZT_closure_6_12_1_40.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTJ | extra none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 confs=2: UNSAT (0.0s)
+  [1] n=29 H=6 w=10 confs=5: SAT (0.0s) atoms [2, 5, 6] ps [11, 14, 16] J 23 h(J) 3 a(bot) 0 ZT-fails [17, 18, 19, 20, 22, 24, 25, 27]
+  [2] n=22 H=5 w=7 confs=2: UNSAT (0.0s)
+  [3] n=15 H=5 w=4: no room (no configuration in the lattice)
+  [4] n=27 H=6 w=8 confs=2: UNSAT (0.0s)
+  [5] n=27 H=5 w=9 confs=5: SAT (0.0s) atoms [2, 3, 4] ps [7, 9, 10] J 16 h(J) 3 a(bot) 0 ZT-fails [17, 18, 19, 20, 21, 22, 23, 24, 25]
+  [6] n=31 H=6 w=10 confs=6: SAT (0.0s) atoms [1, 2, 4] ps [7, 9, 10] J 17 h(J) 3 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  [7] n=37 H=6 w=9 confs=4: SAT (0.0s) atoms [1, 4, 5] ps [10, 12, 14] J 19 h(J) 3 a(bot) 0 ZT-fails [16, 17, 18, 20, 21, 22, 23, 24, 26, 27, 28, 30, 31, 32, 35]
+  [8] n=36 H=6 w=11 confs=8: SAT (0.0s) atoms [3, 4, 6] ps [9, 15, 16] J 32 h(J) 4 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33]
+  [9] n=33 H=6 w=11 confs=8: SAT (0.0s) atoms [1, 2, 5] ps [7, 12, 13] J 29 h(J) 4 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31]
+  [10] n=30 H=6 w=11 confs=6: UNSAT (0.0s)
+  [11] n=25 H=6 w=7: no room (no configuration in the lattice)
+  [12] n=26 H=6 w=9 confs=5: SAT (0.0s) atoms [1, 2, 3] ps [6, 7, 8] J 25 h(J) 6 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  [13] n=25 H=6 w=8 confs=2: UNSAT (0.0s)
+  [14] n=29 H=5 w=9 confs=5: SAT (0.0s) atoms [2, 3, 5] ps [7, 9, 10] J 16 h(J) 3 a(bot) 0 ZT-fails [17, 18, 19, 20, 21, 22, 23, 24, 26, 27]
+  [15] n=21 H=6 w=5 confs=1: UNSAT (0.0s)
+  [16] n=32 H=6 w=10 confs=6: SAT (0.0s) atoms [1, 4, 5] ps [9, 11, 14] J 26 h(J) 4 a(bot) 0 ZT-fails [17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30]
+  [17] n=20 H=5 w=6 confs=1: UNSAT (0.0s)
+  [18] n=22 H=5 w=6: no room (no configuration in the lattice)
+  [19] n=21 H=6 w=6 confs=2: UNSAT (0.0s)
+  [20] n=20 H=6 w=6: no room (no configuration in the lattice)
+  [21] n=20 H=5 w=6 confs=1: UNSAT (0.0s)
+  [22] n=22 H=5 w=7 confs=1: UNSAT (0.0s)
+  [23] n=22 H=6 w=8 confs=5: SAT (0.0s) atoms [1, 2, 3] ps [6, 7, 8] J 14 h(J) 3 a(bot) 0 ZT-fails [15, 16, 17, 18, 19]
+  [24] n=28 H=6 w=8 confs=3: UNSAT (0.0s)
+  [25] n=17 H=6 w=4: no room (no configuration in the lattice)
+  [26] n=36 H=5 w=12 confs=10: SAT (0.0s) atoms [4, 5, 6] ps [13, 17, 18] J 34 h(J) 4 a(bot) 0 ZT-fails [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+  [27] n=27 H=5 w=9 confs=4: SAT (0.0s) atoms [2, 4, 6] ps [9, 13, 15] J 22 h(J) 3 a(bot) 0 ZT-fails [16, 17, 18, 19, 20, 21, 23, 25]
+  [28] n=23 H=5 w=7 confs=2: SAT (0.0s) atoms [1, 2, 5] ps [7, 8, 9] J 14 h(J) 3 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21]
+  [29] n=22 H=5 w=7 confs=2: UNSAT (0.0s)
+  [30] n=25 H=6 w=8 confs=2: SAT (0.0s) atoms [1, 3, 6] ps [7, 12, 13] J 17 h(J) 3 a(bot) 0 ZT-fails [15, 16, 18, 19, 20, 21, 22]
+  [31] n=23 H=6 w=6: no room (no configuration in the lattice)
+  [32] n=29 H=6 w=9 confs=5: SAT (0.0s) atoms [3, 4, 5] ps [10, 13, 14] J 26 h(J) 4 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27]
+  [33] n=21 H=5 w=6 confs=3: UNSAT (0.0s)
+  [34] n=21 H=5 w=7 confs=2: UNSAT (0.0s)
+  [35] n=24 H=6 w=8 confs=3: UNSAT (0.0s)
+  [36] n=16 H=6 w=5: no room (no configuration in the lattice)
+  [37] n=21 H=5 w=7 confs=2: SAT (0.0s) atoms [2, 3, 6] ps [8, 11, 12] J 16 h(J) 3 a(bot) 0 ZT-fails [14, 15, 17, 18, 19]
+  [38] n=38 H=6 w=11 confs=8: SAT (0.0s) atoms [4, 5, 6] ps [13, 16, 17] J 27 h(J) 3 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31, 32, 34, 35]
+  [39] n=16 H=4 w=7 confs=4: UNSAT (0.0s)
+tri ZTJ ['ZTJ'] ['closure', '6', '12', '1', '40'] {'SAT': 17, 'UNSAT': 16, 'noroom': 7}
+saved trig_tri_ZTJ_closure_6_12_1_40.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTJ1 | extra none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 confs=2: UNSAT (0.0s)
+  [1] n=29 H=6 w=10 confs=5: SAT (0.0s) atoms [2, 5, 6] ps [11, 14, 16] J 23 h(J) 3 a(bot) 0 ZT-fails [17, 18, 19, 20, 22, 24, 25, 27]
+  [2] n=22 H=5 w=7 confs=2: UNSAT (0.0s)
+  [3] n=15 H=5 w=4: no room (no configuration in the lattice)
+  [4] n=27 H=6 w=8 confs=2: UNSAT (0.0s)
+  [5] n=27 H=5 w=9 confs=5: SAT (0.0s) atoms [2, 3, 4] ps [7, 9, 10] J 16 h(J) 3 a(bot) 0 ZT-fails [17, 18, 19, 20, 21, 22, 23, 24, 25]
+  [6] n=31 H=6 w=10 confs=6: SAT (0.0s) atoms [1, 2, 4] ps [7, 9, 10] J 17 h(J) 3 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  [7] n=37 H=6 w=9 confs=4: SAT (0.0s) atoms [1, 4, 5] ps [10, 12, 14] J 19 h(J) 3 a(bot) 0 ZT-fails [16, 17, 18, 20, 21, 22, 23, 24, 26, 27, 28, 30, 31, 32, 35]
+  [8] n=36 H=6 w=11 confs=8: SAT (0.0s) atoms [3, 4, 6] ps [9, 15, 16] J 32 h(J) 4 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33]
+  [9] n=33 H=6 w=11 confs=8: SAT (0.0s) atoms [1, 2, 5] ps [7, 12, 13] J 29 h(J) 4 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31]
+  [10] n=30 H=6 w=11 confs=6: UNSAT (0.0s)
+  [11] n=25 H=6 w=7: no room (no configuration in the lattice)
+  [12] n=26 H=6 w=9 confs=5: SAT (0.0s) atoms [1, 2, 3] ps [6, 7, 8] J 25 h(J) 6 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  [13] n=25 H=6 w=8 confs=2: UNSAT (0.0s)
+  [14] n=29 H=5 w=9 confs=5: SAT (0.0s) atoms [2, 3, 5] ps [7, 9, 10] J 16 h(J) 3 a(bot) 0 ZT-fails [17, 18, 19, 20, 21, 22, 23, 24, 26, 27]
+  [15] n=21 H=6 w=5 confs=1: UNSAT (0.0s)
+  [16] n=32 H=6 w=10 confs=6: SAT (0.0s) atoms [1, 4, 5] ps [9, 11, 14] J 26 h(J) 4 a(bot) 0 ZT-fails [17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30]
+  [17] n=20 H=5 w=6 confs=1: UNSAT (0.0s)
+  [18] n=22 H=5 w=6: no room (no configuration in the lattice)
+  [19] n=21 H=6 w=6 confs=2: UNSAT (0.0s)
+  [20] n=20 H=6 w=6: no room (no configuration in the lattice)
+  [21] n=20 H=5 w=6 confs=1: UNSAT (0.0s)
+  [22] n=22 H=5 w=7 confs=1: UNSAT (0.0s)
+  [23] n=22 H=6 w=8 confs=5: SAT (0.0s) atoms [1, 2, 3] ps [6, 7, 8] J 14 h(J) 3 a(bot) 0 ZT-fails [15, 16, 17, 18, 19]
+  [24] n=28 H=6 w=8 confs=3: UNSAT (0.0s)
+  [25] n=17 H=6 w=4: no room (no configuration in the lattice)
+  [26] n=36 H=5 w=12 confs=10: SAT (0.0s) atoms [4, 5, 6] ps [13, 17, 18] J 34 h(J) 4 a(bot) 0 ZT-fails [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+  [27] n=27 H=5 w=9 confs=4: SAT (0.0s) atoms [2, 4, 6] ps [9, 13, 15] J 22 h(J) 3 a(bot) 0 ZT-fails [16, 17, 18, 19, 20, 21, 23, 25]
+  [28] n=23 H=5 w=7 confs=2: SAT (0.0s) atoms [1, 2, 5] ps [7, 8, 9] J 14 h(J) 3 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21]
+  [29] n=22 H=5 w=7 confs=2: UNSAT (0.0s)
+  [30] n=25 H=6 w=8 confs=2: SAT (0.0s) atoms [1, 3, 6] ps [7, 12, 13] J 17 h(J) 3 a(bot) 0 ZT-fails [15, 16, 18, 19, 20, 21, 22]
+  [31] n=23 H=6 w=6: no room (no configuration in the lattice)
+  [32] n=29 H=6 w=9 confs=5: SAT (0.0s) atoms [3, 4, 5] ps [10, 13, 14] J 26 h(J) 4 a(bot) 0 ZT-fails [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27]
+  [33] n=21 H=5 w=6 confs=3: UNSAT (0.0s)
+  [34] n=21 H=5 w=7 confs=2: UNSAT (0.0s)
+  [35] n=24 H=6 w=8 confs=3: UNSAT (0.0s)
+  [36] n=16 H=6 w=5: no room (no configuration in the lattice)
+  [37] n=21 H=5 w=7 confs=2: SAT (0.0s) atoms [2, 3, 6] ps [8, 11, 12] J 16 h(J) 3 a(bot) 0 ZT-fails [14, 15, 17, 18, 19]
+  [38] n=38 H=6 w=11 confs=8: SAT (0.0s) atoms [4, 5, 6] ps [13, 16, 17] J 27 h(J) 3 a(bot) 0 ZT-fails [18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31, 32, 34, 35]
+  [39] n=16 H=4 w=7 confs=4: UNSAT (0.0s)
+tri ZTJ1 ['ZTJ1'] ['closure', '6', '12', '1', '40'] {'SAT': 17, 'UNSAT': 16, 'noroom': 7}
+saved trig_tri_ZTJ1_closure_6_12_1_40.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTP | extra none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 confs=2: UNSAT (0.0s)
+  [1] n=29 H=6 w=10 confs=5: UNSAT (0.0s)
+  [2] n=22 H=5 w=7 confs=2: UNSAT (0.0s)
+  [3] n=15 H=5 w=4: no room (no configuration in the lattice)
+  [4] n=27 H=6 w=8 confs=2: UNSAT (0.0s)
+  [5] n=27 H=5 w=9 confs=5: UNSAT (0.0s)
+  [6] n=31 H=6 w=10 confs=6: UNSAT (0.0s)
+  [7] n=37 H=6 w=9 confs=4: UNSAT (0.0s)
+  [8] n=36 H=6 w=11 confs=8: UNSAT (0.0s)
+  [9] n=33 H=6 w=11 confs=8: UNSAT (0.0s)
+  [10] n=30 H=6 w=11 confs=6: UNSAT (0.0s)
+  [11] n=25 H=6 w=7: no room (no configuration in the lattice)
+  [12] n=26 H=6 w=9 confs=5: UNSAT (0.0s)
+  [13] n=25 H=6 w=8 confs=2: UNSAT (0.0s)
+  [14] n=29 H=5 w=9 confs=5: UNSAT (0.0s)
+  [15] n=21 H=6 w=5 confs=1: UNSAT (0.0s)
+  [16] n=32 H=6 w=10 confs=6: UNSAT (0.0s)
+  [17] n=20 H=5 w=6 confs=1: UNSAT (0.0s)
+  [18] n=22 H=5 w=6: no room (no configuration in the lattice)
+  [19] n=21 H=6 w=6 confs=2: UNSAT (0.0s)
+  [20] n=20 H=6 w=6: no room (no configuration in the lattice)
+  [21] n=20 H=5 w=6 confs=1: UNSAT (0.0s)
+  [22] n=22 H=5 w=7 confs=1: UNSAT (0.0s)
+  [23] n=22 H=6 w=8 confs=5: UNSAT (0.0s)
+  [24] n=28 H=6 w=8 confs=3: UNSAT (0.0s)
+  [25] n=17 H=6 w=4: no room (no configuration in the lattice)
+  [26] n=36 H=5 w=12 confs=10: UNSAT (0.0s)
+  [27] n=27 H=5 w=9 confs=4: UNSAT (0.0s)
+  [28] n=23 H=5 w=7 confs=2: UNSAT (0.0s)
+  [29] n=22 H=5 w=7 confs=2: UNSAT (0.0s)
+  [30] n=25 H=6 w=8 confs=2: UNSAT (0.0s)
+  [31] n=23 H=6 w=6: no room (no configuration in the lattice)
+  [32] n=29 H=6 w=9 confs=5: UNSAT (0.0s)
+  [33] n=21 H=5 w=6 confs=3: UNSAT (0.0s)
+  [34] n=21 H=5 w=7 confs=2: UNSAT (0.0s)
+  [35] n=24 H=6 w=8 confs=3: UNSAT (0.0s)
+  [36] n=16 H=6 w=5: no room (no configuration in the lattice)
+  [37] n=21 H=5 w=7 confs=2: UNSAT (0.0s)
+  [38] n=38 H=6 w=11 confs=8: UNSAT (0.0s)
+  [39] n=16 H=4 w=7 confs=4: UNSAT (0.0s)
+tri ZTP ['ZTP'] ['closure', '6', '12', '1', '40'] {'SAT': 0, 'UNSAT': 33, 'noroom': 7}
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTnJ | extra none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 confs=2: SAT (0.0s) atoms [1, 2, 4] ps [7, 8, 9] J 14 h(J) 3 a(bot) 0 ZT-fails [14]
+  [1] n=29 H=6 w=10 confs=5: SAT (0.0s) atoms [2, 5, 6] ps [11, 14, 16] J 23 h(J) 3 a(bot) 0 ZT-fails [23]
+  [2] n=22 H=5 w=7 confs=2: SAT (0.0s) atoms [1, 4, 5] ps [8, 9, 12] J 17 h(J) 3 a(bot) 0 ZT-fails [17, 19]
+  [3] n=15 H=5 w=4: no room (no configuration in the lattice)
+  [4] n=27 H=6 w=8 confs=2: SAT (0.0s) atoms [1, 2, 5] ps [6, 11, 12] J 18 h(J) 3 a(bot) 0 ZT-fails [18]
+  [5] n=27 H=5 w=9 confs=5: SAT (0.0s) atoms [2, 3, 4] ps [7, 9, 10] J 16 h(J) 3 a(bot) 0 ZT-fails [16]
+  [6] n=31 H=6 w=10 confs=6: SAT (0.0s) atoms [1, 2, 4] ps [7, 9, 10] J 17 h(J) 3 a(bot) 0 ZT-fails [17]
+  [7] n=37 H=6 w=9 confs=4: SAT (0.0s) atoms [1, 2, 3] ps [7, 8, 9] J 16 h(J) 3 a(bot) 0 ZT-fails [16]
+  [8] n=36 H=6 w=11 confs=8: SAT (0.0s) atoms [1, 3, 5] ps [7, 10, 12] J 19 h(J) 3 a(bot) 0 ZT-fails [19]
+  [9] n=33 H=6 w=11 confs=8: SAT (0.0s) atoms [1, 2, 6] ps [7, 15, 16] J 22 h(J) 3 a(bot) 0 ZT-fails [22]
+  [10] n=30 H=6 w=11 confs=6: SAT (0.0s) atoms [1, 2, 6] ps [7, 14, 15] J 21 h(J) 3 a(bot) 0 ZT-fails [21]
+  [11] n=25 H=6 w=7: no room (no configuration in the lattice)
+  [12] n=26 H=6 w=9 confs=5: SAT (0.0s) atoms [1, 2, 4] ps [6, 9, 10] J 15 h(J) 3 a(bot) 0 ZT-fails [15]
+  [13] n=25 H=6 w=8 confs=2: SAT (0.0s) atoms [1, 5, 6] ps [10, 12, 14] J 18 h(J) 3 a(bot) 0 ZT-fails [18]
+  [14] n=29 H=5 w=9 confs=5: SAT (0.0s) atoms [2, 3, 5] ps [7, 9, 10] J 16 h(J) 3 a(bot) 0 ZT-fails [16]
+  [15] n=21 H=6 w=5 confs=1: SAT (0.0s) atoms [1, 2, 3] ps [4, 7, 8] J 13 h(J) 3 a(bot) 0 ZT-fails [13]
+  [16] n=32 H=6 w=10 confs=6: SAT (0.0s) atoms [1, 2, 5] ps [7, 11, 12] J 18 h(J) 3 a(bot) 0 ZT-fails [18]
+  [17] n=20 H=5 w=6 confs=1: SAT (0.0s) atoms [2, 3, 4] ps [7, 9, 10] J 14 h(J) 3 a(bot) 0 ZT-fails [14]
+  [18] n=22 H=5 w=6: no room (no configuration in the lattice)
+  [19] n=21 H=6 w=6 confs=2: SAT (0.0s) atoms [1, 2, 4] ps [5, 7, 8] J 12 h(J) 3 a(bot) 0 ZT-fails [12]
+  [20] n=20 H=6 w=6: no room (no configuration in the lattice)
+  [21] n=20 H=5 w=6 confs=1: UNSAT (0.0s)
+  [22] n=22 H=5 w=7 confs=1: SAT (0.0s) atoms [1, 3, 5] ps [6, 11, 12] J 15 h(J) 3 a(bot) 0 ZT-fails [15]
+  [23] n=22 H=6 w=8 confs=5: SAT (0.0s) atoms [1, 2, 3] ps [6, 7, 8] J 14 h(J) 3 a(bot) 0 ZT-fails [14]
+  [24] n=28 H=6 w=8 confs=3: SAT (0.0s) atoms [3, 4, 5] ps [10, 12, 13] J 20 h(J) 3 a(bot) 0 ZT-fails [20]
+  [25] n=17 H=6 w=4: no room (no configuration in the lattice)
+  [26] n=36 H=5 w=12 confs=10: SAT (0.0s) atoms [1, 2, 5] ps [7, 10, 11] J 21 h(J) 3 a(bot) 0 ZT-fails [21]
+  [27] n=27 H=5 w=9 confs=4: SAT (0.0s) atoms [1, 2, 4] ps [7, 8, 9] J 16 h(J) 3 a(bot) 0 ZT-fails [16]
+  [28] n=23 H=5 w=7 confs=2: SAT (0.0s) atoms [1, 2, 5] ps [7, 8, 9] J 14 h(J) 3 a(bot) 0 ZT-fails [14]
+  [29] n=22 H=5 w=7 confs=2: SAT (0.0s) atoms [1, 2, 3] ps [6, 7, 8] J 13 h(J) 3 a(bot) 0 ZT-fails [13]
+  [30] n=25 H=6 w=8 confs=2: SAT (0.0s) atoms [3, 5, 6] ps [10, 13, 14] J 18 h(J) 3 a(bot) 0 ZT-fails [18, 21]
+  [31] n=23 H=6 w=6: no room (no configuration in the lattice)
+  [32] n=29 H=6 w=9 confs=5: SAT (0.0s) atoms [1, 3, 4] ps [6, 8, 10] J 16 h(J) 3 a(bot) 0 ZT-fails [16]
+  [33] n=21 H=5 w=6 confs=3: SAT (0.0s) atoms [1, 2, 5] ps [12, 8, 9] J 15 h(J) 3 a(bot) 0 ZT-fails [15]
+  [34] n=21 H=5 w=7 confs=2: SAT (0.0s) atoms [1, 2, 3] ps [6, 7, 8] J 13 h(J) 3 a(bot) 0 ZT-fails [13]
+  [35] n=24 H=6 w=8 confs=3: SAT (0.0s) atoms [1, 2, 4] ps [6, 7, 8] J 14 h(J) 3 a(bot) 0 ZT-fails [14]
+  [36] n=16 H=6 w=5: no room (no configuration in the lattice)
+  [37] n=21 H=5 w=7 confs=2: SAT (0.0s) atoms [2, 3, 6] ps [8, 11, 12] J 16 h(J) 3 a(bot) 0 ZT-fails [16]
+  [38] n=38 H=6 w=11 confs=8: SAT (0.0s) atoms [1, 3, 5] ps [7, 10, 12] J 20 h(J) 3 a(bot) 0 ZT-fails [20]
+  [39] n=16 H=4 w=7 confs=4: SAT (0.0s) atoms [1, 2, 4] ps [5, 6, 7] J 14 h(J) 3 a(bot) 0 ZT-fails [14]
+tri ZTnJ ['ZTnJ'] ['closure', '6', '12', '1', '40'] {'SAT': 32, 'UNSAT': 1, 'noroom': 7}
+saved trig_tri_ZTnJ_closure_6_12_1_40.json
+tri_gamma path | quantifier: per lattice EXISTS phi | SAT = MUTANT path: x v y, x v z, y v w (x,y,z,w distinct) distinct, height 2, closed, no common atom | ZT form ZT | extra none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 confs=6: SAT (0.0s) atoms [1, 4, 2, 5] ps [8, 7, 11] J 14 h(J) 3 a(bot) 0 ZT-fails []
+  [1] n=29 H=6 w=10 confs=46: SAT (0.0s) atoms [5, 6, 1, 2] ps [16, 10, 14] J 22 h(J) 3 a(bot) 0 ZT-fails []
+  [2] n=22 H=5 w=7 confs=8: SAT (0.0s) atoms [4, 5, 1, 3] ps [12, 8, 11] J 17 h(J) 3 a(bot) 0 ZT-fails []
+  [3] n=15 H=5 w=4: no room (no configuration in the lattice)
+  [4] n=27 H=6 w=8 confs=18: SAT (0.0s) atoms [1, 2, 3, 5] ps [6, 7, 12] J 20 h(J) 4 a(bot) 0 ZT-fails []
+  [5] n=27 H=5 w=9 confs=36: SAT (0.0s) atoms [2, 3, 4, 5] ps [7, 9, 12] J 16 h(J) 3 a(bot) 0 ZT-fails []
+  [6] n=31 H=6 w=10 confs=50: SAT (0.0s) atoms [1, 2, 4, 3] ps [7, 9, 8] J 17 h(J) 3 a(bot) 0 ZT-fails []
+  [7] n=37 H=6 w=9 confs=35: SAT (0.0s) atoms [4, 5, 2, 1] ps [14, 11, 12] J 20 h(J) 3 a(bot) 0 ZT-fails []
+  [8] n=36 H=6 w=11 confs=66: SAT (0.0s) atoms [5, 6, 4, 2] ps [17, 13, 14] J 27 h(J) 3 a(bot) 0 ZT-fails []
+  [9] n=33 H=6 w=11 confs=64: SAT (0.0s) atoms [4, 5, 2, 1] ps [14, 11, 12] J 21 h(J) 3 a(bot) 0 ZT-fails []
+  [10] n=30 H=6 w=11 confs=63: SAT (0.0s) atoms [1, 2, 3, 4] ps [7, 8, 9] J 18 h(J) 3 a(bot) 0 ZT-fails []
+  [11] n=25 H=6 w=7 confs=14: SAT (0.0s) atoms [1, 5, 6, 3] ps [9, 12, 10] J 18 h(J) 3 a(bot) 0 ZT-fails []
+  [12] n=26 H=6 w=9 confs=28: SAT (0.0s) atoms [3, 5, 2, 1] ps [14, 8, 12] J 24 h(J) 5 a(bot) 0 ZT-fails []
+  [13] n=25 H=6 w=8 confs=18: SAT (0.0s) atoms [1, 5, 6, 4] ps [10, 12, 11] J 18 h(J) 3 a(bot) 0 ZT-fails []
+  [14] n=29 H=5 w=9 confs=36: SAT (0.0s) atoms [2, 3, 5, 6] ps [7, 9, 13] J 16 h(J) 3 a(bot) 0 ZT-fails []
+  [15] n=21 H=6 w=5: no room (no configuration in the lattice)
+  [16] n=32 H=6 w=10 confs=50: SAT (0.0s) atoms [5, 6, 3, 1] ps [16, 13, 15] J 24 h(J) 3 a(bot) 0 ZT-fails []
+  [17] n=20 H=5 w=6 confs=5: SAT (0.0s) atoms [3, 4, 2, 1] ps [10, 7, 8] J 14 h(J) 3 a(bot) 0 ZT-fails []
+  [18] n=22 H=5 w=6 confs=8: SAT (0.0s) atoms [2, 3, 6, 4] ps [8, 11, 9] J 16 h(J) 3 a(bot) 0 ZT-fails []
+  [19] n=21 H=6 w=6 confs=6: SAT (0.0s) atoms [3, 4, 1, 2] ps [9, 6, 8] J 13 h(J) 3 a(bot) 0 ZT-fails []
+  [20] n=20 H=6 w=6 confs=6: SAT (0.0s) atoms [1, 6, 3, 4] ps [9, 7, 10] J 16 h(J) 4 a(bot) 0 ZT-fails []
+  [21] n=20 H=5 w=6 confs=5: SAT (0.0s) atoms [1, 2, 4, 3] ps [6, 9, 7] J 18 h(J) 4 a(bot) 0 ZT-fails []
+  [22] n=22 H=5 w=7 confs=10: SAT (0.0s) atoms [3, 5, 2, 1] ps [12, 7, 11] J 16 h(J) 3 a(bot) 0 ZT-fails []
+  [23] n=22 H=6 w=8 confs=28: SAT (0.0s) atoms [3, 5, 2, 1] ps [12, 8, 10] J 19 h(J) 4 a(bot) 0 ZT-fails []
+  [24] n=28 H=6 w=8 confs=17: SAT (0.0s) atoms [4, 5, 3, 2] ps [13, 10, 11] J 20 h(J) 3 a(bot) 0 ZT-fails []
+  [25] n=17 H=6 w=4: no room (no configuration in the lattice)
+  [26] n=36 H=5 w=12 confs=87: SAT (0.0s) atoms [5, 6, 3, 1] ps [18, 12, 14] J 29 h(J) 3 a(bot) 0 ZT-fails []
+  [27] n=27 H=5 w=9 confs=32: SAT (0.0s) atoms [1, 2, 4, 6] ps [7, 8, 13] J 16 h(J) 3 a(bot) 0 ZT-fails []
+  [28] n=23 H=5 w=7 confs=22: SAT (0.0s) atoms [1, 2, 3, 5] ps [7, 13, 9] J 20 h(J) 4 a(bot) 0 ZT-fails []
+  [29] n=22 H=5 w=7 confs=6: SAT (0.0s) atoms [2, 4, 3, 1] ps [11, 8, 9] J 17 h(J) 3 a(bot) 0 ZT-fails []
+  [30] n=25 H=6 w=8 confs=22: SAT (0.0s) atoms [5, 6, 4, 3] ps [14, 11, 13] J 19 h(J) 3 a(bot) 0 ZT-fails []
+  [31] n=23 H=6 w=6 confs=6: SAT (0.0s) atoms [2, 5, 3, 4] ps [10, 7, 11] J 15 h(J) 3 a(bot) 0 ZT-fails []
+  [32] n=29 H=6 w=9 confs=28: SAT (0.0s) atoms [4, 5, 2, 1] ps [14, 9, 12] J 21 h(J) 3 a(bot) 0 ZT-fails []
+  [33] n=21 H=5 w=6 confs=15: SAT (0.0s) atoms [1, 5, 6, 2] ps [8, 11, 9] J 14 h(J) 3 a(bot) 0 ZT-fails []
+  [34] n=21 H=5 w=7 confs=10: SAT (0.0s) atoms [1, 2, 3, 4] ps [6, 7, 11] J 13 h(J) 3 a(bot) 0 ZT-fails []
+  [35] n=24 H=6 w=8 confs=17: SAT (0.0s) atoms [4, 5, 2, 1] ps [13, 8, 11] J 20 h(J) 4 a(bot) 0 ZT-fails []
+  [36] n=16 H=6 w=5: no room (no configuration in the lattice)
+  [37] n=21 H=5 w=7 confs=18: SAT (0.0s) atoms [5, 6, 2, 3] ps [13, 10, 12] J 19 h(J) 3 a(bot) 0 ZT-fails []
+  [38] n=38 H=6 w=11 confs=68: SAT (0.0s) atoms [5, 6, 4, 1] ps [17, 13, 14] J 27 h(J) 3 a(bot) 0 ZT-fails []
+  [39] n=16 H=4 w=7 confs=18: SAT (0.0s) atoms [1, 4, 2, 3] ps [6, 5, 8] J 14 h(J) 3 a(bot) 0 ZT-fails []
+path ZT [] ['closure', '6', '12', '1', '40'] {'SAT': 36, 'UNSAT': 0, 'noroom': 4}
+saved trig_path_ZT_closure_6_12_1_40.json
+tri_gamma hint | quantifier: per lattice EXISTS phi | SAT = two Gamma-closed height-2 elements with no common atom (hint-min fails) | ZT form ZT | extra none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 confs=5: SAT (0.0s) atoms [] ps [6, 10] J None h(J) None a(bot) 0 ZT-fails []
+  [1] n=29 H=6 w=10 confs=20: SAT (0.0s) atoms [] ps [10, 14] J None h(J) None a(bot) 0 ZT-fails []
+  [2] n=22 H=5 w=7 confs=9: SAT (0.0s) atoms [] ps [8, 11] J None h(J) None a(bot) 0 ZT-fails []
+  [3] n=15 H=5 w=4 confs=3: SAT (0.0s) atoms [] ps [6, 7] J None h(J) None a(bot) 0 ZT-fails []
+  [4] n=27 H=6 w=8 confs=12: SAT (0.0s) atoms [] ps [6, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [5] n=27 H=5 w=9 confs=13: SAT (0.0s) atoms [] ps [7, 8] J None h(J) None a(bot) 0 ZT-fails []
+  [6] n=31 H=6 w=10 confs=17: SAT (0.0s) atoms [] ps [11, 12] J None h(J) None a(bot) 0 ZT-fails []
+  [7] n=37 H=6 w=9 confs=15: SAT (0.0s) atoms [] ps [7, 14] J None h(J) None a(bot) 0 ZT-fails []
+  [8] n=36 H=6 w=11 confs=23: SAT (0.0s) atoms [] ps [13, 14] J None h(J) None a(bot) 0 ZT-fails []
+  [9] n=33 H=6 w=11 confs=23: SAT (0.0s) atoms [] ps [7, 14] J None h(J) None a(bot) 0 ZT-fails []
+  [10] n=30 H=6 w=11 confs=25: SAT (0.0s) atoms [] ps [10, 14] J None h(J) None a(bot) 0 ZT-fails []
+  [11] n=25 H=6 w=7 confs=11: SAT (0.0s) atoms [] ps [11, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [12] n=26 H=6 w=9 confs=15: SAT (0.0s) atoms [] ps [7, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [13] n=25 H=6 w=8 confs=14: SAT (0.0s) atoms [] ps [10, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [14] n=29 H=5 w=9 confs=13: SAT (0.0s) atoms [] ps [7, 8] J None h(J) None a(bot) 0 ZT-fails []
+  [15] n=21 H=6 w=5 confs=2: SAT (0.0s) atoms [] ps [4, 5] J None h(J) None a(bot) 0 ZT-fails []
+  [16] n=32 H=6 w=10 confs=17: SAT (0.0s) atoms [] ps [13, 15] J None h(J) None a(bot) 0 ZT-fails []
+  [17] n=20 H=5 w=6 confs=7: SAT (0.0s) atoms [] ps [10, 11] J None h(J) None a(bot) 0 ZT-fails []
+  [18] n=22 H=5 w=6 confs=8: SAT (0.0s) atoms [] ps [8, 10] J None h(J) None a(bot) 0 ZT-fails []
+  [19] n=21 H=6 w=6 confs=4: SAT (0.0s) atoms [] ps [6, 8] J None h(J) None a(bot) 0 ZT-fails []
+  [20] n=20 H=6 w=6 confs=4: SAT (0.0s) atoms [] ps [7, 10] J None h(J) None a(bot) 0 ZT-fails []
+  [21] n=20 H=5 w=6 confs=5: SAT (0.0s) atoms [] ps [7, 9] J None h(J) None a(bot) 0 ZT-fails []
+  [22] n=22 H=5 w=7 confs=9: SAT (0.0s) atoms [] ps [8, 11] J None h(J) None a(bot) 0 ZT-fails []
+  [23] n=22 H=6 w=8 confs=9: SAT (0.0s) atoms [] ps [6, 9] J None h(J) None a(bot) 0 ZT-fails []
+  [24] n=28 H=6 w=8 confs=10: SAT (0.0s) atoms [] ps [10, 11] J None h(J) None a(bot) 0 ZT-fails []
+  [25] n=17 H=6 w=4: no room (no configuration in the lattice)
+  [26] n=36 H=5 w=12 confs=28: SAT (0.0s) atoms [] ps [8, 16] J None h(J) None a(bot) 0 ZT-fails []
+  [27] n=27 H=5 w=9 confs=16: SAT (0.0s) atoms [] ps [7, 15] J None h(J) None a(bot) 0 ZT-fails []
+  [28] n=23 H=5 w=7 confs=9: SAT (0.0s) atoms [] ps [12, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [29] n=22 H=5 w=7 confs=8: SAT (0.0s) atoms [] ps [5, 8] J None h(J) None a(bot) 0 ZT-fails []
+  [30] n=25 H=6 w=8 confs=13: SAT (0.0s) atoms [] ps [11, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [31] n=23 H=6 w=6 confs=7: SAT (0.0s) atoms [] ps [8, 9] J None h(J) None a(bot) 0 ZT-fails []
+  [32] n=29 H=6 w=9 confs=13: SAT (0.0s) atoms [] ps [8, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [33] n=21 H=5 w=6 confs=5: SAT (0.0s) atoms [] ps [9, 11] J None h(J) None a(bot) 0 ZT-fails []
+  [34] n=21 H=5 w=7 confs=8: SAT (0.0s) atoms [] ps [9, 12] J None h(J) None a(bot) 0 ZT-fails []
+  [35] n=24 H=6 w=8 confs=11: SAT (0.0s) atoms [] ps [6, 9] J None h(J) None a(bot) 0 ZT-fails []
+  [36] n=16 H=6 w=5 confs=4: UNSAT (0.0s)
+  [37] n=21 H=5 w=7 confs=8: SAT (0.0s) atoms [] ps [8, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [38] n=38 H=6 w=11 confs=22: SAT (0.0s) atoms [] ps [9, 14] J None h(J) None a(bot) 0 ZT-fails []
+  [39] n=16 H=4 w=7 confs=6: SAT (0.0s) atoms [] ps [5, 8] J None h(J) None a(bot) 0 ZT-fails []
+hint ZT [] ['closure', '6', '12', '1', '40'] {'SAT': 38, 'UNSAT': 1, 'noroom': 1}
+saved trig_hint_ZT_closure_6_12_1_40.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZT | extra none | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  [0] n=19 H=6 w=4: no room (no configuration in the lattice)
+  [1] n=17 H=6 w=5 confs=1: UNSAT (0.0s)
+  [2] n=27 H=6 w=6 confs=4: UNSAT (0.0s)
+  [3] n=22 H=6 w=6 confs=1: UNSAT (0.0s)
+  [4] n=20 H=6 w=6 confs=2: UNSAT (0.0s)
+  [5] n=13 H=6 w=3: no room (no configuration in the lattice)
+  [6] n=21 H=6 w=7 confs=2: UNSAT (0.0s)
+  [7] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [8] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [9] n=17 H=6 w=5 confs=1: UNSAT (0.0s)
+  [10] n=19 H=6 w=5: no room (no configuration in the lattice)
+  [11] n=17 H=6 w=4 confs=1: UNSAT (0.0s)
+  [12] n=22 H=6 w=6 confs=1: UNSAT (0.0s)
+  [13] n=21 H=6 w=6: no room (no configuration in the lattice)
+  [14] n=24 H=6 w=6 confs=2: UNSAT (0.0s)
+tri ZT [] ['planted', '6', '5', '1', '15', '3'] {'SAT': 0, 'UNSAT': 9, 'noroom': 6}
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form noZT | extra none | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  [0] n=19 H=6 w=4: no room (no configuration in the lattice)
+  [1] n=17 H=6 w=5 confs=1: SAT (0.0s) atoms [1, 2, 5] ps [6, 8, 11] J 12 h(J) 3 a(bot) 0 ZT-fails [9, 10, 12, 13, 14, 15, 16]
+  [2] n=27 H=6 w=6 confs=4: SAT (0.0s) atoms [2, 3, 5] ps [7, 9, 10] J 14 h(J) 3 a(bot) 0 ZT-fails [11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+  [3] n=22 H=6 w=6 confs=1: SAT (0.0s) atoms [1, 2, 3] ps [8, 12, 9] J 17 h(J) 3 a(bot) 0 ZT-fails [13, 14, 15, 16, 17, 18, 19, 20, 21]
+  [4] n=20 H=6 w=6 confs=2: SAT (0.0s) atoms [2, 4, 5] ps [9, 13, 10] J 16 h(J) 3 a(bot) 0 ZT-fails [12, 14, 15, 16, 17, 18, 19]
+  [5] n=13 H=6 w=3: no room (no configuration in the lattice)
+  [6] n=21 H=6 w=7 confs=2: SAT (0.0s) atoms [2, 3, 6] ps [7, 11, 12] J 14 h(J) 3 a(bot) 0 ZT-fails [14, 15, 16, 17, 18, 19, 20]
+  [7] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [8] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [9] n=17 H=6 w=5 confs=1: SAT (0.0s) atoms [1, 2, 4] ps [9, 7, 8] J 13 h(J) 3 a(bot) 0 ZT-fails [10, 11, 12, 13, 14, 15, 16]
+  [10] n=19 H=6 w=5: no room (no configuration in the lattice)
+  [11] n=17 H=6 w=4 confs=1: SAT (0.0s) atoms [2, 3, 4] ps [5, 9, 7] J 11 h(J) 3 a(bot) 0 ZT-fails [8, 10, 11, 12, 13, 14, 15, 16]
+  [12] n=22 H=6 w=6 confs=1: SAT (0.0s) atoms [1, 2, 3] ps [12, 7, 8] J 17 h(J) 3 a(bot) 0 ZT-fails [10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+  [13] n=21 H=6 w=6: no room (no configuration in the lattice)
+  [14] n=24 H=6 w=6 confs=2: SAT (0.0s) atoms [2, 3, 5] ps [7, 11, 14] J 18 h(J) 3 a(bot) 0 ZT-fails [12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+tri noZT ['noZT'] ['planted', '6', '5', '1', '15', '3'] {'SAT': 9, 'UNSAT': 0, 'noroom': 6}
+saved trig_tri_noZT_planted_6_5_1_15_3.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTJ | extra none | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  [0] n=19 H=6 w=4: no room (no configuration in the lattice)
+  [1] n=17 H=6 w=5 confs=1: UNSAT (0.0s)
+  [2] n=27 H=6 w=6 confs=4: SAT (0.0s) atoms [1, 3, 5] ps [12, 8, 10] J 18 h(J) 3 a(bot) 0 ZT-fails [11, 13, 14, 15, 16, 17, 19, 20, 22]
+  [3] n=22 H=6 w=6 confs=1: UNSAT (0.0s)
+  [4] n=20 H=6 w=6 confs=2: UNSAT (0.0s)
+  [5] n=13 H=6 w=3: no room (no configuration in the lattice)
+  [6] n=21 H=6 w=7 confs=2: UNSAT (0.0s)
+  [7] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [8] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [9] n=17 H=6 w=5 confs=1: UNSAT (0.0s)
+  [10] n=19 H=6 w=5: no room (no configuration in the lattice)
+  [11] n=17 H=6 w=4 confs=1: UNSAT (0.0s)
+  [12] n=22 H=6 w=6 confs=1: UNSAT (0.0s)
+  [13] n=21 H=6 w=6: no room (no configuration in the lattice)
+  [14] n=24 H=6 w=6 confs=2: UNSAT (0.0s)
+tri ZTJ ['ZTJ'] ['planted', '6', '5', '1', '15', '3'] {'SAT': 1, 'UNSAT': 8, 'noroom': 6}
+saved trig_tri_ZTJ_planted_6_5_1_15_3.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTJ1 | extra none | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  [0] n=19 H=6 w=4: no room (no configuration in the lattice)
+  [1] n=17 H=6 w=5 confs=1: UNSAT (0.0s)
+  [2] n=27 H=6 w=6 confs=4: SAT (0.0s) atoms [1, 3, 5] ps [12, 8, 10] J 18 h(J) 3 a(bot) 0 ZT-fails [11, 13, 14, 15, 16, 17, 19, 20, 22]
+  [3] n=22 H=6 w=6 confs=1: UNSAT (0.0s)
+  [4] n=20 H=6 w=6 confs=2: UNSAT (0.0s)
+  [5] n=13 H=6 w=3: no room (no configuration in the lattice)
+  [6] n=21 H=6 w=7 confs=2: UNSAT (0.0s)
+  [7] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [8] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [9] n=17 H=6 w=5 confs=1: UNSAT (0.0s)
+  [10] n=19 H=6 w=5: no room (no configuration in the lattice)
+  [11] n=17 H=6 w=4 confs=1: UNSAT (0.0s)
+  [12] n=22 H=6 w=6 confs=1: UNSAT (0.0s)
+  [13] n=21 H=6 w=6: no room (no configuration in the lattice)
+  [14] n=24 H=6 w=6 confs=2: UNSAT (0.0s)
+tri ZTJ1 ['ZTJ1'] ['planted', '6', '5', '1', '15', '3'] {'SAT': 1, 'UNSAT': 8, 'noroom': 6}
+saved trig_tri_ZTJ1_planted_6_5_1_15_3.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTP | extra none | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  [0] n=19 H=6 w=4: no room (no configuration in the lattice)
+  [1] n=17 H=6 w=5 confs=1: UNSAT (0.0s)
+  [2] n=27 H=6 w=6 confs=4: UNSAT (0.0s)
+  [3] n=22 H=6 w=6 confs=1: UNSAT (0.0s)
+  [4] n=20 H=6 w=6 confs=2: UNSAT (0.0s)
+  [5] n=13 H=6 w=3: no room (no configuration in the lattice)
+  [6] n=21 H=6 w=7 confs=2: UNSAT (0.0s)
+  [7] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [8] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [9] n=17 H=6 w=5 confs=1: UNSAT (0.0s)
+  [10] n=19 H=6 w=5: no room (no configuration in the lattice)
+  [11] n=17 H=6 w=4 confs=1: UNSAT (0.0s)
+  [12] n=22 H=6 w=6 confs=1: UNSAT (0.0s)
+  [13] n=21 H=6 w=6: no room (no configuration in the lattice)
+  [14] n=24 H=6 w=6 confs=2: UNSAT (0.0s)
+tri ZTP ['ZTP'] ['planted', '6', '5', '1', '15', '3'] {'SAT': 0, 'UNSAT': 9, 'noroom': 6}
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTnJ | extra none | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  [0] n=19 H=6 w=4: no room (no configuration in the lattice)
+  [1] n=17 H=6 w=5 confs=1: SAT (0.0s) atoms [1, 2, 5] ps [6, 8, 11] J 12 h(J) 3 a(bot) 0 ZT-fails [12]
+  [2] n=27 H=6 w=6 confs=4: SAT (0.0s) atoms [1, 2, 3] ps [6, 12, 7] J 16 h(J) 3 a(bot) 0 ZT-fails [16]
+  [3] n=22 H=6 w=6 confs=1: SAT (0.0s) atoms [1, 2, 3] ps [8, 12, 9] J 17 h(J) 3 a(bot) 0 ZT-fails [17]
+  [4] n=20 H=6 w=6 confs=2: SAT (0.0s) atoms [2, 4, 5] ps [9, 13, 10] J 16 h(J) 3 a(bot) 0 ZT-fails [16]
+  [5] n=13 H=6 w=3: no room (no configuration in the lattice)
+  [6] n=21 H=6 w=7 confs=2: SAT (0.0s) atoms [2, 3, 6] ps [7, 11, 12] J 14 h(J) 3 a(bot) 0 ZT-fails [14]
+  [7] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [8] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [9] n=17 H=6 w=5 confs=1: SAT (0.0s) atoms [1, 2, 4] ps [9, 7, 8] J 13 h(J) 3 a(bot) 0 ZT-fails [13]
+  [10] n=19 H=6 w=5: no room (no configuration in the lattice)
+  [11] n=17 H=6 w=4 confs=1: SAT (0.0s) atoms [2, 3, 4] ps [5, 9, 7] J 11 h(J) 3 a(bot) 0 ZT-fails [11]
+  [12] n=22 H=6 w=6 confs=1: SAT (0.0s) atoms [1, 2, 3] ps [12, 7, 8] J 17 h(J) 3 a(bot) 0 ZT-fails [17]
+  [13] n=21 H=6 w=6: no room (no configuration in the lattice)
+  [14] n=24 H=6 w=6 confs=2: SAT (0.0s) atoms [2, 3, 5] ps [7, 11, 14] J 18 h(J) 3 a(bot) 0 ZT-fails [18]
+tri ZTnJ ['ZTnJ'] ['planted', '6', '5', '1', '15', '3'] {'SAT': 9, 'UNSAT': 0, 'noroom': 6}
+saved trig_tri_ZTnJ_planted_6_5_1_15_3.json
+tri_gamma path | quantifier: per lattice EXISTS phi | SAT = MUTANT path: x v y, x v z, y v w (x,y,z,w distinct) distinct, height 2, closed, no common atom | ZT form ZT | extra none | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  [0] n=19 H=6 w=4: no room (no configuration in the lattice)
+  [1] n=17 H=6 w=5 confs=4: UNSAT (0.0s)
+  [2] n=27 H=6 w=6 confs=20: SAT (0.0s) atoms [3, 5, 1, 2] ps [10, 12, 9] J 18 h(J) 3 a(bot) 0 ZT-fails []
+  [3] n=22 H=6 w=6 confs=9: SAT (0.0s) atoms [1, 2, 3, 5] ps [8, 12, 10] J 17 h(J) 3 a(bot) 0 ZT-fails []
+  [4] n=20 H=6 w=6 confs=13: UNSAT (0.0s)
+  [5] n=13 H=6 w=3: no room (no configuration in the lattice)
+  [6] n=21 H=6 w=7 confs=12: SAT (0.0s) atoms [3, 6, 4, 2] ps [12, 10, 11] J 16 h(J) 3 a(bot) 0 ZT-fails []
+  [7] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [8] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [9] n=17 H=6 w=5 confs=2: UNSAT (0.0s)
+  [10] n=19 H=6 w=5: no room (no configuration in the lattice)
+  [11] n=17 H=6 w=4 confs=2: UNSAT (0.0s)
+  [12] n=22 H=6 w=6 confs=2: UNSAT (0.0s)
+  [13] n=21 H=6 w=6: no room (no configuration in the lattice)
+  [14] n=24 H=6 w=6 confs=9: UNSAT (0.0s)
+path ZT [] ['planted', '6', '5', '1', '15', '3'] {'SAT': 3, 'UNSAT': 6, 'noroom': 6}
+saved trig_path_ZT_planted_6_5_1_15_3.json
+tri_gamma hint | quantifier: per lattice EXISTS phi | SAT = two Gamma-closed height-2 elements with no common atom (hint-min fails) | ZT form ZT | extra none | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  [0] n=19 H=6 w=4: no room (no configuration in the lattice)
+  [1] n=17 H=6 w=5 confs=1: UNSAT (0.0s)
+  [2] n=27 H=6 w=6 confs=3: SAT (0.0s) atoms [] ps [9, 12] J None h(J) None a(bot) 0 ZT-fails []
+  [3] n=22 H=6 w=6 confs=6: SAT (0.0s) atoms [] ps [7, 10] J None h(J) None a(bot) 0 ZT-fails []
+  [4] n=20 H=6 w=6 confs=6: UNSAT (0.0s)
+  [5] n=13 H=6 w=3: no room (no configuration in the lattice)
+  [6] n=21 H=6 w=7 confs=9: SAT (0.0s) atoms [] ps [10, 11] J None h(J) None a(bot) 0 ZT-fails []
+  [7] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [8] n=16 H=6 w=4: no room (no configuration in the lattice)
+  [9] n=17 H=6 w=5 confs=2: SAT (0.0s) atoms [] ps [5, 7] J None h(J) None a(bot) 0 ZT-fails []
+  [10] n=19 H=6 w=5: no room (no configuration in the lattice)
+  [11] n=17 H=6 w=4 confs=1: SAT (0.0s) atoms [] ps [6, 9] J None h(J) None a(bot) 0 ZT-fails []
+  [12] n=22 H=6 w=6 confs=5: SAT (0.0s) atoms [] ps [6, 8] J None h(J) None a(bot) 0 ZT-fails []
+  [13] n=21 H=6 w=6 confs=2: SAT (0.0s) atoms [] ps [7, 8] J None h(J) None a(bot) 0 ZT-fails []
+  [14] n=24 H=6 w=6 confs=6: SAT (0.0s) atoms [] ps [10, 14] J None h(J) None a(bot) 0 ZT-fails []
+hint ZT [] ['planted', '6', '5', '1', '15', '3'] {'SAT': 8, 'UNSAT': 2, 'noroom': 5}
+saved trig_hint_ZT_planted_6_5_1_15_3.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZT | extra none | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  [0] n=30 H=8 w=6 confs=1: UNSAT (0.0s)
+  [1] n=25 H=8 w=6 confs=1: UNSAT (0.0s)
+  [2] n=25 H=8 w=6: no room (no configuration in the lattice)
+  [3] n=28 H=8 w=6 confs=1: UNSAT (0.0s)
+  [4] n=36 H=8 w=7: no room (no configuration in the lattice)
+  [5] n=23 H=8 w=6 confs=1: UNSAT (0.0s)
+  [6] n=20 H=8 w=5: no room (no configuration in the lattice)
+  [7] n=24 H=8 w=6: no room (no configuration in the lattice)
+  [8] n=30 H=8 w=6 confs=3: UNSAT (0.0s)
+  [9] n=18 H=8 w=4: no room (no configuration in the lattice)
+  [10] n=20 H=8 w=4 confs=1: UNSAT (0.0s)
+  [11] n=23 H=8 w=6 confs=1: UNSAT (0.0s)
+  [12] n=35 H=8 w=7 confs=1: UNSAT (0.0s)
+  [13] n=16 H=8 w=4: no room (no configuration in the lattice)
+  [14] n=26 H=8 w=5: no room (no configuration in the lattice)
+tri ZT [] ['planted', '8', '4', '2', '15', '3'] {'SAT': 0, 'UNSAT': 8, 'noroom': 7}
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form noZT | extra none | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  [0] n=30 H=8 w=6 confs=1: SAT (0.0s) atoms [1, 4, 5] ps [6, 8, 11] J 17 h(J) 3 a(bot) 0 ZT-fails [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  [1] n=25 H=8 w=6 confs=1: SAT (0.0s) atoms [2, 3, 4] ps [6, 7, 9] J 11 h(J) 3 a(bot) 0 ZT-fails [10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  [2] n=25 H=8 w=6: no room (no configuration in the lattice)
+  [3] n=28 H=8 w=6 confs=1: SAT (0.0s) atoms [1, 2, 4] ps [10, 5, 6] J 21 h(J) 4 a(bot) 0 ZT-fails [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  [4] n=36 H=8 w=7: no room (no configuration in the lattice)
+  [5] n=23 H=8 w=6 confs=1: SAT (0.0s) atoms [2, 3, 4] ps [7, 11, 9] J 20 h(J) 6 a(bot) 0 ZT-fails [10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+  [6] n=20 H=8 w=5: no room (no configuration in the lattice)
+  [7] n=24 H=8 w=6: no room (no configuration in the lattice)
+  [8] n=30 H=8 w=6 confs=3: SAT (0.0s) atoms [1, 3, 4] ps [7, 8, 13] J 18 h(J) 3 a(bot) 0 ZT-fails [9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+  [9] n=18 H=8 w=4: no room (no configuration in the lattice)
+  [10] n=20 H=8 w=4 confs=1: SAT (0.0s) atoms [2, 3, 4] ps [5, 7, 9] J 12 h(J) 3 a(bot) 0 ZT-fails [8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  [11] n=23 H=8 w=6 confs=1: SAT (0.0s) atoms [2, 3, 6] ps [7, 15, 11] J 17 h(J) 3 a(bot) 0 ZT-fails [12, 13, 14, 16, 17, 18, 19, 20, 21, 22]
+  [12] n=35 H=8 w=7 confs=1: SAT (0.0s) atoms [4, 5, 6] ps [8, 11, 12] J 16 h(J) 3 a(bot) 0 ZT-fails [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+  [13] n=16 H=8 w=4: no room (no configuration in the lattice)
+  [14] n=26 H=8 w=5: no room (no configuration in the lattice)
+tri noZT ['noZT'] ['planted', '8', '4', '2', '15', '3'] {'SAT': 8, 'UNSAT': 0, 'noroom': 7}
+saved trig_tri_noZT_planted_8_4_2_15_3.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTJ | extra none | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  [0] n=30 H=8 w=6 confs=1: UNSAT (0.0s)
+  [1] n=25 H=8 w=6 confs=1: UNSAT (0.0s)
+  [2] n=25 H=8 w=6: no room (no configuration in the lattice)
+  [3] n=28 H=8 w=6 confs=1: UNSAT (0.0s)
+  [4] n=36 H=8 w=7: no room (no configuration in the lattice)
+  [5] n=23 H=8 w=6 confs=1: UNSAT (0.0s)
+  [6] n=20 H=8 w=5: no room (no configuration in the lattice)
+  [7] n=24 H=8 w=6: no room (no configuration in the lattice)
+  [8] n=30 H=8 w=6 confs=3: UNSAT (0.0s)
+  [9] n=18 H=8 w=4: no room (no configuration in the lattice)
+  [10] n=20 H=8 w=4 confs=1: UNSAT (0.0s)
+  [11] n=23 H=8 w=6 confs=1: UNSAT (0.0s)
+  [12] n=35 H=8 w=7 confs=1: SAT (0.0s) atoms [4, 5, 6] ps [8, 11, 12] J 16 h(J) 3 a(bot) 0 ZT-fails [14, 15, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+  [13] n=16 H=8 w=4: no room (no configuration in the lattice)
+  [14] n=26 H=8 w=5: no room (no configuration in the lattice)
+tri ZTJ ['ZTJ'] ['planted', '8', '4', '2', '15', '3'] {'SAT': 1, 'UNSAT': 7, 'noroom': 7}
+saved trig_tri_ZTJ_planted_8_4_2_15_3.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTJ1 | extra none | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  [0] n=30 H=8 w=6 confs=1: UNSAT (0.0s)
+  [1] n=25 H=8 w=6 confs=1: UNSAT (0.0s)
+  [2] n=25 H=8 w=6: no room (no configuration in the lattice)
+  [3] n=28 H=8 w=6 confs=1: UNSAT (0.0s)
+  [4] n=36 H=8 w=7: no room (no configuration in the lattice)
+  [5] n=23 H=8 w=6 confs=1: UNSAT (0.0s)
+  [6] n=20 H=8 w=5: no room (no configuration in the lattice)
+  [7] n=24 H=8 w=6: no room (no configuration in the lattice)
+  [8] n=30 H=8 w=6 confs=3: UNSAT (0.0s)
+  [9] n=18 H=8 w=4: no room (no configuration in the lattice)
+  [10] n=20 H=8 w=4 confs=1: UNSAT (0.0s)
+  [11] n=23 H=8 w=6 confs=1: UNSAT (0.0s)
+  [12] n=35 H=8 w=7 confs=1: SAT (0.0s) atoms [4, 5, 6] ps [8, 11, 12] J 16 h(J) 3 a(bot) 0 ZT-fails [14, 15, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+  [13] n=16 H=8 w=4: no room (no configuration in the lattice)
+  [14] n=26 H=8 w=5: no room (no configuration in the lattice)
+tri ZTJ1 ['ZTJ1'] ['planted', '8', '4', '2', '15', '3'] {'SAT': 1, 'UNSAT': 7, 'noroom': 7}
+saved trig_tri_ZTJ1_planted_8_4_2_15_3.json
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTP | extra none | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  [0] n=30 H=8 w=6 confs=1: UNSAT (0.0s)
+  [1] n=25 H=8 w=6 confs=1: UNSAT (0.0s)
+  [2] n=25 H=8 w=6: no room (no configuration in the lattice)
+  [3] n=28 H=8 w=6 confs=1: UNSAT (0.0s)
+  [4] n=36 H=8 w=7: no room (no configuration in the lattice)
+  [5] n=23 H=8 w=6 confs=1: UNSAT (0.0s)
+  [6] n=20 H=8 w=5: no room (no configuration in the lattice)
+  [7] n=24 H=8 w=6: no room (no configuration in the lattice)
+  [8] n=30 H=8 w=6 confs=3: UNSAT (0.0s)
+  [9] n=18 H=8 w=4: no room (no configuration in the lattice)
+  [10] n=20 H=8 w=4 confs=1: UNSAT (0.0s)
+  [11] n=23 H=8 w=6 confs=1: UNSAT (0.0s)
+  [12] n=35 H=8 w=7 confs=1: UNSAT (0.0s)
+  [13] n=16 H=8 w=4: no room (no configuration in the lattice)
+  [14] n=26 H=8 w=5: no room (no configuration in the lattice)
+tri ZTP ['ZTP'] ['planted', '8', '4', '2', '15', '3'] {'SAT': 0, 'UNSAT': 8, 'noroom': 7}
+tri_gamma tri | quantifier: per lattice EXISTS phi | SAT = atoms x,y,z with x v y, x v z, y v z distinct, height 2 and Gamma-closed (TriGamma fails) | ZT form ZTnJ | extra none | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  [0] n=30 H=8 w=6 confs=1: SAT (0.0s) atoms [1, 4, 5] ps [6, 8, 11] J 17 h(J) 3 a(bot) 0 ZT-fails [17]
+  [1] n=25 H=8 w=6 confs=1: SAT (0.0s) atoms [2, 3, 4] ps [6, 7, 9] J 11 h(J) 3 a(bot) 0 ZT-fails [11]
+  [2] n=25 H=8 w=6: no room (no configuration in the lattice)
+  [3] n=28 H=8 w=6 confs=1: UNSAT (0.0s)
+  [4] n=36 H=8 w=7: no room (no configuration in the lattice)
+  [5] n=23 H=8 w=6 confs=1: UNSAT (0.0s)
+  [6] n=20 H=8 w=5: no room (no configuration in the lattice)
+  [7] n=24 H=8 w=6: no room (no configuration in the lattice)
+  [8] n=30 H=8 w=6 confs=3: SAT (0.0s) atoms [1, 2, 3] ps [6, 7, 13] J 18 h(J) 3 a(bot) 0 ZT-fails [18]
+  [9] n=18 H=8 w=4: no room (no configuration in the lattice)
+  [10] n=20 H=8 w=4 confs=1: SAT (0.0s) atoms [2, 3, 4] ps [5, 7, 9] J 12 h(J) 3 a(bot) 0 ZT-fails [12]
+  [11] n=23 H=8 w=6 confs=1: SAT (0.0s) atoms [2, 3, 6] ps [7, 15, 11] J 17 h(J) 3 a(bot) 0 ZT-fails [17]
+  [12] n=35 H=8 w=7 confs=1: SAT (0.0s) atoms [4, 5, 6] ps [8, 11, 12] J 16 h(J) 3 a(bot) 0 ZT-fails [16]
+  [13] n=16 H=8 w=4: no room (no configuration in the lattice)
+  [14] n=26 H=8 w=5: no room (no configuration in the lattice)
+tri ZTnJ ['ZTnJ'] ['planted', '8', '4', '2', '15', '3'] {'SAT': 6, 'UNSAT': 2, 'noroom': 7}
+saved trig_tri_ZTnJ_planted_8_4_2_15_3.json
+tri_gamma path | quantifier: per lattice EXISTS phi | SAT = MUTANT path: x v y, x v z, y v w (x,y,z,w distinct) distinct, height 2, closed, no common atom | ZT form ZT | extra none | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  [0] n=30 H=8 w=6 confs=2: UNSAT (0.0s)
+  [1] n=25 H=8 w=6 confs=4: SAT (0.0s) atoms [2, 3, 4, 1] ps [6, 7, 13] J 11 h(J) 3 a(bot) 0 ZT-fails []
+  [2] n=25 H=8 w=6 confs=3: UNSAT (0.0s)
+  [3] n=28 H=8 w=6 confs=2: UNSAT (0.0s)
+  [4] n=36 H=8 w=7: no room (no configuration in the lattice)
+  [5] n=23 H=8 w=6 confs=2: UNSAT (0.0s)
+  [6] n=20 H=8 w=5: no room (no configuration in the lattice)
+  [7] n=24 H=8 w=6: no room (no configuration in the lattice)
+  [8] n=30 H=8 w=6 confs=6: UNSAT (0.0s)
+  [9] n=18 H=8 w=4: no room (no configuration in the lattice)
+  [10] n=20 H=8 w=4 confs=2: UNSAT (0.0s)
+  [11] n=23 H=8 w=6 confs=9: SAT (0.0s) atoms [2, 3, 4, 5] ps [7, 15, 8] J 17 h(J) 3 a(bot) 0 ZT-fails []
+  [12] n=35 H=8 w=7 confs=6: SAT (0.0s) atoms [4, 5, 1, 6] ps [8, 7, 12] J 27 h(J) 5 a(bot) 0 ZT-fails []
+  [13] n=16 H=8 w=4: no room (no configuration in the lattice)
+  [14] n=26 H=8 w=5: no room (no configuration in the lattice)
+path ZT [] ['planted', '8', '4', '2', '15', '3'] {'SAT': 3, 'UNSAT': 6, 'noroom': 6}
+saved trig_path_ZT_planted_8_4_2_15_3.json
+tri_gamma hint | quantifier: per lattice EXISTS phi | SAT = two Gamma-closed height-2 elements with no common atom (hint-min fails) | ZT form ZT | extra none | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  [0] n=30 H=8 w=6 confs=5: SAT (0.0s) atoms [] ps [9, 11] J None h(J) None a(bot) 0 ZT-fails []
+  [1] n=25 H=8 w=6 confs=3: SAT (0.0s) atoms [] ps [8, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [2] n=25 H=8 w=6 confs=3: SAT (0.0s) atoms [] ps [8, 10] J None h(J) None a(bot) 0 ZT-fails []
+  [3] n=28 H=8 w=6 confs=3: SAT (0.0s) atoms [] ps [7, 10] J None h(J) None a(bot) 0 ZT-fails []
+  [4] n=36 H=8 w=7: no room (no configuration in the lattice)
+  [5] n=23 H=8 w=6 confs=5: SAT (0.0s) atoms [] ps [6, 8] J None h(J) None a(bot) 0 ZT-fails []
+  [6] n=20 H=8 w=5 confs=5: UNSAT (0.0s)
+  [7] n=24 H=8 w=6 confs=6: SAT (0.0s) atoms [] ps [7, 8] J None h(J) None a(bot) 0 ZT-fails []
+  [8] n=30 H=8 w=6 confs=1: SAT (0.0s) atoms [] ps [5, 13] J None h(J) None a(bot) 0 ZT-fails []
+  [9] n=18 H=8 w=4 confs=1: UNSAT (0.0s)
+  [10] n=20 H=8 w=4 confs=1: SAT (0.0s) atoms [] ps [5, 6] J None h(J) None a(bot) 0 ZT-fails []
+  [11] n=23 H=8 w=6 confs=7: SAT (0.0s) atoms [] ps [8, 15] J None h(J) None a(bot) 0 ZT-fails []
+  [12] n=35 H=8 w=7 confs=10: SAT (0.0s) atoms [] ps [9, 11] J None h(J) None a(bot) 0 ZT-fails []
+  [13] n=16 H=8 w=4 confs=1: UNSAT (0.0s)
+  [14] n=26 H=8 w=5: no room (no configuration in the lattice)
+hint ZT [] ['planted', '8', '4', '2', '15', '3'] {'SAT': 10, 'UNSAT': 3, 'noroom': 2}
+saved trig_hint_ZT_planted_8_4_2_15_3.json
+tri_free tri | quantifier: per lattice EXISTS phi + chains | SAT = three colour-row landings whose colour sets K pairwise meet with no common member (NoTriangle-min fails) | dropped: none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 atoms-under-h2=2 atom-triangles=2: UNSAT (0.0s)
+  [1] n=29 H=6 w=10 atoms-under-h2=2 atom-triangles=5: UNSAT (0.0s)
+  [2] n=22 H=5 w=7 atoms-under-h2=2 atom-triangles=2: UNSAT (0.0s)
+  [3] n=15 H=5 w=4 atoms-under-h2=2 atom-triangles=0: UNSAT (0.0s)
+  [4] n=27 H=6 w=8 atoms-under-h2=2 atom-triangles=2: UNSAT (0.0s)
+  [5] n=27 H=5 w=9 atoms-under-h2=2 atom-triangles=5: UNSAT (0.0s)
+  [6] n=31 H=6 w=10 atoms-under-h2=2 atom-triangles=6: UNSAT (0.1s)
+  [7] n=37 H=6 w=9 atoms-under-h2=2 atom-triangles=4: UNSAT (0.1s)
+  [8] n=36 H=6 w=11 atoms-under-h2=2 atom-triangles=8: UNSAT (0.1s)
+  [9] n=33 H=6 w=11 atoms-under-h2=2 atom-triangles=8: UNSAT (0.0s)
+  [10] n=30 H=6 w=11 atoms-under-h2=2 atom-triangles=6: UNSAT (0.0s)
+  [11] n=25 H=6 w=7 atoms-under-h2=2 atom-triangles=0: UNSAT (0.0s)
+  [12] n=26 H=6 w=9 atoms-under-h2=2 atom-triangles=5: UNSAT (0.0s)
+  [13] n=25 H=6 w=8 atoms-under-h2=2 atom-triangles=2: UNSAT (0.0s)
+  [14] n=29 H=5 w=9 atoms-under-h2=2 atom-triangles=5: UNSAT (0.0s)
+  [15] n=21 H=6 w=5 atoms-under-h2=2 atom-triangles=1: UNSAT (0.0s)
+  [16] n=32 H=6 w=10 atoms-under-h2=2 atom-triangles=6: UNSAT (0.0s)
+  [17] n=20 H=5 w=6 atoms-under-h2=2 atom-triangles=1: UNSAT (0.0s)
+  [18] n=22 H=5 w=6 atoms-under-h2=2 atom-triangles=0: UNSAT (0.0s)
+  [19] n=21 H=6 w=6 atoms-under-h2=2 atom-triangles=2: UNSAT (0.0s)
+  [20] n=20 H=6 w=6 atoms-under-h2=2 atom-triangles=0: UNSAT (0.0s)
+  [21] n=20 H=5 w=6 atoms-under-h2=2 atom-triangles=1: UNSAT (0.0s)
+  [22] n=22 H=5 w=7 atoms-under-h2=2 atom-triangles=1: UNSAT (0.0s)
+  [23] n=22 H=6 w=8 atoms-under-h2=2 atom-triangles=5: UNSAT (0.0s)
+  [24] n=28 H=6 w=8 atoms-under-h2=2 atom-triangles=3: UNSAT (0.0s)
+  [25] n=17 H=6 w=4 atoms-under-h2=2 atom-triangles=0: UNSAT (0.0s)
+  [26] n=36 H=5 w=12 atoms-under-h2=2 atom-triangles=10: UNSAT (0.1s)
+  [27] n=27 H=5 w=9 atoms-under-h2=2 atom-triangles=4: UNSAT (0.0s)
+  [28] n=23 H=5 w=7 atoms-under-h2=3 atom-triangles=2: UNSAT (0.0s)
+  [29] n=22 H=5 w=7 atoms-under-h2=2 atom-triangles=2: UNSAT (0.0s)
+  [30] n=25 H=6 w=8 atoms-under-h2=2 atom-triangles=2: UNSAT (0.0s)
+  [31] n=23 H=6 w=6 atoms-under-h2=2 atom-triangles=0: UNSAT (0.0s)
+  [32] n=29 H=6 w=9 atoms-under-h2=2 atom-triangles=5: UNSAT (0.0s)
+  [33] n=21 H=5 w=6 atoms-under-h2=3 atom-triangles=3: UNSAT (0.0s)
+  [34] n=21 H=5 w=7 atoms-under-h2=2 atom-triangles=2: UNSAT (0.0s)
+  [35] n=24 H=6 w=8 atoms-under-h2=2 atom-triangles=3: UNSAT (0.0s)
+  [36] n=16 H=6 w=5 atoms-under-h2=2 atom-triangles=0: UNSAT (0.0s)
+  [37] n=21 H=5 w=7 atoms-under-h2=2 atom-triangles=2: UNSAT (0.0s)
+  [38] n=38 H=6 w=11 atoms-under-h2=2 atom-triangles=8: UNSAT (0.3s)
+  [39] n=16 H=4 w=7 atoms-under-h2=2 atom-triangles=4: UNSAT (0.0s)
+tri [] ['closure', '6', '12', '1', '40'] {'SAT': 0, 'UNSAT': 40}
+tri_free path | quantifier: per lattice EXISTS phi + chains | SAT = MUTANT path: K1^K2, K1^K3 nonempty, K1^K2^K3 empty | dropped: none | corpus ['closure', '6', '12', '1', '40'] maxn None
+  [0] n=22 H=6 w=6 atoms-under-h2=2 atom-triangles=2: SAT (0.0s) lands [8, 4, 1] K [[1, 4], [4], [1]] cols [1, 2, 4]
+  [1] n=29 H=6 w=10 atoms-under-h2=2 atom-triangles=5: SAT (0.0s) lands [7, 3, 1] K [[1, 3], [3], [1]] cols [1, 2, 3]
+  [2] n=22 H=5 w=7 atoms-under-h2=2 atom-triangles=2: SAT (0.0s) lands [12, 4, 5] K [[4, 5], [4], [5]] cols [4, 5]
+  [3] n=15 H=5 w=4 atoms-under-h2=2 atom-triangles=0: SAT (0.0s) lands [8, 6, 4] K [[2, 4], [2, 3], [4]] cols [2, 3, 4]
+  [4] n=27 H=6 w=8 atoms-under-h2=2 atom-triangles=2: SAT (0.0s) lands [12, 5, 6] K [[2, 5], [5], [2]] cols [2, 5]
+  [5] n=27 H=5 w=9 atoms-under-h2=2 atom-triangles=5: SAT (0.0s) lands [13, 4, 15] K [[4, 5], [4], [5, 6]] cols [4, 5, 6]
+  [6] n=31 H=6 w=10 atoms-under-h2=2 atom-triangles=6: SAT (0.0s) lands [10, 4, 2] K [[2, 4], [4], [2]] cols [2, 4, 6]
+  [7] n=37 H=6 w=9 atoms-under-h2=2 atom-triangles=4: SAT (0.0s) lands [7, 2, 1] K [[1, 2], [2], [1]] cols [1, 2]
+  [8] n=36 H=6 w=11 atoms-under-h2=2 atom-triangles=8: SAT (0.0s) lands [11, 5, 2] K [[2, 5], [5], [2]] cols [2, 5]
+  [9] n=33 H=6 w=11 atoms-under-h2=2 atom-triangles=8: SAT (0.0s) lands [11, 2, 14] K [[2, 4], [2], [4]] cols [2, 4]
+  [10] n=30 H=6 w=11 atoms-under-h2=2 atom-triangles=6: SAT (0.0s) lands [11, 5, 1] K [[1, 5], [5], [1]] cols [1, 5]
+  [11] n=25 H=6 w=7 atoms-under-h2=2 atom-triangles=0: SAT (0.0s) lands [10, 5, 13] K [[3, 5], [5], [3]] cols [3, 5]
+  [12] n=26 H=6 w=9 atoms-under-h2=2 atom-triangles=5: SAT (0.0s) lands [12, 1, 5] K [[1, 5], [1], [5]] cols [1, 5]
+  [13] n=25 H=6 w=8 atoms-under-h2=2 atom-triangles=2: SAT (0.0s) lands [7, 3, 2] K [[2, 3], [3], [2]] cols [2, 3, 4]
+  [14] n=29 H=5 w=9 atoms-under-h2=2 atom-triangles=5: SAT (0.0s) lands [9, 2, 5] K [[2, 5], [2], [5]] cols [2, 5, 6]
+  [15] n=21 H=6 w=5 atoms-under-h2=2 atom-triangles=1: SAT (0.0s) lands [7, 1, 8] K [[1, 3], [1], [2, 3]] cols [1, 2, 3]
+  [16] n=32 H=6 w=10 atoms-under-h2=2 atom-triangles=6: SAT (0.0s) lands [10, 13, 4] K [[3, 4], [3], [4]] cols [3, 4]
+  [17] n=20 H=5 w=6 atoms-under-h2=2 atom-triangles=1: SAT (0.0s) lands [9, 4, 11] K [[2, 4], [4], [2, 5]] cols [2, 4, 5]
+  [18] n=22 H=5 w=6 atoms-under-h2=2 atom-triangles=0: SAT (0.0s) lands [11, 2, 6] K [[2, 6], [2], [6]] cols [2, 6]
+  [19] n=21 H=6 w=6 atoms-under-h2=2 atom-triangles=2: SAT (0.0s) lands [5, 1, 8] K [[1, 2], [1], [2]] cols [1, 2]
+  [20] n=20 H=6 w=6 atoms-under-h2=2 atom-triangles=0: SAT (0.0s) lands [8, 7, 5] K [[3, 5], [3], [5]] cols [3, 5]
+  [21] n=20 H=5 w=6 atoms-under-h2=2 atom-triangles=1: SAT (0.0s) lands [10, 2, 4] K [[2, 4], [2], [4]] cols [2, 4]
+  [22] n=22 H=5 w=7 atoms-under-h2=2 atom-triangles=1: SAT (0.0s) lands [6, 1, 3] K [[1, 3], [1], [3]] cols [1, 3, 5]
+  [23] n=22 H=6 w=8 atoms-under-h2=2 atom-triangles=5: SAT (0.0s) lands [8, 6, 12] K [[2, 3], [2], [3, 5]] cols [2, 3, 5]
+  [24] n=28 H=6 w=8 atoms-under-h2=2 atom-triangles=3: SAT (0.0s) lands [9, 2, 10] K [[2, 3], [2], [3]] cols [2, 3]
+  [25] n=17 H=6 w=4 atoms-under-h2=2 atom-triangles=0: SAT (0.0s) lands [5, 1, 3] K [[1, 3], [1], [3]] cols [1, 3]
+  [26] n=36 H=5 w=12 atoms-under-h2=2 atom-triangles=10: SAT (0.0s) lands [14, 6, 1] K [[1, 6], [6], [1]] cols [1, 6]
+  [27] n=27 H=5 w=9 atoms-under-h2=2 atom-triangles=4: SAT (0.0s) lands [7, 2, 1] K [[1, 2], [2], [1]] cols [1, 2, 6]
+  [28] n=23 H=5 w=7 atoms-under-h2=3 atom-triangles=2: SAT (0.0s) lands [9, 5, 2] K [[2, 5], [5], [2]] cols [2, 5]
+  [29] n=22 H=5 w=7 atoms-under-h2=2 atom-triangles=2: SAT (0.0s) lands [6, 1, 11] K [[1, 2], [1], [2]] cols [1, 2, 3]
+  [30] n=25 H=6 w=8 atoms-under-h2=2 atom-triangles=2: SAT (0.0s) lands [7, 1, 13] K [[1, 3], [1], [3]] cols [1, 3, 4]
+  [31] n=23 H=6 w=6 atoms-under-h2=2 atom-triangles=0: SAT (0.0s) lands [10, 5, 7] K [[2, 5], [5], [2, 3]] cols [2, 3, 4, 5]
+  [32] n=29 H=6 w=9 atoms-under-h2=2 atom-triangles=5: SAT (0.0s) lands [8, 1, 4] K [[1, 4], [1], [4]] cols [1, 4, 5]
+  [33] n=21 H=5 w=6 atoms-under-h2=3 atom-triangles=3: SAT (0.0s) lands [12, 2, 8] K [[1, 2], [2], [1, 5]] cols [1, 2, 5]
+  [34] n=21 H=5 w=7 atoms-under-h2=2 atom-triangles=2: SAT (0.0s) lands [11, 4, 2] K [[2, 4], [4], [2]] cols [2, 4]
+  [35] n=24 H=6 w=8 atoms-under-h2=2 atom-triangles=3: SAT (0.0s) lands [11, 5, 7] K [[1, 5], [5], [1]] cols [1, 5]
+  [36] n=16 H=6 w=5 atoms-under-h2=2 atom-triangles=0: UNSAT (0.0s)
+  [37] n=21 H=5 w=7 atoms-under-h2=2 atom-triangles=2: SAT (0.0s) lands [7, 3, 1] K [[1, 3], [3], [1]] cols [1, 3]
+  [38] n=38 H=6 w=11 atoms-under-h2=2 atom-triangles=8: SAT (0.0s) lands [7, 1, 12] K [[1, 3], [1], [3, 5]] cols [1, 3, 5]
+  [39] n=16 H=4 w=7 atoms-under-h2=2 atom-triangles=4: SAT (0.0s) lands [6, 11, 8] K [[1, 4], [1], [4]] cols [1, 4]
+path [] ['closure', '6', '12', '1', '40'] {'SAT': 39, 'UNSAT': 1}
+saved trifree_path__closure_6_12_1_40.json
+tri_free tri | quantifier: per lattice EXISTS phi + chains | SAT = three colour-row landings whose colour sets K pairwise meet with no common member (NoTriangle-min fails) | dropped: ['noZ'] | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  [0] n=19 H=6 w=4 atoms-under-h2=3 atom-triangles=0: UNSAT (0.0s)
+  [1] n=17 H=6 w=5 atoms-under-h2=3 atom-triangles=1: UNSAT (0.0s)
+  [2] n=27 H=6 w=6 atoms-under-h2=3 atom-triangles=4: UNSAT (0.0s)
+  [3] n=22 H=6 w=6 atoms-under-h2=3 atom-triangles=1: UNSAT (0.0s)
+  [4] n=20 H=6 w=6 atoms-under-h2=3 atom-triangles=2: UNSAT (0.0s)
+  [5] n=13 H=6 w=3 atoms-under-h2=3 atom-triangles=0: UNSAT (0.0s)
+  [6] n=21 H=6 w=7 atoms-under-h2=3 atom-triangles=2: UNSAT (0.0s)
+  [7] n=16 H=6 w=4 atoms-under-h2=3 atom-triangles=0: UNSAT (0.0s)
+  [8] n=16 H=6 w=4 atoms-under-h2=3 atom-triangles=0: UNSAT (0.0s)
+  [9] n=17 H=6 w=5 atoms-under-h2=3 atom-triangles=1: UNSAT (0.0s)
+  [10] n=19 H=6 w=5 atoms-under-h2=3 atom-triangles=0: UNSAT (0.0s)
+  [11] n=17 H=6 w=4 atoms-under-h2=3 atom-triangles=1: UNSAT (0.0s)
+  [12] n=22 H=6 w=6 atoms-under-h2=3 atom-triangles=1: UNSAT (0.0s)
+  [13] n=21 H=6 w=6 atoms-under-h2=3 atom-triangles=0: UNSAT (0.0s)
+  [14] n=24 H=6 w=6 atoms-under-h2=3 atom-triangles=2: UNSAT (0.0s)
+tri ['noZ'] ['planted', '6', '5', '1', '15', '3'] {'SAT': 0, 'UNSAT': 15}
+EXIT 0

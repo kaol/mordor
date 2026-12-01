@@ -1,0 +1,103 @@
+cgall_probe pls | per lattice: exists F | SAT = pairselfM world + colour c0 <= m = lambda(c0) a pair-join, c0 <= lambda(c) for every atom c in C'(m) (high-column phi-values below m), and lambda(m) not <= m (PLS fails) | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  lattice n=19 h=6: UNSAT
+  lattice n=17 h=6: UNSAT
+  lattice n=27 h=6: UNSAT
+  lattice n=22 h=6: UNSAT
+  lattice n=20 h=6: UNSAT
+  lattice n=13 h=6: UNSAT
+  lattice n=21 h=6: UNSAT
+  lattice n=16 h=6: UNSAT
+  lattice n=16 h=6: UNSAT
+  lattice n=17 h=6: UNSAT
+  lattice n=19 h=6: UNSAT
+  lattice n=17 h=6: UNSAT
+  lattice n=22 h=6: UNSAT
+  lattice n=21 h=6: UNSAT
+  lattice n=24 h=6: UNSAT
+pls ['planted', '6', '5', '1', '15', '3'] {'SAT': 0, 'UNSAT': 15}
+cgall_probe plocal | per lattice: exists F | SAT = pairselfM world + colours c0 != c1 with lambda(c0) = m = c0 v c1 a pair-join, c0 <= lambda(c1), and lambda(m) != m (PairLocal fails) | corpus ['planted', '6', '5', '1', '15', '3'] maxn None
+  lattice n=19 h=6: SAT (colours [1, 2, 3])
+  lattice n=17 h=6: SAT (colours [2, 4, 5])
+  lattice n=27 h=6: SAT (colours [1, 3, 4])
+  lattice n=22 h=6: SAT (colours [1, 3, 4])
+  lattice n=20 h=6: SAT (colours [1, 2, 5])
+  lattice n=13 h=6: SAT (colours [1, 2, 3])
+  lattice n=21 h=6: SAT (colours [1, 3, 5])
+  lattice n=16 h=6: SAT (colours [1, 2, 3])
+  lattice n=16 h=6: SAT (colours [1, 2, 3, 4])
+  lattice n=17 h=6: SAT (colours [1, 2, 3])
+  lattice n=19 h=6: SAT (colours [1, 2, 3])
+  lattice n=17 h=6: SAT (colours [1, 2, 4])
+  lattice n=22 h=6: SAT (colours [1, 2, 4])
+  lattice n=21 h=6: SAT (colours [2, 3, 5])
+  lattice n=24 h=6: SAT (colours [1, 3, 5])
+plocal ['planted', '6', '5', '1', '15', '3'] {'SAT': 15, 'UNSAT': 0}
+cgall_probe pls | per lattice: exists F | SAT = pairselfM world + colour c0 <= m = lambda(c0) a pair-join, c0 <= lambda(c) for every atom c in C'(m) (high-column phi-values below m), and lambda(m) not <= m (PLS fails) | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  lattice n=30 h=8: UNSAT
+  lattice n=25 h=8: UNSAT
+  lattice n=25 h=8: UNSAT
+  lattice n=28 h=8: UNSAT
+  lattice n=36 h=8: UNSAT
+  lattice n=23 h=8: UNSAT
+  lattice n=20 h=8: UNSAT
+  lattice n=24 h=8: UNSAT
+  lattice n=30 h=8: UNSAT
+  lattice n=18 h=8: UNSAT
+  lattice n=20 h=8: UNSAT
+  lattice n=23 h=8: UNSAT
+  lattice n=35 h=8: UNSAT
+  lattice n=16 h=8: UNSAT
+  lattice n=26 h=8: UNSAT
+pls ['planted', '8', '4', '2', '15', '3'] {'SAT': 0, 'UNSAT': 15}
+cgall_probe plocal | per lattice: exists F | SAT = pairselfM world + colours c0 != c1 with lambda(c0) = m = c0 v c1 a pair-join, c0 <= lambda(c1), and lambda(m) != m (PairLocal fails) | corpus ['planted', '8', '4', '2', '15', '3'] maxn None
+  lattice n=30 h=8: SAT (colours [3, 4, 5])
+  lattice n=25 h=8: SAT (colours [1, 3, 5])
+  lattice n=25 h=8: SAT (colours [1, 2, 3, 4, 6])
+  lattice n=28 h=8: SAT (colours [1, 2, 3])
+  lattice n=36 h=8: SAT (colours [1, 2, 3])
+  lattice n=23 h=8: SAT (colours [1, 2, 4])
+  lattice n=20 h=8: SAT (colours [2, 3, 5])
+  lattice n=24 h=8: SAT (colours [1, 3, 4])
+  lattice n=30 h=8: SAT (colours [2, 3, 4])
+  lattice n=18 h=8: SAT (colours [1, 2, 4])
+  lattice n=20 h=8: SAT (colours [1, 3, 4])
+  lattice n=23 h=8: SAT (colours [2, 4, 6])
+  lattice n=35 h=8: SAT (colours [2, 3, 4])
+  lattice n=16 h=8: SAT (colours [2, 3, 4])
+  lattice n=26 h=8: SAT (colours [1, 2, 3])
+plocal ['planted', '8', '4', '2', '15', '3'] {'SAT': 15, 'UNSAT': 0}
+cgall_probe pls | per lattice: exists F | SAT = pairselfM world + colour c0 <= m = lambda(c0) a pair-join, c0 <= lambda(c) for every atom c in C'(m) (high-column phi-values below m), and lambda(m) not <= m (PLS fails) | corpus ['planted', '6', '5', '4', '20', '4'] maxn None
+  lattice n=31 h=6: UNSAT
+  lattice n=25 h=6: UNSAT
+  lattice n=23 h=6: UNSAT
+  lattice n=24 h=6: UNSAT
+  lattice n=28 h=6: UNSAT
+  lattice n=17 h=6: UNSAT
+  lattice n=18 h=6: UNSAT
+  lattice n=17 h=6: UNSAT
+  lattice n=22 h=6: UNSAT
+  lattice n=24 h=6: UNSAT
+  lattice n=19 h=6: UNSAT
+  lattice n=18 h=6: UNSAT
+  lattice n=14 h=6: UNSAT
+  lattice n=20 h=6: UNSAT
+  lattice n=22 h=6: UNSAT
+  lattice n=21 h=6: UNSAT
+  lattice n=16 h=6: UNSAT
+  lattice n=22 h=6: UNSAT
+  lattice n=24 h=6: UNSAT
+  lattice n=24 h=6: UNSAT
+pls ['planted', '6', '5', '4', '20', '4'] {'SAT': 0, 'UNSAT': 20}
+cgall_probe pls | per lattice: exists F | SAT = pairselfM world + colour c0 <= m = lambda(c0) a pair-join, c0 <= lambda(c) for every atom c in C'(m) (high-column phi-values below m), and lambda(m) not <= m (PLS fails) | corpus ['planted', '10', '4', '3', '10', '3'] maxn None
+  lattice n=32 h=10: UNSAT
+  lattice n=27 h=10: UNSAT
+  lattice n=33 h=10: UNSAT
+  lattice n=30 h=10: UNSAT
+  lattice n=44 h=10: UNSAT
+  lattice n=36 h=10: UNSAT
+  lattice n=32 h=10: UNSAT
+  lattice n=30 h=10: UNSAT
+  lattice n=39 h=10: UNSAT
+  lattice n=36 h=10: UNSAT
+pls ['planted', '10', '4', '3', '10', '3'] {'SAT': 0, 'UNSAT': 10}
+EXIT 0

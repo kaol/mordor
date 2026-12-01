@@ -1,0 +1,5 @@
+'Mordor.OrbitHeight.noTriangle_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.noTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.helly_landings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.certAtom_of_hint_pls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.sharedAtom' depends on axioms: [propext, Classical.choice, Quot.sound]

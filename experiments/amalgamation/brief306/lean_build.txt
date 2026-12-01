@@ -1,0 +1,2 @@
+✔ [1290/1290] Built Mordor.NoTriangle (2.6s)
+Build completed successfully (1290 jobs).

@@ -1,0 +1,1 @@
+{"sets": [0, 1, 8, 16, 32, 20, 24, 34, 40, 41, 56, 43, 57, 60, 63], "n": 15, "H": 5, "width": 4, "phi": [0, 4, 0, 2, 0, 9, 2, 4, 0, 4, 2, 4, 8, 9, 9], "ats": [], "ps": [6, 7], "J": null, "abot": 0, "zt_fail": [], "hJ": null, "statement_refuted": "hint-min (two closed height-2 elements share an atom) FAILS", "source": "runs/r1/trig_hint_ZT_closure_6_12_1_40.json"}

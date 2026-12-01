@@ -1,0 +1,8 @@
+cgall_probe tri | per lattice: exists F | SAT = pairselfM world + three colour rows whose landing colour sets K pairwise meet and have no common colour (NoTriangle fails) | corpus ['planted', '12', '4', '4', '6', '3'] maxn None
+  lattice n=36 h=12: UNSAT
+  lattice n=48 h=12: UNSAT
+  lattice n=26 h=12: UNSAT
+  lattice n=40 h=12: UNSAT
+  lattice n=38 h=12: UNSAT
+  lattice n=38 h=12: UNSAT
+tri ['planted', '12', '4', '4', '6', '3'] {'SAT': 0, 'UNSAT': 6}

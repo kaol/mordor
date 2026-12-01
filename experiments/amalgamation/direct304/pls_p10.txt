@@ -1,0 +1,12 @@
+cgall_probe pls | per lattice: exists F | SAT = pairselfM world + colour c0 <= m = lambda(c0) a pair-join, c0 <= lambda(c) for every atom c in C'(m) (high-column phi-values below m), and lambda(m) not <= m (PLS fails) | corpus ['planted', '10', '4', '3', '10', '3'] maxn None
+  lattice n=32 h=10: UNSAT
+  lattice n=27 h=10: UNSAT
+  lattice n=33 h=10: UNSAT
+  lattice n=30 h=10: UNSAT
+  lattice n=44 h=10: UNSAT
+  lattice n=36 h=10: UNSAT
+  lattice n=32 h=10: UNSAT
+  lattice n=30 h=10: UNSAT
+  lattice n=39 h=10: UNSAT
+  lattice n=36 h=10: UNSAT
+pls ['planted', '10', '4', '3', '10', '3'] {'SAT': 0, 'UNSAT': 10}

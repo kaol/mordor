@@ -26,6 +26,7 @@ MEAN = {'all': 'colour atoms unbounded in Z, ColourGain at every row of Z, no mu
         'pairselfM': 'MUTANT of pairself: pair-join rows land, lambda(m) <= m allowed',
         'd2p': 'pairselfM world + a colour c0 below the landing of every colour and pair-join row, lambda(c0) = m a pair-join, and lambda(m) != m (D2-prime SelfPair fails)',
         'plocal': 'pairselfM world + colours c0 != c1 with lambda(c0) = m = c0 v c1 a pair-join, c0 <= lambda(c1), and lambda(m) != m (PairLocal fails)',
+        'pls': 'pairselfM world + colour c0 <= m = lambda(c0) a pair-join, c0 <= lambda(c) for every atom c in C\'(m) (high-column phi-values below m), and lambda(m) not <= m (PLS fails)',
         'nouniv': 'MUTANT of tri: pairselfM world + no colour lies below the landing of every colour row (UnivCol-in-W fails)',
         'tri': 'pairselfM world + three colour rows whose landing colour sets K pairwise meet and have no common colour (NoTriangle fails)',
         'd2pM': 'MUTANT of d2p: universality of c0 dropped (lambda(c0) = m a pair-join, lambda(m) != m)',
@@ -89,10 +90,10 @@ for L in lattices(args):
             cands = [col[c] for c in atoms if le[c][p] and not le[c][x]]
             if MODE == 'all': add([-Z(x), -lam[x, p]] + cands)
             elif h[x] == 1 and MODE != 'h2': add([-col[x], -lam[x, p]] + cands)
-            if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv') and h[x] == 2 and MODE == 'pairself' and le[p][x]: add([-v('pj', x), -lam[x, p]])
+            if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv', 'pls') and h[x] == 2 and MODE == 'pairself' and le[p][x]: add([-v('pj', x), -lam[x, p]])
             if MODE in ('col2', 'h2') and h[x] == 2: add([-Z(x), -lam[x, p]] + cands)
             if MODE == 'colbot' and x == bot: add([-lam[x, p]] + cands)
-    if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv'):
+    if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv', 'pls'):
         for x in low:
             if h[x] == 1: add([-col[x]] + [lam[x, p] for p in low])          # colour rows land
             if h[x] == 2:                                                    # pj(x) <-> Z(x) and two colours below x
@@ -108,7 +109,7 @@ for L in lattices(args):
                         for u in range(n):
                             if le[u][x]: add([-col[x], -f(x, y, u)])
         add([v('pj', x) for x in low if h[x] == 2])                         # non-thin
-        if MODE in ('tri', 'nouniv'):
+        if MODE in ('tri', 'nouniv', 'pls'):
             def rb(c, d):                                                    # rb(c, d) <-> d <= lambda(c)
                 key = ('rb', c, d)
                 if key not in V:
@@ -116,6 +117,24 @@ for L in lattices(args):
                     add([-r] + ls)
                     for l in ls: add([-l, r])
                 return V[key]
+            if MODE == 'pls':
+                hiX = [y for y in range(n) if h[y] > 2]
+                cp = {}
+                for c in atoms:                                              # cp(c) <-> c is phi(X) for a high X
+                    cp[c] = v('cp', c); ls = [f(bot, X, c) for X in hiX]
+                    add([-cp[c]] + ls)
+                    for l in ls: add([-l, cp[c]])
+                psel = []
+                for c0 in atoms:
+                    for m_ in low:
+                        if h[m_] != 2 or not le[c0][m_]: continue
+                        t = v('pls', c0, m_); psel.append(t)
+                        add([-t, col[c0]]); add([-t, v('pj', m_)]); add([-t, lam[c0, m_]])
+                        for c in atoms:
+                            if le[c][m_] and c != c0: add([-t, -cp[c], rb(c, c0)])
+                        for p in low:
+                            if le[p][m_]: add([-t, -lam[m_, p]])
+                add(psel)
             if MODE == 'nouniv':
                 for d_ in atoms:                                             # every colour misses some colour row's landing
                     ws = []
@@ -123,7 +142,7 @@ for L in lattices(args):
                         w_ = v('nu', d_, c); ws.append(w_); add([-w_, col[c]]); add([-w_, -rb(c, d_)])
                     add([-col[d_]] + ws)
             sels = [] if MODE == 'tri' else [v('true_')]
-            if MODE == 'nouniv': add([v('true_')])
+            if MODE in ('nouniv', 'pls'): add([v('true_')])
             for (c1, c2, c3) in (itertools.combinations(atoms, 3) if MODE == 'tri' else []):
                 t = v('tri', c1, c2, c3); sels.append(t)
                 for c in (c1, c2, c3): add([-t, col[c]])
@@ -182,11 +201,15 @@ for L in lattices(args):
         cols = sorted({phi[w] for w in range(n) if h[phi[w]] == 1 and phi[w] in Zs})
         ok = a_of(L, F, bot) == bot and all(h[z] <= 2 for z in Zs) and any(h[z] == 2 for z in Zs)
         PJ = [z for z in Zs if h[z] == 2 and sum(1 for c in cols if le[c][z]) >= 2]
-        landrows = (cols + PJ) if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv') else Zs
+        landrows = (cols + PJ) if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv', 'pls') else Zs
         ok = ok and all(lamf(x) is not None for x in landrows) and not any(all(le[c][z] for c in cols) for z in Zs)
-        if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv'):
+        if MODE in ('pairself', 'pairselfM', 'd2p', 'd2pM', 'plocal', 'tri', 'nouniv', 'pls'):
             ok = ok and len(PJ) > 0 and all(not le[F[c][y]][c] for c in cols for y in range(n) if h[y] > 2)
             if MODE == 'pairself': ok = ok and all(not le[lamf(m)][m] for m in PJ)
+            if MODE == 'pls':
+                Cp = lambda m_: {F[bot][X] for X in range(n) if h[X] > 2 and h[F[bot][X]] == 1 and le[F[bot][X]][m_]}
+                ok = ok and any(lamf(c0) in PJ and le[c0][lamf(c0)] and all(le[c0][lamf(c)] for c in Cp(lamf(c0)) if c != c0)
+                                and not le[lamf(lamf(c0))][lamf(c0)] for c0 in cols)
             if MODE == 'nouniv':
                 ok = ok and not any(all(le[d][lamf(c)] for c in cols) for d in cols)
             if MODE == 'tri':

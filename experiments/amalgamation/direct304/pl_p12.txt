@@ -1,0 +1,8 @@
+cgall_probe plocal | per lattice: exists F | SAT = pairselfM world + colours c0 != c1 with lambda(c0) = m = c0 v c1 a pair-join, c0 <= lambda(c1), and lambda(m) != m (PairLocal fails) | corpus ['planted', '12', '4', '4', '6', '3'] maxn None
+  lattice n=36 h=12: SAT (colours [1, 2, 3, 4])
+  lattice n=48 h=12: SAT (colours [1, 2, 3, 4, 5, 7])
+  lattice n=26 h=12: UNSAT
+  lattice n=40 h=12: SAT (colours [1, 2, 5, 6])
+  lattice n=38 h=12: SAT (colours [1, 2, 5, 6, 7])
+  lattice n=38 h=12: SAT (colours [1, 2, 3, 4])
+plocal ['planted', '12', '4', '4', '6', '3'] {'SAT': 5, 'UNSAT': 1}

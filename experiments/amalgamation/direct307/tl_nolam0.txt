@@ -1,0 +1,32 @@
+leaf_probe tleaf | per lattice: exists F and a configuration | SAT = PLS-Tb hypothesis, lambda(m) not <= m, the crossAtom atom tau (atom of m below the first descent element of row m not above m) has lambda(tau) = c0 | flags ['noLam0', 'noLandO', 'noN1', 'noPJ', 'noTb0', 'noTbO', 'noU'] | corpus ['planted', '6', '5', '3', '30', '3'] maxn None
+  lattice n=21 h=6: UNSAT (10 confs)
+  lattice n=25 h=6: SAT conf (1, 2) |C'(m)|=2 univ_fail=[] lam={1: 6, 2: 1} lam(m)=7
+  lattice n=19 h=6: UNSAT (6 confs)
+  lattice n=21 h=6: UNSAT (16 confs)
+  lattice n=20 h=6: UNSAT (14 confs)
+  lattice n=25 h=6: UNSAT (18 confs)
+  lattice n=17 h=6: UNSAT (14 confs)
+  lattice n=21 h=6: UNSAT (6 confs)
+  lattice n=24 h=6: SAT conf (1, 5) |C'(m)|=2 univ_fail=[] lam={1: 3, 5: 1} lam(m)=9
+  lattice n=19 h=6: UNSAT (10 confs)
+  lattice n=18 h=6: SAT conf (2, 4) |C'(m)|=2 univ_fail=[] lam={2: 3, 4: 2} lam(m)=7
+  lattice n=17 h=6: SAT conf (1, 3) |C'(m)|=2 univ_fail=[] lam={1: 5, 3: 1} lam(m)=10
+  lattice n=25 h=6: SAT conf (1, 3) |C'(m)|=2 univ_fail=[] lam={1: 4, 3: 1} lam(m)=9
+  lattice n=18 h=6: SAT conf (1, 2) |C'(m)|=2 univ_fail=[] lam={1: 4, 2: 1} lam(m)=6
+  lattice n=21 h=6: UNSAT (14 confs)
+  lattice n=21 h=6: UNSAT (14 confs)
+  lattice n=25 h=6: SAT conf (2, 5) |C'(m)|=2 univ_fail=[] lam={2: 8, 5: 2} lam(m)=14
+  lattice n=21 h=6: UNSAT (16 confs)
+  lattice n=20 h=6: UNSAT (12 confs)
+  lattice n=17 h=6: UNSAT (6 confs)
+  lattice n=23 h=6: UNSAT (18 confs)
+  lattice n=15 h=6: UNSAT (6 confs)
+  lattice n=22 h=6: UNSAT (12 confs)
+  lattice n=25 h=6: SAT conf (1, 3) |C'(m)|=2 univ_fail=[] lam={1: 7, 3: 1} lam(m)=9
+  lattice n=18 h=6: UNSAT (8 confs)
+  lattice n=17 h=6: UNSAT (6 confs)
+  lattice n=16 h=6: UNSAT (10 confs)
+  lattice n=21 h=6: SAT conf (1, 4) |C'(m)|=2 univ_fail=[] lam={1: 12, 4: 1} lam(m)=10
+  lattice n=24 h=6: SAT conf (2, 4) |C'(m)|=3 univ_fail=[] lam={1: 6, 2: 6, 4: 2} lam(m)=9
+  lattice n=16 h=6: UNSAT (8 confs)
+tleaf ['planted', '6', '5', '3', '30', '3'] ['noLam0', 'noLandO', 'noN1', 'noPJ', 'noTb0', 'noTbO', 'noU'] {'SAT': 10, 'UNSAT': 20}

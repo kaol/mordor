@@ -1,0 +1,9 @@
+leaf_probe tleaf | per lattice: exists F and a configuration | SAT = PLS-Tb hypothesis, lambda(m) not <= m, the crossAtom atom tau (atom of m below the first descent element of row m not above m) has lambda(tau) = c0 | flags ['noU'] | corpus ['planted', '8', '5', '5', '15', '3'] maxn None
+  lattice n=35 h=8: UNSAT (14 confs)
+  lattice n=24 h=8: UNSAT (6 confs)
+  lattice n=29 h=8: UNSAT (12 confs)
+  lattice n=31 h=8: UNSAT (14 confs)
+  lattice n=38 h=8: UNSAT (16 confs)
+  lattice n=30 h=8: UNSAT (14 confs)
+  lattice n=35 h=8: UNSAT (14 confs)
+  lattice n=30 h=8: UNSAT (12 confs)

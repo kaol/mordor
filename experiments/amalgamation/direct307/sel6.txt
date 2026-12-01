@@ -1,0 +1,17 @@
+leaf_probe sel | per lattice: exists F and a configuration | SAT = c0 colour, lambda(c0) = m = c0 v t1 pair-join, t1 in C'(m), lambda(t1) = c0, lambda(m) not <= m (no universality) | flags [] | corpus ['planted', '6', '4', '2', '15', '3'] maxn None
+  lattice n=19 h=6: UNSAT (8 confs)
+  lattice n=22 h=6: UNSAT (18 confs)
+  lattice n=24 h=6: UNSAT (14 confs)
+  lattice n=21 h=6: UNSAT (14 confs)
+  lattice n=22 h=6: UNSAT (16 confs)
+  lattice n=19 h=6: SAT conf (1, 2) |C'(m)|=3 univ_fail=[4] lam={1: 10, 2: 1, 4: 8} lam(m)=8
+  lattice n=19 h=6: UNSAT (10 confs)
+  lattice n=18 h=6: UNSAT (12 confs)
+  lattice n=17 h=6: UNSAT (10 confs)
+  lattice n=14 h=6: UNSAT (8 confs)
+  lattice n=18 h=6: UNSAT (12 confs)
+  lattice n=16 h=6: UNSAT (6 confs)
+  lattice n=19 h=6: UNSAT (10 confs)
+  lattice n=18 h=6: UNSAT (14 confs)
+  lattice n=15 h=6: UNSAT (10 confs)
+sel ['planted', '6', '4', '2', '15', '3'] [] {'SAT': 1, 'UNSAT': 14}

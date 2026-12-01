@@ -1,0 +1,32 @@
+leaf_probe trap | per lattice: exists F and a configuration | SAT = atom trap: t1 atom with Tb, lambda(t1) = c0, row y >= t1 leaves up-c0 at a high element while keeping t1 | flags ['yc0'] | corpus ['planted', '6', '5', '3', '30', '3'] maxn None
+  lattice n=21 h=6: SAT conf (2, 3, 10) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=25 h=6: SAT conf (1, 2, 12) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=19 h=6: UNSAT (6 confs)
+  lattice n=21 h=6: UNSAT (16 confs)
+  lattice n=20 h=6: SAT conf (1, 4, 8) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=25 h=6: SAT conf (1, 4, 9) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=17 h=6: SAT conf (1, 5, 11) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=21 h=6: UNSAT (6 confs)
+  lattice n=24 h=6: SAT conf (1, 3, 11) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=19 h=6: SAT conf (1, 3, 5) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=18 h=6: SAT conf (2, 3, 9) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=17 h=6: SAT conf (1, 3, 6) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=25 h=6: SAT conf (1, 3, 14) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=18 h=6: SAT conf (1, 2, 5) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=21 h=6: SAT conf (1, 2, 6) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=21 h=6: SAT conf (3, 2, 7) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=25 h=6: SAT conf (2, 5, 11) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=21 h=6: SAT conf (3, 2, 8) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=20 h=6: UNSAT (12 confs)
+  lattice n=17 h=6: UNSAT (6 confs)
+  lattice n=23 h=6: SAT conf (1, 7, 13) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=15 h=6: UNSAT (6 confs)
+  lattice n=22 h=6: SAT conf (1, 3, 12) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=25 h=6: SAT conf (1, 3, 12) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=18 h=6: SAT conf (4, 3, 6) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=17 h=6: UNSAT (6 confs)
+  lattice n=16 h=6: SAT conf (1, 3, 6) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=21 h=6: SAT conf (1, 4, 7) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=24 h=6: SAT conf (2, 3, 6) |C'(m)|=0 univ_fail=[] lam={} lam(m)=None
+  lattice n=16 h=6: UNSAT (8 confs)
+trap ['planted', '6', '5', '3', '30', '3'] ['yc0'] {'SAT': 22, 'UNSAT': 8}

@@ -168,3 +168,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁰⁴: `cgall_probe.py` mode `pls` (PLS, worker's encoding); `direct304/`.
 - §34.3z³⁰⁵: `cgall_probe.py` sharpness flags `noCGc` / `noTbc` / `noPJland` / `noNF` / `noUnb`; NoTriangle-min; `direct305/`.
 - §34.3z³⁰⁶: brief run 24 archived in `brief306/` (probes, runs with every SAT model, cex, free census).
+- §34.3z³⁰⁷: `leaf_probe.py` (PLS-Tb and its leaves: modes pls/leaf/sel/tleaf/tgeq/trap, configuration-shrinking flags); direct round outputs in `direct307/`. PLS proved in Lean (`PLSTrap.lean`).

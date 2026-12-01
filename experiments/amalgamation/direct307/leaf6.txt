@@ -1,0 +1,17 @@
+leaf_probe leaf | per lattice: exists F and a configuration | SAT = PLS-Tb fails with t1 in C'(m), m = c0 v t1, lambda(t1) = c0 (atom leaf) | flags [] | corpus ['planted', '6', '4', '2', '15', '3'] maxn None
+  lattice n=19 h=6: UNSAT (8 confs)
+  lattice n=22 h=6: UNSAT (18 confs)
+  lattice n=24 h=6: UNSAT (14 confs)
+  lattice n=21 h=6: UNSAT (14 confs)
+  lattice n=22 h=6: UNSAT (16 confs)
+  lattice n=19 h=6: UNSAT (10 confs)
+  lattice n=19 h=6: UNSAT (10 confs)
+  lattice n=18 h=6: UNSAT (12 confs)
+  lattice n=17 h=6: UNSAT (10 confs)
+  lattice n=14 h=6: UNSAT (8 confs)
+  lattice n=18 h=6: UNSAT (12 confs)
+  lattice n=16 h=6: UNSAT (6 confs)
+  lattice n=19 h=6: UNSAT (10 confs)
+  lattice n=18 h=6: UNSAT (14 confs)
+  lattice n=15 h=6: UNSAT (10 confs)
+leaf ['planted', '6', '4', '2', '15', '3'] [] {'SAT': 0, 'UNSAT': 15}

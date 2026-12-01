@@ -1,0 +1,32 @@
+leaf_probe sel | per lattice: exists F and a configuration | SAT = c0 colour, lambda(c0) = m = c0 v t1 pair-join, t1 in C'(m), lambda(t1) = c0, lambda(m) not <= m (no universality) | flags [] | corpus ['planted', '6', '5', '3', '30', '3'] maxn None
+  lattice n=21 h=6: SAT conf (1, 2) |C'(m)|=3 univ_fail=[3] lam={1: 10, 2: 1, 3: 7} lam(m)=7
+  lattice n=25 h=6: UNSAT (16 confs)
+  lattice n=19 h=6: UNSAT (6 confs)
+  lattice n=21 h=6: UNSAT (16 confs)
+  lattice n=20 h=6: UNSAT (14 confs)
+  lattice n=25 h=6: UNSAT (18 confs)
+  lattice n=17 h=6: UNSAT (14 confs)
+  lattice n=21 h=6: SAT conf (1, 3) |C'(m)|=3 univ_fail=[2] lam={1: 11, 2: 7, 3: 1} lam(m)=7
+  lattice n=24 h=6: SAT conf (1, 2) |C'(m)|=3 univ_fail=[3] lam={1: 11, 2: 1, 3: 7} lam(m)=7
+  lattice n=19 h=6: SAT conf (1, 2) |C'(m)|=3 univ_fail=[4] lam={1: 9, 2: 1, 4: 6} lam(m)=6
+  lattice n=18 h=6: SAT conf (1, 2) |C'(m)|=3 univ_fail=[3] lam={1: 9, 2: 1, 3: 7} lam(m)=7
+  lattice n=17 h=6: SAT conf (2, 4) |C'(m)|=3 univ_fail=[3] lam={2: 10, 3: 6, 4: 2} lam(m)=6
+  lattice n=25 h=6: SAT conf (1, 3) |C'(m)|=3 univ_fail=[6] lam={1: 14, 3: 1, 6: 11} lam(m)=11
+  lattice n=18 h=6: SAT conf (1, 3) |C'(m)|=3 univ_fail=[4] lam={1: 8, 3: 1, 4: 6} lam(m)=6
+  lattice n=21 h=6: SAT conf (2, 5) |C'(m)|=3 univ_fail=[4] lam={2: 13, 4: 9, 5: 2} lam(m)=9
+  lattice n=21 h=6: UNSAT (14 confs)
+  lattice n=25 h=6: SAT conf (3, 4) |C'(m)|=3 univ_fail=[5] lam={3: 14, 4: 3, 5: 11} lam(m)=11
+  lattice n=21 h=6: UNSAT (16 confs)
+  lattice n=20 h=6: SAT conf (5, 6) |C'(m)|=3 univ_fail=[1] lam={1: 8, 5: 11, 6: 5} lam(m)=8
+  lattice n=17 h=6: SAT conf (1, 2) |C'(m)|=3 univ_fail=[3] lam={1: 7, 2: 1, 3: 4} lam(m)=4
+  lattice n=23 h=6: UNSAT (18 confs)
+  lattice n=15 h=6: UNSAT (6 confs)
+  lattice n=22 h=6: SAT conf (1, 5) |C'(m)|=3 univ_fail=[3] lam={1: 12, 3: 10, 5: 1} lam(m)=10
+  lattice n=25 h=6: UNSAT (14 confs)
+  lattice n=18 h=6: SAT conf (2, 4) |C'(m)|=3 univ_fail=[1] lam={1: 5, 2: 8, 4: 2} lam(m)=5
+  lattice n=17 h=6: SAT conf (2, 3) |C'(m)|=3 univ_fail=[1] lam={1: 4, 2: 7, 3: 2} lam(m)=4
+  lattice n=16 h=6: UNSAT (10 confs)
+  lattice n=21 h=6: SAT conf (1, 2) |C'(m)|=3 univ_fail=[5] lam={1: 12, 2: 1, 5: 10} lam(m)=10
+  lattice n=24 h=6: SAT conf (1, 2) |C'(m)|=3 univ_fail=[4] lam={1: 15, 2: 1, 4: 9} lam(m)=9
+  lattice n=16 h=6: UNSAT (8 confs)
+sel ['planted', '6', '5', '3', '30', '3'] [] {'SAT': 17, 'UNSAT': 13}

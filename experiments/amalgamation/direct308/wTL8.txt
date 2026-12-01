@@ -1,0 +1,22 @@
+hint_probe world | per lattice: exists F | SAT = W (with the extra hypotheses) has a model (vacuity run) | extra ['DpL', 'DpT'] | corpus ['planted', '8', '5', '5', '15', '3'] maxn None
+  lattice n=35 h=8: UNSAT
+  lattice n=24 h=8: UNSAT
+  lattice n=29 h=8: UNSAT
+  lattice n=31 h=8: UNSAT
+  lattice n=38 h=8: SAT colours [1, 2, 3] lam {1: 3, 2: 1, 3: 2} atomLandings [1, 2, 3] Dp-violators [(8, ('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'))]
+  lattice n=30 h=8: SAT colours [1, 2, 3, 4] lam {1: 2, 2: 1, 3: 4, 4: 2} atomLandings [1, 2, 4] Dp-violators [(7, ('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'))]
+  lattice n=35 h=8: SAT colours [1, 2, 3, 4] lam {1: 9, 2: 1, 3: 4, 4: 3} atomLandings [1, 3, 4] Dp-violators [(10, ('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'))]
+  lattice n=30 h=8: SAT colours [1, 2, 3, 4, 5] lam {1: 2, 2: 5, 3: 6, 4: 5, 5: 2} atomLandings [2, 5] Dp-violators [(9, ('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'))]
+  lattice n=38 h=8: SAT colours [4, 5, 6, 7] lam {4: 5, 5: 11, 6: 7, 7: 6} atomLandings [5, 6, 7] Dp-violators [(14, ('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'))]
+  lattice n=23 h=8: UNSAT
+  lattice n=33 h=8: SAT colours [2, 3, 4, 6] lam {2: 4, 3: 4, 4: 2, 6: 7} atomLandings [2, 4] Dp-violators [(9, ('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'))]
+  lattice n=30 h=8: UNSAT
+  lattice n=29 h=8: UNSAT
+  lattice n=37 h=8: SAT colours [1, 2, 3, 4, 5] lam {1: 3, 2: 3, 3: 2, 4: 1, 5: 3} atomLandings [1, 2, 3] Dp-violators [(9, ('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'))]
+  lattice n=26 h=8: SAT colours [1, 2, 3, 4] lam {1: 4, 2: 3, 3: 2, 4: 11} atomLandings [2, 3, 4] Dp-violators [(6, ('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'))]
+world ['planted', '8', '5', '5', '15', '3'] ['DpL', 'DpT'] {'SAT': 8, 'UNSAT': 7}
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (4, 3, (('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'),)) 4
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (3, 3, (('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'),)) 1
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (5, 2, (('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'),)) 1
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (4, 2, (('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'),)) 1
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (5, 3, (('PJ', 'aboveAtomLand', 'joinAtomLands', 'self'),)) 1

@@ -348,5 +348,19 @@
   "section": "§303",
   "world": "relaxed W (pairselfM)",
   "source": "run-23 briefer plu_probe.py ns"
+ },
+ {
+  "file": "s308_pairselfloc_h8.json",
+  "statement": "PairSelfLoc: W with lambda(m) not <= m only at colour-row landings m in Z and at pair-joins above a colour-row atom landing has no model; violator a self-landing pair-join that is neither",
+  "section": "§308",
+  "world": "relaxed W (hint_probe.py world)",
+  "source": "worker hint_probe.py world planted 8 5 5 15 3"
+ },
+ {
+  "file": "s308_locunion_h8.json",
+  "statement": "located D_p union: W with lambda(m) not <= m at colour-row landings in Z, at pair-joins above a colour-row atom landing, and at transversal pair-joins (colours meeting every colour-row landing) has no model",
+  "section": "§308",
+  "world": "relaxed W (hint_probe.py world)",
+  "source": "worker hint_probe.py world planted 8 5 5 15 3"
  }
 ]

@@ -1,0 +1,18 @@
+hint_probe world | per lattice: exists F | SAT = W (with the extra hypotheses) has a model (vacuity run) | extra ['DpL', 'DpT', 'DpUp'] | corpus ['planted', '8', '5', '5', '15', '3'] maxn None
+  lattice n=35 h=8: UNSAT
+  lattice n=24 h=8: UNSAT
+  lattice n=29 h=8: UNSAT
+  lattice n=31 h=8: UNSAT
+  lattice n=38 h=8: SAT colours [1, 2, 3, 4] lam {1: 11, 2: 8, 3: 11, 4: 1} atomLandings [1] Dp-violators [(9, ('PJ', 'self'))]
+  lattice n=30 h=8: UNSAT
+  lattice n=35 h=8: UNSAT
+  lattice n=30 h=8: UNSAT
+  lattice n=38 h=8: UNSAT
+  lattice n=23 h=8: UNSAT
+  lattice n=33 h=8: UNSAT
+  lattice n=30 h=8: UNSAT
+  lattice n=29 h=8: UNSAT
+  lattice n=37 h=8: UNSAT
+  lattice n=26 h=8: UNSAT
+world ['planted', '8', '5', '5', '15', '3'] ['DpL', 'DpT', 'DpUp'] {'SAT': 1, 'UNSAT': 14}
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (4, 1, (('PJ', 'self'),)) 1

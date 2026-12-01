@@ -169,3 +169,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁰⁵: `cgall_probe.py` sharpness flags `noCGc` / `noTbc` / `noPJland` / `noNF` / `noUnb`; NoTriangle-min; `direct305/`.
 - §34.3z³⁰⁶: brief run 24 archived in `brief306/` (probes, runs with every SAT model, cex, free census).
 - §34.3z³⁰⁷: `leaf_probe.py` (PLS-Tb and its leaves: modes pls/leaf/sel/tleaf/tgeq/trap, configuration-shrinking flags); direct round outputs in `direct307/`. PLS proved in Lean (`PLSTrap.lean`).
+- §34.3z³⁰⁸: `hint_probe.py` (world W with located D_p families; modes nohint/atomland/world); outputs in `direct308/`. PairSelfLoc and the located D_p union refuted at H 8 (bank s308_*).

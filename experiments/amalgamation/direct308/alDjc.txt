@@ -1,0 +1,46 @@
+hint_probe atomland | per lattice: exists F | SAT = W and two colour rows landing at distinct atoms (AtomLand fails) | extra ['Dj'] | corpus ['closure', '6', '12', '1', '40'] maxn None
+  lattice n=22 h=6: SAT colours [1, 2, 3, 4] lam {1: 8, 2: 7, 3: 2, 4: 1} atomLandings [1, 2] Dp-violators [(8, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=29 h=6: SAT colours [1, 3, 5, 6] lam {1: 7, 3: 10, 5: 1, 6: 5} atomLandings [1, 5] Dp-violators [(7, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=22 h=5: UNSAT
+  lattice n=15 h=5: SAT colours [1, 2, 3, 4] lam {1: 4, 2: 6, 3: 8, 4: 2} atomLandings [2, 4] Dp-violators [(6, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=27 h=6: SAT colours [2, 3, 4, 5] lam {2: 3, 3: 10, 4: 13, 5: 4} atomLandings [3, 4] Dp-violators [(13, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=27 h=5: SAT colours [1, 4, 5, 6] lam {1: 4, 4: 6, 5: 14, 6: 15} atomLandings [4, 6] Dp-violators [(15, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=31 h=6: SAT colours [2, 3, 4, 6] lam {2: 10, 3: 6, 4: 13, 6: 2} atomLandings [2, 6] Dp-violators [(10, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=37 h=6: SAT colours [1, 3, 4, 5] lam {1: 10, 3: 8, 4: 1, 5: 3} atomLandings [1, 3] Dp-violators [(10, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=36 h=6: SAT colours [3, 4, 5, 6] lam {3: 13, 4: 5, 5: 12, 6: 4} atomLandings [4, 5] Dp-violators [(12, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=33 h=6: SAT colours [2, 3, 4, 5] lam {2: 5, 3: 2, 4: 13, 5: 14} atomLandings [2, 5] Dp-violators [(14, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=30 h=6: SAT colours [1, 2, 4, 6] lam {1: 2, 2: 15, 4: 1, 6: 2} atomLandings [1, 2] Dp-violators [(15, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=25 h=6: SAT colours [1, 2, 3, 4, 5] lam {1: 5, 2: 8, 3: 7, 4: 3, 5: 3} atomLandings [3, 5] Dp-violators [(8, ('PJ', 'colLand', 'self'))]
+  lattice n=26 h=6: UNSAT
+  lattice n=25 h=6: SAT colours [1, 3, 5, 6] lam {1: 10, 3: 6, 5: 1, 6: 1} atomLandings [1, 6] Dp-violators [(10, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=29 h=5: SAT colours [2, 3, 5, 6] lam {2: 6, 3: 5, 5: 6, 6: 12} atomLandings [5, 6] Dp-violators [(12, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=21 h=6: SAT colours [1, 2, 3] lam {1: 4, 2: 3, 3: 1} atomLandings [1, 3] Dp-violators [(4, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=32 h=6: SAT colours [1, 2, 4, 5] lam {1: 2, 2: 7, 4: 5, 5: 12} atomLandings [2, 5] Dp-violators [(7, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=20 h=5: SAT colours [1, 2, 3, 4] lam {1: 4, 2: 8, 3: 1, 4: 9} atomLandings [1, 4] Dp-violators [(9, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=22 h=5: SAT colours [1, 2, 3, 6] lam {1: 6, 2: 8, 3: 11, 6: 2} atomLandings [2, 6] Dp-violators [(8, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=21 h=6: SAT colours [1, 2, 3, 4] lam {1: 2, 2: 5, 3: 4, 4: 8} atomLandings [2, 4] Dp-violators [(5, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=20 h=6: SAT colours [3, 4, 5, 6] lam {3: 5, 4: 3, 5: 11, 6: 8} atomLandings [3, 5] Dp-violators [(11, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=20 h=5: SAT colours [1, 2, 3, 5] lam {1: 6, 2: 7, 3: 2, 5: 1} atomLandings [1, 2] Dp-violators [(7, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=22 h=5: UNSAT
+  lattice n=22 h=6: UNSAT
+  lattice n=28 h=6: SAT colours [3, 4, 5] lam {3: 12, 4: 3, 5: 4} atomLandings [3, 4] Dp-violators [(12, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=17 h=6: UNSAT
+  lattice n=36 h=5: SAT colours [1, 2, 4, 6] lam {1: 14, 2: 7, 4: 2, 6: 1} atomLandings [1, 2] Dp-violators [(14, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=27 h=5: SAT colours [1, 2, 4, 6] lam {1: 7, 2: 13, 4: 1, 6: 2} atomLandings [1, 2] Dp-violators [(13, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=23 h=5: SAT colours [3, 4, 5, 6] lam {3: 5, 4: 6, 5: 12, 6: 11} atomLandings [5, 6] Dp-violators [(11, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=22 h=5: SAT colours [1, 2, 3, 4] lam {1: 2, 2: 6, 3: 6, 4: 3} atomLandings [2, 3] Dp-violators [(6, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=25 h=6: SAT colours [1, 4, 5, 6] lam {1: 4, 4: 5, 5: 11, 6: 1} atomLandings [1, 4, 5] Dp-violators [(11, ('PJ', 'colLand', 'aboveAtomLand', 'joinAtomLands', 'self'))]
+  lattice n=23 h=6: SAT colours [1, 2, 4, 5] lam {1: 4, 2: 5, 4: 5, 5: 10} atomLandings [4, 5] Dp-violators [(10, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=29 h=6: SAT colours [1, 2, 4, 5] lam {1: 12, 2: 4, 4: 8, 5: 1} atomLandings [1, 4] Dp-violators [(12, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=21 h=5: SAT colours [1, 4, 5, 6] lam {1: 11, 4: 5, 5: 11, 6: 1} atomLandings [1, 5] Dp-violators [(11, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=21 h=5: UNSAT
+  lattice n=24 h=6: SAT colours [1, 3, 4, 5] lam {1: 4, 3: 13, 4: 5, 5: 12} atomLandings [4, 5] Dp-violators [(12, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=16 h=6: UNSAT
+  lattice n=21 h=5: UNSAT
+  lattice n=38 h=6: SAT colours [1, 3, 5, 6] lam {1: 6, 3: 5, 5: 12, 6: 5} atomLandings [5, 6] Dp-violators [(12, ('PJ', 'colLand', 'aboveAtomLand', 'self'))]
+  lattice n=16 h=4: UNSAT
+atomland ['closure', '6', '12', '1', '40'] ['Dj'] {'SAT': 31, 'UNSAT': 9}
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (4, 2, (('PJ', 'colLand', 'aboveAtomLand', 'self'),)) 27
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (3, 2, (('PJ', 'colLand', 'aboveAtomLand', 'self'),)) 2
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (5, 2, (('PJ', 'colLand', 'self'),)) 1
+  anatomy (|cols|, |atomLandings|, Dp-violator tags): (4, 3, (('PJ', 'colLand', 'aboveAtomLand', 'joinAtomLands', 'self'),)) 1

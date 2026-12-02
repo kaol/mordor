@@ -418,5 +418,19 @@
   "section": "\u00a7309",
   "world": "relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check)",
   "source": "brief run 25 briefer, brief309/cex/pairselfloc_wplus_h8_min.json"
+ },
+ {
+  "file": "s311_twocycle_join_h8.json",
+  "statement": "TwoCycle at the join: atoms c != d in Z with lambda(c) = d, lambda(d) = c, Tb at rows c, d, ColourGain at row c v d is impossible",
+  "section": "\u00a7311",
+  "world": "minimal (cyc_probe.py: a(bot) = bot, ZT, Tb at c, d, ColourGain at c v d)",
+  "source": "worker direct311/cyc_planted_8_5_5_15_3_CGz_Tb.json"
+ },
+ {
+  "file": "s311_cyc3_perpair_h8.json",
+  "statement": "per-pair frontier closure for a 3-cycle c1 -> c2 -> c3 -> c1 of atom landings: W + D_p at the frontier pair-joins of (c1, c2) has no model",
+  "section": "\u00a7311",
+  "world": "relaxed W (uc_probe.py UP cyc3)",
+  "source": "worker direct311/uc_UP_planted_8_5_5_15_3_cyc3.json"
  }
 ]

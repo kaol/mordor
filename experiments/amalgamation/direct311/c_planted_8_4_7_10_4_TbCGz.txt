@@ -1,0 +1,12 @@
+cyc_probe flags ['CGz', 'Tb'] corpus ['planted', '8', '4', '7', '10', '4'] | per lattice: exists F, c, d | SAT = 2-cycle exists with the flags
+  n=32 H=8: UNSAT
+  n=33 H=8: UNSAT
+  n=32 H=8: UNSAT
+  n=26 H=8: UNSAT
+  n=24 H=8: UNSAT
+  n=23 H=8: UNSAT
+  n=39 H=8: SAT c=2 d=3 {'z': 9, 'hz': 2, 'zInZ': True, 'lamz': 6, 'descc': [38, 35, 27, 3, 0], 'descd': [38, 37, 34, 30, 13, 2, 0]}
+  n=18 H=8: UNSAT
+  n=21 H=8: UNSAT
+  n=27 H=8: UNSAT
+TOTAL ['CGz', 'Tb'] ['planted', '8', '4', '7', '10', '4'] {'UNSAT': 9, 'SAT': 1}

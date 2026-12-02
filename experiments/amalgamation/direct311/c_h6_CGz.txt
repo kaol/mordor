@@ -1,0 +1,32 @@
+cyc_probe flags ['CGz'] corpus ['planted', '6', '5', '3', '30', '3'] | per lattice: exists F, c, d | SAT = 2-cycle exists with the flags
+  n=21 H=6: UNSAT
+  n=25 H=6: SAT c=4 d=5 {'z': 11, 'hz': 2, 'zInZ': True, 'lamz': 6, 'descc': [24, 23, 16, 5, 0], 'descd': [24, 23, 21, 14, 4, 0]}
+  n=19 H=6: UNSAT
+  n=21 H=6: UNSAT
+  n=20 H=6: UNSAT
+  n=25 H=6: UNSAT
+  n=17 H=6: UNSAT
+  n=21 H=6: UNSAT
+  n=24 H=6: SAT c=2 d=3 {'z': 11, 'hz': 2, 'zInZ': True, 'lamz': 9, 'descc': [23, 19, 3, 0], 'descd': [23, 22, 15, 2, 0]}
+  n=19 H=6: UNSAT
+  n=18 H=6: SAT c=1 d=3 {'z': 9, 'hz': 2, 'zInZ': True, 'lamz': 7, 'descc': [17, 13, 3, 0], 'descd': [17, 16, 12, 1, 0]}
+  n=17 H=6: SAT c=1 d=2 {'z': 5, 'hz': 2, 'zInZ': True, 'lamz': 10, 'descc': [16, 15, 14, 11, 2, 0], 'descd': [16, 15, 9, 1, 0]}
+  n=25 H=6: SAT c=3 d=6 {'z': 14, 'hz': 2, 'zInZ': True, 'lamz': 10, 'descc': [24, 20, 17, 6, 0], 'descd': [24, 23, 18, 3, 0]}
+  n=18 H=6: SAT c=2 d=4 {'z': 6, 'hz': 2, 'zInZ': True, 'lamz': 8, 'descc': [17, 11, 4, 0], 'descd': [17, 16, 9, 2, 0]}
+  n=21 H=6: UNSAT
+  n=21 H=6: UNSAT
+  n=25 H=6: SAT c=4 d=5 {'z': 14, 'hz': 2, 'zInZ': True, 'lamz': 11, 'descc': [24, 23, 22, 17, 5, 0], 'descd': [24, 23, 18, 4, 0]}
+  n=21 H=6: UNSAT
+  n=20 H=6: SAT c=1 d=6 {'z': 11, 'hz': 2, 'zInZ': True, 'lamz': 8, 'descc': [19, 18, 14, 6, 0], 'descd': [19, 13, 1, 0]}
+  n=17 H=6: UNSAT
+  n=23 H=6: SAT c=1 d=6 {'z': 12, 'hz': 2, 'zInZ': True, 'lamz': 16, 'descc': [22, 21, 18, 6], 'descd': [22, 21, 15, 1, 0]}
+  n=15 H=6: UNSAT
+  n=22 H=6: UNSAT
+  n=25 H=6: SAT c=3 d=4 {'z': 9, 'hz': 2, 'zInZ': True, 'lamz': 12, 'descc': [24, 23, 14, 4, 0], 'descd': [24, 23, 16, 3, 0]}
+  n=18 H=6: UNSAT
+  n=17 H=6: UNSAT
+  n=16 H=6: UNSAT
+  n=21 H=6: SAT c=2 d=5 {'z': 12, 'hz': 2, 'zInZ': True, 'lamz': 10, 'descc': [20, 19, 18, 14, 5], 'descd': [20, 19, 16, 2, 0]}
+  n=24 H=6: SAT c=2 d=3 {'z': 6, 'hz': 2, 'zInZ': True, 'lamz': 15, 'descc': [23, 22, 12, 3, 0], 'descd': [23, 18, 2, 0]}
+  n=16 H=6: UNSAT
+TOTAL ['CGz'] ['planted', '6', '5', '3', '30', '3'] {'UNSAT': 18, 'SAT': 12}

@@ -1,0 +1,14 @@
+uc_probe ['V0', 'UP'] corpus ['planted', '8', '4', '7', '10', '4'] part None maxn None N>=None drop ['cyc3'] | per lattice: exists F | SAT = the column has a model:
+  V0: guards ['H']
+  UP: guards ['H', 'Y']
+  #0 n=32 H=8 enc 1s V0:unsat(10s) UP:unsat(0s)
+  #1 n=33 H=8 enc 0s V0:unsat(9s) UP:unsat(0s)
+  #2 n=32 H=8 enc 0s V0:unsat(14s) UP:unsat(0s)
+  #3 n=26 H=8 enc 0s V0:unsat(2s) UP:unsat(0s)
+  #4 n=24 H=8 enc 0s V0:unsat(1s) UP:unsat(0s)
+  #5 n=23 H=8 enc 0s V0:unsat(1s) UP:unsat(0s)
+  #6 n=39 H=8 enc 1s V0:SAT(7s N2 hd1 |C(m)|3 viol[22] in{'hh': [True], 'bl': [True], 'bnd': [True]}) UP:SAT(6s N2 hd1 |C(m)|3 viol[22] in{'hh': [True], 'bl': [True], 'bnd': [True]})
+  #7 n=18 H=8 enc 0s V0:unsat(0s) UP:unsat(0s)
+  #8 n=21 H=8 enc 0s V0:unsat(0s) UP:unsat(0s)
+  #9 n=27 H=8 enc 0s V0:SAT(1s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) UP:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+TOTAL ['V0', 'UP'] ['planted', '8', '4', '7', '10', '4'] None {'V0': {'UNSAT': 8, 'SAT': 2}, 'UP': {'UNSAT': 8, 'SAT': 2}}

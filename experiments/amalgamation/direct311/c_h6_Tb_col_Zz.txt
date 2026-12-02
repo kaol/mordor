@@ -1,0 +1,32 @@
+cyc_probe flags ['Tb', 'Zz', 'col'] corpus ['planted', '6', '5', '3', '30', '3'] | per lattice: exists F, c, d | SAT = 2-cycle exists with the flags
+  n=21 H=6: SAT c=1 d=3 {'z': 10, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [20, 18, 14, 3, 0], 'descd': [20, 18, 17, 1, 0]}
+  n=25 H=6: SAT c=3 d=5 {'z': 9, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [24, 16, 5, 0], 'descd': [24, 13, 3]}
+  n=19 H=6: UNSAT
+  n=21 H=6: SAT c=4 d=7 {'z': 12, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [20, 15, 7, 0], 'descd': [20, 16, 4, 0]}
+  n=20 H=6: SAT c=1 d=2 {'z': 6, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [19, 18, 15, 2, 0], 'descd': [19, 11, 1, 0]}
+  n=25 H=6: SAT c=1 d=7 {'z': 12, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [24, 23, 15, 7, 0], 'descd': [24, 23, 18, 1, 0]}
+  n=17 H=6: SAT c=1 d=4 {'z': 6, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [16, 15, 14, 4, 0], 'descd': [16, 15, 10, 1, 0]}
+  n=21 H=6: SAT c=1 d=3 {'z': 11, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [20, 19, 15, 3, 0], 'descd': [20, 17, 14, 1, 0]}
+  n=24 H=6: SAT c=4 d=5 {'z': 10, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [23, 21, 13, 5, 0], 'descd': [23, 21, 17, 4, 0]}
+  n=19 H=6: SAT c=2 d=4 {'z': 9, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [18, 17, 14, 4, 0], 'descd': [18, 17, 13, 2, 0]}
+  n=18 H=6: SAT c=1 d=3 {'z': 9, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [17, 15, 12, 3], 'descd': [17, 13, 1]}
+  n=17 H=6: SAT c=1 d=3 {'z': 6, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [16, 8, 3, 0], 'descd': [16, 15, 11, 1, 0]}
+  n=25 H=6: SAT c=1 d=3 {'z': 14, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [24, 19, 3], 'descd': [24, 18, 1]}
+  n=18 H=6: SAT c=1 d=4 {'z': 8, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [17, 15, 12, 10, 4, 0], 'descd': [17, 16, 13, 11, 1, 0]}
+  n=21 H=6: SAT c=1 d=2 {'z': 6, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [20, 16, 2, 0], 'descd': [20, 19, 11, 1, 0]}
+  n=21 H=6: SAT c=3 d=5 {'z': 8, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [20, 19, 18, 5, 0], 'descd': [20, 13, 3]}
+  n=25 H=6: SAT c=1 d=5 {'z': 10, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [24, 19, 5, 0], 'descd': [24, 13, 1, 0]}
+  n=21 H=6: SAT c=1 d=6 {'z': 10, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [20, 16, 6, 0], 'descd': [20, 15, 1]}
+  n=20 H=6: SAT c=1 d=6 {'z': 11, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [19, 17, 13, 6, 0], 'descd': [19, 16, 14, 1, 0]}
+  n=17 H=6: SAT c=1 d=3 {'z': 7, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [16, 15, 10, 3, 0], 'descd': [16, 15, 11, 1, 0]}
+  n=23 H=6: SAT c=1 d=6 {'z': 12, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [22, 21, 20, 18, 6, 0], 'descd': [22, 21, 17, 15, 1, 0]}
+  n=15 H=6: UNSAT
+  n=22 H=6: SAT c=3 d=5 {'z': 12, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [21, 16, 5, 0], 'descd': [21, 19, 15, 3, 0]}
+  n=25 H=6: SAT c=2 d=4 {'z': 8, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [24, 11, 4], 'descd': [24, 22, 17, 2, 0]}
+  n=18 H=6: SAT c=1 d=2 {'z': 8, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [17, 14, 11, 9, 2, 0], 'descd': [17, 10, 1, 0]}
+  n=17 H=6: SAT c=2 d=3 {'z': 7, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [16, 15, 14, 12, 3, 0], 'descd': [16, 15, 14, 10, 2, 0]}
+  n=16 H=6: SAT c=1 d=3 {'z': 6, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [15, 14, 13, 12, 3, 0], 'descd': [15, 13, 11, 1, 0]}
+  n=21 H=6: SAT c=4 d=5 {'z': 10, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [20, 19, 13, 5, 0], 'descd': [20, 18, 14, 4, 0]}
+  n=24 H=6: SAT c=2 d=3 {'z': 6, 'hz': 2, 'zInZ': True, 'lamz': None, 'descc': [23, 17, 10, 3, 0], 'descd': [23, 16, 12, 2]}
+  n=16 H=6: UNSAT
+TOTAL ['Tb', 'Zz', 'col'] ['planted', '6', '5', '3', '30', '3'] {'SAT': 27, 'UNSAT': 3}

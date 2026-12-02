@@ -1,0 +1,32 @@
+cyc_probe flags ['Dp', 'Tb'] corpus ['planted', '6', '5', '3', '30', '3'] | per lattice: exists F, c, d | SAT = 2-cycle exists with the flags
+  n=21 H=6: UNSAT
+  n=25 H=6: SAT c=3 d=4 {'z': 8, 'hz': 2, 'zInZ': False, 'lamz': None, 'descc': [24, 21, 14, 4, 0], 'descd': [24, 20, 13, 3, 0]}
+  n=19 H=6: UNSAT
+  n=21 H=6: UNSAT
+  n=20 H=6: UNSAT
+  n=25 H=6: SAT c=2 d=7 {'z': 16, 'hz': 3, 'zInZ': False, 'lamz': None, 'descc': [24, 21, 17, 7], 'descd': [24, 23, 19, 2, 0]}
+  n=17 H=6: UNSAT
+  n=21 H=6: UNSAT
+  n=24 H=6: SAT c=1 d=5 {'z': 8, 'hz': 2, 'zInZ': False, 'lamz': None, 'descc': [23, 19, 12, 5], 'descd': [23, 20, 15, 1, 0]}
+  n=19 H=6: UNSAT
+  n=18 H=6: UNSAT
+  n=17 H=6: UNSAT
+  n=25 H=6: SAT c=1 d=5 {'z': 13, 'hz': 3, 'zInZ': False, 'lamz': None, 'descc': [24, 23, 15, 5, 0], 'descd': [24, 22, 16, 1, 0]}
+  n=18 H=6: SAT c=2 d=4 {'z': 6, 'hz': 2, 'zInZ': False, 'lamz': None, 'descc': [17, 15, 12, 10, 4, 0], 'descd': [17, 13, 7, 2, 0]}
+  n=21 H=6: UNSAT
+  n=21 H=6: UNSAT
+  n=25 H=6: SAT c=4 d=5 {'z': 14, 'hz': 2, 'zInZ': True, 'lamz': 9, 'descc': [24, 16, 5, 0], 'descd': [24, 20, 17, 4, 0]}
+  n=21 H=6: UNSAT
+  n=20 H=6: SAT c=3 d=6 {'z': 13, 'hz': 3, 'zInZ': False, 'lamz': None, 'descc': [19, 17, 14, 6, 0], 'descd': [19, 18, 15, 10, 3]}
+  n=17 H=6: UNSAT
+  n=23 H=6: UNSAT
+  n=15 H=6: UNSAT
+  n=22 H=6: SAT c=4 d=5 {'z': 14, 'hz': 3, 'zInZ': False, 'lamz': None, 'descc': [21, 20, 15, 5, 0], 'descd': [21, 18, 11, 4, 0]}
+  n=25 H=6: UNSAT
+  n=18 H=6: UNSAT
+  n=17 H=6: SAT c=2 d=3 {'z': 7, 'hz': 2, 'zInZ': True, 'lamz': 5, 'descc': [16, 9, 3, 0], 'descd': [16, 15, 10, 2, 0]}
+  n=16 H=6: UNSAT
+  n=21 H=6: UNSAT
+  n=24 H=6: UNSAT
+  n=16 H=6: UNSAT
+TOTAL ['Dp', 'Tb'] ['planted', '6', '5', '3', '30', '3'] {'UNSAT': 21, 'SAT': 9}

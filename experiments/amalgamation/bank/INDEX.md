@@ -67,3 +67,5 @@
 | s309_dpl_wplus_h6.json | DpL gives hint in W+ | §309 | relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check) | 16 | 6 | 4 | 2 | b | 3 cycle | 3 |
 | s309_dpup_wplus_h6.json | DpUp gives hint in W+ | §309 | relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check) | 16 | 6 | 4 | 2 | b | 3 fixed | 3 |
 | s309_pairselfloc_wplus_h8.json | PairSelfLoc (DpL + DpUp) has no model in W+ | §309 | relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check) | 24 | 8 | 7 | 2 | b | 3 cycle | 3 |
+| s311_twocycle_join_h8.json | TwoCycle at the join: atoms c != d in Z with lambda(c) = d, lambda(d) = c, Tb at rows c, d, ColourGain at row c v d is impossible | §311 | minimal (cyc_probe.py: a(bot) = bot, ZT, Tb at c, d, ColourGain at c v d) | 26 | 8 | 5 | 2 | b | 4 cycle | 5 |
+| s311_cyc3_perpair_h8.json | per-pair frontier closure for a 3-cycle c1 -> c2 -> c3 -> c1 of atom landings: W + D_p at the frontier pair-joins of (c1, c2) has no model | §311 | relaxed W (uc_probe.py UP cyc3) | 26 | 8 | 5 | 2 | b | 4 cycle | 4 |

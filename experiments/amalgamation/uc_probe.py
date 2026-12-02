@@ -24,6 +24,9 @@ COLUMNS (per lattice: exists F; SAT = the column's hypotheses have a model):
   JD  W, D_p at every pair-join below the join of all colour-row landings   (SAT = JoinDp fails)
   PH  W+, hint fails                                          (SAT = hint fails in W+)
   PC  W+, hint fails, UC                                      (SAT = UC fails in W+)
+  UHH UH without the landings; UHL UH with the landings only; UHB = boundary low corners (both meet parents high) + landings; UHO boundary only
+  drop flags (world weakening; checker follows): noNF noCG noTb noUnb noAbot; TbBad / CGBad = Tb / ColourGain only at colours in a bad pair; TbBadK = Tb at those and at colours below their landings;
+  TbFr = Tb only at colours below a frontier corner (low corner with high meet parents, incl. the landings) of a bad pair; TbFrB adds the bad colours
   UH  W, hint fails, D_p at every pair-join that is d_j(c) meet d_k(c') with j < i(c), k < i(c') (both high) for a bad
       pair, or is the landing of a colour in a bad pair      (SAT = UH fails; UH is a sub-family of UC, §309 anatomy)
 Every definition variable that a hypothesis consumes is two-sided or forced true by its condition; every SAT model is
@@ -38,7 +41,7 @@ import tight_probe as tp
 ss = tp.ss
 
 # ---------------------------------------------------------------- replay (definitions, no SAT)
-def check(L, F):
+def check(L, F, drop=frozenset()):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
     phi = F[bot]; Z = [y for y in range(n) if phi[y] == bot]; Zs = set(Z)
     def desc(x):
@@ -56,10 +59,29 @@ def check(L, F):
     def tb(x): return all(not le[F[x][y]][x] for y in hi)
     def cg(x): return lam(x) is not None and any(le[d][lam(x)] and not le[d][x] for d in cols)
     def dp(m): return lam(m) is not None and not le[lam(m)][m]
-    W = (mono and abot and h[top] >= 3 and all(h[z] <= 2 for z in Z) and any(h[z] == 2 for z in Z)
-         and not any(all(le[c][z] for c in cols) for z in Z) and len(PJ) > 0
-         and all(lam(c) is not None and tb(c) and cg(c) for c in cols) and all(lam(m) is not None for m in PJ)
-         and not any(h[q] == 1 and lam(q) is not None and lam(q) not in Zs and phi[lam(q)] == q for q in Z))
+    _land = all(lam(c) is not None for c in cols)
+    _K = {c: {d for d in cols if le[d][lam(c)]} for c in cols} if _land else {}
+    badc = {x for c, c2 in itertools.combinations(cols, 2) if _land and not (_K[c] & _K[c2]) for x in (c, c2)}
+    frall = set()
+    if _land:
+        for c, c2 in itertools.combinations(cols, 2):
+            if _K[c] & _K[c2]: continue
+            u = desc(c)[:lidx(c) + 1]; v_ = desc(c2)[:lidx(c2) + 1]
+            for j in range(len(u)):
+                for k in range(len(v_)):
+                    z = L.meet[u[j]][v_[k]]
+                    if h[z] <= 2 and (j == 0 or h[L.meet[u[j - 1]][v_[k]]] > 2) and (k == 0 or h[L.meet[u[j]][v_[k - 1]]] > 2): frall.add(z)
+    belowfr = {t for t in cols if any(le[t][z] for z in frall)}
+    if 'TbFr' in drop: tbset = belowfr | (badc if 'TbFrB' in drop else set())
+    elif 'TbBadK' in drop: tbset = badc | {d for x in badc for d in _K[x]}
+    elif 'TbBad' in drop: tbset = badc
+    else: tbset = set(cols)
+    cgset = badc if 'CGBad' in drop else set(cols)
+    W = (mono and (abot or 'noAbot' in drop) and h[top] >= 3 and all(h[z] <= 2 for z in Z) and any(h[z] == 2 for z in Z)
+         and ('noUnb' in drop or not any(all(le[c][z] for c in cols) for z in Z)) and len(PJ) > 0
+         and all(lam(c) is not None and ('noTb' in drop or c not in tbset or tb(c)) and ('noCG' in drop or c not in cgset or cg(c)) for c in cols)
+         and all(lam(m) is not None for m in PJ)
+         and ('noNF' in drop or not any(h[q] == 1 and lam(q) is not None and lam(q) not in Zs and phi[lam(q)] == q for q in Z)))
     Wp = W and all(lam(x) is not None for x in Z) and all(tb(x) for x in Z if x != bot and x not in PJ) \
         and all(cg(x) for x in Z if x not in PJ)
     if not all(lam(c) is not None for c in cols):
@@ -70,10 +92,14 @@ def check(L, F):
     for c, c2 in bad:
         u = desc(c)[:lidx(c) + 1]; v = desc(c2)[:lidx(c2) + 1]
         corners |= {L.meet[a][b] for a in u for b in v}
-    hcorners = set()
+    hcorners = set(); hh = set(); bl = set(); bnd = set()
     for c, c2 in bad:
         u = desc(c)[:lidx(c)]; v_ = desc(c2)[:lidx(c2)]
-        hcorners |= {L.meet[a][b] for a in u for b in v_} | {lam(c), lam(c2)}
+        hh |= {L.meet[a][b] for a in u for b in v_}; bl |= {lam(c), lam(c2)}
+        for j in range(1, len(u)):
+            for k in range(1, len(v_)):
+                if h[L.meet[u[j - 1]][v_[k]]] > 2 and h[L.meet[u[j]][v_[k - 1]]] > 2: bnd.add(L.meet[u[j]][v_[k]])
+    hcorners = hh | bl
     colland = {lam(c) for c in cols}
     atomland = {t for t in colland if h[t] == 1}
     J = bot
@@ -81,22 +107,24 @@ def check(L, F):
     DpL = all(lam(m) is None or dp(m) for m in colland if m in Zs and h[m] == 2)   # §308 form: free if row m does not land
     DpUp = all(dp(m) for m in PJ if any(le[t][m] for t in atomland))
     st = dict(W=W, Wp=Wp, hintfail=bool(bad), DpL=DpL, DpUp=DpUp, PS=all(dp(m) for m in PJ),
-              UC=all(dp(m) for m in PJ if m in corners), UH=all(dp(m) for m in PJ if m in hcorners), JD=all(dp(m) for m in PJ if le[m][J]))
+              UC=all(dp(m) for m in PJ if m in corners), UH=all(dp(m) for m in PJ if m in hcorners), UHH=all(dp(m) for m in PJ if m in hh), UHL=all(dp(m) for m in PJ if m in bl),
+              UHB=all(dp(m) for m in PJ if m in bnd | bl), UHO=all(dp(m) for m in PJ if m in bnd), JD=all(dp(m) for m in PJ if le[m][J]))
     col = dict(V0=W and st['hintfail'], M1=W and st['hintfail'] and DpL, M2=W and DpL and DpUp,
                UC=W and st['hintfail'] and st['UC'], PS=W and st['PS'], JD=W and st['JD'],
-               PH=Wp and st['hintfail'], PC=Wp and st['hintfail'] and st['UC'], UH=W and st['hintfail'] and st['UH'])
+               PH=Wp and st['hintfail'], PC=Wp and st['hintfail'] and st['UC'], UH=W and st['hintfail'] and st['UH'],
+               **{k: W and st['hintfail'] and st[k] for k in ('UHH', 'UHL', 'UHB', 'UHO')})
     viol = [m for m in Z if h[m] == 2 and lam(m) is not None and le[lam(m)][m]]
     tb_ = desc(bot); nz = [t for t in tb_ if t != bot]; d = nz[-1] if nz else None
-    info = dict(st=st, cols=cols, PJ=PJ, lam={c: lam(c) for c in cols}, bad=bad, viol=viol, J=J,
+    info = dict(st=st, cols=cols, PJ=PJ, violIn=dict(hh=[m in hh for m in viol], bl=[m in bl for m in viol], bnd=[m in bnd for m in viol]), lam={c: lam(c) for c in cols}, bad=bad, viol=viol, J=J,
                 violOnCorner=[m in corners for m in viol], N=tb_.index(d) if d is not None else None,
                 hd=h[d] if d is not None else None,
                 Cm=max((sum(le[c][m] for c in cols) for m in PJ), default=0))
     return col, info
 
-COLS_ALL = ('V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH')
-GUARDS = dict(UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
+COLS_ALL = ('V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO')
+GUARDS = dict(UHH={'H', 'R'}, UHL={'H', 'S'}, UHB={'H', 'B'}, UHO={'H', 'O'}, UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
 
-def encode(L, need, nge=None):
+def encode(L, need, nge=None, drop=frozenset()):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
     S = Cadical153(); V = {}
     def v(*k):
@@ -105,7 +133,7 @@ def encode(L, need, nge=None):
     add = S.add_clause
     low = [x for x in range(n) if h[x] <= 2]; hi = [y for y in range(n) if h[y] > 2]; h3 = [y for y in range(n) if h[y] == 3]
     atoms = [x for x in range(n) if h[x] == 1]; two = [x for x in range(n) if h[x] == 2]
-    g = {k: v('guard', k) for k in 'HLUCPJXQ'}
+    g = {k: v('guard', k) for k in 'HLUCPJXQRSBO'}
     T = v('true'); add([T])
     def b(x, y, u):
         if h[x] > 2: return T
@@ -132,14 +160,14 @@ def encode(L, need, nge=None):
     for y in range(n):                                          # Z(y) <-> no atom below phi(y)
         add([v('Z', y)] + [b(bot, y, a) for a in atoms])
         for a in atoms: add([-v('Z', y), -b(bot, y, a)])
-        if y != bot: add([-b(bot, y, y)])                       # a(bot) = bot
+        if y != bot and 'noAbot' not in drop: add([-b(bot, y, y)])   # a(bot) = bot
         if h[y] > 2: add([-Z(y)])                               # ZT
     add([Z(y) for y in two])                                    # n1
     col = {}
     for c in atoms:                                             # colours
         col[c] = v('col', c); ws = [eqv(bot, w, c) for w in range(n)]
         add([-col[c], Z(c)]); add([-col[c]] + ws); [add([col[c], -Z(c), -w]) for w in ws]
-    for z in low: add([-Z(z)] + [col[c] for c in atoms if not le[c][z]])      # unbounded
+    for z in (low if 'noUnb' not in drop else []): add([-Z(z)] + [col[c] for c in atoms if not le[c][z]])      # unbounded
     pj = {}
     for m in two:
         pj[m] = v('pj', m); ws = []
@@ -200,10 +228,19 @@ def encode(L, need, nge=None):
     def notle(x, y, m): return [b(x, y, u) for u in range(n) if not le[u][m]]        # F(x,y) not <= m
     for c in atoms:                                             # colour rows: land, Tb, ColourGain
         add([-col[c], lands(c)])
-        for y in hi: add([-col[c]] + notle(c, y, c))
-        add([-col[c]] + [KK(c, d) for d in atoms if d != c])
+        ib = [-v('inBad', c)]
+        for c2 in atoms:
+            if c2 != c: add([v('inBad', c), -v('bad', min(c, c2), max(c, c2))])
+        for c2 in atoms: add([v('inBadK', c), -v('inBad', c2), -KK(c2, c)])
+        for y in (hi if 'noTb' not in drop else []):
+            if 'TbFr' in drop:
+                add([-col[c], -v('belowFr', c)] + notle(c, y, c))
+                if 'TbFrB' in drop: add([-col[c], -v('inBad', c)] + notle(c, y, c))
+            elif 'TbBadK' in drop: add([-col[c], -v('inBad', c)] + notle(c, y, c)); add([-col[c], -v('inBadK', c)] + notle(c, y, c))
+            else: add([-col[c]] + (ib if 'TbBad' in drop else []) + notle(c, y, c))
+        if 'noCG' not in drop: add([-col[c]] + (ib if 'CGBad' in drop else []) + [KK(c, d) for d in atoms if d != c])
     for m in two: add([-pj[m], lands(m)])                       # pair-join rows land
-    for q in atoms:                                             # NoFix
+    for q in (atoms if 'noNF' not in drop else []):             # NoFix
         for p in range(n):
             if h[p] <= 2: add([-Z(q), -lam(q, p), Z(p), -eqv(bot, p, q)])
     def dp(m, cond):                                            # cond -> m lands and lambda(m) not <= m
@@ -253,6 +290,40 @@ def encode(L, need, nge=None):
             for z in two:
                 for x in (c, c2): add([v('uhd', z), -bb, -lam(x, z)])
         for z in two: dp(z, [-g['Q'], -v('uhd', z), -pj[z]])
+    if need & set('RSBO'):                                       # UH sub-families
+        def hv(c, c2, j, k):                                     # d_j(c) meet d_k(c') is high
+            kk = ('hv', c, c2, j, k)
+            if kk not in V:
+                w = v(*kk); ms = [Mv(c, c2, j, k, u) for u in h3]; add([-w] + ms); [add([w, -m_]) for m_ in ms]
+            return V[kk]
+        for (c, c2), bb in bad.items():
+            for j in range(NJ):
+                for k in range(NJ):
+                    for z in two:
+                        isz = [-Mv(c, c2, j, k, z)] + [Mv(c, c2, j, k, z2) for z2 in L.covers_up[z]]
+                        add([v('hhd', z), -bb, -pre(c, j + 1), -pre(c2, k + 1)] + isz)
+                        if j >= 1 and k >= 1:
+                            add([v('bnd', z), -bb, -pre(c, j + 1), -pre(c2, k + 1), -hv(c, c2, j - 1, k), -hv(c, c2, j, k - 1)] + isz)
+            for z in two:
+                for x in (c, c2): add([v('bld', z), -bb, -lam(x, z)])
+        for z in two:
+            dp(z, [-g['R'], -v('hhd', z), -pj[z]]); dp(z, [-g['S'], -v('bld', z), -pj[z]])
+            dp(z, [-g['B'], -v('bnd', z), -pj[z]]); dp(z, [-g['B'], -v('bld', z), -pj[z]]); dp(z, [-g['O'], -v('bnd', z), -pj[z]])
+    if 'TbFr' in drop:                                           # belowFr(t) forced: t below a frontier corner of a bad pair
+        def hv2(c, c2, j, k):
+            kk = ('hv', c, c2, j, k)
+            if kk not in V:
+                w = v(*kk); ms = [Mv(c, c2, j, k, u) for u in h3]; add([-w] + ms); [add([w, -m_]) for m_ in ms]
+            return V[kk]
+        for (c, c2), bb in bad.items():
+            for j in range(NJ + 1):
+                for k in range(NJ + 1):
+                    for z in low:
+                        if z == bot: continue
+                        isz = [-Mv(c, c2, j, k, z)] + [Mv(c, c2, j, k, z2) for z2 in L.covers_up[z]]
+                        par = ([-hv2(c, c2, j - 1, k)] if j >= 1 else []) + ([-hv2(c, c2, j, k - 1)] if k >= 1 else [])
+                        for t in atoms:
+                            if le[t][z]: add([v('belowFr', t), -bb, -pre(c, j), -pre(c2, k)] + par + isz)
     # JoinDp (guard J): ub(e) -> e above every colour-row landing; bJ(m) forced unless some ub(e) with m not <= e
     if 'J' in need:
         for e_ in range(n):
@@ -285,30 +356,33 @@ def main():
     if 'part' in args: i = args.index('part'); part = (int(args[i + 1]), int(args[i + 2])); args = args[:i] + args[i + 3:]
     if 'tag' in args: i = args.index('tag'); tag = args[i + 1]; args = args[:i] + args[i + 2:]
     maxn = None; nge = None
+    DROPS = ('noNF', 'noCG', 'noTb', 'noUnb', 'noAbot', 'TbBad', 'CGBad', 'TbBadK', 'TbFr', 'TbFrB'); drop = frozenset(x for x in args if x in DROPS); args = [x for x in args if x not in DROPS]
     if 'Nge' in args: i = args.index('Nge'); nge = int(args[i + 1]); args = args[:i] + args[i + 2:]
     if 'maxn' in args: i = args.index('maxn'); maxn = int(args[i + 1]); args = args[:i] + args[i + 2:]
-    print(f'uc_probe {COLS} corpus {args} part {part} maxn {maxn} N>={nge} | per lattice: exists F | SAT = the column has a model:', flush=True)
+    assert all(c in COLS_ALL for c in COLS), COLS
+    assert args[0] != 'planted' or len(args) == 6, ('unknown arguments', args)
+    print(f'uc_probe {COLS} corpus {args} part {part} maxn {maxn} N>={nge} drop {sorted(drop)} | per lattice: exists F | SAT = the column has a model:', flush=True)
     for c in COLS: print(f'  {c}: guards {sorted(GUARDS[c])}', flush=True)
     tot = {c: collections.Counter() for c in COLS}; dump = collections.defaultdict(list); br = collections.Counter()
     for li, L in enumerate(lattices(args)):
         if part and li % part[1] != part[0]: continue
         if L.rank[L.top] < 3 or (maxn and L.n > maxn): continue
         need = set().union(*(GUARDS[c] for c in COLS)); t0 = time.time()
-        S, g, readF = encode(L, need, nge); te = time.time() - t0; row = []
+        S, g, readF = encode(L, need, nge, drop); te = time.time() - t0; row = []
         for c in COLS:
             t1 = time.time(); r = S.solve(assumptions=[g[k] for k in GUARDS[c]]); dt = time.time() - t1
             if r:
-                F = readF(S.get_model()); colv, info = check(L, F)
+                F = readF(S.get_model()); colv, info = check(L, F, drop)
                 assert colv[c] and (nge is None or info['N'] >= nge), ('SAT/replay mismatch', c, colv, info)
                 tot[c]['SAT'] += 1; dump[c].append(dict(sets=L.S, F=F, lattice=li, info=repr(info)))
-                row.append(f"{c}:SAT({dt:.0f}s N{info['N']} hd{info['hd']} |C(m)|{info['Cm']} viol{info['viol']} onCorner{info['violOnCorner']})")
+                row.append(f"{c}:SAT({dt:.0f}s N{info['N']} hd{info['hd']} |C(m)|{info['Cm']} viol{info['viol']} in{info['violIn']})")
             else:
                 tot[c]['UNSAT'] += 1; row.append(f'{c}:unsat({dt:.0f}s)')
         S.delete()
         print(f'  #{li} n={L.n} H={L.height} enc {te:.0f}s ' + ' '.join(row), flush=True)
     print('TOTAL', COLS, args, part, {c: dict(tot[c]) for c in COLS}, flush=True)
     for c, ms in dump.items():
-        json.dump(ms, open(f'uc_{c}_{"_".join(args)}{"_p" + str(part[0]) if part else ""}{tag}.json', 'w'))
+        json.dump(ms, open(f'uc_{c}_{"_".join(args)}{"_" + "_".join(sorted(drop)) if drop else ""}{"_p" + str(part[0]) if part else ""}{tag}.json', 'w'))
 
 if __name__ == '__main__':
     main()

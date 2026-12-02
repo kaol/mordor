@@ -1,0 +1,16 @@
+uc_probe ['V0', 'UHB', 'UHH', 'UHL'] corpus ['planted', '8', '4', '7', '10', '4'] part None maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  V0: guards ['H']
+  UHB: guards ['B', 'H']
+  UHH: guards ['H', 'R']
+  UHL: guards ['H', 'S']
+  #0 n=32 H=8 enc 1s V0:SAT(3s N2 hd2 |C(m)|4 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) UHB:unsat(19s) UHH:SAT(0s N3 hd1 |C(m)|4 viol[16] in{'hh': [False], 'bl': [True], 'bnd': [False]}) UHL:SAT(0s N2 hd1 |C(m)|4 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #1 n=33 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) UHB:unsat(40s) UHH:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [True], 'bnd': [False]}) UHL:SAT(0s N2 hd2 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #2 n=32 H=8 enc 0s V0:SAT(1s N2 hd2 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) UHB:unsat(43s) UHH:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]}) UHL:SAT(0s N2 hd1 |C(m)|4 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #3 n=26 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) UHB:unsat(1s) UHH:SAT(0s N2 hd1 |C(m)|2 viol[17] in{'hh': [False], 'bl': [True], 'bnd': [False]}) UHL:SAT(0s N2 hd1 |C(m)|3 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #4 n=24 H=8 enc 0s V0:SAT(0s N2 hd2 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) UHB:unsat(2s) UHH:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [True], 'bnd': [False]}) UHL:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #5 n=23 H=8 enc 0s V0:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) UHB:unsat(1s) UHH:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]}) UHL:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #6 n=39 H=8 enc 0s V0:SAT(1s N2 hd1 |C(m)|3 viol[22] in{'hh': [False], 'bl': [True], 'bnd': [False]}) UHB:unsat(83s) UHH:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) UHL:SAT(0s N2 hd1 |C(m)|2 viol[22] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #7 n=18 H=8 enc 0s V0:unsat(0s) UHB:unsat(0s) UHH:unsat(0s) UHL:unsat(0s)
+  #8 n=21 H=8 enc 0s V0:unsat(0s) UHB:unsat(0s) UHH:unsat(0s) UHL:unsat(0s)
+  #9 n=27 H=8 enc 0s V0:SAT(1s N2 hd2 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) UHB:unsat(18s) UHH:SAT(0s N2 hd2 |C(m)|2 viol[18] in{'hh': [False], 'bl': [True], 'bnd': [False]}) UHL:SAT(0s N2 hd2 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+TOTAL ['V0', 'UHB', 'UHH', 'UHL'] ['planted', '8', '4', '7', '10', '4'] None {'V0': {'SAT': 8, 'UNSAT': 2}, 'UHB': {'UNSAT': 10}, 'UHH': {'SAT': 8, 'UNSAT': 2}, 'UHL': {'SAT': 8, 'UNSAT': 2}}

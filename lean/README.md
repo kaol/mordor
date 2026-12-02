@@ -85,6 +85,7 @@ Every theorem compiles without `sorry`. `#print axioms` on the 35 headline theor
 | `Mordor/NoTriangle.lean` | §34.3z³⁰⁶ | **`noTriangle_core`**, **`noTriangle`** (landings of arbitrary rows form no triangle), **`helly_landings`**, `sharedAtom`, **`certAtom_of_hint_pls`** (CertAtom ⟸ hint ∧ PLS in W0) |
 | `Mordor/PLSTrap.lean` | §34.3z³⁰⁷ | `first_high_step`, `exists_leave`, **`plsTrap`** (the atom trap: ZT + Tb at τ), **`pls_W0`** (PLS holds in W0), **`certAtom_of_hint`** (CertAtom ⟸ hint in W0) |
 | `Mordor/PairMeet.lean` | §34.3z³⁰⁹ | **`certAtom_of_pairMeet`** (CertAtom ⟸ any two colour-row landings share an atom of Z; hint ⟺ PairMeetZ in W0 ∧ NoFix) |
+| `Mordor/FrontierWalk.lean` | §34.3z³¹⁰ | **`frontier_link`**, `frontier_link_le`, `frontier_link_Z` (a high staircase corner's φ-value is nonzero and lies below the next diagonal corner, so consecutive frontier corners share it) |
 | `Mordor/RiseHeight4.lean` | §34.3z¹⁵⁹ | boundary orbits `uSeq`/`dSeq` (strictness, endpoints, `exists_last_u`), `grid_bounds`, `top_mem_of_lastIC`, `rise_of_lastIC`, `top_mem_of_tightIC_last` |
 | `Mordor/GroundOH.lean` | §34.3z¹⁵⁹–¹⁶⁰ | `OHCx` (orbit-height counterexample) and its ground clause lemmas; `OHCxR` (rigid + lower-height `diag`/`post`) with `oh_rigA/B/D`, `oh_diag`, `oh_post` |
 | `Mordor/OHHeight4.lean` | §34.3z¹⁵⁹ | machine-generated (`experiments/sat/oh_lean.py`): `ohcore4` (407-clause drat-trim core, 40 terms, **`bv_decide`**: adds `Lean.ofReduceBool`, `Lean.trustCompiler`), **`ohAt_4'`** (⊤ ∈ R₄ at edge-height ≤ 4) |

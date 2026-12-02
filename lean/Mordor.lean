@@ -148,6 +148,7 @@ import Mordor.KSelf
 import Mordor.NoTriangle
 import Mordor.PLSTrap
 import Mordor.PairMeet
+import Mordor.FrontierWalk
 import Mordor.RiseHeight4
 import Mordor.GroundOH
 import Mordor.OHHeight4

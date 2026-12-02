@@ -14,13 +14,14 @@ Columns (SAT = the column has a model):
   UHB  V0 + D_p (row m lands, lambda(m) not <= m) at every PJ on the frontier of every bad pair   (SAT = UHB fails)
   UHH  mutant: D_p only at the interior frontier corners (landings dropped)
   UHL  mutant: D_p only at the landings of bad colours
-  python3 uhb_probe.py COLS corpus... [maxn N]"""
+  flag noSelfBad: no colour of a bad pair lies below its own landing (§314 case split)
+  python3 uhb_probe.py COLS corpus... [maxn N] [noSelfBad]"""
 import sys, itertools, json, collections, os, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'separation'))
 from pysat.solvers import Cadical153
 from planted_lat import lattices
 
-def replay(L, F):
+def replay(L, F, noSelfBad=False):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
     phi = F[bot]; Z = {y for y in range(n) if phi[y] == bot}
     def desc(x):
@@ -41,6 +42,7 @@ def replay(L, F):
     if not ok: return dict(W=False)
     K = {c: {d for d in cols if le[d][lam(c)]} for c in cols}
     bad = [(c, d) for c, d in itertools.combinations(cols, 2) if not (K[c] & K[d])]
+    if noSelfBad and any(le[x][lam(x)] for P in bad for x in P): return dict(W=False)
     inner, ends = set(), set()
     for c, d in bad:
         u, w = desc(c), desc(d); I, J = li(c), li(d); ends |= {lam(c), lam(d)}
@@ -56,6 +58,7 @@ def replay(L, F):
 
 def main():
     COLS = sys.argv[1].split(','); args = sys.argv[2:]; maxn = None
+    NSB = 'noSelfBad' in args; args = [a for a in args if a != 'noSelfBad']
     if 'maxn' in args: i = args.index('maxn'); maxn = int(args[i + 1]); args = args[:i] + args[i + 2:]
     assert args[0] != 'planted' or len(args) == 6, ('unknown arguments', args)
     assert all(c in ('V0', 'UHB', 'UHH', 'UHL') for c in COLS)
@@ -150,6 +153,13 @@ def main():
             b = v('bad', c, c2); bad[c, c2] = b
             add([b, -col[c], -col[c2]] + [v('both', c, c2, d) for d in atoms])
             for d in atoms: add([-v('both', c, c2, d), RB(c, d)]); add([-v('both', c, c2, d), RB(c2, d)])
+        if NSB:                                              # no colour of a bad pair lies below its own landing
+            for c in atoms:
+                ib = v('inBad', c)
+                for c2 in atoms:
+                    if c2 != c: add([ib, -bad[min(c, c2), max(c, c2)]])
+                add([-ib, -v('selfw', c)])
+                ls = [lam(c, p) for p in low if le[c][p]]; sw = v('selfw', c); add([-sw] + ls); [add([sw, -l]) for l in ls]
         G = {k: v('g', k) for k in ('H', 'B', 'I', 'E')}
         add([-G['H']] + sel)
         # frontier flags: inner(z) forced at high-high meets with high index parents; end(z) forced at bad landings
@@ -192,7 +202,7 @@ def main():
             if r:
                 M = set(l for l in S.get_model() if l > 0)
                 F = [[(next(u for u in range(n) if V[('f', x, y, u)] in M) if h[x] <= 2 else top) for y in range(n)] for x in range(n)]
-                rp = replay(L, F); assert rp['W'] and rp[cname], ('SAT/replay mismatch', cname, rp)
+                rp = replay(L, F, NSB); assert rp['W'] and rp[cname], ('SAT/replay mismatch', cname, rp)
                 tot[cname]['SAT'] += 1; dump[cname].append(dict(sets=L.S, F=F, viol=rp['viol'], bad=rp['bad']))
                 row.append(f'{cname}:SAT({dt:.0f}s viol {rp["viol"]})')
             else:

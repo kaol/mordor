@@ -1,0 +1,37 @@
+uc_probe ['SB0', 'SC', 'SC1', 'FB0', 'FC'] corpus ['planted', '6', '5', '3', '30', '3'] part None maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  SB0: guards ['G', 'H', 'I']
+  SC: guards ['G', 'H', 'I', 'K']
+  SC1: guards ['G', 'H', 'I', 'M']
+  FB0: guards ['H', 'I']
+  FC: guards ['H', 'I', 'K']
+  #0 n=21 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|3 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:unsat(0s) FB0:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) FC:unsat(0s)
+  #1 n=25 H=6 enc 0s SB0:SAT(0s N2 hd2 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(2s) SC1:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(1s)
+  #2 n=19 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+  #3 n=21 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+  #4 n=20 H=6 enc 0s SB0:SAT(0s N3 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:unsat(0s) FB0:SAT(0s N2 hd1 |C(m)|3 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) FC:unsat(0s)
+  #5 n=25 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(2s) SC1:unsat(1s) FB0:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) FC:unsat(2s)
+  #6 n=17 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+  #7 n=21 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+  #8 n=24 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(3s) SC1:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(1s)
+  #9 n=19 H=6 enc 0s SB0:SAT(0s N2 hd2 |C(m)|3 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:unsat(0s) FB0:SAT(0s N2 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) FC:unsat(0s)
+  #10 n=18 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|3 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:SAT(0s N2 hd1 |C(m)|3 viol[7] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|3 viol[7] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(0s)
+  #11 n=17 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(0s)
+  #12 n=25 H=6 enc 0s SB0:SAT(0s N2 hd2 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(5s) SC1:SAT(0s N2 hd1 |C(m)|2 viol[14] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|2 viol[14] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(5s)
+  #13 n=18 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(1s) SC1:SAT(0s N2 hd1 |C(m)|3 viol[5] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|3 viol[5] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(0s)
+  #14 n=21 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+  #15 n=21 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:unsat(0s) FB0:SAT(0s N2 hd2 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) FC:unsat(0s)
+  #16 n=25 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(2s) SC1:SAT(0s N2 hd1 |C(m)|3 viol[14] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|3 viol[14] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(2s)
+  #17 n=21 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:unsat(0s) FB0:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) FC:unsat(1s)
+  #18 n=20 H=6 enc 0s SB0:SAT(0s N2 hd2 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(1s) SC1:SAT(0s N2 hd1 |C(m)|3 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|3 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(0s)
+  #19 n=17 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+  #20 n=23 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(2s) SC1:SAT(0s N3 hd1 |C(m)|2 viol[16] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N3 hd1 |C(m)|2 viol[16] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(1s)
+  #21 n=15 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+  #22 n=22 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(1s) SC1:unsat(0s) FB0:SAT(0s N2 hd1 |C(m)|2 viol[7] in{'hh': [True], 'bl': [False], 'bnd': [True]}) FC:unsat(0s)
+  #23 n=25 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[7] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(2s) SC1:SAT(0s N2 hd2 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd2 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(1s)
+  #24 n=18 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+  #25 n=17 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+  #26 n=16 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:unsat(0s) FB0:SAT(0s N2 hd1 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) FC:unsat(0s)
+  #27 n=21 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(0s)
+  #28 n=24 H=6 enc 0s SB0:SAT(0s N2 hd1 |C(m)|3 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(0s) SC1:SAT(0s N2 hd1 |C(m)|3 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FB0:SAT(0s N2 hd1 |C(m)|3 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) FC:unsat(0s)
+  #29 n=16 H=6 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s) FB0:unsat(0s) FC:unsat(0s)
+TOTAL ['SB0', 'SC', 'SC1', 'FB0', 'FC'] ['planted', '6', '5', '3', '30', '3'] None {'SB0': {'SAT': 20, 'UNSAT': 10}, 'SC': {'UNSAT': 30}, 'SC1': {'UNSAT': 18, 'SAT': 12}, 'FB0': {'SAT': 20, 'UNSAT': 10}, 'FC': {'UNSAT': 30}}

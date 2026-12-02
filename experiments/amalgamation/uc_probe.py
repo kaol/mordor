@@ -25,11 +25,19 @@ COLUMNS (per lattice: exists F; SAT = the column's hypotheses have a model):
   PH  W+, hint fails                                          (SAT = hint fails in W+)
   PC  W+, hint fails, UC                                      (SAT = UC fails in W+)
   UP  per-pair UHB: D_p at the frontier pair-joins of the selected bad pair only (SAT = per-pair UHB fails)
+  SB0 W, hint fails, a sink component S of the colour digraph (c -> e iff colour e <= lambda(c)) containing a bad pair
+  SC  SB0 + D_p at the frontier pair-joins of every bad pair inside S   (SAT = SinkClose fails; brief run 26 lead)
+  SA  SB0 + D_p at the frontier pair-joins of the bad pairs inside EVERY sink, and at lambda(c) for every colour c of
+      every bad-pair-free sink  (SAT = SinkAll fails; §312 repair of SinkClose)
+  SC1 SB0 + D_p at the frontier pair-joins of one selected bad pair inside S (mutant: per-pair inside a sink)
+  FB0 W, hint fails, a forward-closed colour set S containing a bad pair; FC = FB0 + D_p on the frontiers of the bad
+      pairs inside S (FC holds => SinkClose holds); sink by pairwise reachability, not by roots and rankings
   UHH UH without the landings; UHL UH with the landings only; UHB = boundary low corners (both meet parents high) + landings; UHO boundary only
   drop flags (world weakening; checker follows): noNF noCG noTb noUnb noAbot; TbBad / CGBad = Tb / ColourGain only at colours in a bad pair; TbBadK = Tb at those and at colours below their landings;
   TbFr = Tb only at colours below a frontier corner (low corner with high meet parents, incl. the landings) of a bad pair; TbFrB adds the bad colours;
   cyc2 = some 2-cycle lambda(c) = c', lambda(c') = c of colour rows at atoms (made a selected pair, so UP applies to it);
-  cyc3 = some 3-cycle c1 -> c2 -> c3 -> c1 of colour rows at atoms, with (c1, c2) selected
+  cyc3 = some 3-cycle c1 -> c2 -> c3 -> c1 of colour rows at atoms, with (c1, c2) selected;
+  Sge4 = the set S of the sink columns has >= 4 colours
   UH  W, hint fails, D_p at every pair-join that is d_j(c) meet d_k(c') with j < i(c), k < i(c') (both high) for a bad
       pair, or is the landing of a colour in a bad pair      (SAT = UH fails; UH is a sub-family of UC, §309 anatomy)
 Every definition variable that a hypothesis consumes is two-sided or forced true by its condition; every SAT model is
@@ -108,6 +116,20 @@ def check(L, F, drop=frozenset()):
                 if h[L.meet[u[j - 1]][v_[k]]] > 2 and h[L.meet[u[j]][v_[k - 1]]] > 2: bnd.add(L.meet[u[j]][v_[k]]); fr_.add(L.meet[u[j]][v_[k]])
         perfr.append(fr_); perfrd[c, c2] = fr_
     hcorners = hh | bl
+    Kg = {c: {e for e in cols if le[e][lam(c)]} for c in cols}
+    def clos(X):
+        X = set(X); ch = True
+        while ch:
+            ch = False
+            for c in list(X):
+                if not Kg[c] <= X: X |= Kg[c]; ch = True
+        return X
+    badset = set(bad)
+    sinks = {frozenset(clos({c})) for c in cols if all(c in clos({e}) for e in clos({c}))}
+    def inside(S): return [P for P in bad if P[0] in S and P[1] in S]
+    def cleanS(S): return all(dp(m) for P in inside(S) for m in perfrd[P] if m in PJ)
+    sinksB = [S for S in sinks if inside(S) and ('Sge4' not in drop or len(S) >= 4)]
+    SAok = all(cleanS(S) for S in sinks) and all(dp(lam(c)) for S in sinks if not inside(S) for c in S if lam(c) in PJ)
     colland = {lam(c) for c in cols}
     atomland = {t for t in colland if h[t] == 1}
     J = bot
@@ -116,11 +138,13 @@ def check(L, F, drop=frozenset()):
     DpUp = all(dp(m) for m in PJ if any(le[t][m] for t in atomland))
     st = dict(W=W, Wp=Wp, hintfail=bool(bad), DpL=DpL, DpUp=DpUp, PS=all(dp(m) for m in PJ),
               UC=all(dp(m) for m in PJ if m in corners), UH=all(dp(m) for m in PJ if m in hcorners), UHH=all(dp(m) for m in PJ if m in hh), UHL=all(dp(m) for m in PJ if m in bl),
-              UHB=all(dp(m) for m in PJ if m in bnd | bl), UP=any(all(dp(m) for m in PJ if m in frp) for P, frp in perfrd.items() if ('cyc2' not in drop or P in cyc2) and ('cyc3' not in drop or P in cyc3)), UHO=all(dp(m) for m in PJ if m in bnd), JD=all(dp(m) for m in PJ if le[m][J]))
+              UHB=all(dp(m) for m in PJ if m in bnd | bl), UP=any(all(dp(m) for m in PJ if m in frp) for P, frp in perfrd.items() if ('cyc2' not in drop or P in cyc2) and ('cyc3' not in drop or P in cyc3)), UHO=all(dp(m) for m in PJ if m in bnd), SB0=bool(sinksB), FB0=bool(bad),
+              SC=any(cleanS(S) for S in sinksB), SC1=any(all(dp(m) for m in perfrd[P] if m in PJ) for S in sinksB for P in inside(S)),
+              FC=any(cleanS(clos(set(P))) for P in bad), SA=bool(sinksB) and SAok, JD=all(dp(m) for m in PJ if le[m][J]))
     col = dict(V0=W and st['hintfail'], M1=W and st['hintfail'] and DpL, M2=W and DpL and DpUp,
                UC=W and st['hintfail'] and st['UC'], PS=W and st['PS'], JD=W and st['JD'],
                PH=Wp and st['hintfail'], PC=Wp and st['hintfail'] and st['UC'], UH=W and st['hintfail'] and st['UH'],
-               **{k: W and st['hintfail'] and st[k] for k in ('UHH', 'UHL', 'UHB', 'UHO', 'UP')})
+               **{k: W and st['hintfail'] and st[k] for k in ('UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA')})
     viol = [m for m in Z if h[m] == 2 and lam(m) is not None and le[lam(m)][m]]
     tb_ = desc(bot); nz = [t for t in tb_ if t != bot]; d = nz[-1] if nz else None
     info = dict(st=st, cols=cols, PJ=PJ, violIn=dict(hh=[m in hh for m in viol], bl=[m in bl for m in viol], bnd=[m in bnd for m in viol]), lam={c: lam(c) for c in cols}, bad=bad, viol=viol, J=J,
@@ -129,8 +153,8 @@ def check(L, F, drop=frozenset()):
                 Cm=max((sum(le[c][m] for c in cols) for m in PJ), default=0))
     return col, info
 
-COLS_ALL = ('V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP')
-GUARDS = dict(UP={'H', 'Y'}, UHH={'H', 'R'}, UHL={'H', 'S'}, UHB={'H', 'B'}, UHO={'H', 'O'}, UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
+COLS_ALL = ('V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA')
+GUARDS = dict(SA={'H', 'G', 'I', 'N'}, SB0={'H', 'G', 'I'}, SC={'H', 'G', 'I', 'K'}, SC1={'H', 'G', 'I', 'M'}, FB0={'H', 'I'}, FC={'H', 'I', 'K'}, UP={'H', 'Y'}, UHH={'H', 'R'}, UHL={'H', 'S'}, UHB={'H', 'B'}, UHO={'H', 'O'}, UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
 
 def encode(L, need, nge=None, drop=frozenset()):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
@@ -141,7 +165,7 @@ def encode(L, need, nge=None, drop=frozenset()):
     add = S.add_clause
     low = [x for x in range(n) if h[x] <= 2]; hi = [y for y in range(n) if h[y] > 2]; h3 = [y for y in range(n) if h[y] == 3]
     atoms = [x for x in range(n) if h[x] == 1]; two = [x for x in range(n) if h[x] == 2]
-    g = {k: v('guard', k) for k in 'HLUCPJXQRSBOY'}
+    g = {k: v('guard', k) for k in 'HLUCPJXQRSBOYGIKMN'}
     T = v('true'); add([T])
     def b(x, y, u):
         if h[x] > 2: return T
@@ -311,6 +335,80 @@ def encode(L, need, nge=None, drop=frozenset()):
             for x in (c1, c2, c3): add([-w, col[x]])
             add([-w, lam(c1, c2)]); add([-w, lam(c2, c3)]); add([-w, lam(c3, c1)]); add([-w, v('sel', min(c1, c2), max(c1, c2))])
         add(cy)
+    if need & set('GIKM'):                                       # §312: colour digraph, closed sets, sinks
+        def hv4(c, c2, j, k):
+            kk = ('hv', c, c2, j, k)
+            if kk not in V:
+                w = v(*kk); ms = [Mv(c, c2, j, k, u) for u in h3]; add([-w] + ms); [add([w, -m_]) for m_ in ms]
+            return V[kk]
+        def force_frontier(lit, c, c2, name):                    # lit -> name(z) for every frontier pair-join z of (c, c2)
+            for j in range(NJ):
+                for k in range(NJ):
+                    if j >= 1 and k >= 1:
+                        for z in two:
+                            isz = [-Mv(c, c2, j, k, z)] + [Mv(c, c2, j, k, z2) for z2 in L.covers_up[z]]
+                            add([v(name, z), -lit, -pre(c, j + 1), -pre(c2, k + 1), -hv4(c, c2, j - 1, k), -hv4(c, c2, j, k - 1)] + isz)
+            for z in two:
+                for x in (c, c2): add([v(name, z), -lit, -lam(x, z)])
+        inS = {c: v('inS', c) for c in atoms}
+        for c in atoms:
+            add([-inS[c], col[c]])
+            for e_ in atoms: add([-inS[c], -KK(c, e_), inS[e_]])          # forward-closed
+        TT = len(atoms)
+        def R(a_, b_, t):                                        # b_ reachable from a_ in <= t steps of K (sound both ways)
+            k_ = ('R', a_, b_, t)
+            if k_ not in V:
+                w = v(*k_)
+                if t == 0: add([w] if a_ == b_ else [-w])
+                else:
+                    aux = [R(a_, b_, t - 1)]
+                    for e_ in atoms:
+                        x_ = v('Rx', a_, b_, t, e_); aux.append(x_); add([-x_, R(a_, e_, t - 1)]); add([-x_, KK(e_, b_)])
+                        add([w, -R(a_, e_, t - 1), -KK(e_, b_)])
+                    add([-w] + aux); add([w, -R(a_, b_, t - 1)])
+            return V[k_]
+        for a_ in atoms:                                         # guard G: S strongly connected (so a sink component)
+            for b_ in atoms:
+                if a_ != b_: add([-g['G'], -inS[a_], -inS[b_], R(a_, b_, TT)])
+        bins = []
+        for c, c2 in itertools.combinations(atoms, 2):
+            bi = v('bin', c, c2); bins.append(bi)                # an actually-bad pair inside S
+            add([-bi, inS[c]]); add([-bi, inS[c2]]); add([-bi, col[c]]); add([-bi, col[c2]])
+            for d_ in atoms: add([-bi, -KK(c, d_), -KK(c2, d_)])
+            bf = v('badIn', c, c2); add([bf, -v('bad', c, c2), -inS[c], -inS[c2]])   # forced: bad and inside S
+            force_frontier(bf, c, c2, 'frS'); force_frontier(bi, c, c2, 'frB')
+        add([-g['I']] + bins)
+        if 'Sge4' in drop:                                       # |S| >= 4 (room in sink size)
+            for T_ in itertools.combinations(atoms, max(len(atoms) - 3, 0)): add(list(inS[a_] for a_ in T_) or [-T])
+        for z in two:
+            dp(z, [-g['K'], -v('frS', z), -pj[z]]); dp(z, [-g['M'], -v('frB', z), -pj[z]])
+        if 'N' in need:                                          # SinkAll: every sink at once
+            snk = {}
+            for a_ in atoms:                                     # snk(a) <-> a is a colour in a sink component (exact)
+                w = v('snk', a_); snk[a_] = w; add([-w, col[a_]])
+                for e_ in atoms:
+                    if e_ != a_: add([-w, -R(a_, e_, TT), R(e_, a_, TT)])
+                aux = []
+                for e_ in atoms:
+                    if e_ != a_:
+                        x_ = v('snkx', a_, e_); aux.append(x_); add([-x_, R(a_, e_, TT)]); add([-x_, -R(e_, a_, TT)])
+                add([w, -col[a_]] + aux)
+            same = lambda a_, b_: v('same', a_, b_)
+            for a_ in atoms:                                     # same(a, b) <-> a in a sink and b reachable from a
+                for b_ in atoms:
+                    w = same(a_, b_); add([-w, snk[a_]]); add([-w, R(a_, b_, TT)]); add([w, -snk[a_], -R(a_, b_, TT)])
+            for c, c2 in itertools.combinations(atoms, 2):      # bad pair inside some sink -> its frontier flagged
+                fa = v('badSink', c, c2); add([fa, -v('bad', c, c2), -same(c, c2)])
+                force_frontier(fa, c, c2, 'frA')
+            for c in atoms:                                      # c in a sink with no bad pair -> D_p at lambda(c)
+                hb = []
+                for a_, b_ in itertools.combinations(atoms, 2):
+                    x_ = v('hb', c, a_, b_); hb.append(x_)
+                    add([-x_, same(c, a_)]); add([-x_, same(c, b_)]); add([-x_, col[a_]]); add([-x_, col[b_]])
+                    for d_ in atoms: add([-x_, -KK(a_, d_), -KK(b_, d_)])
+                for m_ in two: add([v('lamA', m_), -snk[c], -lam(c, m_)] + hb)
+            for z in two:
+                dp(z, [-g['N'], -v('frA', z), -pj[z]]); dp(z, [-g['N'], -v('lamA', z), -pj[z]])
     if 'Y' in need:                                              # UP: frontier D_p for the SELECTED bad pair(s) only
         def hv3(c, c2, j, k):
             kk = ('hv', c, c2, j, k)
@@ -394,7 +492,7 @@ def main():
     if 'part' in args: i = args.index('part'); part = (int(args[i + 1]), int(args[i + 2])); args = args[:i] + args[i + 3:]
     if 'tag' in args: i = args.index('tag'); tag = args[i + 1]; args = args[:i] + args[i + 2:]
     maxn = None; nge = None
-    DROPS = ('noNF', 'noCG', 'noTb', 'noUnb', 'noAbot', 'TbBad', 'CGBad', 'TbBadK', 'TbFr', 'TbFrB', 'cyc2', 'cyc3'); drop = frozenset(x for x in args if x in DROPS); args = [x for x in args if x not in DROPS]
+    DROPS = ('noNF', 'noCG', 'noTb', 'noUnb', 'noAbot', 'TbBad', 'CGBad', 'TbBadK', 'TbFr', 'TbFrB', 'cyc2', 'cyc3', 'Sge4'); drop = frozenset(x for x in args if x in DROPS); args = [x for x in args if x not in DROPS]
     if 'Nge' in args: i = args.index('Nge'); nge = int(args[i + 1]); args = args[:i] + args[i + 2:]
     if 'maxn' in args: i = args.index('maxn'); maxn = int(args[i + 1]); args = args[:i] + args[i + 2:]
     assert all(c in COLS_ALL for c in COLS), COLS

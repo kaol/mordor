@@ -1,0 +1,14 @@
+uc_probe ['SB', 'SK1', 'NB', 'C3', 'M3', 'N3'] corpus ['planted', '8', '5', '5', '15', '3'] part (0, 3) maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  SB: guards ['H', 'b', 'k']  meaning: SAT = exists F with the column hypotheses (see docstring)
+  SK1: guards ['H', 'k', 'm']  meaning: SAT = exists F with the column hypotheses (see docstring)
+  NB: guards ['H', 'k', 'm', 'w']  meaning: SAT = exists F with the column hypotheses (see docstring)
+  C3: guards ['H', 'b', 'k', 't']  meaning: SAT = exists F with the column hypotheses (see docstring)
+  M3: guards ['H', 'k', 'm', 't']  meaning: SAT = exists F with the column hypotheses (see docstring)
+  N3: guards ['H', 'k', 'm', 't', 'w']  meaning: SAT = exists F with the column hypotheses (see docstring)
+  cross-check: 34 stored models from ['/home/user/mordor/experiments/amalgamation/direct310/uc_V0_planted_8_5_5_15_3.json', '/home/user/mordor/experiments/amalgamation/direct311/uc_V0_planted_8_5_5_15_3_cyc2.json', '/home/user/mordor/experiments/amalgamation/direct311/uc_V0_planted_8_5_5_15_3_cyc3.json']
+  #0 |L|=35 H=8 width=8 k=3 enc 1s xchk 3 SB:SAT(1s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SK1:SAT(18s N2 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [True], 'bnd': [False]}) NB:unsat(37s) C3:SAT(4s N2 hd2 |C(m)|3 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) M3:unsat(7s) N3:unsat(0s)
+  #3 |L|=31 H=8 width=7 k=3 enc 1s xchk 2 SB:SAT(2s N2 hd1 |C(m)|2 viol[7] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SK1:SAT(3s N2 hd1 |C(m)|2 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) NB:unsat(12s) C3:unsat(2s) M3:unsat(0s) N3:unsat(0s)
+  #6 |L|=35 H=8 width=7 k=3 enc 1s xchk 2 SB:SAT(3s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SK1:SAT(2s N2 hd2 |C(m)|2 viol[19] in{'hh': [False], 'bl': [True], 'bnd': [False]}) NB:unsat(41s) C3:unsat(4s) M3:unsat(0s) N3:unsat(0s)
+  #9 |L|=23 H=8 width=4 k=3 enc 0s xchk 2 SB:SAT(0s N2 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SK1:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [False], 'bl': [True], 'bnd': [False]}) NB:unsat(0s) C3:unsat(0s) M3:unsat(0s) N3:unsat(0s)
+  #12 |L|=29 H=8 width=7 k=3 enc 0s xchk 2 SB:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SK1:SAT(1s N2 hd1 |C(m)|3 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) NB:unsat(1s) C3:unsat(0s) M3:unsat(0s) N3:unsat(0s)
+TOTAL ['SB', 'SK1', 'NB', 'C3', 'M3', 'N3'] ['planted', '8', '5', '5', '15', '3'] (0, 3) {'SB': {'SAT': 5}, 'SK1': {'SAT': 5}, 'NB': {'UNSAT': 5}, 'C3': {'SAT': 1, 'UNSAT': 4}, 'M3': {'UNSAT': 5}, 'N3': {'UNSAT': 5}}

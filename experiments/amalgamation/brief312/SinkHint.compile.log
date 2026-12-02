@@ -1,0 +1,3 @@
+'Mordor.OrbitHeight.certAtom_of_closedUniv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.certAtom_of_closedHint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

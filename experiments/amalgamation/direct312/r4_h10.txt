@@ -1,0 +1,13 @@
+uc_probe ['SB0', 'SC', 'SC1'] corpus ['planted', '10', '4', '3', '10', '3'] part None maxn 36 N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  SB0: guards ['G', 'H', 'I']
+  SC: guards ['G', 'H', 'I', 'K']
+  SC1: guards ['G', 'H', 'I', 'M']
+  #0 n=32 H=10 enc 0s SB0:SAT(2s N2 hd1 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(23s) SC1:SAT(1s N2 hd2 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #1 n=27 H=10 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s)
+  #2 n=33 H=10 enc 1s SB0:SAT(2s N2 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(9s) SC1:unsat(0s)
+  #3 n=30 H=10 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s)
+  #5 n=36 H=10 enc 0s SB0:unsat(0s) SC:unsat(0s) SC1:unsat(0s)
+  #6 n=32 H=10 enc 0s SB0:SAT(3s N2 hd1 |C(m)|3 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(7s) SC1:unsat(3s)
+  #7 n=30 H=10 enc 0s SB0:SAT(3s N2 hd1 |C(m)|2 viol[7] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SC:unsat(8s) SC1:SAT(1s N2 hd2 |C(m)|3 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #9 n=36 H=10 enc 0s SB0:SAT(2s N2 hd1 |C(m)|2 viol[6] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SC:unsat(18s) SC1:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+TOTAL ['SB0', 'SC', 'SC1'] ['planted', '10', '4', '3', '10', '3'] None {'SB0': {'SAT': 5, 'UNSAT': 3}, 'SC': {'UNSAT': 8}, 'SC1': {'SAT': 3, 'UNSAT': 5}}

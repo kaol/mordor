@@ -432,5 +432,40 @@
   "section": "\u00a7311",
   "world": "relaxed W (uc_probe.py UP cyc3)",
   "source": "worker direct311/uc_UP_planted_8_5_5_15_3_cyc3.json"
+ },
+ {
+  "file": "s312_nstep_h6.json",
+  "statement": "NStep: in W, D_p on the frontiers of the bad pairs inside N(P) = {c,c'} u K(c) u K(c') for a bad pair P inside a sink closes the sink",
+  "section": "\u00a7312",
+  "world": "relaxed W (brief312 sink_probe.py; replayed by direct312/cexcheck312.py)",
+  "source": "brief run 26 briefer, brief312/cex/cex_nstep_h6.json"
+ },
+ {
+  "file": "s312_nstep_h8.json",
+  "statement": "NStep (as above), H 8",
+  "section": "\u00a7312",
+  "world": "relaxed W (brief312 sink_probe.py; replayed by direct312/cexcheck312.py)",
+  "source": "brief run 26 briefer, brief312/cex/cex_nstep_h8.json"
+ },
+ {
+  "file": "s312_maxsumall_h8.json",
+  "statement": "MaxSumAll: in a sink, a bad pair maximizing the sum of landing heights is dirty (a descent order on bad pairs)",
+  "section": "\u00a7312",
+  "world": "relaxed W (brief312 sink_probe.py; replayed by direct312/cexcheck312.py)",
+  "source": "brief run 26 briefer, brief312/cex/cex_maxsumall_h8.json"
+ },
+ {
+  "file": "s312_sinkclose_width_h8.json",
+  "statement": "SinkClose (brief run 26 lead): in W, a sink of the colour digraph containing a bad pair has a self-landing frontier pair-join of a bad pair inside it; also refutes FC and the \u00a7311 2-cycle per-pair closure (sink {4,7} is a clean 2-cycle)",
+  "section": "\u00a7312",
+  "world": "relaxed W (uc_probe.py; replayed by brief312 sink_probe.check and direct312/cexcheck312.py)",
+  "source": "worker uc_probe.py planted 8 7 11 8 3 maxn 40"
+ },
+ {
+  "file": "s312_sinkall_width_h8.json",
+  "statement": "SinkAll: in W, D_p on the frontiers of the bad pairs inside every sink and at the landings of the colours of every bad-pair-free sink excludes a sink with a bad pair (defect at a self-colour landing on a tail of K)",
+  "section": "\u00a7312",
+  "world": "relaxed W (uc_probe.py; replayed by brief312 sink_probe.check and direct312/cexcheck312.py)",
+  "source": "worker uc_probe.py planted 8 7 11 8 3 maxn 40"
  }
 ]

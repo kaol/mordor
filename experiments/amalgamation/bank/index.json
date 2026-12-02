@@ -467,5 +467,26 @@
   "section": "\u00a7312",
   "world": "relaxed W (uc_probe.py; replayed by brief312 sink_probe.check and direct312/cexcheck312.py)",
   "source": "worker uc_probe.py planted 8 7 11 8 3 maxn 40"
+ },
+ {
+  "file": "s315_perpair_selfclose_h6.json",
+  "statement": "per-pair SelfClose: a bad pair with a self-colour member (c <= lambda(c)) closes under D_p at both its landings and its interior frontier pair-joins",
+  "section": "\u00a7315",
+  "world": "relaxed W with a bad self-colour (uc_probe.py selfBad)",
+  "source": "worker direct315/uc_SP2_planted_6_5_3_30_3_selfBad.json"
+ },
+ {
+  "file": "s315_sp3_h6.json",
+  "statement": "SP3: interior frontier of one self-containing bad pair + landings of all bad self-colours",
+  "section": "\u00a7315",
+  "world": "relaxed W with a bad self-colour (uc_probe.py selfBad)",
+  "source": "worker direct315/uc_SP3_planted_6_5_3_30_3_selfBad.json"
+ },
+ {
+  "file": "s315_localstar_h8.json",
+  "statement": "SP5 (local star): interior frontier of all bad pairs containing one bad self-colour c0 + the self-colour landings of that star only",
+  "section": "\u00a7315",
+  "world": "relaxed W with a bad self-colour (uc_probe.py selfBad)",
+  "source": "worker direct315/uc_SP5_planted_8_5_5_15_3_selfBad.json"
  }
 ]

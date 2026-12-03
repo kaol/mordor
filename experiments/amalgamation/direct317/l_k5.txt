@@ -1,0 +1,14 @@
+uc_probe ['PH', 'DDL', 'DJL', 'DD'] corpus ['planted', '8', '4', '9', '8', '5'] part None maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'X']
+  DDL: guards ['H', 'X', 'jL', 'pP']
+  DJL: guards ['H', 'X', 'jL']
+  DD: guards ['H', 'X', 'jJ', 'pP']
+  #0 n=21 H=8 enc 0s PH:unsat(0s) DDL:unsat(0s) DJL:unsat(0s) DD:unsat(0s)
+  #1 n=27 H=8 enc 0s PH:SAT(0s N2 hd1 |C(m)|2 viol[7] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDL:SAT(0s N2 hd1 |C(m)|3 viol[16] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DJL:SAT(0s N2 hd1 |C(m)|3 viol[16] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(5s)
+  #2 n=28 H=8 enc 0s PH:SAT(0s N2 hd2 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDL:SAT(0s N2 hd2 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DJL:SAT(0s N2 hd2 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(9s)
+  #3 n=29 H=8 enc 1s PH:SAT(1s N2 hd1 |C(m)|4 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDL:SAT(0s N2 hd1 |C(m)|3 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DJL:SAT(0s N2 hd1 |C(m)|3 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(4s)
+  #4 n=19 H=8 enc 0s PH:unsat(0s) DDL:unsat(0s) DJL:unsat(0s) DD:unsat(0s)
+  #5 n=28 H=8 enc 0s PH:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDL:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DJL:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(3s)
+  #6 n=24 H=8 enc 0s PH:unsat(0s) DDL:unsat(0s) DJL:unsat(0s) DD:unsat(0s)
+  #7 n=24 H=8 enc 0s PH:unsat(0s) DDL:unsat(0s) DJL:unsat(0s) DD:unsat(0s)
+TOTAL ['PH', 'DDL', 'DJL', 'DD'] ['planted', '8', '4', '9', '8', '5'] None {'PH': {'UNSAT': 4, 'SAT': 4}, 'DDL': {'UNSAT': 4, 'SAT': 4}, 'DJL': {'UNSAT': 4, 'SAT': 4}, 'DD': {'UNSAT': 8}}

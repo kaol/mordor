@@ -1,0 +1,15 @@
+uc_probe ['PH', 'DDK', 'DD'] corpus ['planted', '8', '4', '7', '10', '4'] part None maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'X']
+  DDK: guards ['H', 'X', 'jK', 'pP']
+  DD: guards ['H', 'X', 'jJ', 'pP']
+  #0 n=32 H=8 enc 1s PH:SAT(0s N2 hd1 |C(m)|3 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDK:SAT(3s N2 hd1 |C(m)|4 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(5s)
+  #1 n=33 H=8 enc 0s PH:SAT(1s N2 hd1 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDK:SAT(2s N2 hd1 |C(m)|4 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(15s)
+  #2 n=32 H=8 enc 0s PH:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDK:SAT(3s N3 hd1 |C(m)|4 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(14s)
+  #3 n=26 H=8 enc 0s PH:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDK:unsat(1s) DD:unsat(0s)
+  #4 n=24 H=8 enc 0s PH:SAT(0s N3 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDK:unsat(2s) DD:unsat(0s)
+  #5 n=23 H=8 enc 0s PH:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDK:unsat(1s) DD:unsat(0s)
+  #6 n=39 H=8 enc 1s PH:SAT(1s N2 hd1 |C(m)|4 viol[22] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDK:SAT(4s N2 hd1 |C(m)|4 viol[22] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(27s)
+  #7 n=18 H=8 enc 0s PH:unsat(0s) DDK:unsat(0s) DD:unsat(0s)
+  #8 n=21 H=8 enc 0s PH:unsat(0s) DDK:unsat(0s) DD:unsat(0s)
+  #9 n=27 H=8 enc 0s PH:SAT(0s N2 hd2 |C(m)|2 viol[18] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DDK:unsat(6s) DD:unsat(1s)
+TOTAL ['PH', 'DDK', 'DD'] ['planted', '8', '4', '7', '10', '4'] None {'PH': {'SAT': 8, 'UNSAT': 2}, 'DDK': {'SAT': 4, 'UNSAT': 6}, 'DD': {'UNSAT': 10}}

@@ -1,0 +1,11 @@
+uc_probe ['PH', 'JK', 'J2', 'JA'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noPLS'] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'X']
+  JK: guards ['H', 'X', 'jK']
+  J2: guards ['H', 'X', 'j2']
+  JA: guards ['H', 'X', 'jA']
+  #1 n=32 H=8 enc 1s PH:SAT(0s N3 hd1 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) JK:unsat(13s) J2:SAT(0s N2 hd2 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) JA:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #2 n=28 H=8 enc 0s PH:SAT(0s N2 hd2 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) JK:unsat(3s) J2:SAT(0s N2 hd1 |C(m)|3 viol[13] in{'hh': [False], 'bl': [True], 'bnd': [False]}) JA:SAT(0s N2 hd2 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #3 n=33 H=8 enc 1s PH:SAT(0s N2 hd1 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) JK:unsat(17s) J2:SAT(0s N3 hd1 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) JA:SAT(0s N3 hd1 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #4 n=36 H=8 enc 1s PH:SAT(1s N2 hd2 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) JK:unsat(19s) J2:SAT(0s N3 hd1 |C(m)|3 viol[17] in{'hh': [False], 'bl': [True], 'bnd': [False]}) JA:SAT(0s N2 hd1 |C(m)|2 viol[7] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #7 n=36 H=8 enc 1s PH:SAT(0s N3 hd1 |C(m)|2 viol[13] in{'hh': [True], 'bl': [False], 'bnd': [True]}) JK:unsat(38s) J2:SAT(0s N3 hd2 |C(m)|3 viol[21] in{'hh': [True], 'bl': [False], 'bnd': [True]}) JA:SAT(0s N2 hd2 |C(m)|3 viol[14] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+TOTAL ['PH', 'JK', 'J2', 'JA'] ['planted', '8', '7', '11', '8', '3'] None {'PH': {'SAT': 5}, 'JK': {'UNSAT': 5}, 'J2': {'SAT': 5}, 'JA': {'SAT': 5}}

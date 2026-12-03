@@ -537,5 +537,26 @@
   "section": "\u00a7316",
   "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
   "source": "brief run 27 briefer, brief316/cex/b27_pinhint_bank_h8.json"
+ },
+ {
+  "file": "s317_kedgejoin_k4.json",
+  "statement": "BadJoin restricted to K-edge bad pairs (c2 <= lambda(c)): in W+ with no PLS-configured colour, D_p at the joins of K-edge bad pairs excludes a bad pair",
+  "section": "\u00a7317",
+  "world": "W+ (uc_probe.py noPLS)",
+  "source": "worker direct317/uc_JK_planted_8_4_7_10_4_noPLS.json"
+ },
+ {
+  "file": "s317_ddk_k4.json",
+  "statement": "DDK: DD with its join half restricted to K-edge bad pairs",
+  "section": "\u00a7317",
+  "world": "W+ (uc_probe.py)",
+  "source": "worker direct317/uc_DDK_planted_8_4_7_10_4.json"
+ },
+ {
+  "file": "s317_ddl_h6.json",
+  "statement": "DDL: DD with its join half restricted to bad-pair joins that are some colour's landing",
+  "section": "\u00a7317",
+  "world": "W+ (uc_probe.py)",
+  "source": "worker direct317/uc_DDL_planted_6_5_3_30_3.json"
  }
 ]

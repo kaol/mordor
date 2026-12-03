@@ -1,0 +1,12 @@
+  SSL0: guards ['NF', 'NK', 'NSS', 'sZ'] | SelfStarLand fails with hint-failure replaced by "some self-colour lands in Z"
+  SSL0m: guards ['NK', 'NSS', 'sZ'] | mutant: SSL0 without NoFix
+  SW: guards ['SW', 'NK'] | SelfWit fails (noKedge)
+  SWm: guards ['SW'] | mutant: SelfWit fails without noKedge
+  P2: guards ['P2'] | room/mutant: a 2-edge walk exists (base world)
+  P3: guards ['P3'] | room/mutant: a 3-edge walk exists (base world)
+walk_probe (uhb_probe @ 735fbeb + brief run 29) drop ['noTb', 'noUnb'] ['SSL0', 'SSL0m', 'SW', 'SWm', 'P2', 'P3'] corpus ['planted', '8', '7', '11', '8', '3'] maxn 40 | per lattice: exists F | SAT = the column has a model
+5 lattices after filters; jobs 4
+  #0 n=32 H=8 enc 128s SSL0:unsat(63s) SSL0m:SAT(2s {'fixed': [5], 'nodes': [3], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(53s) SWm:SAT(0s {'fixed': [], 'nodes': [2, 4], 'E': {4: [2]}, 'stars': [], 'bad': 1}) P2:unsat(6s) P3:unsat(3s)
+  #1 n=28 H=8 enc 37s SSL0:unsat(15s) SSL0m:SAT(0s {'fixed': [3], 'nodes': [2], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(17s) SWm:SAT(0s {'fixed': [], 'nodes': [4, 6], 'E': {}, 'stars': [4], 'bad': 1}) P2:unsat(4s) P3:unsat(0s)
+  #2 n=33 H=8 enc 170s SSL0:unsat(72s) SSL0m:SAT(0s {'fixed': [2], 'nodes': [5], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(89s) SWm:SAT(0s {'fixed': [], 'nodes': [4, 7], 'E': {4: [7]}, 'stars': [], 'bad': 2}) P2:SAT(0s {'fixed': [], 'nodes': [2, 3, 4, 7], 'E': {2: [4], 4: [3]}, 'stars': [3, 7], 'bad': 4}) P3:unsat(8s)
+  #3 n=36 H=8 enc 220s SSL0:unsat(74s) SSL0m:SAT(0s {'fixed': [6], 'nodes': [2], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(113s) SWm:SAT(0s {'fixed': [], 'nodes': [5], 'E': {}, 'stars': [], 'bad': 1}) P2:unsat(25s) P3:unsat(8s)

@@ -1,0 +1,13 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['SSL0'] corpus ['planted', '8', '4', '7', '10', '4'] part None maxn None N>=None drop ['noTb', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  SSL0: guards ['NF', 'nK', 'nSS', 'nd', 'sS']
+  #0 n=32 H=8 enc 1s SSL0:unsat(9s)
+  #1 n=33 H=8 enc 0s SSL0:unsat(15s)
+  #2 n=32 H=8 enc 0s SSL0:unsat(21s)
+  #3 n=26 H=8 enc 0s SSL0:unsat(1s)
+  #4 n=24 H=8 enc 0s SSL0:unsat(2s)
+  #5 n=23 H=8 enc 0s SSL0:unsat(2s)
+  #6 n=39 H=8 enc 1s SSL0:unsat(32s)
+  #7 n=18 H=8 enc 0s SSL0:unsat(0s)
+  #8 n=21 H=8 enc 0s SSL0:unsat(0s)
+  #9 n=27 H=8 enc 0s SSL0:unsat(8s)
+TOTAL ['SSL0'] ['planted', '8', '4', '7', '10', '4'] None {'SSL0': {'UNSAT': 10}}

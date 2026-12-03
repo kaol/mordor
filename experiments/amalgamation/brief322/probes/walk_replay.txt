@@ -1,0 +1,62 @@
+JOBS = 1; LATS = []; _ONE = None
+def _call(i): return _ONE(i)
+WGU = dict(V0=['H'], SSL=['H', 'NF', 'NK', 'NSS'], SSLm=['H', 'NK', 'NSS'], SSL0=['NF', 'NK', 'NSS', 'sZ'],
+           SSL0m=['NK', 'NSS', 'sZ'], WC0=['CY'], WC=['CY', 'H', 'NF', 'NK'], WCn=['CY', 'NF', 'NK'], P2=['P2'], P3=['P3'], P4=['P4'],
+           P3f=['P3', 'H', 'NF', 'NK'], SW=['SW', 'NK'], SWm=['SW'], SWf=['SW', 'NK', 'NF', 'H'],
+           SZ=['SZ', 'NF', 'NK', 'H'], SZm=['SZ', 'NK', 'H'], SZ0=['SZ', 'NF', 'NK'], SZ0m=['SZ', 'NK'])
+WDOC = dict(V0='hint fails', SSL='SelfStarLand fails (§321 world)', SSLm='mutant: SSL without NoFix',
+            SSL0='SelfStarLand fails with hint-failure replaced by "some self-colour lands in Z"', SSL0m='mutant: SSL0 without NoFix',
+            WC0='WalkAcyclic fails in the base world', WC='WalkAcyclic fails in the §321 world', WCn='WalkAcyclic fails, NoFix+noKedge',
+            P2='room/mutant: a 2-edge walk exists (base world)', P3='room/mutant: a 3-edge walk exists (base world)', P4='room/mutant: a 4-edge walk exists (base world)',
+            P3f='room: a 3-edge walk in the §321 world', SW='SelfWit fails (noKedge)', SWm='mutant: SelfWit fails without noKedge',
+            SWf='SelfWit fails in the §321 world', SZ='SelfZExist fails (§321 world)', SZm='mutant: SZ without NoFix',
+            SZ0='SelfZExist fails, NoFix + noKedge, hint may hold', SZ0m='mutant: SZ0 without NoFix')
+def wreplay(L, F, cname):
+    """Definitional replay: base world + every guard of the column, from the full table F."""
+    n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
+    phi = F[bot]; Z = {y for y in range(n) if phi[y] == bot}
+    def desc(x):
+        s = [top]
+        while F[x][s[-1]] not in s: s.append(F[x][s[-1]])
+        return s
+    def lam(x):
+        d = desc(x); return next((y for y in d if h[y] <= 2), None)
+    atoms = [a for a in range(n) if h[a] == 1]; hi = [y for y in range(n) if h[y] > 2]
+    cols = [a for a in atoms if a in Z and any(phi[w] == a for w in range(n))]
+    PJ = {m for m in Z if h[m] == 2 and sum(le[c][m] for c in cols) >= 2}
+    ok = all(le[F[x][y]][F[x2][y2]] for x in range(n) for x2 in range(n) if le[x][x2] for y in range(n) for y2 in range(n) if le[y][y2])
+    ok &= not any(y != bot and le[y][phi[y]] for y in range(n)) and all(h[y] <= 2 for y in Z) and any(h[y] == 2 for y in Z) and h[top] >= 3
+    ok &= ('noUnb' in DROP or not any(all(le[c][z] for c in cols) for z in Z)) and bool(PJ)
+    ok &= all(lam(c) is not None and ('noTb' in DROP or all(not le[F[c][y]][c] for y in hi)) and ('noCG' in DROP or any(le[d][lam(c)] and d != c for d in cols)) for c in cols)
+    ok &= all(lam(m) is not None for m in PJ)
+    if not ok: return dict(ok=False, info='base world fails')
+    K = {c: {d for d in cols if le[d][lam(c)]} for c in cols}
+    bad = [(c, d) for c in cols for d in cols if c < d and not (K[c] & K[d])]
+    fixed = [q for q in atoms if q in Z and lam(q) is not None and lam(q) not in Z and phi[lam(q)] == q]
+    kb = [(c, d) for c, d in bad if le[d][lam(c)] or le[c][lam(d)]]
+    hcs = {t for t in atoms if any(phi[X] == t for X in hi)}
+    Sm = lambda m: [q for q in atoms if le[q][m] and lam(q) == m]
+    def wits(m): S_ = Sm(m); return [t for t in hcs if le[t][m] and t not in S_ and not any(lam(t) is not None and le[q][lam(t)] for q in S_)]
+    star = lambda m: m in Z and h[m] == 2 and bool(Sm(m)) and not wits(m)
+    nodes = [c for c in cols if le[c][lam(c)] and lam(c) in Z]
+    E = {c: [t for t in nodes if t != c and t in wits(lam(c))] for c in nodes}
+    def has_cycle():
+        col_ = {}
+        def dfs(u):
+            col_[u] = 1
+            for w in E[u]:
+                if col_.get(w) == 1 or (w not in col_ and dfs(w)): return True
+            col_[u] = 2; return False
+        return any(u not in col_ and dfs(u) for u in nodes)
+    def has_path(k):
+        def ext(path):
+            if len(path) == k + 1: return True
+            return any(ext(path + [w]) for w in E[path[-1]] if w not in path)
+        return any(ext([u]) for u in nodes)
+    selfc = lambda t: lam(t) is not None and le[t][lam(t)]
+    sw_fail = any(not star(lam(c)) and not any(selfc(t) for t in wits(lam(c))) for c in nodes)
+    chk = dict(H=bool(bad), NF=not fixed, NK=not kb, NSS=not any(star(lam(c)) for c in nodes), sZ=bool(nodes), SZ=not nodes,
+               CY=has_cycle(), P2=has_path(2), P3=has_path(3), P4=has_path(4), SW=sw_fail)
+    g = WGU[cname]; ok = all(chk[k] for k in g)
+    info = dict(fixed=fixed, nodes=nodes, E={c: E[c] for c in nodes if E[c]}, stars=[c for c in nodes if star(lam(c))], bad=len(bad))
+    return dict(ok=ok, info=info, chk=chk)

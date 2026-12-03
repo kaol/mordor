@@ -233,6 +233,7 @@ def check(L, F, drop=frozenset()):
     _Kc = {c: {d for d in cols if le[d][lam(c)]} for c in cols}
     _ke = [(c, c2) for c, c2 in bad if c2 in _Kc[c] or c in _Kc[c2]]
     col.update(SSL=W and st['hintfail'] and not _ke and not any(lam(c_) in stars for c_ in cols if le[c_][lam(c_)]),
+               SSL0=W and not _ke and not any(lam(c_) in stars for c_ in cols if le[c_][lam(c_)]) and any(le[c_][lam(c_)] and lam(c_) in Zs and h[lam(c_)] == 2 for c_ in cols),
                KE=Wp and st['hintfail'] and not stars and not _ke, KEm=Wp and st['hintfail'] and not stars and len(_ke) < len(bad))
     def _clos(X):
         X = set(X); ch = True
@@ -252,8 +253,8 @@ def check(L, F, drop=frozenset()):
                 Cm=max((sum(le[c][m] for c in cols) for m in PJ), default=0))
     return col, info
 
-COLS_ALL = ('SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
-GUARDS = dict(SSL={'H', 'nK', 'sS', 'nSS'}, FR={'w0', 'fr'}, KE={'H', 'X', 'nS', 'nK', 'sS'}, KEm={'H', 'X', 'nS', 'yK', 'sS'}, FH={'w0', 'fh'}, FHp={'w0', 'fhp'}, KS={'H', 'X', 'jK2', 'sS'}, KAS={'H', 'X', 'jKa', 'sS'}, KJS={'H', 'X', 'jKj', 'sS'}, SL={'H', 'X', 'sS'},
+COLS_ALL = ('SSL0', 'SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
+GUARDS = dict(SSL0={'nK', 'sS', 'nSS', 'nd'}, SSL={'H', 'nK', 'sS', 'nSS'}, FR={'w0', 'fr'}, KE={'H', 'X', 'nS', 'nK', 'sS'}, KEm={'H', 'X', 'nS', 'yK', 'sS'}, FH={'w0', 'fh'}, FHp={'w0', 'fhp'}, KS={'H', 'X', 'jK2', 'sS'}, KAS={'H', 'X', 'jKa', 'sS'}, KJS={'H', 'X', 'jKj', 'sS'}, SL={'H', 'X', 'sS'},
               STX={'X', 'stx'}, VW={'w0', 'cgA'}, HW={'H', 'w0', 'cgA'}, HWc={'H', 'w0'}, DDL={'H', 'X', 'jL', 'pP'}, DJL={'H', 'X', 'jL'}, DDK={'H', 'X', 'jK', 'pP'}, JK={'H', 'X', 'jK'}, J2={'H', 'X', 'j2'}, JA={'H', 'X', 'jA'}, DD={'H', 'X', 'jJ', 'pP'}, DJ={'H', 'X', 'jJ'}, DPL={'H', 'X', 'pP'}, SP5={'H', 'Ttt'}, SP4={'H', 'T'}, SP3={'H', 'D'}, SP2={'H', 'E'}, SP={'H', 'F'}, USL={'H', 'A'}, UBSS={'H', 'Z'}, UBS={'H', 'V'}, UBN={'H', 'W'}, SA={'H', 'G', 'I', 'N'}, SB0={'H', 'G', 'I'}, SC={'H', 'G', 'I', 'K'}, SC1={'H', 'G', 'I', 'M'}, FB0={'H', 'I'}, FC={'H', 'I', 'K'}, UP={'H', 'Y'}, UHH={'H', 'R'}, UHL={'H', 'S'}, UHB={'H', 'B'}, UHO={'H', 'O'}, UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
 
 for _c in list(GUARDS):
@@ -269,7 +270,7 @@ def encode(L, need, nge=None, drop=frozenset()):
     low = [x for x in range(n) if h[x] <= 2]; hi = [y for y in range(n) if h[y] > 2]; h3 = [y for y in range(n) if h[y] == 3]
     atoms = [x for x in range(n) if h[x] == 1]; two = [x for x in range(n) if h[x] == 2]
     g = {k: v('guard', k) for k in 'HLUCPJXQRSBOYGIKMNVWZAFEDT'}; g['Ttt'] = v('guard', 'Ttt'); g['jJ'] = v('guard', 'jJ'); g['pP'] = v('guard', 'pP')
-    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS'): g[k_] = v('guard', k_)
+    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS', 'nd'): g[k_] = v('guard', k_)
     T = v('true'); add([T])
     def b(x, y, u):
         if h[x] > 2: return T
@@ -696,6 +697,12 @@ def encode(L, need, nge=None, drop=frozenset()):
         for m_ in two:                                              # guard nSS: no star at the landing of a self-colour (§321)
             for c_ in atoms:
                 if le[c_][m_]: add([-g['nSS'], -v('starF', m_), -col[c_], -lam(c_, m_)])
+        nds = []                                                    # guard nd: some node (a colour c <= lambda(c) in Z) — §322
+        for m_ in two:
+            for c_ in atoms:
+                if le[c_][m_]:
+                    w_ = v('ndsel', c_, m_); nds.append(w_); add([-w_, col[c_]]); add([-w_, lam(c_, m_)]); add([-w_, Z(m_)])
+        add([-g['nd']] + nds)
     if need & {'nK', 'yK'}:                                      # nK: no K-edge bad pair; yK: some bad pair that is not a K-edge
         nk = []
         for c, c2 in itertools.combinations(atoms, 2):

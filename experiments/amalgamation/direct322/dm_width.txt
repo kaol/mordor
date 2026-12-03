@@ -1,0 +1,8 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['SSL0'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noNF', 'noTb', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  SSL0: guards ['NF', 'nK', 'nSS', 'nd', 'sS']
+  #1 n=32 H=8 enc 0s SSL0:SAT(1s N2 hd1 |C(m)|2 viol[11] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #2 n=28 H=8 enc 0s SSL0:SAT(0s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #3 n=33 H=8 enc 1s SSL0:SAT(1s N2 hd1 |C(m)|2 viol[14] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #4 n=36 H=8 enc 1s SSL0:SAT(2s N2 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #7 n=36 H=8 enc 1s SSL0:SAT(2s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['SSL0'] ['planted', '8', '7', '11', '8', '3'] None {'SSL0': {'SAT': 5}}

@@ -155,6 +155,8 @@ import Mordor.SelfStar
 import Mordor.LocalCG
 import Mordor.LocalSink
 import Mordor.SelfExist
+import Mordor.SelfWalk
+import Mordor.WalkAcyclic
 import Mordor.RiseHeight4
 import Mordor.GroundOH
 import Mordor.OHHeight4

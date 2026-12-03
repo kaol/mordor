@@ -1,0 +1,10 @@
+'Mordor.OrbitHeight.exitPierce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.witness_exit_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.selfExit_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.walk_no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.selfWit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.exitAbsorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.selfZExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.walkStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.selfStarLand_of_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

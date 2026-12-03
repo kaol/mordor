@@ -1,0 +1,18 @@
+  SSL0: guards ['NF', 'NK', 'NSS', 'sZ'] | SelfStarLand fails with hint-failure replaced by "some self-colour lands in Z"
+  SSL0m: guards ['NK', 'NSS', 'sZ'] | mutant: SSL0 without NoFix
+  SW: guards ['SW', 'NK'] | SelfWit fails (noKedge)
+  SWm: guards ['SW'] | mutant: SelfWit fails without noKedge
+  P2: guards ['P2'] | room/mutant: a 2-edge walk exists (base world)
+  P3: guards ['P3'] | room/mutant: a 3-edge walk exists (base world)
+walk_probe (uhb_probe @ 735fbeb + brief run 29) drop ['noTb', 'noUnb'] ['SSL0', 'SSL0m', 'SW', 'SWm', 'P2', 'P3'] corpus ['planted', '8', '4', '7', '10', '4'] maxn 33 | per lattice: exists F | SAT = the column has a model
+9 lattices after filters; jobs 4
+  #0 n=32 H=8 enc 66s SSL0:unsat(31s) SSL0m:SAT(1s {'fixed': [7], 'nodes': [8], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(26s) SWm:SAT(0s {'fixed': [], 'nodes': [4], 'E': {}, 'stars': [], 'bad': 1}) P2:unsat(6s) P3:unsat(1s)
+  #1 n=33 H=8 enc 139s SSL0:unsat(74s) SSL0m:SAT(0s {'fixed': [3], 'nodes': [4], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(63s) SWm:SAT(0s {'fixed': [], 'nodes': [5], 'E': {}, 'stars': [], 'bad': 2}) P2:SAT(0s {'fixed': [], 'nodes': [2, 3, 5], 'E': {2: [3], 3: [5]}, 'stars': [], 'bad': 2}) P3:unsat(2s)
+  #2 n=32 H=8 enc 149s SSL0:unsat(64s) SSL0m:SAT(1s {'fixed': [2], 'nodes': [5], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(74s) SWm:SAT(1s {'fixed': [], 'nodes': [1], 'E': {}, 'stars': [], 'bad': 1}) P2:SAT(0s {'fixed': [], 'nodes': [1, 2, 4, 6], 'E': {1: [2], 4: [6], 6: [2]}, 'stars': [2], 'bad': 2}) P3:unsat(7s)
+  #3 n=26 H=8 enc 8s SSL0:unsat(5s) SSL0m:SAT(1s {'fixed': [1], 'nodes': [2], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(2s) SWm:unsat(0s) P2:unsat(0s) P3:unsat(0s)
+  #4 n=24 H=8 enc 17s SSL0:unsat(7s) SSL0m:SAT(0s {'fixed': [2], 'nodes': [6], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(8s) SWm:SAT(0s {'fixed': [], 'nodes': [1], 'E': {}, 'stars': [], 'bad': 4}) P2:unsat(2s) P3:unsat(0s)
+  #5 n=23 H=8 enc 12s SSL0:unsat(6s) SSL0m:SAT(0s {'fixed': [3], 'nodes': [5], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(6s) SWm:SAT(0s {'fixed': [], 'nodes': [1], 'E': {}, 'stars': [], 'bad': 2}) P2:unsat(1s) P3:unsat(0s)
+  #6 n=18 H=8 enc 1s SSL0:unsat(1s) SSL0m:unsat(0s) SW:unsat(0s) SWm:SAT(0s {'fixed': [], 'nodes': [1], 'E': {}, 'stars': [], 'bad': 1}) P2:unsat(0s) P3:unsat(0s)
+  #7 n=21 H=8 enc 3s SSL0:unsat(2s) SSL0m:unsat(0s) SW:unsat(1s) SWm:unsat(0s) P2:unsat(0s) P3:unsat(0s)
+  #8 n=27 H=8 enc 75s SSL0:unsat(36s) SSL0m:SAT(0s {'fixed': [1], 'nodes': [3], 'E': {}, 'stars': [], 'bad': 0}) SW:unsat(34s) SWm:SAT(0s {'fixed': [], 'nodes': [4], 'E': {}, 'stars': [], 'bad': 2}) P2:SAT(0s {'fixed': [], 'nodes': [1, 5, 6], 'E': {5: [6], 6: [1]}, 'stars': [], 'bad': 2}) P3:unsat(3s)
+TOTAL ['SSL0', 'SSL0m', 'SW', 'SWm', 'P2', 'P3'] ['planted', '8', '4', '7', '10', '4'] {'SSL0': {'UNSAT': 9}, 'SSL0m': {'SAT': 7, 'UNSAT': 2}, 'SW': {'UNSAT': 9}, 'SWm': {'SAT': 7, 'UNSAT': 2}, 'P2': {'UNSAT': 6, 'SAT': 3}, 'P3': {'UNSAT': 9}}

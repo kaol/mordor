@@ -621,5 +621,26 @@
   "section": "\u00a7319",
   "world": "W+ with NoFix and NoStar (uhb_probe.py wplus noStar)",
   "source": "worker direct319/uhb_K123_planted_6_5_3_30_3.json"
+ },
+ {
+  "file": "s322_p2_n27.json",
+  "statement": "\"No 2-edge witness walk\" (base world: a(bot)=bot, ZT, n1, colours, colour rows land + ColourGain, PJ rows land; no Tb, no unboundedness) -- the nearest refuted relative used as mutant for Walk2 (no 3-edge walk)",
+  "section": "\u00a7322",
+  "world": "minimal Tb-free world (brief322 walk_probe; replayed by direct322/cexcheck322.py)",
+  "source": "brief run 29 briefer, brief322/cex/b29_p2_n27.json"
+ },
+ {
+  "file": "s322_ssl0m_n16.json",
+  "statement": "SSL0 without NoFix: base world + no K-edge bad pair + some self-colour lands in Z, and no self-colour Z-landing is a star (a mu-fixed atom present)",
+  "section": "\u00a7322",
+  "world": "minimal Tb-free world (brief322 walk_probe; replayed by direct322/cexcheck322.py)",
+  "source": "brief run 29 briefer, brief322/cex/b29_ssl0m_n16.json"
+ },
+ {
+  "file": "s322_swm_n17.json",
+  "statement": "SelfWit without no-K-edge-bad-pair: some self-colour landing m in Z is not a star and no witness at m is a self-colour (base world)",
+  "section": "\u00a7322",
+  "world": "minimal Tb-free world (brief322 walk_probe; replayed by direct322/cexcheck322.py)",
+  "source": "brief run 29 briefer, brief322/cex/b29_swm_n17.json"
  }
 ]

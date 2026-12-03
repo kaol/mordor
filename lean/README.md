@@ -92,6 +92,8 @@ Every theorem compiles without `sorry`. `#print axioms` on the 35 headline theor
 | `Mordor/LocalCG.lean` | §34.3z³¹⁸ | `localColourGain`, `colourGain_local` (ColourGain fails at x only above a μ-fixed atom below λ(x)) |
 | `Mordor/LocalSink.lean` | §34.3z³¹⁸ | `closed_fixed_in`, `closedUniv_fixed_in`, `closedHint_fixed_in`, **`fixFree_closed_bad`** (a forward-closed colour set without μ-fixed member contains a bad pair) |
 | `Mordor/SelfExist.lean` | §34.3z³²⁰ | **`selfExist`**, `selfExist_contra` (ZT + ColourGain at one colour + every K-edge pair sharing a colour ⟹ some colour below its own landing; via `noTriangle`) |
+| `Mordor/SelfWalk.lean` | §34.3z³²² | `exitPierce`, `witness_exit_fixed`, `selfExit_shift`, `walk_no_three`, `eq_of_two_atoms`, **`selfWit`**, `exitAbsorb`, **`selfZExist`**, `walkStep`, **`selfStarLand_of_wf`** (the self-colour walk; NoFix acts only at exits) |
+| `Mordor/WalkAcyclic.lean` | §34.3z³²² | `wellFounded_of_acyclic`, `walkRel`, **`selfStarLand_of_acyclic`** (finite lattices: SelfStarLand ⟸ the walk has no directed cycle) |
 | `Mordor/RiseHeight4.lean` | §34.3z¹⁵⁹ | boundary orbits `uSeq`/`dSeq` (strictness, endpoints, `exists_last_u`), `grid_bounds`, `top_mem_of_lastIC`, `rise_of_lastIC`, `top_mem_of_tightIC_last` |
 | `Mordor/GroundOH.lean` | §34.3z¹⁵⁹–¹⁶⁰ | `OHCx` (orbit-height counterexample) and its ground clause lemmas; `OHCxR` (rigid + lower-height `diag`/`post`) with `oh_rigA/B/D`, `oh_diag`, `oh_post` |
 | `Mordor/OHHeight4.lean` | §34.3z¹⁵⁹ | machine-generated (`experiments/sat/oh_lean.py`): `ohcore4` (407-clause drat-trim core, 40 terms, **`bv_decide`**: adds `Lean.ofReduceBool`, `Lean.trustCompiler`), **`ohAt_4'`** (⊤ ∈ R₄ at edge-height ≤ 4) |

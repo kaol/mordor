@@ -1,0 +1,57 @@
+        # ---- brief run 29: the self-colour walk ----
+        hcsx = {}
+        for t in atoms:                                      # t is a high-column phi-value (exact)
+            w = v('hcsx', t); ws = [f(bot, X, t) for X in hi]; add([-w] + ws); [add([w, -x]) for x in ws]; hcsx[t] = w
+        node = {}
+        for m in two:                                        # node(c, m): colour c, lambda(c) = m, m in Z, c <= m (exact)
+            for c in atoms:
+                if le[c][m]:
+                    w = v('node', c, m); node[c, m] = w
+                    add([-w, col[c]]); add([-w, lam(c, m)]); add([-w, Z(m)]); add([w, -col[c], -lam(c, m), -Z(m)])
+        selfZ = {}
+        for c in atoms:
+            w = v('selfZ', c); ns = [node[c, m] for m in two if (c, m) in node]; add([-w] + ns); [add([w, -x]) for x in ns]; selfZ[c] = w
+        E = collections.defaultdict(list)                    # e(c,t,m) -> witness edge c => t at m = lambda(c) (sound)
+        for (c, m), nd in node.items():
+            am = [q for q in atoms if le[q][m]]
+            for t in am:
+                if t == c: continue
+                e = v('e', c, t, m); E[c, t].append(e)
+                add([-e, nd]); add([-e, selfZ[t]]); add([-e, hcsx[t]]); add([-e, -lam(t, m)])
+                for q in am:
+                    for p in low:
+                        if le[q][p]: add([-e, -lam(q, m), -lam(t, p)])
+        cy = {c: v('cy', c) for c in atoms}                  # CY: nonempty set, each member has an edge into it
+        add([-v('gCY')] + list(cy.values()))
+        for c in atoms:
+            ss_ = []
+            for t in atoms:
+                for e in E.get((c, t), []):
+                    s_ = v('cys', c, t, e); ss_.append(s_); add([-s_, e]); add([-s_, cy[t]])
+            add([-cy[c]] + ss_)
+        for K_, gname in ((2, 'gP2'), (3, 'gP3'), (4, 'gP4')):  # P2/P3/P4: a path of K_ edges through distinct nodes
+            pos = {(k, c): v('pos', K_, k, c) for k in range(K_ + 1) for c in atoms}
+            for k in range(K_ + 1):
+                add([-v(gname)] + [pos[k, c] for c in atoms])
+                for c, c2 in itertools.combinations(atoms, 2): add([-pos[k, c], -pos[k, c2]])
+            for c in atoms:
+                for k, k2 in itertools.combinations(range(K_ + 1), 2): add([-pos[k, c], -pos[k2, c]])
+            for k in range(K_):
+                for c in atoms:
+                    for t in atoms:
+                        add([-pos[k, c], -pos[k + 1, t]] + E.get((c, t), []))
+        sws = []                                             # SW: SelfWit fails at some node
+        for (c, m), nd in node.items():
+            s_ = v('swsel', c, m); sws.append(s_); add([-s_, nd])
+            am = [q for q in atoms if le[q][m]]
+            add([-s_] + [v('stw', m, t) for t in am])        # m is not a star: a sound witness exists
+            for t in am:                                     # no witness t at m is a self-colour
+                bq = []
+                for q in am:
+                    for p in low:
+                        if le[q][p]:
+                            b_ = v('swb', m, t, q, p); bq.append(b_); add([-b_, lam(q, m)]); add([-b_, lam(t, p)])
+                add([-s_, -selfw(t), -hcsx[t], lam(t, m)] + bq)
+        add([-v('gSW')] + sws)
+        for w in node.values(): add([-v('gSZ'), -w])          # SZ: no self-colour lands in Z
+        add([-v('gsZ')] + list(node.values()))               # sZ: some self-colour lands in Z

@@ -1,0 +1,13 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['SSL0'] corpus ['planted', '8', '4', '7', '10', '4'] part None maxn None N>=None drop ['noNF', 'noTb', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  SSL0: guards ['NF', 'nK', 'nSS', 'nd', 'sS']
+  #0 n=32 H=8 enc 1s SSL0:SAT(0s N3 hd1 |C(m)|2 viol[16] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #1 n=33 H=8 enc 1s SSL0:SAT(0s N3 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #2 n=32 H=8 enc 0s SSL0:SAT(1s N2 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #3 n=26 H=8 enc 0s SSL0:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #4 n=24 H=8 enc 0s SSL0:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #5 n=23 H=8 enc 0s SSL0:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #6 n=39 H=8 enc 1s SSL0:SAT(0s N2 hd1 |C(m)|4 viol[6] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #7 n=18 H=8 enc 0s SSL0:unsat(0s)
+  #8 n=21 H=8 enc 0s SSL0:unsat(1s)
+  #9 n=27 H=8 enc 0s SSL0:SAT(2s N3 hd1 |C(m)|3 viol[18] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+TOTAL ['SSL0'] ['planted', '8', '4', '7', '10', '4'] None {'SSL0': {'SAT': 8, 'UNSAT': 2}}

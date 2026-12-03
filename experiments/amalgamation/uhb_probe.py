@@ -19,7 +19,7 @@ Columns (SAT = the column has a model):
   KS   D_p at the joins of K-edge bad pairs and at every star landing (brief run 28; selfStar); KJ, SL halves
   DD   D_p at every bad-pair join of height 2 in Z and at every PLS-configured landing (brief run 27); DJ, DPL halves
   drop flags noNF noTb noCG noUnb (NoFix / Tb at colour rows / ColourGain at colour rows / unboundedness)
-  flags noStar (no star configuration), noKedge (no bad pair is a K-edge) — §319
+  flags noStar (no star configuration), noKedge (no bad pair is a K-edge) — §319; noSelf (no colour c <= lambda(c)) — §320
   flag wplus: the world W+ (every Z row lands; Tb, ColourGain at non-PJ rows of Z)
   flag selfBad: some colour of a bad pair lies below its own landing
   flag noSelfBad: no colour of a bad pair lies below its own landing (§314 case split)
@@ -30,7 +30,7 @@ from pysat.solvers import Cadical153
 from planted_lat import lattices
 
 DROP = set()                                             # world-weakening flags (noNF noTb noCG noUnb), set by main
-def replay(L, F, noSelfBad=False, selfBad=False, wplus=False, noStar=False, noKedge=False):
+def replay(L, F, noSelfBad=False, selfBad=False, wplus=False, noStar=False, noKedge=False, noSelf=False):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
     phi = F[bot]; Z = {y for y in range(n) if phi[y] == bot}
     def desc(x):
@@ -78,7 +78,7 @@ def replay(L, F, noSelfBad=False, selfBad=False, wplus=False, noStar=False, noKe
         return bool(S_) and all(any(le[q][lam(t)] for q in S_) for t in hcs if le[t][m] and t not in S_)
     stars = [m for m in Z if h[m] == 2 and star(m)]
     kedge = [(c, d) for c, d in bad if le[d][lam(c)] or le[c][lam(d)]]
-    if (noStar and stars) or (noKedge and kedge): return dict(W=False)
+    if (noStar and stars) or (noKedge and kedge) or (noSelf and any(le[c][lam(c)] for c in cols)): return dict(W=False)
     SLok = all(dp(m) for m in stars)
     viol = [m for m in PJ if not dp(m)]
     return dict(W=True, V0=bool(bad), UHB=bool(bad) and all(dp(m) for m in PJ if m in inner | ends),
@@ -94,7 +94,7 @@ def main():
     COLS = sys.argv[1].split(','); args = sys.argv[2:]; maxn = None
     for d_ in ('noNF', 'noTb', 'noCG', 'noUnb'):
         if d_ in args: DROP.add(d_); args = [a for a in args if a != d_]
-    FLG = ('noSelfBad', 'selfBad', 'wplus', 'noStar', 'noKedge'); NSB, SB, WP, NST, NKE = (a in args for a in FLG); args = [a for a in args if a not in FLG]
+    FLG = ('noSelfBad', 'selfBad', 'wplus', 'noStar', 'noKedge', 'noSelf'); NSB, SB, WP, NST, NKE, NSF = (a in args for a in FLG); args = [a for a in args if a not in FLG]
     if 'maxn' in args: i = args.index('maxn'); maxn = int(args[i + 1]); args = args[:i] + args[i + 2:]
     assert args[0] != 'planted' or len(args) == 6, ('unknown arguments', args)
     assert all(c in ('V0', 'UHB', 'UHH', 'UHL', 'SCL', 'DD', 'DJ', 'DPL', 'KS', 'KJ', 'SL', 'K123', 'KX') for c in COLS)
@@ -201,6 +201,8 @@ def main():
             if k_ not in V:
                 w = v(*k_); ls = [lam(c, p) for p in low if le[c][p]]; add([-w] + ls); [add([w, -l]) for l in ls]
             return V[k_]
+        if NSF:                                              # noSelf: no colour lies below its own landing
+            for c in atoms: add([-col[c], -selfw(c)])
         if SB:                                               # some actually-bad pair has a self-colour member
             sbs = []
             for c, c2 in itertools.combinations(atoms, 2):
@@ -317,7 +319,7 @@ def main():
             if r:
                 M = set(l for l in S.get_model() if l > 0)
                 F = [[(next(u for u in range(n) if V[('f', x, y, u)] in M) if h[x] <= 2 else top) for y in range(n)] for x in range(n)]
-                rp = replay(L, F, NSB, SB, WP, NST, NKE); assert rp['W'] and rp[cname], ('SAT/replay mismatch', cname, rp)
+                rp = replay(L, F, NSB, SB, WP, NST, NKE, NSF); assert rp['W'] and rp[cname], ('SAT/replay mismatch', cname, rp)
                 tot[cname]['SAT'] += 1; dump[cname].append(dict(sets=L.S, F=F, viol=rp['viol'], bad=rp['bad']))
                 row.append(f'{cname}:SAT({dt:.0f}s viol {rp["viol"]})')
             else:
@@ -325,7 +327,7 @@ def main():
         S.delete()
         print(f'  #{li_} n={n} H={L.height} enc {time.time() - t0:.0f}s ' + ' '.join(row), flush=True)
     print('TOTAL', COLS, args, {c: dict(tot[c]) for c in COLS}, flush=True)
-    fl = sorted(DROP) + [n_ for n_, on in zip(FLG, (NSB, SB, WP, NST, NKE)) if on] + ([f'maxn{maxn}'] if maxn else [])
+    fl = sorted(DROP) + [n_ for n_, on in zip(FLG, (NSB, SB, WP, NST, NKE, NSF)) if on] + ([f'maxn{maxn}'] if maxn else [])
     for c, ms in dump.items(): json.dump(ms, open(f'uhb_{c}_{"_".join(args)}{"_" + "_".join(fl) if fl else ""}.json', 'w'))
 
 if __name__ == '__main__':

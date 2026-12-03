@@ -1,0 +1,15 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['PH', 'KS', 'KAS', 'SL', 'DDK', 'STX', 'FH', 'FHp'] corpus ['planted', '8', '4', '7', '10', '4'] part (0, 2) maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'NF', 'X']
+  KS: guards ['H', 'NF', 'X', 'jK2', 'sS']
+  KAS: guards ['H', 'NF', 'X', 'jKa', 'sS']
+  SL: guards ['H', 'NF', 'X', 'sS']
+  DDK: guards ['H', 'NF', 'X', 'jK', 'pP']
+  STX: guards ['NF', 'X', 'stx']
+  FH: guards ['fh', 'w0']
+  FHp: guards ['fhp', 'w0']
+  #0 n=32 H=8 enc 1s PH:SAT(0s N3 hd2 |C(m)|2 viol[16] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(10s) KAS:SAT(0s N2 hd2 |C(m)|2 viol[16] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SL:SAT(0s N2 hd2 |C(m)|2 viol[16] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DDK:SAT(0s N2 hd2 |C(m)|4 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) STX:unsat(3s) FH:unsat(2s) FHp:SAT(0s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #2 n=32 H=8 enc 1s PH:SAT(0s N3 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(17s) KAS:SAT(0s N2 hd2 |C(m)|2 viol[20] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SL:SAT(0s N2 hd2 |C(m)|2 viol[20] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DDK:SAT(0s N2 hd2 |C(m)|4 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) STX:unsat(5s) FH:unsat(9s) FHp:SAT(0s N3 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=24 H=8 enc 0s PH:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(2s) KAS:SAT(0s N2 hd1 |C(m)|3 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SL:SAT(0s N2 hd1 |C(m)|3 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DDK:unsat(0s) STX:unsat(1s) FH:unsat(0s) FHp:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #6 n=39 H=8 enc 1s PH:SAT(0s N2 hd1 |C(m)|3 viol[22] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(40s) KAS:SAT(0s N2 hd1 |C(m)|3 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SL:SAT(0s N2 hd1 |C(m)|3 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DDK:SAT(1s N2 hd1 |C(m)|4 viol[22] in{'hh': [True], 'bl': [False], 'bnd': [True]}) STX:unsat(4s) FH:unsat(13s) FHp:SAT(0s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #8 n=21 H=8 enc 0s PH:unsat(0s) KS:unsat(0s) KAS:unsat(0s) SL:unsat(0s) DDK:unsat(0s) STX:unsat(0s) FH:unsat(0s) FHp:unsat(0s)
+TOTAL ['PH', 'KS', 'KAS', 'SL', 'DDK', 'STX', 'FH', 'FHp'] ['planted', '8', '4', '7', '10', '4'] (0, 2) {'PH': {'SAT': 4, 'UNSAT': 1}, 'KS': {'UNSAT': 5}, 'KAS': {'SAT': 4, 'UNSAT': 1}, 'SL': {'SAT': 4, 'UNSAT': 1}, 'DDK': {'SAT': 3, 'UNSAT': 2}, 'STX': {'UNSAT': 5}, 'FH': {'UNSAT': 5}, 'FHp': {'SAT': 4, 'UNSAT': 1}}

@@ -1,0 +1,6 @@
+'Mordor.OrbitHeight.pls_W0_of_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.kSelf_absurd_of_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.selfStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.selfStar_land' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.selfStar_W0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.star_W0' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+uhb_probe ['V0', 'KS', 'KJ', 'SL'] corpus ['planted', '8', '4', '9', '8', '5'] maxn None | per lattice: exists F | SAT = the column has a model
+  #0 n=21 H=8 enc 0s V0:unsat(0s) KS:unsat(0s) KJ:unsat(0s) SL:unsat(0s)
+  #1 n=27 H=8 enc 16s V0:SAT(2s viol [16]) KS:unsat(13s) KJ:SAT(0s viol [16]) SL:SAT(0s viol [16])
+  #2 n=28 H=8 enc 38s V0:SAT(2s viol [14]) KS:unsat(36s) KJ:SAT(0s viol [9]) SL:SAT(0s viol [9])
+  #3 n=29 H=8 enc 11s V0:SAT(0s viol [20]) KS:unsat(10s) KJ:SAT(0s viol [20]) SL:SAT(0s viol [20])
+  #4 n=19 H=8 enc 0s V0:unsat(0s) KS:unsat(0s) KJ:unsat(0s) SL:unsat(0s)
+  #5 n=28 H=8 enc 7s V0:SAT(2s viol [9]) KS:unsat(5s) KJ:SAT(0s viol [9]) SL:SAT(0s viol [9])
+  #6 n=24 H=8 enc 0s V0:unsat(0s) KS:unsat(0s) KJ:unsat(0s) SL:unsat(0s)
+  #7 n=24 H=8 enc 0s V0:unsat(0s) KS:unsat(0s) KJ:unsat(0s) SL:unsat(0s)
+TOTAL ['V0', 'KS', 'KJ', 'SL'] ['planted', '8', '4', '9', '8', '5'] {'V0': {'UNSAT': 4, 'SAT': 4}, 'KS': {'UNSAT': 8}, 'KJ': {'UNSAT': 4, 'SAT': 4}, 'SL': {'UNSAT': 4, 'SAT': 4}}

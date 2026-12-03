@@ -1,0 +1,16 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['PH', 'KS', 'KAS', 'SL', 'DDK', 'STX', 'FH', 'FR', 'KE', 'KEm'] corpus ['planted', '8', '4', '9', '8', '5'] part (0, 2) maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'NF', 'X']
+  KS: guards ['H', 'NF', 'X', 'jK2', 'sS']
+  KAS: guards ['H', 'NF', 'X', 'jKa', 'sS']
+  SL: guards ['H', 'NF', 'X', 'sS']
+  DDK: guards ['H', 'NF', 'X', 'jK', 'pP']
+  STX: guards ['NF', 'X', 'stx']
+  FH: guards ['fh', 'w0']
+  FR: guards ['NF', 'fr', 'w0']
+  KE: guards ['H', 'NF', 'X', 'nK', 'nS', 'sS']
+  KEm: guards ['H', 'NF', 'X', 'nS', 'sS', 'yK']
+  #0 n=21 H=8 enc 0s PH:unsat(0s) KS:unsat(0s) KAS:unsat(0s) SL:unsat(0s) DDK:unsat(0s) STX:unsat(0s) FH:unsat(0s) FR:unsat(0s) KE:unsat(0s) KEm:unsat(0s)
+  #2 n=28 H=8 enc 0s PH:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(8s) KAS:SAT(1s N2 hd2 |C(m)|3 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SL:SAT(0s N2 hd2 |C(m)|3 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DDK:SAT(0s N2 hd1 |C(m)|5 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) STX:unsat(1s) FH:unsat(2s) FR:unsat(0s) KE:unsat(3s) KEm:SAT(0s N2 hd2 |C(m)|3 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #4 n=19 H=8 enc 0s PH:unsat(0s) KS:unsat(0s) KAS:unsat(0s) SL:unsat(0s) DDK:unsat(0s) STX:unsat(0s) FH:unsat(0s) FR:unsat(0s) KE:unsat(0s) KEm:unsat(0s)
+  #6 n=24 H=8 enc 0s PH:unsat(0s) KS:unsat(0s) KAS:unsat(0s) SL:unsat(0s) DDK:unsat(0s) STX:unsat(0s) FH:unsat(0s) FR:unsat(0s) KE:unsat(0s) KEm:unsat(0s)
+TOTAL ['PH', 'KS', 'KAS', 'SL', 'DDK', 'STX', 'FH', 'FR', 'KE', 'KEm'] ['planted', '8', '4', '9', '8', '5'] (0, 2) {'PH': {'UNSAT': 3, 'SAT': 1}, 'KS': {'UNSAT': 4}, 'KAS': {'UNSAT': 3, 'SAT': 1}, 'SL': {'UNSAT': 3, 'SAT': 1}, 'DDK': {'UNSAT': 3, 'SAT': 1}, 'STX': {'UNSAT': 4}, 'FH': {'UNSAT': 4}, 'FR': {'UNSAT': 4}, 'KE': {'UNSAT': 4}, 'KEm': {'UNSAT': 3, 'SAT': 1}}

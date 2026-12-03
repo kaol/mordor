@@ -151,6 +151,9 @@ import Mordor.PairMeet
 import Mordor.FrontierWalk
 import Mordor.SinkHint
 import Mordor.PinWorld
+import Mordor.SelfStar
+import Mordor.LocalCG
+import Mordor.LocalSink
 import Mordor.RiseHeight4
 import Mordor.GroundOH
 import Mordor.OHHeight4

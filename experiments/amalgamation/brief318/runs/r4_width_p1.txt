@@ -1,0 +1,15 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['PH', 'KS', 'KAS', 'SL', 'DDK', 'STX', 'FH', 'FR', 'KE', 'KEm'] corpus ['planted', '8', '7', '11', '8', '3'] part (1, 2) maxn 40 N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'NF', 'X']
+  KS: guards ['H', 'NF', 'X', 'jK2', 'sS']
+  KAS: guards ['H', 'NF', 'X', 'jKa', 'sS']
+  SL: guards ['H', 'NF', 'X', 'sS']
+  DDK: guards ['H', 'NF', 'X', 'jK', 'pP']
+  STX: guards ['NF', 'X', 'stx']
+  FH: guards ['fh', 'w0']
+  FR: guards ['NF', 'fr', 'w0']
+  KE: guards ['H', 'NF', 'X', 'nK', 'nS', 'sS']
+  KEm: guards ['H', 'NF', 'X', 'nS', 'sS', 'yK']
+  #1 n=32 H=8 enc 1s PH:SAT(1s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(18s) KAS:SAT(0s N2 hd1 |C(m)|3 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SL:SAT(0s N2 hd1 |C(m)|3 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DDK:unsat(6s) STX:unsat(4s) FH:SAT(4s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) FR:unsat(2s) KE:unsat(4s) KEm:SAT(0s N2 hd2 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #3 n=33 H=8 enc 1s PH:SAT(1s N2 hd1 |C(m)|2 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(24s) KAS:SAT(1s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SL:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DDK:unsat(9s) STX:unsat(8s) FH:SAT(0s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) FR:unsat(3s) KE:unsat(5s) KEm:SAT(0s N2 hd2 |C(m)|2 viol[13] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #7 n=36 H=8 enc 1s PH:SAT(1s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(47s) KAS:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SL:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DDK:unsat(19s) STX:unsat(13s) FH:SAT(4s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) FR:unsat(2s) KE:unsat(4s) KEm:SAT(0s N2 hd2 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+TOTAL ['PH', 'KS', 'KAS', 'SL', 'DDK', 'STX', 'FH', 'FR', 'KE', 'KEm'] ['planted', '8', '7', '11', '8', '3'] (1, 2) {'PH': {'SAT': 3}, 'KS': {'UNSAT': 3}, 'KAS': {'SAT': 3}, 'SL': {'SAT': 3}, 'DDK': {'UNSAT': 3}, 'STX': {'UNSAT': 3}, 'FH': {'SAT': 3}, 'FR': {'UNSAT': 3}, 'KE': {'UNSAT': 3}, 'KEm': {'SAT': 3}}

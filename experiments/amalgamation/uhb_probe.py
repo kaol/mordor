@@ -15,6 +15,7 @@ Columns (SAT = the column has a model):
   UHH  mutant: D_p only at the interior frontier corners (landings dropped)
   UHL  mutant: D_p only at the landings of bad colours
   SCL  SelfClose: D_p at the landings of bad self-colours and the interior frontier of bad pairs containing one
+  KS   D_p at the joins of K-edge bad pairs and at every star landing (brief run 28; selfStar); KJ, SL halves
   DD   D_p at every bad-pair join of height 2 in Z and at every PLS-configured landing (brief run 27); DJ, DPL halves
   flag wplus: the world W+ (every Z row lands; Tb, ColourGain at non-PJ rows of Z)
   flag selfBad: some colour of a bad pair lies below its own landing
@@ -66,9 +67,17 @@ def replay(L, F, noSelfBad=False, selfBad=False, wplus=False):
     DJok = all(dp(L.join[c][d]) for c, d in bad if h[L.join[c][d]] == 2 and L.join[c][d] in Z)
     DPok = all(dp(lam(c0)) for c0 in cols if lam(c0) in Z and h[lam(c0)] == 2 and le[c0][lam(c0)]
                and all(le[c0][lam(t)] for t in cols if t != c0 and le[t][lam(c0)] and any(phi[X] == t for X in hi)))
+    KJok = all(dp(L.join[c][d]) for c, d in bad if h[L.join[c][d]] == 2 and L.join[c][d] in Z and (le[d][lam(c)] or le[c][lam(d)]))
+    hcs = {t for t in atoms if any(phi[X] == t for X in hi)}
+    def star(m):
+        S_ = [q for q in atoms if le[q][m] and lam(q) == m]
+        return bool(S_) and all(any(le[q][lam(t)] for q in S_) for t in hcs if le[t][m] and t not in S_)
+    stars = [m for m in Z if h[m] == 2 and star(m)]
+    SLok = all(dp(m) for m in stars)
     viol = [m for m in PJ if not dp(m)]
     return dict(W=True, V0=bool(bad), UHB=bool(bad) and all(dp(m) for m in PJ if m in inner | ends),
                 UHH=bool(bad) and all(dp(m) for m in PJ if m in inner), UHL=bool(bad) and all(dp(m) for m in PJ if m in ends),
+                KS=bool(bad) and KJok and SLok, KJ=bool(bad) and KJok, SL=bool(bad) and SLok, stars=stars,
                 DD=bool(bad) and DJok and DPok, DJ=bool(bad) and DJok, DPL=bool(bad) and DPok,
                 SCL=bool(bad) and all(dp(m) for m in PJ if m in innerS | endS),
                 viol=viol, bad=bad, lam={c: lam(c) for c in cols})
@@ -78,7 +87,7 @@ def main():
     NSB = 'noSelfBad' in args; SB = 'selfBad' in args; WP = 'wplus' in args; args = [a for a in args if a not in ('noSelfBad', 'selfBad', 'wplus')]
     if 'maxn' in args: i = args.index('maxn'); maxn = int(args[i + 1]); args = args[:i] + args[i + 2:]
     assert args[0] != 'planted' or len(args) == 6, ('unknown arguments', args)
-    assert all(c in ('V0', 'UHB', 'UHH', 'UHL', 'SCL', 'DD', 'DJ', 'DPL') for c in COLS)
+    assert all(c in ('V0', 'UHB', 'UHH', 'UHL', 'SCL', 'DD', 'DJ', 'DPL', 'KS', 'KJ', 'SL') for c in COLS)
     print(f'uhb_probe {COLS} corpus {args} maxn {maxn} | per lattice: exists F | SAT = the column has a model', flush=True)
     tot = {c: collections.Counter() for c in COLS}; dump = collections.defaultdict(list)
     for li_, L in enumerate(lattices(args)):
@@ -197,7 +206,27 @@ def main():
                         for u in range(n):
                             if le[u][x]: add([-Z(x)] + ([pj[x]] if x in pj else []) + [-f(x, y, u)])
                 add([-Z(x)] + ([pj[x]] if x in pj else []) + [RB(x, d) for d in atoms if not le[d][x]])
-        G = {k: v('g', k) for k in ('H', 'B', 'I', 'E', 'S', 'J', 'P')}
+        G = {k: v('g', k) for k in ('H', 'B', 'I', 'E', 'S', 'J', 'P', 'Kj', 'St')}
+        for c, c2 in itertools.combinations(atoms, 2):        # KS (K): joins of K-edge bad pairs (h 2, in Z)
+            z = L.join[c][c2]
+            if h[z] == 2:
+                for a_, b_ in ((c, c2), (c2, c)):            # K-edge b_ <= lambda(a_)
+                    add([-G['Kj'], -bad[c, c2], -Z(z), -RB(a_, b_)] + lands(z))
+                    for p in low:
+                        if le[p][z]: add([-G['Kj'], -bad[c, c2], -Z(z), -RB(a_, b_), -lam(z, p)])
+        for m in two:                                        # KS (S): star landings, forced flag with sound witnesses
+            am = [q for q in atoms if le[q][m]]
+            sw = []
+            for t in am:
+                w = v('stw', m, t); sw.append(w)
+                add([-w] + [f(bot, X, t) for X in hi]); add([-w, -lam(t, m)])
+                for q in am:                                 # no q with lambda(q) = m below lambda(t)
+                    for p in low:
+                        if le[q][p]: add([-w, -lam(q, m), -lam(t, p)])
+            for q0 in am: add([v('stF', m), -Z(m), -lam(q0, m)] + sw)
+            add([-G['St'], -v('stF', m)] + lands(m))
+            for p in low:
+                if le[p][m]: add([-G['St'], -v('stF', m), -lam(m, p)])
         for c, c2 in itertools.combinations(atoms, 2):        # DD (J): bad-pair joins of height 2 in Z
             z = L.join[c][c2]
             if h[z] == 2:
@@ -257,7 +286,7 @@ def main():
             dp(z, [-G['B'], -v('inner', z), -pj[z]]); dp(z, [-G['B'], -v('end', z), -pj[z]])
             dp(z, [-G['I'], -v('inner', z), -pj[z]]); dp(z, [-G['E'], -v('end', z), -pj[z]])
             dp(z, [-G['S'], -v('innerS', z), -pj[z]]); dp(z, [-G['S'], -v('endS', z), -pj[z]])
-        GU = dict(V0=['H'], UHB=['H', 'B'], UHH=['H', 'I'], UHL=['H', 'E'], SCL=['H', 'S'], DD=['H', 'J', 'P'], DJ=['H', 'J'], DPL=['H', 'P'])
+        GU = dict(V0=['H'], UHB=['H', 'B'], UHH=['H', 'I'], UHL=['H', 'E'], SCL=['H', 'S'], DD=['H', 'J', 'P'], DJ=['H', 'J'], DPL=['H', 'P'], KS=['H', 'Kj', 'St'], KJ=['H', 'Kj'], SL=['H', 'St'])
         row = []
         for cname in COLS:
             t1 = time.time(); r = S.solve(assumptions=[G[k] for k in GU[cname]]); dt = time.time() - t1

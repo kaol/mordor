@@ -1,0 +1,4 @@
+'Mordor.OrbitHeight.closed_fixed_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.closedUniv_fixed_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.closedHint_fixed_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.fixFree_closed_bad' depends on axioms: [propext, Classical.choice, Quot.sound]

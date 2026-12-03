@@ -558,5 +558,61 @@
   "section": "\u00a7317",
   "world": "W+ (uc_probe.py)",
   "source": "worker direct317/uc_DDL_planted_6_5_3_30_3.json"
+ },
+ {
+  "file": "s318_allbad_kedge.json",
+  "statement": "'Every bad pair is a K-edge': in W+ (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb and ColourGain at every row of Z except the pair-joins; colours unbounded, some pair-join, pair-join rows land) with NoFix and a bad pair with no star configuration, every bad pair (c, c') has c' <= lambda(c) or c <= lambda(c'). Fails (exact run, mutant of KEdge).",
+  "section": "\u00a7318",
+  "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
+  "source": "brief run 28 briefer, brief318/cex/b28_allbad_kedge.json"
+ },
+ {
+  "file": "s318_ddk_k5.json",
+  "statement": "DDK (K-edge joins + PLS landings): in W+ (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb and ColourGain at every row of Z except the pair-joins; colours unbounded, some pair-join, pair-join rows land) with NoFix and a bad pair, D_p fails at a K-edge bad-pair join or a PLS landing. Fails at k 5 as at k 4 (the violator is a star landing).",
+  "section": "\u00a7318",
+  "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
+  "source": "brief run 28 briefer, brief318/cex/b28_ddk_k5.json"
+ },
+ {
+  "file": "s318_fixhint_k4.json",
+  "statement": "FixHint: in W0 (+ W extras: colours unbounded, some pair-join, ColourGain at colour rows; NoFix dropped), every bad pair (c, c') has a mu-fixed atom below lambda(c) or lambda(c'). Fails: bad pair (2,5) with lambda(2) = 1, lambda(5) = 3 (atom landings); the only fixed atom 6 (lambda(6) = 18 not in Z) is reached from 2 along K (2 -> 1 -> 6), not below either landing. Repair: FixReach (K-closure), pr",
+  "section": "\u00a7318",
+  "world": "W0 + n1 (NoFix dropped)",
+  "source": "brief run 28 briefer, brief318/cex/b28_fixhint_k4.json"
+ },
+ {
+  "file": "s318_kas.json",
+  "statement": "KAS: in W+ (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb and ColourGain at every row of Z except the pair-joins; colours unbounded, some pair-join, pair-join rows land) with NoFix and a bad pair, D_p fails at the join (h 2, in Z) of a bad pair one of whose colours lands at the other, or at a star landing. Fails (exact run, mutant of KS).",
+  "section": "\u00a7318",
+  "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
+  "source": "brief run 28 briefer, brief318/cex/b28_kas.json"
+ },
+ {
+  "file": "s318_kjs_h6.json",
+  "statement": "KJS: in W+ with NoFix and a bad pair, D_p fails at the join (h 2, in Z) of a bad pair one of whose colours lands at the other colour or at the join, or at a star landing. Fails (stored model, bank replay): the only D_p violator 14 = 4 v 5 is the join of the K-edge bad pair (4,5) with lambda(4) = 11 (h 2, in Z, != join).",
+  "section": "\u00a7318",
+  "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
+  "source": "brief run 28 briefer, brief318/cex/b28_kjs_h6.json"
+ },
+ {
+  "file": "s318_reachfix_w0_s281.json",
+  "statement": "ReachFix / SinkFix (pure W0): in W0 + n1 every colour reaches a mu-fixed atom in the colour digraph K (equivalently, by fixFree_closed_bad, FixReach: every bad pair has a fixed atom in the K-closure of the pair). Fails: colours 2, 4, 5; 4 is the only fixed atom (lambda(4) = 14 not in Z, phi(14) = 4) and K(4) = {4}; {2, 5} is a 2-cycle of atom landings (lambda(2) = 5, lambda(5) = 2), a fixed-atom-f",
+  "section": "\u00a7318",
+  "world": "W0 + n1 (NoFix dropped)",
+  "source": "brief run 28 briefer, brief318/cex/b28_reachfix_w0_s281.json"
+ },
+ {
+  "file": "s318_starlanding_alone.json",
+  "statement": "SL: in W+ (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb and ColourGain at every row of Z except the pair-joins; colours unbounded, some pair-join, pair-join rows land) with NoFix and a bad pair, D_p fails at some star landing (star: S(m) = atoms landing at m nonempty, every high-column phi-atom of m outside S(m) lands above a member of S(m)). Fails (exact run, mutant of KS).",
+  "section": "\u00a7318",
+  "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
+  "source": "brief run 28 briefer, brief318/cex/b28_starlanding_alone.json"
+ },
+ {
+  "file": "s318_w0cg_hint_h6.json",
+  "statement": "Programme C (W0+CG => hint): in W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) with ColourGain at every row of Z and W extras (colours unbounded, some pair-join), NoFix dropped, hint holds. Fails: a bad pair exists (the model has one mu-fixed atom).",
+  "section": "\u00a7318",
+  "world": "W0 + n1 (NoFix dropped)",
+  "source": "brief run 28 briefer, brief318/cex/b28_w0cg_hint_h6.json"
  }
 ]

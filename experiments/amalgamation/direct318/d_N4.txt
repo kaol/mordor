@@ -1,0 +1,14 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['PH', 'KS', 'SL', 'KAS'] corpus ['planted', '8', '5', '5', '15', '3'] part None maxn 30 N>=4 drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'NF', 'X']
+  KS: guards ['H', 'NF', 'X', 'jK2', 'sS']
+  SL: guards ['H', 'NF', 'X', 'sS']
+  KAS: guards ['H', 'NF', 'X', 'jKa', 'sS']
+  #1 n=24 H=8 enc 0s PH:unsat(1s) KS:unsat(0s) SL:unsat(0s) KAS:unsat(0s)
+  #2 n=29 H=8 enc 0s PH:SAT(2s N4 hd1 |C(m)|3 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) KS:unsat(6s) SL:SAT(0s N4 hd1 |C(m)|2 viol[7] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KAS:SAT(0s N4 hd1 |C(m)|3 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #5 n=30 H=8 enc 0s PH:SAT(1s N4 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(3s) SL:SAT(1s N4 hd1 |C(m)|3 viol[16] in{'hh': [False], 'bl': [True], 'bnd': [False]}) KAS:SAT(0s N4 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #7 n=30 H=8 enc 0s PH:SAT(1s N4 hd1 |C(m)|3 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(5s) SL:SAT(0s N4 hd1 |C(m)|2 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KAS:SAT(0s N4 hd1 |C(m)|3 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #9 n=23 H=8 enc 0s PH:SAT(0s N4 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(0s) SL:SAT(0s N4 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KAS:unsat(0s)
+  #11 n=30 H=8 enc 0s PH:unsat(3s) KS:unsat(0s) SL:unsat(0s) KAS:unsat(0s)
+  #12 n=29 H=8 enc 0s PH:SAT(0s N4 hd1 |C(m)|2 viol[15] in{'hh': [False], 'bl': [True], 'bnd': [False]}) KS:unsat(2s) SL:SAT(0s N4 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KAS:SAT(0s N4 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #14 n=26 H=8 enc 0s PH:SAT(1s N4 hd1 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(4s) SL:SAT(0s N4 hd1 |C(m)|2 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) KAS:SAT(0s N4 hd1 |C(m)|3 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+TOTAL ['PH', 'KS', 'SL', 'KAS'] ['planted', '8', '5', '5', '15', '3'] None {'PH': {'UNSAT': 2, 'SAT': 6}, 'KS': {'UNSAT': 8}, 'SL': {'UNSAT': 2, 'SAT': 6}, 'KAS': {'UNSAT': 3, 'SAT': 5}}

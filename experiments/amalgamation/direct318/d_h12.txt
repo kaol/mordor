@@ -1,0 +1,12 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['PH', 'KS', 'SL', 'KAS'] corpus ['planted', '12', '4', '4', '6', '3'] part None maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'NF', 'X']
+  KS: guards ['H', 'NF', 'X', 'jK2', 'sS']
+  SL: guards ['H', 'NF', 'X', 'sS']
+  KAS: guards ['H', 'NF', 'X', 'jKa', 'sS']
+  #0 n=36 H=12 enc 1s PH:SAT(1s N2 hd2 |C(m)|3 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(8s) SL:SAT(0s N2 hd1 |C(m)|3 viol[5] in{'hh': [False], 'bl': [True], 'bnd': [False]}) KAS:SAT(0s N2 hd1 |C(m)|3 viol[14] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #1 n=48 H=12 enc 2s PH:SAT(10s N2 hd1 |C(m)|2 viol[13] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(79s) SL:SAT(1s N2 hd1 |C(m)|2 viol[13] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KAS:SAT(4s N2 hd1 |C(m)|3 viol[15] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #2 n=26 H=12 enc 0s PH:unsat(0s) KS:unsat(0s) SL:unsat(0s) KAS:unsat(0s)
+  #3 n=40 H=12 enc 1s PH:SAT(3s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(69s) SL:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [False], 'bl': [True], 'bnd': [False]}) KAS:SAT(1s N2 hd2 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #4 n=38 H=12 enc 1s PH:SAT(2s N2 hd2 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(44s) SL:SAT(0s N2 hd2 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KAS:SAT(0s N2 hd2 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #5 n=38 H=12 enc 1s PH:SAT(1s N2 hd1 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) KS:unsat(18s) SL:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [False], 'bl': [True], 'bnd': [False]}) KAS:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+TOTAL ['PH', 'KS', 'SL', 'KAS'] ['planted', '12', '4', '4', '6', '3'] None {'PH': {'SAT': 5, 'UNSAT': 1}, 'KS': {'UNSAT': 6}, 'SL': {'SAT': 5, 'UNSAT': 1}, 'KAS': {'SAT': 5, 'UNSAT': 1}}

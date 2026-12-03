@@ -1,0 +1,12 @@
+uhb_probe ['V0'] corpus ['planted', '8', '4', '7', '10', '4'] maxn None | per lattice: exists F | SAT = the column has a model
+  #0 n=32 H=8 enc 24s V0:unsat(23s)
+  #1 n=33 H=8 enc 37s V0:unsat(37s)
+  #2 n=32 H=8 enc 40s V0:unsat(39s)
+  #3 n=26 H=8 enc 3s V0:unsat(3s)
+  #4 n=24 H=8 enc 5s V0:unsat(5s)
+  #5 n=23 H=8 enc 4s V0:unsat(3s)
+  #6 n=39 H=8 enc 114s V0:unsat(113s)
+  #7 n=18 H=8 enc 0s V0:unsat(0s)
+  #8 n=21 H=8 enc 0s V0:unsat(0s)
+  #9 n=27 H=8 enc 20s V0:unsat(19s)
+TOTAL ['V0'] ['planted', '8', '4', '7', '10', '4'] {'V0': {'UNSAT': 10}}

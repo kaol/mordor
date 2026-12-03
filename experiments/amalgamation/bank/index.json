@@ -614,5 +614,12 @@
   "section": "\u00a7318",
   "world": "W0 + n1 (NoFix dropped)",
   "source": "brief run 28 briefer, brief318/cex/b28_w0cg_hint_h6.json"
+ },
+ {
+  "file": "s319_k123_nostar_h6.json",
+  "statement": "KClose without exit-type K-edges: in W+ with NoFix and no star configuration, D_p at the joins of K-edge bad pairs whose edge source c (c2 <= lambda(c)) has lambda(c) in Z excludes a bad pair",
+  "section": "\u00a7319",
+  "world": "W+ with NoFix and NoStar (uhb_probe.py wplus noStar)",
+  "source": "worker direct319/uhb_K123_planted_6_5_3_30_3.json"
  }
 ]

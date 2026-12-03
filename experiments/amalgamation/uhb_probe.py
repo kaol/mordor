@@ -15,8 +15,11 @@ Columns (SAT = the column has a model):
   UHH  mutant: D_p only at the interior frontier corners (landings dropped)
   UHL  mutant: D_p only at the landings of bad colours
   SCL  SelfClose: D_p at the landings of bad self-colours and the interior frontier of bad pairs containing one
+  K123 / KX  D_p at the joins of K-edge bad pairs whose edge source lands in Z (types i-iii) / outside Z (iv)
   KS   D_p at the joins of K-edge bad pairs and at every star landing (brief run 28; selfStar); KJ, SL halves
   DD   D_p at every bad-pair join of height 2 in Z and at every PLS-configured landing (brief run 27); DJ, DPL halves
+  drop flags noNF noTb noCG noUnb (NoFix / Tb at colour rows / ColourGain at colour rows / unboundedness)
+  flags noStar (no star configuration), noKedge (no bad pair is a K-edge) — §319
   flag wplus: the world W+ (every Z row lands; Tb, ColourGain at non-PJ rows of Z)
   flag selfBad: some colour of a bad pair lies below its own landing
   flag noSelfBad: no colour of a bad pair lies below its own landing (§314 case split)
@@ -26,7 +29,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 from pysat.solvers import Cadical153
 from planted_lat import lattices
 
-def replay(L, F, noSelfBad=False, selfBad=False, wplus=False):
+DROP = set()                                             # world-weakening flags (noNF noTb noCG noUnb), set by main
+def replay(L, F, noSelfBad=False, selfBad=False, wplus=False, noStar=False, noKedge=False):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
     phi = F[bot]; Z = {y for y in range(n) if phi[y] == bot}
     def desc(x):
@@ -40,10 +44,10 @@ def replay(L, F, noSelfBad=False, selfBad=False, wplus=False):
     PJ = {m for m in Z if h[m] == 2 and sum(le[c][m] for c in cols) >= 2}
     ok = all(le[F[x][y]][F[x2][y2]] for x in range(n) for x2 in range(n) if le[x][x2] for y in range(n) for y2 in range(n) if le[y][y2])
     ok &= not any(y != bot and le[y][phi[y]] for y in range(n)) and all(h[y] <= 2 for y in Z) and any(h[y] == 2 for y in Z) and h[top] >= 3
-    ok &= not any(all(le[c][z] for c in cols) for z in Z) and bool(PJ)
-    ok &= all(lam(c) is not None and all(not le[F[c][y]][c] for y in hi) and any(le[d][lam(c)] and d != c for d in cols) for c in cols)
+    ok &= ('noUnb' in DROP or not any(all(le[c][z] for c in cols) for z in Z)) and bool(PJ)
+    ok &= all(lam(c) is not None and ('noTb' in DROP or all(not le[F[c][y]][c] for y in hi)) and ('noCG' in DROP or any(le[d][lam(c)] and d != c for d in cols)) for c in cols)
     ok &= all(lam(m) is not None for m in PJ)
-    ok &= not any(h[q] == 1 and lam(q) is not None and lam(q) not in Z and phi[lam(q)] == q for q in Z)
+    ok &= 'noNF' in DROP or not any(h[q] == 1 and lam(q) is not None and lam(q) not in Z and phi[lam(q)] == q for q in Z)
     if wplus:
         cg = lambda x: lam(x) is not None and any(le[e][lam(x)] and not le[e][x] for e in cols)
         ok &= all(lam(x) is not None for x in Z) and all(all(not le[F[x][y]][x] for y in hi) for x in Z if x != bot and x not in PJ)
@@ -73,10 +77,14 @@ def replay(L, F, noSelfBad=False, selfBad=False, wplus=False):
         S_ = [q for q in atoms if le[q][m] and lam(q) == m]
         return bool(S_) and all(any(le[q][lam(t)] for q in S_) for t in hcs if le[t][m] and t not in S_)
     stars = [m for m in Z if h[m] == 2 and star(m)]
+    kedge = [(c, d) for c, d in bad if le[d][lam(c)] or le[c][lam(d)]]
+    if (noStar and stars) or (noKedge and kedge): return dict(W=False)
     SLok = all(dp(m) for m in stars)
     viol = [m for m in PJ if not dp(m)]
     return dict(W=True, V0=bool(bad), UHB=bool(bad) and all(dp(m) for m in PJ if m in inner | ends),
                 UHH=bool(bad) and all(dp(m) for m in PJ if m in inner), UHL=bool(bad) and all(dp(m) for m in PJ if m in ends),
+                K123=bool(bad) and all(dp(L.join[c][d]) for c, d in bad if h[L.join[c][d]] == 2 and L.join[c][d] in Z and ((le[d][lam(c)] and lam(c) in Z) or (le[c][lam(d)] and lam(d) in Z))),
+                KX=bool(bad) and all(dp(L.join[c][d]) for c, d in bad if h[L.join[c][d]] == 2 and L.join[c][d] in Z and ((le[d][lam(c)] and lam(c) not in Z) or (le[c][lam(d)] and lam(d) not in Z))),
                 KS=bool(bad) and KJok and SLok, KJ=bool(bad) and KJok, SL=bool(bad) and SLok, stars=stars,
                 DD=bool(bad) and DJok and DPok, DJ=bool(bad) and DJok, DPL=bool(bad) and DPok,
                 SCL=bool(bad) and all(dp(m) for m in PJ if m in innerS | endS),
@@ -84,10 +92,12 @@ def replay(L, F, noSelfBad=False, selfBad=False, wplus=False):
 
 def main():
     COLS = sys.argv[1].split(','); args = sys.argv[2:]; maxn = None
-    NSB = 'noSelfBad' in args; SB = 'selfBad' in args; WP = 'wplus' in args; args = [a for a in args if a not in ('noSelfBad', 'selfBad', 'wplus')]
+    for d_ in ('noNF', 'noTb', 'noCG', 'noUnb'):
+        if d_ in args: DROP.add(d_); args = [a for a in args if a != d_]
+    FLG = ('noSelfBad', 'selfBad', 'wplus', 'noStar', 'noKedge'); NSB, SB, WP, NST, NKE = (a in args for a in FLG); args = [a for a in args if a not in FLG]
     if 'maxn' in args: i = args.index('maxn'); maxn = int(args[i + 1]); args = args[:i] + args[i + 2:]
     assert args[0] != 'planted' or len(args) == 6, ('unknown arguments', args)
-    assert all(c in ('V0', 'UHB', 'UHH', 'UHL', 'SCL', 'DD', 'DJ', 'DPL', 'KS', 'KJ', 'SL') for c in COLS)
+    assert all(c in ('V0', 'UHB', 'UHH', 'UHL', 'SCL', 'DD', 'DJ', 'DPL', 'KS', 'KJ', 'SL', 'K123', 'KX') for c in COLS)
     print(f'uhb_probe {COLS} corpus {args} maxn {maxn} | per lattice: exists F | SAT = the column has a model', flush=True)
     tot = {c: collections.Counter() for c in COLS}; dump = collections.defaultdict(list)
     for li_, L in enumerate(lattices(args)):
@@ -123,7 +133,7 @@ def main():
         for a in atoms:
             col[a] = v('col', a); ws = [f(bot, w, a) for w in range(n)]
             add([-col[a], Z(a)]); add([-col[a]] + ws); [add([col[a], -Z(a), -w]) for w in ws]
-        for z in low: add([-Z(z)] + [col[c] for c in atoms if not le[c][z]])
+        for z in (low if 'noUnb' not in DROP else []): add([-Z(z)] + [col[c] for c in atoms if not le[c][z]])
         pj = {}
         for m in two:
             pj[m] = v('pj', m); ws = []
@@ -166,11 +176,11 @@ def main():
             add([-col[c]] + lands(c))
             for y in hi:
                 for u in range(n):
-                    if le[u][c]: add([-col[c], -f(c, y, u)])
-            add([-col[c]] + [RB(c, d) for d in atoms if d != c])
+                    if le[u][c] and 'noTb' not in DROP: add([-col[c], -f(c, y, u)])
+            if 'noCG' not in DROP: add([-col[c]] + [RB(c, d) for d in atoms if d != c])
         for m in two: add([-pj[m]] + lands(m))
         for q in atoms:
-            for p in low: add([-Z(q), -lam(q, p), Z(p), -f(bot, p, q)])
+            for p in (low if 'noNF' not in DROP else []): add([-Z(q), -lam(q, p), Z(p), -f(bot, p, q)])
         # bad pairs: selector (hint fails) and forced flag
         sel = []; bad = {}
         for c, c2 in itertools.combinations(atoms, 2):
@@ -206,7 +216,18 @@ def main():
                         for u in range(n):
                             if le[u][x]: add([-Z(x)] + ([pj[x]] if x in pj else []) + [-f(x, y, u)])
                 add([-Z(x)] + ([pj[x]] if x in pj else []) + [RB(x, d) for d in atoms if not le[d][x]])
-        G = {k: v('g', k) for k in ('H', 'B', 'I', 'E', 'S', 'J', 'P', 'Kj', 'St')}
+        G = {k: v('g', k) for k in ('H', 'B', 'I', 'E', 'S', 'J', 'P', 'Kj', 'St', 'Kz', 'Kx')}
+        for c, c2 in itertools.combinations(atoms, 2):        # K-edge joins by type of the edge's source landing
+            z = L.join[c][c2]
+            if h[z] != 2: continue
+            for a_, b_ in ((c, c2), (c2, c)):                # edge a_ -> b_ : b_ <= lambda(a_) = p
+                for p in low:
+                    if not le[b_][p]: continue
+                    for gk, zlit in (('Kz', [-Z(p)]), ('Kx', [Z(p)])):   # Kz: lambda(a_) in Z (types i-iii); Kx: outside Z (iv)
+                        cond = [-G[gk], -bad[c, c2], -Z(z), -lam(a_, p)] + zlit
+                        add(cond + lands(z))
+                        for p2 in low:
+                            if le[p2][z]: add(cond + [-lam(z, p2)])
         for c, c2 in itertools.combinations(atoms, 2):        # KS (K): joins of K-edge bad pairs (h 2, in Z)
             z = L.join[c][c2]
             if h[z] == 2:
@@ -227,6 +248,9 @@ def main():
             add([-G['St'], -v('stF', m)] + lands(m))
             for p in low:
                 if le[p][m]: add([-G['St'], -v('stF', m), -lam(m, p)])
+            if NST: add([-v('stF', m)])                       # noStar: every star flag false, so a witness is required
+        if NKE:                                              # noKedge: no actually-bad pair is a K-edge
+            for c, c2 in itertools.combinations(atoms, 2): add([-bad[c, c2], -RB(c, c2)]); add([-bad[c, c2], -RB(c2, c)])
         for c, c2 in itertools.combinations(atoms, 2):        # DD (J): bad-pair joins of height 2 in Z
             z = L.join[c][c2]
             if h[z] == 2:
@@ -286,14 +310,14 @@ def main():
             dp(z, [-G['B'], -v('inner', z), -pj[z]]); dp(z, [-G['B'], -v('end', z), -pj[z]])
             dp(z, [-G['I'], -v('inner', z), -pj[z]]); dp(z, [-G['E'], -v('end', z), -pj[z]])
             dp(z, [-G['S'], -v('innerS', z), -pj[z]]); dp(z, [-G['S'], -v('endS', z), -pj[z]])
-        GU = dict(V0=['H'], UHB=['H', 'B'], UHH=['H', 'I'], UHL=['H', 'E'], SCL=['H', 'S'], DD=['H', 'J', 'P'], DJ=['H', 'J'], DPL=['H', 'P'], KS=['H', 'Kj', 'St'], KJ=['H', 'Kj'], SL=['H', 'St'])
+        GU = dict(V0=['H'], UHB=['H', 'B'], UHH=['H', 'I'], UHL=['H', 'E'], SCL=['H', 'S'], DD=['H', 'J', 'P'], DJ=['H', 'J'], DPL=['H', 'P'], KS=['H', 'Kj', 'St'], KJ=['H', 'Kj'], SL=['H', 'St'], K123=['H', 'Kz'], KX=['H', 'Kx'])
         row = []
         for cname in COLS:
             t1 = time.time(); r = S.solve(assumptions=[G[k] for k in GU[cname]]); dt = time.time() - t1
             if r:
                 M = set(l for l in S.get_model() if l > 0)
                 F = [[(next(u for u in range(n) if V[('f', x, y, u)] in M) if h[x] <= 2 else top) for y in range(n)] for x in range(n)]
-                rp = replay(L, F, NSB, SB, WP); assert rp['W'] and rp[cname], ('SAT/replay mismatch', cname, rp)
+                rp = replay(L, F, NSB, SB, WP, NST, NKE); assert rp['W'] and rp[cname], ('SAT/replay mismatch', cname, rp)
                 tot[cname]['SAT'] += 1; dump[cname].append(dict(sets=L.S, F=F, viol=rp['viol'], bad=rp['bad']))
                 row.append(f'{cname}:SAT({dt:.0f}s viol {rp["viol"]})')
             else:
@@ -301,7 +325,8 @@ def main():
         S.delete()
         print(f'  #{li_} n={n} H={L.height} enc {time.time() - t0:.0f}s ' + ' '.join(row), flush=True)
     print('TOTAL', COLS, args, {c: dict(tot[c]) for c in COLS}, flush=True)
-    for c, ms in dump.items(): json.dump(ms, open(f'uhb_{c}_{"_".join(args)}.json', 'w'))
+    fl = sorted(DROP) + [n_ for n_, on in zip(FLG, (NSB, SB, WP, NST, NKE)) if on] + ([f'maxn{maxn}'] if maxn else [])
+    for c, ms in dump.items(): json.dump(ms, open(f'uhb_{c}_{"_".join(args)}{"_" + "_".join(fl) if fl else ""}.json', 'w'))
 
 if __name__ == '__main__':
     main()

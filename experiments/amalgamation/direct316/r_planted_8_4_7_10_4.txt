@@ -1,0 +1,16 @@
+uc_probe ['PH', 'DD', 'DJ', 'DPL'] corpus ['planted', '8', '4', '7', '10', '4'] part None maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'X']
+  DD: guards ['H', 'X', 'jJ', 'pP']
+  DJ: guards ['H', 'X', 'jJ']
+  DPL: guards ['H', 'X', 'pP']
+  #0 n=32 H=8 enc 1s PH:SAT(0s N2 hd1 |C(m)|3 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(7s) DJ:SAT(0s N2 hd2 |C(m)|3 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N2 hd2 |C(m)|4 viol[20] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #1 n=33 H=8 enc 1s PH:SAT(1s N2 hd1 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(19s) DJ:SAT(0s N3 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N2 hd2 |C(m)|2 viol[11] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #2 n=32 H=8 enc 1s PH:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(17s) DJ:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N2 hd1 |C(m)|2 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #3 n=26 H=8 enc 0s PH:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(1s) DJ:SAT(0s N2 hd1 |C(m)|4 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #4 n=24 H=8 enc 0s PH:SAT(0s N3 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(2s) DJ:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #5 n=23 H=8 enc 0s PH:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(1s) DJ:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #6 n=39 H=8 enc 1s PH:SAT(1s N2 hd1 |C(m)|4 viol[22] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(31s) DJ:SAT(0s N2 hd1 |C(m)|4 viol[22] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N2 hd1 |C(m)|4 viol[22] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #7 n=18 H=8 enc 0s PH:unsat(0s) DD:unsat(0s) DJ:unsat(0s) DPL:unsat(0s)
+  #8 n=21 H=8 enc 0s PH:unsat(0s) DD:unsat(0s) DJ:unsat(0s) DPL:unsat(0s)
+  #9 n=27 H=8 enc 0s PH:SAT(0s N2 hd2 |C(m)|2 viol[18] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DD:unsat(8s) DJ:SAT(0s N2 hd2 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N2 hd1 |C(m)|3 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+TOTAL ['PH', 'DD', 'DJ', 'DPL'] ['planted', '8', '4', '7', '10', '4'] None {'PH': {'SAT': 8, 'UNSAT': 2}, 'DD': {'UNSAT': 10}, 'DJ': {'SAT': 8, 'UNSAT': 2}, 'DPL': {'SAT': 8, 'UNSAT': 2}}

@@ -1,0 +1,14 @@
+uc_probe ['PH', 'DD', 'DJ', 'DPL'] corpus ['planted', '8', '5', '5', '15', '3'] part None maxn 30 N>=4 drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'X']
+  DD: guards ['H', 'X', 'jJ', 'pP']
+  DJ: guards ['H', 'X', 'jJ']
+  DPL: guards ['H', 'X', 'pP']
+  #1 n=24 H=8 enc 0s PH:unsat(1s) DD:unsat(0s) DJ:unsat(0s) DPL:unsat(0s)
+  #2 n=29 H=8 enc 0s PH:SAT(2s N4 hd1 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(5s) DJ:SAT(0s N4 hd1 |C(m)|2 viol[7] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N4 hd1 |C(m)|3 viol[7] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #5 n=30 H=8 enc 0s PH:SAT(0s N4 hd2 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(5s) DJ:SAT(0s N4 hd1 |C(m)|2 viol[7] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N4 hd1 |C(m)|3 viol[16] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #7 n=30 H=8 enc 0s PH:SAT(0s N4 hd1 |C(m)|2 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(5s) DJ:SAT(0s N4 hd1 |C(m)|3 viol[6] in{'hh': [False], 'bl': [True], 'bnd': [False]}) DPL:SAT(0s N4 hd1 |C(m)|3 viol[6] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #9 n=23 H=8 enc 0s PH:SAT(0s N4 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(0s) DJ:SAT(0s N4 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N4 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #11 n=30 H=8 enc 0s PH:unsat(3s) DD:unsat(0s) DJ:unsat(0s) DPL:unsat(0s)
+  #12 n=29 H=8 enc 0s PH:SAT(1s N4 hd1 |C(m)|3 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(2s) DJ:SAT(0s N4 hd1 |C(m)|3 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N4 hd1 |C(m)|3 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #14 n=26 H=8 enc 0s PH:SAT(0s N4 hd1 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(4s) DJ:SAT(0s N4 hd1 |C(m)|3 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DPL:SAT(0s N4 hd1 |C(m)|3 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+TOTAL ['PH', 'DD', 'DJ', 'DPL'] ['planted', '8', '5', '5', '15', '3'] None {'PH': {'UNSAT': 2, 'SAT': 6}, 'DD': {'UNSAT': 8}, 'DJ': {'UNSAT': 2, 'SAT': 6}, 'DPL': {'UNSAT': 2, 'SAT': 6}}

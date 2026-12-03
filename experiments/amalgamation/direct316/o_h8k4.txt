@@ -1,0 +1,12 @@
+uhb_probe ['V0', 'DD', 'DJ', 'DPL'] corpus ['planted', '8', '4', '7', '10', '4'] maxn None | per lattice: exists F | SAT = the column has a model
+  #0 n=32 H=8 enc 20s V0:SAT(5s viol [20]) DD:unsat(14s) DJ:SAT(1s viol [20]) DPL:SAT(0s viol [20])
+  #1 n=33 H=8 enc 45s V0:SAT(1s viol [10]) DD:unsat(44s) DJ:SAT(0s viol [7]) DPL:SAT(0s viol [7])
+  #2 n=32 H=8 enc 36s V0:SAT(0s viol [20]) DD:unsat(35s) DJ:SAT(0s viol [12]) DPL:SAT(0s viol [12])
+  #3 n=26 H=8 enc 3s V0:SAT(1s viol [9]) DD:unsat(1s) DJ:SAT(0s viol [9]) DPL:SAT(0s viol [9])
+  #4 n=24 H=8 enc 4s V0:SAT(0s viol [9]) DD:unsat(3s) DJ:SAT(0s viol [9]) DPL:SAT(0s viol [9])
+  #5 n=23 H=8 enc 3s V0:SAT(1s viol [8]) DD:unsat(2s) DJ:SAT(0s viol [7]) DPL:SAT(0s viol [7])
+  #6 n=39 H=8 enc 84s V0:SAT(3s viol [9]) DD:unsat(80s) DJ:SAT(0s viol [9]) DPL:SAT(0s viol [9])
+  #7 n=18 H=8 enc 0s V0:unsat(0s) DD:unsat(0s) DJ:unsat(0s) DPL:unsat(0s)
+  #8 n=21 H=8 enc 0s V0:unsat(0s) DD:unsat(0s) DJ:unsat(0s) DPL:unsat(0s)
+  #9 n=27 H=8 enc 19s V0:SAT(1s viol [8]) DD:unsat(17s) DJ:SAT(0s viol [8]) DPL:SAT(0s viol [8])
+TOTAL ['V0', 'DD', 'DJ', 'DPL'] ['planted', '8', '4', '7', '10', '4'] {'V0': {'SAT': 8, 'UNSAT': 2}, 'DD': {'UNSAT': 10}, 'DJ': {'SAT': 8, 'UNSAT': 2}, 'DPL': {'SAT': 8, 'UNSAT': 2}}

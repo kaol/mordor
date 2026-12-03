@@ -150,6 +150,7 @@ import Mordor.PLSTrap
 import Mordor.PairMeet
 import Mordor.FrontierWalk
 import Mordor.SinkHint
+import Mordor.PinWorld
 import Mordor.RiseHeight4
 import Mordor.GroundOH
 import Mordor.OHHeight4

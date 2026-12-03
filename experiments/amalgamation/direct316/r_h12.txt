@@ -1,0 +1,11 @@
+uc_probe ['PH', 'DD', 'DJ'] corpus ['planted', '12', '4', '4', '6', '3'] part None maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  PH: guards ['H', 'X']
+  DD: guards ['H', 'X', 'jJ', 'pP']
+  DJ: guards ['H', 'X', 'jJ']
+  #0 n=36 H=12 enc 1s PH:SAT(0s N2 hd2 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(11s) DJ:SAT(0s N2 hd2 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #1 n=48 H=12 enc 2s PH:SAT(13s N2 hd2 |C(m)|3 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(64s) DJ:SAT(4s N2 hd1 |C(m)|2 viol[13] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #2 n=26 H=12 enc 0s PH:unsat(0s) DD:unsat(0s) DJ:unsat(0s)
+  #3 n=40 H=12 enc 1s PH:SAT(2s N2 hd2 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(57s) DJ:SAT(0s N3 hd1 |C(m)|2 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #4 n=38 H=12 enc 1s PH:SAT(4s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(40s) DJ:SAT(0s N2 hd2 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #5 n=38 H=12 enc 0s PH:SAT(1s N2 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]}) DD:unsat(18s) DJ:SAT(0s N2 hd1 |C(m)|2 viol[5] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+TOTAL ['PH', 'DD', 'DJ'] ['planted', '12', '4', '4', '6', '3'] None {'PH': {'SAT': 5, 'UNSAT': 1}, 'DD': {'UNSAT': 6}, 'DJ': {'SAT': 5, 'UNSAT': 1}}

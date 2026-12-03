@@ -1,0 +1,9 @@
+pin_probe (uc_probe + brief run 27 columns) ['SB1', 'PS1', 'MUP', 'PV2', 'P2F', 'P2', 'P0'] corpus ['planted', '8', '7', '11', '8', '3'] part (0, 8) maxn 40 N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  SB1: guards ['G', 'I', 'X', 'pin1']
+  PS1: guards ['G', 'I', 'X', 'pin1', 'psk']
+  MUP: guards ['H', 'X', 'Y', 'pin1', 'pup']
+  PV2: guards ['X', 'cy2', 'pin1']
+  P2F: guards ['H', 'X', 'Y', 'cy2', 'cyl', 'pin1', 'pup']
+  P2: guards ['X', 'cy2', 'nj2', 'pin1']
+  P0: guards ['X', 'pin0', 'pin1']
+TOTAL ['SB1', 'PS1', 'MUP', 'PV2', 'P2F', 'P2', 'P0'] ['planted', '8', '7', '11', '8', '3'] (0, 8) {'SB1': {}, 'PS1': {}, 'MUP': {}, 'PV2': {}, 'P2F': {}, 'P2': {}, 'P0': {}}

@@ -1,0 +1,10 @@
+pin_probe (uc_probe + brief run 27 columns) ['SB1', 'PS1', 'MUP', 'PV2', 'P2F', 'P2', 'P0'] corpus ['planted', '8', '5', '5', '15', '3'] part (1, 15) maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  SB1: guards ['G', 'I', 'X', 'pin1']
+  PS1: guards ['G', 'I', 'X', 'pin1', 'psk']
+  MUP: guards ['H', 'X', 'Y', 'pin1', 'pup']
+  PV2: guards ['X', 'cy2', 'pin1']
+  P2F: guards ['H', 'X', 'Y', 'cy2', 'cyl', 'pin1', 'pup']
+  P2: guards ['X', 'cy2', 'nj2', 'pin1']
+  P0: guards ['X', 'pin0', 'pin1']
+  #1 n=24 H=8 enc 0s SB1:unsat(1s) PS1:unsat(0s) MUP:unsat(0s) PV2:unsat(0s) P2F:unsat(0s) P2:unsat(0s) P0:unsat(0s)
+TOTAL ['SB1', 'PS1', 'MUP', 'PV2', 'P2F', 'P2', 'P0'] ['planted', '8', '5', '5', '15', '3'] (1, 15) {'SB1': {'UNSAT': 1}, 'PS1': {'UNSAT': 1}, 'MUP': {'UNSAT': 1}, 'PV2': {'UNSAT': 1}, 'P2F': {'UNSAT': 1}, 'P2': {'UNSAT': 1}, 'P0': {'UNSAT': 1}}

@@ -1,0 +1,25 @@
+pin_probe (uc_probe + brief run 27 columns) ['V2', 'PV2', 'P2', 'MJ', 'PV3', 'P3', 'M3', 'P0'] corpus ['planted', '6', '5', '3', '30', '3'] part (0, 2) maxn None N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  V2: guards ['cy2']
+  PV2: guards ['X', 'cy2', 'pin1']
+  P2: guards ['X', 'cy2', 'nj2', 'pin1']
+  MJ: guards ['cy2', 'dpj']
+  PV3: guards ['X', 'cy3', 'pin1']
+  P3: guards ['X', 'cy3', 'nj3all', 'pin1']
+  M3: guards ['X', 'cy3', 'nj3', 'pin1']
+  P0: guards ['X', 'pin0', 'pin1']
+  #0 n=21 H=6 enc 0s V2:SAT(0s N2 hd1 |C(m)|3 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd1 |C(m)|3 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #2 n=19 H=6 enc 0s V2:unsat(0s) PV2:unsat(0s) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #4 n=20 H=6 enc 0s V2:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #6 n=17 H=6 enc 0s V2:unsat(0s) PV2:unsat(0s) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #8 n=24 H=6 enc 0s V2:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:SAT(1s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [True], 'bnd': [True]}) MJ:unsat(0s) PV3:unsat(1s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #10 n=18 H=6 enc 0s V2:SAT(0s N2 hd1 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd1 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #12 n=25 H=6 enc 0s V2:SAT(0s N2 hd1 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd1 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:SAT(1s N2 hd1 |C(m)|2 viol[14] in{'hh': [True], 'bl': [True], 'bnd': [True]}) MJ:unsat(1s) PV3:unsat(3s) P3:unsat(0s) M3:unsat(0s) P0:unsat(1s)
+  #14 n=21 H=6 enc 0s V2:unsat(0s) PV2:unsat(0s) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #16 n=25 H=6 enc 0s V2:SAT(0s N2 hd2 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd2 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:unsat(1s) MJ:unsat(0s) PV3:SAT(0s N2 hd1 |C(m)|3 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P3:unsat(1s) M3:unsat(0s) P0:unsat(0s)
+  #18 n=20 H=6 enc 0s V2:SAT(0s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd2 |C(m)|2 viol[8] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #20 n=23 H=6 enc 0s V2:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd1 |C(m)|2 viol[11] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(1s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #22 n=22 H=6 enc 0s V2:SAT(0s N2 hd1 |C(m)|3 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd1 |C(m)|3 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:unsat(0s) MJ:unsat(0s) PV3:SAT(0s N2 hd1 |C(m)|3 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #24 n=18 H=6 enc 0s V2:unsat(0s) PV2:unsat(0s) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #26 n=16 H=6 enc 0s V2:SAT(0s N2 hd2 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd2 |C(m)|2 viol[6] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+  #28 n=24 H=6 enc 0s V2:SAT(0s N2 hd1 |C(m)|3 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]}) PV2:SAT(0s N2 hd1 |C(m)|3 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]}) P2:unsat(0s) MJ:unsat(0s) PV3:unsat(0s) P3:unsat(0s) M3:unsat(0s) P0:unsat(0s)
+TOTAL ['V2', 'PV2', 'P2', 'MJ', 'PV3', 'P3', 'M3', 'P0'] ['planted', '6', '5', '3', '30', '3'] (0, 2) {'V2': {'SAT': 11, 'UNSAT': 4}, 'PV2': {'SAT': 11, 'UNSAT': 4}, 'P2': {'UNSAT': 13, 'SAT': 2}, 'MJ': {'UNSAT': 15}, 'PV3': {'UNSAT': 13, 'SAT': 2}, 'P3': {'UNSAT': 15}, 'M3': {'UNSAT': 15}, 'P0': {'UNSAT': 15}}

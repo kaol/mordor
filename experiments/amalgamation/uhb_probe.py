@@ -15,6 +15,8 @@ Columns (SAT = the column has a model):
   UHH  mutant: D_p only at the interior frontier corners (landings dropped)
   UHL  mutant: D_p only at the landings of bad colours
   SCL  SelfClose: D_p at the landings of bad self-colours and the interior frontier of bad pairs containing one
+  DD   D_p at every bad-pair join of height 2 in Z and at every PLS-configured landing (brief run 27); DJ, DPL halves
+  flag wplus: the world W+ (every Z row lands; Tb, ColourGain at non-PJ rows of Z)
   flag selfBad: some colour of a bad pair lies below its own landing
   flag noSelfBad: no colour of a bad pair lies below its own landing (§314 case split)
   python3 uhb_probe.py COLS corpus... [maxn N] [noSelfBad]"""
@@ -23,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 from pysat.solvers import Cadical153
 from planted_lat import lattices
 
-def replay(L, F, noSelfBad=False, selfBad=False):
+def replay(L, F, noSelfBad=False, selfBad=False, wplus=False):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
     phi = F[bot]; Z = {y for y in range(n) if phi[y] == bot}
     def desc(x):
@@ -41,6 +43,10 @@ def replay(L, F, noSelfBad=False, selfBad=False):
     ok &= all(lam(c) is not None and all(not le[F[c][y]][c] for y in hi) and any(le[d][lam(c)] and d != c for d in cols) for c in cols)
     ok &= all(lam(m) is not None for m in PJ)
     ok &= not any(h[q] == 1 and lam(q) is not None and lam(q) not in Z and phi[lam(q)] == q for q in Z)
+    if wplus:
+        cg = lambda x: lam(x) is not None and any(le[e][lam(x)] and not le[e][x] for e in cols)
+        ok &= all(lam(x) is not None for x in Z) and all(all(not le[F[x][y]][x] for y in hi) for x in Z if x != bot and x not in PJ)
+        ok &= all(cg(x) for x in Z if x not in PJ)
     if not ok: return dict(W=False)
     K = {c: {d for d in cols if le[d][lam(c)]} for c in cols}
     bad = [(c, d) for c, d in itertools.combinations(cols, 2) if not (K[c] & K[d])]
@@ -57,18 +63,22 @@ def replay(L, F, noSelfBad=False, selfBad=False):
                     inner.add(z)
                     if sp: innerS.add(z)
     dp = lambda m: lam(m) is not None and not le[lam(m)][m]
+    DJok = all(dp(L.join[c][d]) for c, d in bad if h[L.join[c][d]] == 2 and L.join[c][d] in Z)
+    DPok = all(dp(lam(c0)) for c0 in cols if lam(c0) in Z and h[lam(c0)] == 2 and le[c0][lam(c0)]
+               and all(le[c0][lam(t)] for t in cols if t != c0 and le[t][lam(c0)] and any(phi[X] == t for X in hi)))
     viol = [m for m in PJ if not dp(m)]
     return dict(W=True, V0=bool(bad), UHB=bool(bad) and all(dp(m) for m in PJ if m in inner | ends),
                 UHH=bool(bad) and all(dp(m) for m in PJ if m in inner), UHL=bool(bad) and all(dp(m) for m in PJ if m in ends),
+                DD=bool(bad) and DJok and DPok, DJ=bool(bad) and DJok, DPL=bool(bad) and DPok,
                 SCL=bool(bad) and all(dp(m) for m in PJ if m in innerS | endS),
                 viol=viol, bad=bad, lam={c: lam(c) for c in cols})
 
 def main():
     COLS = sys.argv[1].split(','); args = sys.argv[2:]; maxn = None
-    NSB = 'noSelfBad' in args; SB = 'selfBad' in args; args = [a for a in args if a not in ('noSelfBad', 'selfBad')]
+    NSB = 'noSelfBad' in args; SB = 'selfBad' in args; WP = 'wplus' in args; args = [a for a in args if a not in ('noSelfBad', 'selfBad', 'wplus')]
     if 'maxn' in args: i = args.index('maxn'); maxn = int(args[i + 1]); args = args[:i] + args[i + 2:]
     assert args[0] != 'planted' or len(args) == 6, ('unknown arguments', args)
-    assert all(c in ('V0', 'UHB', 'UHH', 'UHL', 'SCL') for c in COLS)
+    assert all(c in ('V0', 'UHB', 'UHH', 'UHL', 'SCL', 'DD', 'DJ', 'DPL') for c in COLS)
     print(f'uhb_probe {COLS} corpus {args} maxn {maxn} | per lattice: exists F | SAT = the column has a model', flush=True)
     tot = {c: collections.Counter() for c in COLS}; dump = collections.defaultdict(list)
     for li_, L in enumerate(lattices(args)):
@@ -179,7 +189,34 @@ def main():
                     w = v('sbsel', c, c2, x); sbs.append(w); add([-w, col[c]]); add([-w, col[c2]]); add([-w, selfw(x)])
                     for d in atoms: add([-w, -RB(c, d), -RB(c2, d)])
             add(sbs)
-        G = {k: v('g', k) for k in ('H', 'B', 'I', 'E', 'S')}
+        if WP:                                               # W+: every Z row lands; Tb and ColourGain at the non-PJ rows of Z
+            for x in low:
+                add([-Z(x)] + lands(x))
+                if x != bot:
+                    for y in hi:
+                        for u in range(n):
+                            if le[u][x]: add([-Z(x)] + ([pj[x]] if x in pj else []) + [-f(x, y, u)])
+                add([-Z(x)] + ([pj[x]] if x in pj else []) + [RB(x, d) for d in atoms if not le[d][x]])
+        G = {k: v('g', k) for k in ('H', 'B', 'I', 'E', 'S', 'J', 'P')}
+        for c, c2 in itertools.combinations(atoms, 2):        # DD (J): bad-pair joins of height 2 in Z
+            z = L.join[c][c2]
+            if h[z] == 2:
+                add([-G['J'], -bad[c, c2], -Z(z)] + lands(z))
+                for p in low:
+                    if le[p][z]: add([-G['J'], -bad[c, c2], -Z(z), -lam(z, p)])
+        for c0 in atoms:                                     # DD (P): PLS-configured landings (forced flag, sound witnesses)
+            for m in two:
+                if not le[c0][m]: continue
+                wit = []
+                for t in atoms:
+                    if t != c0 and le[t][m]:
+                        w = v('plsw', c0, m, t); wit.append(w); add([-w] + [f(bot, X, t) for X in hi])
+                        for p in low:
+                            if le[c0][p]: add([-w, -lam(t, p)])                  # c0 not below lambda(t)
+                fl = v('plsF', c0, m); add([fl, -col[c0], -lam(c0, m), -Z(m)] + wit)
+                add([-G['P'], -fl] + lands(m))
+                for p in low:
+                    if le[p][m]: add([-G['P'], -fl, -lam(m, p)])
         add([-G['H']] + sel)
         # frontier flags: inner(z) forced at high-high meets with high index parents; end(z) forced at bad landings
         h3 = [y for y in range(n) if h[y] == 3]
@@ -220,14 +257,14 @@ def main():
             dp(z, [-G['B'], -v('inner', z), -pj[z]]); dp(z, [-G['B'], -v('end', z), -pj[z]])
             dp(z, [-G['I'], -v('inner', z), -pj[z]]); dp(z, [-G['E'], -v('end', z), -pj[z]])
             dp(z, [-G['S'], -v('innerS', z), -pj[z]]); dp(z, [-G['S'], -v('endS', z), -pj[z]])
-        GU = dict(V0=['H'], UHB=['H', 'B'], UHH=['H', 'I'], UHL=['H', 'E'], SCL=['H', 'S'])
+        GU = dict(V0=['H'], UHB=['H', 'B'], UHH=['H', 'I'], UHL=['H', 'E'], SCL=['H', 'S'], DD=['H', 'J', 'P'], DJ=['H', 'J'], DPL=['H', 'P'])
         row = []
         for cname in COLS:
             t1 = time.time(); r = S.solve(assumptions=[G[k] for k in GU[cname]]); dt = time.time() - t1
             if r:
                 M = set(l for l in S.get_model() if l > 0)
                 F = [[(next(u for u in range(n) if V[('f', x, y, u)] in M) if h[x] <= 2 else top) for y in range(n)] for x in range(n)]
-                rp = replay(L, F, NSB, SB); assert rp['W'] and rp[cname], ('SAT/replay mismatch', cname, rp)
+                rp = replay(L, F, NSB, SB, WP); assert rp['W'] and rp[cname], ('SAT/replay mismatch', cname, rp)
                 tot[cname]['SAT'] += 1; dump[cname].append(dict(sets=L.S, F=F, viol=rp['viol'], bad=rp['bad']))
                 row.append(f'{cname}:SAT({dt:.0f}s viol {rp["viol"]})')
             else:

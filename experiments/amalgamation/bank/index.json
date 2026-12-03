@@ -488,5 +488,54 @@
   "section": "\u00a7315",
   "world": "relaxed W with a bad self-colour (uc_probe.py selfBad)",
   "source": "worker direct315/uc_SP5_planted_8_5_5_15_3_selfBad.json"
+ },
+ {
+  "file": "s316_pin2_join_h6.json",
+  "statement": "Pin2: in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows), a 2-cycle of colour rows at atoms (lambda(c)=d, lambda(d)=c) forces m* = c v d. Fails (smallest of 4 exact H6 models): the join of the 2-",
+  "section": "\u00a7316",
+  "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
+  "source": "brief run 27 briefer, brief316/cex/b27_pin2_join_h6.json"
+ },
+ {
+  "file": "s316_pin2f_width_h8.json",
+  "statement": "Pin2F: in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows), a 2-cycle (c,d) of atom landings forces m* onto the frontier of (c,d). Fails: the 2-cycle sink {4,7} has a clean frontier; the defect is",
+  "section": "\u00a7316",
+  "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
+  "source": "brief run 27 briefer, brief316/cex/b27_pin2f_width_h8.json"
+ },
+ {
+  "file": "s316_pinsink_width_h8.json",
+  "statement": "PinSink (and PinSink restricted to ClosedHint failing): in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows), for every sink S of K containing a bad pair, m* lies on the frontier of a bad pair insi",
+  "section": "\u00a7316",
+  "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
+  "source": "brief run 27 briefer, brief316/cex/b27_pinsink_width_h8.json"
+ },
+ {
+  "file": "s316_joinpin_bank_h6.json",
+  "statement": "JoinPin: in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows) with ClosedHint failing, m* is the join of a bad pair. Fails (stored model): m* = 7 = lambda(1), 1 a NON-bad self-colour inside the uni",
+  "section": "\u00a7316",
+  "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
+  "source": "brief run 27 briefer, brief316/cex/b27_joinpin_bank_h6.json"
+ },
+ {
+  "file": "s316_badselfatdefect_bank_h6.json",
+  "statement": "BadSelfAtDefect (bad self-colours exist only at the defect): in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows), every bad self-colour c with lambda(c) in Z has lambda(c) = m*. Fails (stored mode",
+  "section": "\u00a7316",
+  "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
+  "source": "brief run 27 briefer, brief316/cex/b27_badselfatdefect_bank_h6.json"
+ },
+ {
+  "file": "s316_perpair_pinned_bank_h6.json",
+  "statement": "UP1 (per-pair closure in the one-defect world): m* lies on the frontier of EVERY bad pair. Fails (bank replay): one defect (5), off the frontier of some bad pair.",
+  "section": "\u00a7316",
+  "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
+  "source": "brief run 27 briefer, brief316/cex/b27_perpair_pinned_bank_h6.json"
+ },
+ {
+  "file": "s316_pinhint_bank_h8.json",
+  "statement": "PinHint / PinClosedHint: ClosedHint (a fortiori hint) survives one defect, i.e. holds in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows). Fails (bank replay): exactly one Tb-defective row (8), ev",
+  "section": "\u00a7316",
+  "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
+  "source": "brief run 27 briefer, brief316/cex/b27_pinhint_bank_h8.json"
  }
 ]

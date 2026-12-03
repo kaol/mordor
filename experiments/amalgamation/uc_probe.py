@@ -29,6 +29,9 @@ COLUMNS (per lattice: exists F; SAT = the column's hypotheses have a model):
   SC  SB0 + D_p at the frontier pair-joins of every bad pair inside S   (SAT = SinkClose fails; brief run 26 lead)
   SP  per-pair SelfClose: a bad pair (c, d) with self-colour c (c <= lambda(c)); D_p only at lambda(c) and at the
       interior frontier pair-joins of (c, d)   (SAT = per-pair SelfClose fails)
+  DD  W+, hint fails, D_p at every bad-pair join of height 2 in Z and at the landing of every colour in PLS configuration
+      (c0 <= lambda(c0) = m in Z, h(m) = 2, c0 <= lambda(t) for every high-column phi-atom t != c0 below m)  (SAT = DD fails;
+      brief run 27 lead). Mutants DJ (joins only), DPL (PLS landings only).
   SP5 star, local: SP4 with the landings restricted to the self-colours of the star (c0 and its bad self partners)
   SP4 star: interior frontier of all bad pairs containing one selected bad self-colour + landings of all bad self-colours
   SP3 per-pair interior of one selected self-containing bad pair + landings of ALL bad self-colours
@@ -154,6 +157,9 @@ def check(L, F, drop=frozenset()):
     st = dict(W=W, Wp=Wp, hintfail=bool(bad), DpL=DpL, DpUp=DpUp, PS=all(dp(m) for m in PJ),
               UC=all(dp(m) for m in PJ if m in corners), UH=all(dp(m) for m in PJ if m in hcorners), UHH=all(dp(m) for m in PJ if m in hh), UHL=all(dp(m) for m in PJ if m in bl),
               UHB=all(dp(m) for m in PJ if m in bnd | bl), UP=any(all(dp(m) for m in PJ if m in frp) for P, frp in perfrd.items() if ('cyc2' not in drop or P in cyc2) and ('cyc3' not in drop or P in cyc3)), UHO=all(dp(m) for m in PJ if m in bnd), UBS=all(dp(m) for m in PJ if m in bnd | blS), UBSS=all(dp(m) for m in PJ if m in bndS | blS), SP=any(all(dp(m) for m in PJ if m in perint[P] | {lam(x_)}) for P in perfrd for x_ in P if le[x_][lam(x_)]),
+              DJok=all(dp(L.join[c][c2]) for c, c2 in bad if h[L.join[c][c2]] == 2 and L.join[c][c2] in Zs),
+              DPok=all(dp(lam(c0)) for c0 in cols if lam(c0) in Zs and h[lam(c0)] == 2 and le[c0][lam(c0)]
+                       and all(lam(t) is not None and le[c0][lam(t)] for t in atoms if t != c0 and le[t][lam(c0)] and any(phi[X_] == t for X_ in hi))),
               SP5=any(all(dp(m) for m in PJ if m in set().union(*[perint[P] for P in perfrd if x_ in P]) | {lam(y) for P in perfrd if x_ in P for y in P if le[y][lam(y)]}) for x_ in cols if le[x_][lam(x_)] and any(x_ in P for P in perfrd)),
               SP4=any(all(dp(m) for m in PJ if m in set().union(*[perint[P] for P in perfrd if x_ in P]) | blS) for x_ in cols if le[x_][lam(x_)] and any(x_ in P for P in perfrd)),
               SP3=any(all(dp(m) for m in PJ if m in perint[P] | {lam(x_)} | blS) for P in perfrd for x_ in P if le[x_][lam(x_)]),
@@ -163,7 +169,8 @@ def check(L, F, drop=frozenset()):
     col = dict(V0=W and st['hintfail'], M1=W and st['hintfail'] and DpL, M2=W and DpL and DpUp,
                UC=W and st['hintfail'] and st['UC'], PS=W and st['PS'], JD=W and st['JD'],
                PH=Wp and st['hintfail'], PC=Wp and st['hintfail'] and st['UC'], UH=W and st['hintfail'] and st['UH'],
-               **{k: W and st['hintfail'] and st[k] for k in ('UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5')})
+               **{k: W and st['hintfail'] and st[k] for k in ('UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5')},
+               DD=Wp and st['hintfail'] and st['DJok'] and st['DPok'], DJ=Wp and st['hintfail'] and st['DJok'], DPL=Wp and st['hintfail'] and st['DPok'])
     viol = [m for m in Z if h[m] == 2 and lam(m) is not None and le[lam(m)][m]]
     tb_ = desc(bot); nz = [t for t in tb_ if t != bot]; d = nz[-1] if nz else None
     info = dict(st=st, cols=cols, PJ=PJ, violIn=dict(hh=[m in hh for m in viol], bl=[m in bl for m in viol], bnd=[m in bnd for m in viol]), lam={c: lam(c) for c in cols}, bad=bad, viol=viol, J=J,
@@ -172,8 +179,8 @@ def check(L, F, drop=frozenset()):
                 Cm=max((sum(le[c][m] for c in cols) for m in PJ), default=0))
     return col, info
 
-COLS_ALL = ('V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5')
-GUARDS = dict(SP5={'H', 'Ttt'}, SP4={'H', 'T'}, SP3={'H', 'D'}, SP2={'H', 'E'}, SP={'H', 'F'}, USL={'H', 'A'}, UBSS={'H', 'Z'}, UBS={'H', 'V'}, UBN={'H', 'W'}, SA={'H', 'G', 'I', 'N'}, SB0={'H', 'G', 'I'}, SC={'H', 'G', 'I', 'K'}, SC1={'H', 'G', 'I', 'M'}, FB0={'H', 'I'}, FC={'H', 'I', 'K'}, UP={'H', 'Y'}, UHH={'H', 'R'}, UHL={'H', 'S'}, UHB={'H', 'B'}, UHO={'H', 'O'}, UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
+COLS_ALL = ('V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL')
+GUARDS = dict(DD={'H', 'X', 'jJ', 'pP'}, DJ={'H', 'X', 'jJ'}, DPL={'H', 'X', 'pP'}, SP5={'H', 'Ttt'}, SP4={'H', 'T'}, SP3={'H', 'D'}, SP2={'H', 'E'}, SP={'H', 'F'}, USL={'H', 'A'}, UBSS={'H', 'Z'}, UBS={'H', 'V'}, UBN={'H', 'W'}, SA={'H', 'G', 'I', 'N'}, SB0={'H', 'G', 'I'}, SC={'H', 'G', 'I', 'K'}, SC1={'H', 'G', 'I', 'M'}, FB0={'H', 'I'}, FC={'H', 'I', 'K'}, UP={'H', 'Y'}, UHH={'H', 'R'}, UHL={'H', 'S'}, UHB={'H', 'B'}, UHO={'H', 'O'}, UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
 
 def encode(L, need, nge=None, drop=frozenset()):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
@@ -184,7 +191,7 @@ def encode(L, need, nge=None, drop=frozenset()):
     add = S.add_clause
     low = [x for x in range(n) if h[x] <= 2]; hi = [y for y in range(n) if h[y] > 2]; h3 = [y for y in range(n) if h[y] == 3]
     atoms = [x for x in range(n) if h[x] == 1]; two = [x for x in range(n) if h[x] == 2]
-    g = {k: v('guard', k) for k in 'HLUCPJXQRSBOYGIKMNVWZAFEDT'}; g['Ttt'] = v('guard', 'Ttt')
+    g = {k: v('guard', k) for k in 'HLUCPJXQRSBOYGIKMNVWZAFEDT'}; g['Ttt'] = v('guard', 'Ttt'); g['jJ'] = v('guard', 'jJ'); g['pP'] = v('guard', 'pP')
     T = v('true'); add([T])
     def b(x, y, u):
         if h[x] > 2: return T
@@ -551,6 +558,23 @@ def encode(L, need, nge=None, drop=frozenset()):
         add([-g['E']] + [v('spsel', c, c2, x_) for c, c2 in itertools.combinations(atoms, 2) for x_ in (c, c2)])
     if 'F' in need:
         add([-g['F']] + [v('spsel', c, c2, x_) for c, c2 in itertools.combinations(atoms, 2) for x_ in (c, c2)])
+    if 'jJ' in need:                                             # DD (J): D_p at every bad-pair join of height 2 in Z
+        for c, c2 in itertools.combinations(atoms, 2):
+            z = L.join[c][c2]
+            if h[z] == 2: dp(z, [-g['jJ'], -v('bad', c, c2), -Z(z)])
+    if 'pP' in need:                                             # DD (P): D_p at landings of colours in PLS configuration
+        hc = {}
+        for t in atoms:                                          # hc(t): t = phi(X) for some high X (sound)
+            hc[t] = v('hcphi', t); add([-hc[t]] + [eqv(bot, X_, t) for X_ in hi])
+        for c0 in atoms:
+            for m_ in two:
+                if not le[c0][m_]: continue
+                vi = []
+                for t in atoms:
+                    if t != c0 and le[t][m_]:
+                        w = v('plsv', c0, m_, t); vi.append(w); add([-w, hc[t]]); add([-w, -LD(t, c0)])
+                add([v('plsF', c0, m_), -col[c0], -lam(c0, m_), -Z(m_)] + vi)
+                dp(m_, [-g['pP'], -v('plsF', c0, m_)])
     if 'J' in need:
         for e_ in range(n):
             for c in atoms:

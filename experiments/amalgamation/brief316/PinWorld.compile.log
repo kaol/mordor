@@ -1,0 +1,5 @@
+'Mordor.OrbitHeight.meetLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.exitLine_atomLanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.prefixed_above_atomLandings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.twoCycle_join_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.twoCycle_join_late' depends on axioms: [propext, Classical.choice, Quot.sound]

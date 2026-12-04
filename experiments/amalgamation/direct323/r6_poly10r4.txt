@@ -1,0 +1,11 @@
+  P3: guards ['P3'] | room/mutant: a 3-edge walk exists (base world)
+  WC0: guards ['CY'] | WalkAcyclic fails in the base world
+  WCn: guards ['CY', 'NF', 'NK'] | WalkAcyclic fails, NoFix+noKedge
+walk_probe (uhb_probe @ 735fbeb + brief run 29) drop ['noTb', 'noUnb'] ['P3', 'WC0', 'WCn'] corpus ['poly', '10', '4', '12', '8', '4'] maxn 40 | per lattice: exists F | SAT = the column has a model
+5 lattices after filters; jobs 1
+  #0 n=40 H=10 enc 68s P3:unsat(60s) WC0:unsat(6s) WCn:unsat(0s)
+  #1 n=35 H=10 enc 85s P3:unsat(47s) WC0:unsat(38s) WCn:unsat(0s)
+  #2 n=30 H=10 enc 8s P3:unsat(6s) WC0:unsat(1s) WCn:unsat(0s)
+  #3 n=35 H=10 enc 21s P3:unsat(18s) WC0:unsat(3s) WCn:unsat(0s)
+  #4 n=35 H=10 enc 26s P3:unsat(17s) WC0:unsat(8s) WCn:unsat(0s)
+TOTAL ['P3', 'WC0', 'WCn'] ['poly', '10', '4', '12', '8', '4'] {'P3': {'UNSAT': 5}, 'WC0': {'UNSAT': 5}, 'WCn': {'UNSAT': 5}}

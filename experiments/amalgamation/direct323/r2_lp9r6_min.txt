@@ -1,0 +1,11 @@
+  P2: guards ['P2'] | room/mutant: a 2-edge walk exists (base world)
+  P3: guards ['P3'] | room/mutant: a 3-edge walk exists (base world)
+walk_probe (uhb_probe @ 735fbeb + brief run 29) drop ['noTb', 'noUnb'] ['P2', 'P3'] corpus ['lpath', '9', '2', '4', '6', '6'] maxn None | per lattice: exists F | SAT = the column has a model
+6 lattices after filters; jobs 1
+  #0 n=23 H=9 enc 0s P2:unsat(0s) P3:unsat(0s)
+  #1 n=28 H=9 enc 17s P2:SAT(15s {'fixed': [], 'nodes': [2, 3, 5, 6], 'E': {5: [3], 6: [5]}, 'stars': [2, 3], 'bad': 2}) P3:unsat(2s)
+  #2 n=26 H=9 enc 7s P2:unsat(6s) P3:unsat(0s)
+  #3 n=32 H=9 enc 19s P2:SAT(14s {'fixed': [], 'nodes': [1, 3, 4, 5], 'E': {1: [3], 3: [4]}, 'stars': [4, 5], 'bad': 2}) P3:unsat(4s)
+  #4 n=30 H=9 enc 16s P2:SAT(12s {'fixed': [], 'nodes': [2, 4, 5, 7], 'E': {4: [5], 5: [2]}, 'stars': [2, 7], 'bad': 2}) P3:unsat(4s)
+  #5 n=23 H=9 enc 3s P2:unsat(3s) P3:unsat(0s)
+TOTAL ['P2', 'P3'] ['lpath', '9', '2', '4', '6', '6'] {'P2': {'UNSAT': 3, 'SAT': 3}, 'P3': {'UNSAT': 6}}

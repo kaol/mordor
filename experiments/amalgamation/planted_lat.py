@@ -32,7 +32,59 @@ def planted(H, M, sd, cnt, k):
         ip = L.idx[Pm]
         assert L.rank[ip] == 2 and L.height == H and sum(1 for j in range(L.n) if L.le[j][ip] and L.rank[j] == 1) == k
         yield L
+# polygon: copied from brief322/probes/planted_lat.py (brief run 29)
+def polygon(H, M, sd, cnt, r):
+    """brief run 29: `poly H M SEED CNT r` -- height exactly H on K = H points with a PLANTED r-gon of height-2
+    elements: points p_0..p_{r-1}, singletons {p_i} and pairs {p_i, p_(i+1 mod r)} in the family, a maximal chain
+    {p_0} < {p_0,p_1} < ... adding one point at a time, and M random sets; closed under intersections.  Each pair is a
+    height-2 element covering exactly its two singletons (asserted), so an r-cycle of lines is available."""
+    rng = random.Random(sd); K = H
+    for _ in range(cnt):
+        pts = list(range(K)); rng.shuffle(pts); P = pts[:r]
+        fam = {0, (1 << K) - 1} | {1 << p for p in P} | {(1 << P[i]) | (1 << P[(i + 1) % r]) for i in range(r)}
+        acc = 0
+        for p in pts: acc |= 1 << p; fam.add(acc)
+        for _ in range(M): fam.add(rng.getrandbits(K))
+        ch = True
+        while ch:
+            ch = False
+            for a, b in itertools.combinations(list(fam), 2):
+                if a & b not in fam: fam.add(a & b); ch = True
+        L = ss.Lat(sorted(fam, key=lambda x: (bin(x).count('1'), x)))
+        assert L.height == H
+        for i in range(r):
+            e = L.idx[(1 << P[i]) | (1 << P[(i + 1) % r])]
+            assert L.rank[e] == 2 and sum(1 for j in range(L.n) if L.le[j][e] and L.rank[j] == 1) == 2
+        yield L
+def linepath(H, M, sd, cnt, r):
+    """§34.3z³²³ (worker): `lpath H M SEED CNT r` -- height exactly H on K = H points with a PLANTED path of r lines:
+    points p_0..p_r, singletons {p_i} and pairs {p_i, p_(i+1)} (i < r) in the family, a maximal chain adding one point at a
+    time, and M random sets; closed under intersections.  Each pair is a height-2 element covering exactly its two
+    singletons (asserted), so a path of r height-2 elements linked atom to atom is available (room for r-1 walk edges)."""
+    rng = random.Random(sd); K = H
+    assert r + 1 <= K
+    for _ in range(cnt):
+        pts = list(range(K)); rng.shuffle(pts); P = pts[:r + 1]
+        fam = {0, (1 << K) - 1} | {1 << p for p in P} | {(1 << P[i]) | (1 << P[i + 1]) for i in range(r)}
+        acc = 0
+        for p in pts: acc |= 1 << p; fam.add(acc)
+        for _ in range(M): fam.add(rng.getrandbits(K))
+        ch = True
+        while ch:
+            ch = False
+            for a, b in itertools.combinations(list(fam), 2):
+                if a & b not in fam: fam.add(a & b); ch = True
+        L = ss.Lat(sorted(fam, key=lambda x: (bin(x).count('1'), x)))
+        if L.height != H: continue
+        if not all(L.rank[L.idx[(1 << P[i]) | (1 << P[i + 1])]] == 2 and
+                   sum(1 for j in range(L.n) if L.le[j][L.idx[(1 << P[i]) | (1 << P[i + 1])]] and L.rank[j] == 1) == 2 for i in range(r)):
+            continue
+        yield L
 def lattices(args):
+    if args[0] == 'poly':
+        H, M, sd, cnt, r = (int(x) for x in args[1:6]); yield from polygon(H, M, sd, cnt, r); return
+    if args[0] == 'lpath':
+        H, M, sd, cnt, r = (int(x) for x in args[1:6]); yield from linepath(H, M, sd, cnt, r); return
     if args[0] == 'planted':
         H, M, sd, cnt, k = (int(x) for x in args[1:6]); yield from planted(H, M, sd, cnt, k)
     else: yield from tp.lattices(args)

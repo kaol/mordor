@@ -642,5 +642,12 @@
   "section": "\u00a7322",
   "world": "minimal Tb-free world (brief322 walk_probe; replayed by direct322/cexcheck322.py)",
   "source": "brief run 29 briefer, brief322/cex/b29_swm_n17.json"
+ },
+ {
+  "file": "s323_walk3_h11.json",
+  "statement": "Walk2: in the base world (a(bot)=bot, ZT, n1, some pair-join, colour rows land with ColourGain, pair-join rows land; no Tb, no unboundedness) the self-colour witness digraph has no path of 3 edges through distinct nodes",
+  "section": "\u00a7323",
+  "world": "base world of walk_probe.py (noTb noUnb)",
+  "source": "worker direct323/walk_P3_lpath_11_3_8_5_6_noTb_noUnb_maxn40.json"
  }
 ]

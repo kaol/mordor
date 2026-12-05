@@ -663,5 +663,19 @@
   "section": "\u00a7324",
   "world": "relaxed (brief324 rotpoly_probe; checked by direct324/cexcheck324.py)",
   "source": "brief run 30 briefer, brief324/cex/b30_rotm_open.json"
+ },
+ {
+  "file": "s325_kclose_perpair_h6.json",
+  "statement": "per-pair KClose: in W+ with NoFix and no star configuration, a K-edge bad pair (c2 <= lambda(c)) with D_p at its own join c v c2 is impossible",
+  "section": "\u00a7325",
+  "world": "W+ with NoFix and NoStar (uhb_probe.py wplus noStar)",
+  "source": "worker direct325/uhb_KP_planted_6_5_3_30_3_wplus_noStar.json"
+ },
+ {
+  "file": "s325_kclose_selfsrc_h6.json",
+  "statement": "KClose restricted to K-edges whose source is a self-colour (D_p at those joins only)",
+  "section": "\u00a7325",
+  "world": "W+ with NoFix and NoStar (uhb_probe.py wplus noStar)",
+  "source": "worker direct325/uhb_KJs_planted_6_5_3_30_3_wplus_noStar.json"
  }
 ]

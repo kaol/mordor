@@ -1,0 +1,14 @@
+  column CPOLY+ZT: CPOLY candidate NoClosedCycle fails (Lean `noClosedCycle`, polygon form): every line m_i of some polygon is CLOSED | guards ['ZT']
+  column CPOLYm+ZT: CPOLYm calibrated mutant of CPOLY: lines m_0..m_{k-2} closed, the closing line free | guards ['ZT']
+  column ROT+ZT: ROT   candidate NoRotPoly fails: some polygon with lambda(c_i) = m_i for EVERY i (a rotating polygon; = a minimal | guards ['ZT']
+  column ROTm+ZT+ZM: ROTm  calibrated mutant (nearest relative: one line fewer): lambda(c_i) = m_i for i < k-1; the closing line m_{k-1} | guards ['ZT', 'ZM']
+  column PATH3+ZT+ZM: PATH3 room: an open chordless line path c_0..c_3 with lambda(c_i) = c_i v c_{i+1} for i = 0,1,2 (3 rotating lines) | guards ['ZT', 'ZM']
+  column ROT: ROT   candidate NoRotPoly fails: some polygon with lambda(c_i) = m_i for EVERY i (a rotating polygon; = a minimal | guards []
+  column CPOLY: CPOLY candidate NoClosedCycle fails (Lean `noClosedCycle`, polygon form): every line m_i of some polygon is CLOSED | guards []
+rotpoly_probe KMAX 8 ['CPOLY+ZT', 'CPOLYm+ZT', 'ROT+ZT', 'ROTm+ZT+ZM', 'PATH3+ZT+ZM', 'ROT', 'CPOLY'] corpus ['lpath', '10', '4', '5', '6', '6'] maxn 40 | per lattice | SAT = the column has a model
+4 lattices after filters; part None
+  #0 n=35 H=10 width=9 polys=Counter({5: 20, 4: 8}) enc+solve 68s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(10s) ROTm+ZT+ZM:unsat(27s) PATH3+ZT+ZM:SAT(31s [(8, 4, 2, 1)]) ROT:SAT(0s [(1, 2, 4, 3)]) CPOLY:SAT(0s [(1, 2, 4, 3)])
+  #1 n=40 H=10 width=10 polys=Counter({5: 10, 4: 8}) enc+solve 32s CPOLY+ZT:unsat(0s) CPOLYm+ZT:SAT(0s [(1, 2, 4, 7)]) ROT+ZT:unsat(28s) ROTm+ZT+ZM:SAT(0s [(1, 2, 4, 7)]) PATH3+ZT+ZM:SAT(3s [(6, 1, 7, 4)]) ROT:SAT(0s [(1, 7, 4, 2)]) CPOLY:SAT(0s [(1, 2, 4, 7)])
+  #2 n=32 H=10 width=8 polys=Counter() enc+solve 32s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(31s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #3 n=38 H=10 width=12 polys=Counter({4: 16, 5: 10}) enc+solve 73s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(25s) ROTm+ZT+ZM:unsat(39s) PATH3+ZT+ZM:SAT(7s [(4, 7, 3, 8)]) ROT:SAT(1s [(1, 7, 2, 8, 3)]) CPOLY:SAT(0s [(1, 3, 8, 2, 7)])
+TOTAL ['CPOLY+ZT', 'CPOLYm+ZT', 'ROT+ZT', 'ROTm+ZT+ZM', 'PATH3+ZT+ZM', 'ROT', 'CPOLY'] ['lpath', '10', '4', '5', '6', '6'] {'CPOLY+ZT': {'UNSAT': 4}, 'CPOLYm+ZT': {'UNSAT': 3, 'SAT': 1}, 'ROT+ZT': {'UNSAT': 4}, 'ROTm+ZT+ZM': {'UNSAT': 3, 'SAT': 1}, 'PATH3+ZT+ZM': {'SAT': 3, 'UNSAT': 1}, 'ROT': {'SAT': 3, 'UNSAT': 1}, 'CPOLY': {'SAT': 3, 'UNSAT': 1}}

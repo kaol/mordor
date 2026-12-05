@@ -1,0 +1,73 @@
+census KMAX=8 corpus ['lpath', '10', '4', '5', '6', '6'] maxn 40 | per lattice: chordless line polygons by length; longest chordless line path
+  #0 n=35 H=10 width=9 lines=9 polygons={4: 1, 5: 2, 6: 0, 7: 0, 8: 0} longest_path=6
+  #1 n=40 H=10 width=10 lines=9 polygons={4: 1, 5: 1, 6: 0, 7: 0, 8: 0} longest_path=7
+  #2 n=32 H=10 width=8 lines=7 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=6
+  #3 n=38 H=10 width=12 lines=11 polygons={4: 2, 5: 1, 6: 0, 7: 0, 8: 0} longest_path=7
+TOTAL ['lpath', '10', '4', '5', '6', '6']: 3/4 lattices contain a chordless line polygon of length 4..8
+census KMAX=8 corpus ['lpath', '11', '3', '8', '5', '6'] maxn 40 | per lattice: chordless line polygons by length; longest chordless line path
+  #0 n=39 H=11 width=9 lines=9 polygons={4: 3, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=6
+  #1 n=35 H=11 width=8 lines=7 polygons={4: 0, 5: 0, 6: 1, 7: 0, 8: 0} longest_path=6
+  #2 n=39 H=11 width=8 lines=8 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=6
+  #3 n=38 H=11 width=8 lines=7 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=6
+TOTAL ['lpath', '11', '3', '8', '5', '6']: 3/4 lattices contain a chordless line polygon of length 4..8
+census KMAX=8 corpus ['lpath', '11', '3', '9', '8', '7'] maxn 40 | per lattice: chordless line polygons by length; longest chordless line path
+  #0 n=37 H=11 width=9 lines=8 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=7
+  #1 n=39 H=11 width=10 lines=9 polygons={4: 1, 5: 0, 6: 0, 7: 2, 8: 0} longest_path=7
+  #2 n=33 H=11 width=8 lines=8 polygons={4: 0, 5: 0, 6: 1, 7: 0, 8: 0} longest_path=7
+  #3 n=39 H=11 width=9 lines=9 polygons={4: 1, 5: 0, 6: 2, 7: 0, 8: 0} longest_path=7
+  #4 n=35 H=11 width=11 lines=10 polygons={4: 2, 5: 1, 6: 1, 7: 0, 8: 0} longest_path=7
+TOTAL ['lpath', '11', '3', '9', '8', '7']: 5/5 lattices contain a chordless line polygon of length 4..8
+census KMAX=8 corpus ['planted', '6', '5', '3', '30', '3'] maxn None | per lattice: chordless line polygons by length; longest chordless line path
+  #0 n=21 H=6 width=6 lines=3 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=2
+  #1 n=25 H=6 width=7 lines=6 polygons={4: 2, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #2 n=19 H=6 width=4 lines=1 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=1
+  #3 n=21 H=6 width=7 lines=6 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=4
+  #4 n=20 H=6 width=6 lines=5 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #5 n=25 H=6 width=7 lines=7 polygons={4: 1, 5: 1, 6: 0, 7: 0, 8: 0} longest_path=5
+  #6 n=17 H=6 width=5 lines=5 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #7 n=21 H=6 width=6 lines=1 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=1
+  #8 n=24 H=6 width=6 lines=6 polygons={4: 3, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #9 n=19 H=6 width=5 lines=3 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=2
+  #10 n=18 H=6 width=5 lines=3 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=2
+  #11 n=17 H=6 width=4 lines=3 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=2
+  #12 n=25 H=6 width=6 lines=6 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=5
+  #13 n=18 H=6 width=4 lines=3 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=2
+  #14 n=21 H=6 width=6 lines=5 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #15 n=21 H=6 width=6 lines=5 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=4
+  #16 n=25 H=6 width=7 lines=6 polygons={4: 3, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #17 n=21 H=6 width=7 lines=6 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=5
+  #18 n=20 H=6 width=6 lines=4 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #19 n=17 H=6 width=4 lines=1 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=1
+  #20 n=23 H=6 width=7 lines=7 polygons={4: 0, 5: 0, 6: 2, 7: 0, 8: 0} longest_path=5
+  #21 n=15 H=6 width=4 lines=1 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=1
+  #22 n=22 H=6 width=6 lines=4 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #23 n=25 H=6 width=6 lines=5 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #24 n=18 H=6 width=4 lines=2 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=2
+  #25 n=17 H=6 width=5 lines=1 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=1
+  #26 n=16 H=6 width=4 lines=3 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=2
+  #27 n=21 H=6 width=6 lines=6 polygons={4: 3, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #28 n=24 H=6 width=7 lines=3 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=2
+  #29 n=16 H=6 width=4 lines=2 polygons={4: 0, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=2
+TOTAL ['planted', '6', '5', '3', '30', '3']: 11/30 lattices contain a chordless line polygon of length 4..8
+census KMAX=8 corpus ['poly', '10', '4', '12', '8', '4'] maxn 40 | per lattice: chordless line polygons by length; longest chordless line path
+  #0 n=40 H=10 width=9 lines=6 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=5
+  #1 n=35 H=10 width=8 lines=7 polygons={4: 3, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=4
+  #2 n=30 H=10 width=7 lines=4 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #3 n=35 H=10 width=8 lines=6 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=5
+  #4 n=35 H=10 width=9 lines=8 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=6
+TOTAL ['poly', '10', '4', '12', '8', '4']: 5/5 lattices contain a chordless line polygon of length 4..8
+census KMAX=8 corpus ['poly', '11', '3', '11', '8', '4'] maxn 40 | per lattice: chordless line polygons by length; longest chordless line path
+  #0 n=30 H=11 width=6 lines=4 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #1 n=35 H=11 width=7 lines=5 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #2 n=34 H=11 width=7 lines=5 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #3 n=27 H=11 width=6 lines=5 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #4 n=28 H=11 width=4 lines=4 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+  #5 n=36 H=11 width=8 lines=5 polygons={4: 1, 5: 0, 6: 0, 7: 0, 8: 0} longest_path=3
+TOTAL ['poly', '11', '3', '11', '8', '4']: 6/6 lattices contain a chordless line polygon of length 4..8
+census KMAX=8 corpus ['poly', '11', '3', '10', '8', '6'] maxn 40 | per lattice: chordless line polygons by length; longest chordless line path
+  #0 n=37 H=11 width=9 lines=8 polygons={4: 2, 5: 1, 6: 1, 7: 0, 8: 0} longest_path=5
+  #1 n=40 H=11 width=9 lines=8 polygons={4: 2, 5: 1, 6: 1, 7: 0, 8: 0} longest_path=5
+  #2 n=39 H=11 width=10 lines=10 polygons={4: 2, 5: 3, 6: 1, 7: 0, 8: 0} longest_path=7
+  #3 n=34 H=11 width=9 lines=9 polygons={4: 3, 5: 4, 6: 2, 7: 0, 8: 0} longest_path=5
+  #4 n=35 H=11 width=11 lines=9 polygons={4: 3, 5: 4, 6: 2, 7: 0, 8: 0} longest_path=5
+TOTAL ['poly', '11', '3', '10', '8', '6']: 5/5 lattices contain a chordless line polygon of length 4..8

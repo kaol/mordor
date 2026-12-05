@@ -1,0 +1,7 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['KS', 'KAS'] corpus ['lpath', '10', '4', '5', '6', '6'] part (0, 2) maxn 40 N>=None drop ['noStar'] | per lattice: exists F | SAT = the column has a model:
+  KS: guards ['H', 'NF', 'X', 'jK2', 'sS']
+  KAS: guards ['H', 'NF', 'X', 'jKa', 'sS']
+  #0 n=35 H=10 enc 1s KS:unsat(12s) KAS:SAT(1s N2 hd2 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+  #2 n=32 H=10 enc 0s KS:unsat(3s) KAS:unsat(0s)
+  #4 n=38 H=10 enc 1s KS:unsat(29s) KAS:SAT(2s N2 hd2 |C(m)|2 viol[17] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+TOTAL ['KS', 'KAS'] ['lpath', '10', '4', '5', '6', '6'] (0, 2) {'KS': {'UNSAT': 3}, 'KAS': {'SAT': 2, 'UNSAT': 1}}

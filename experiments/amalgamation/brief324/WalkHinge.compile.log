@@ -1,0 +1,7 @@
+'Mordor.OrbitHeight.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.noClosedCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.exists_pendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.walk_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.selfStarLand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.selfStarLand_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.certAtom_of_kHint' depends on axioms: [propext, Classical.choice, Quot.sound]

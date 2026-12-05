@@ -649,5 +649,19 @@
   "section": "\u00a7323",
   "world": "base world of walk_probe.py (noTb noUnb)",
   "source": "worker direct323/walk_P3_lpath_11_3_8_5_6_noTb_noUnb_maxn40.json"
+ },
+ {
+  "file": "s324_cpoly_noZT.json",
+  "statement": "noClosedCycle without ZT (a cycle of phi-closed lines exists once ZT is dropped): ZT is used",
+  "section": "\u00a7324",
+  "world": "relaxed (brief324 rotpoly_probe; checked by direct324/cexcheck324.py)",
+  "source": "brief run 30 briefer, brief324/cex/b30_cpoly_noZT.json"
+ },
+ {
+  "file": "s324_rotm_open.json",
+  "statement": "an open rotating path of k-1 lines in Z whose end atoms are collinear (closing line not a landing of its vertex): the cycle needs the last rotation",
+  "section": "\u00a7324",
+  "world": "relaxed (brief324 rotpoly_probe; checked by direct324/cexcheck324.py)",
+  "source": "brief run 30 briefer, brief324/cex/b30_rotm_open.json"
  }
 ]

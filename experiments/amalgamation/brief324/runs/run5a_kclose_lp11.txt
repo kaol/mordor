@@ -1,0 +1,4 @@
+uhb_probe ['V0', 'KJ', 'K123'] corpus ['lpath', '11', '3', '8', '5', '6'] maxn 40 | per lattice: exists F | SAT = the column has a model
+  #2 n=35 H=11 enc 46s V0:SAT(6s viol [15]) KJ:unsat(34s) K123:unsat(4s)
+  #4 n=38 H=11 enc 70s V0:SAT(18s viol [15]) KJ:unsat(43s) K123:SAT(8s viol [10])
+TOTAL ['V0', 'KJ', 'K123'] ['lpath', '11', '3', '8', '5', '6'] {'V0': {'SAT': 2}, 'KJ': {'UNSAT': 2}, 'K123': {'UNSAT': 1, 'SAT': 1}}

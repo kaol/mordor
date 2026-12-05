@@ -1,0 +1,40 @@
+  column CPOLY+ZT: CPOLY candidate NoClosedCycle fails (Lean `noClosedCycle`, polygon form): every line m_i of some polygon is CLOSED | guards ['ZT']
+  column CPOLYm+ZT: CPOLYm calibrated mutant of CPOLY: lines m_0..m_{k-2} closed, the closing line free | guards ['ZT']
+  column ROT+ZT: ROT   candidate NoRotPoly fails: some polygon with lambda(c_i) = m_i for EVERY i (a rotating polygon; = a minimal | guards ['ZT']
+  column ROTm+ZT+ZM: ROTm  calibrated mutant (nearest relative: one line fewer): lambda(c_i) = m_i for i < k-1; the closing line m_{k-1} | guards ['ZT', 'ZM']
+  column PATH3+ZT+ZM: PATH3 room: an open chordless line path c_0..c_3 with lambda(c_i) = c_i v c_{i+1} for i = 0,1,2 (3 rotating lines) | guards ['ZT', 'ZM']
+  column ROT: ROT   candidate NoRotPoly fails: some polygon with lambda(c_i) = m_i for EVERY i (a rotating polygon; = a minimal | guards []
+  column CPOLY: CPOLY candidate NoClosedCycle fails (Lean `noClosedCycle`, polygon form): every line m_i of some polygon is CLOSED | guards []
+rotpoly_probe KMAX 8 ['CPOLY+ZT', 'CPOLYm+ZT', 'ROT+ZT', 'ROTm+ZT+ZM', 'PATH3+ZT+ZM', 'ROT', 'CPOLY'] corpus ['planted', '6', '5', '3', '30', '3'] maxn None | per lattice | SAT = the column has a model
+30 lattices after filters; part None
+  #0 n=21 H=6 width=6 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #1 n=25 H=6 width=7 polys=Counter({4: 16}) enc+solve 4s CPOLY+ZT:unsat(0s) CPOLYm+ZT:SAT(0s [(3, 2, 4, 5)]) ROT+ZT:unsat(2s) ROTm+ZT+ZM:SAT(1s [(3, 5, 4, 1)]) PATH3+ZT+ZM:SAT(0s [(2, 3, 4, 5)]) ROT:SAT(0s [(1, 4, 5, 3)]) CPOLY:SAT(0s [(1, 3, 5, 4)])
+  #2 n=19 H=6 width=4 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #3 n=21 H=6 width=7 polys=Counter({4: 8}) enc+solve 1s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(1s) PATH3+ZT+ZM:SAT(0s [(5, 1, 7, 4)]) ROT:SAT(0s [(1, 7, 3, 6)]) CPOLY:SAT(0s [(1, 6, 3, 7)])
+  #4 n=20 H=6 width=6 polys=Counter({4: 8}) enc+solve 1s CPOLY+ZT:unsat(0s) CPOLYm+ZT:SAT(0s [(3, 2, 1, 4)]) ROT+ZT:unsat(1s) ROTm+ZT+ZM:SAT(0s [(4, 1, 2, 3)]) PATH3+ZT+ZM:SAT(0s [(3, 2, 1, 4)]) ROT:SAT(0s [(1, 2, 3, 4)]) CPOLY:SAT(0s [(1, 2, 3, 4)])
+  #5 n=25 H=6 width=7 polys=Counter({5: 10, 4: 8}) enc+solve 5s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(1s) ROTm+ZT+ZM:unsat(3s) PATH3+ZT+ZM:SAT(0s [(7, 1, 6, 2)]) ROT:SAT(0s [(1, 6, 2, 4, 7)]) CPOLY:SAT(0s [(1, 4, 2, 6)])
+  #6 n=17 H=6 width=5 polys=Counter({4: 8}) enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:SAT(0s [(3, 4, 1, 5)]) ROT+ZT:unsat(0s) ROTm+ZT+ZM:SAT(0s [(5, 3, 4, 1)]) PATH3+ZT+ZM:SAT(0s [(5, 3, 4, 1)]) ROT:SAT(0s [(1, 5, 3, 4)]) CPOLY:SAT(0s [(1, 4, 3, 5)])
+  #7 n=21 H=6 width=6 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #8 n=24 H=6 width=6 polys=Counter({4: 24}) enc+solve 3s CPOLY+ZT:unsat(0s) CPOLYm+ZT:SAT(0s [(1, 4, 3, 5)]) ROT+ZT:unsat(3s) ROTm+ZT+ZM:SAT(0s [(3, 5, 1, 4)]) PATH3+ZT+ZM:SAT(0s [(3, 5, 1, 4)]) ROT:SAT(0s [(1, 4, 3, 5)]) CPOLY:SAT(0s [(1, 3, 4, 5)])
+  #9 n=19 H=6 width=5 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #10 n=18 H=6 width=5 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #11 n=17 H=6 width=4 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #12 n=25 H=6 width=6 polys=Counter() enc+solve 1s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:SAT(1s [(2, 3, 4, 1)]) ROT:unsat(0s) CPOLY:unsat(0s)
+  #13 n=18 H=6 width=4 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #14 n=21 H=6 width=6 polys=Counter({4: 8}) enc+solve 1s CPOLY+ZT:unsat(0s) CPOLYm+ZT:SAT(0s [(1, 4, 2, 3)]) ROT+ZT:unsat(1s) ROTm+ZT+ZM:SAT(0s [(4, 1, 3, 2)]) PATH3+ZT+ZM:SAT(0s [(3, 2, 1, 4)]) ROT:SAT(0s [(1, 4, 2, 3)]) CPOLY:SAT(0s [(1, 3, 2, 4)])
+  #15 n=21 H=6 width=6 polys=Counter() enc+solve 1s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(1s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #16 n=25 H=6 width=7 polys=Counter({4: 24}) enc+solve 3s CPOLY+ZT:unsat(0s) CPOLYm+ZT:SAT(0s [(1, 3, 2, 5)]) ROT+ZT:unsat(2s) ROTm+ZT+ZM:SAT(0s [(1, 2, 5, 3)]) PATH3+ZT+ZM:SAT(0s [(3, 5, 1, 2)]) ROT:SAT(0s [(1, 2, 3, 5)]) CPOLY:SAT(0s [(1, 2, 3, 5)])
+  #17 n=21 H=6 width=7 polys=Counter() enc+solve 1s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:SAT(1s [(6, 1, 7, 4)]) ROT:unsat(0s) CPOLY:unsat(0s)
+  #18 n=20 H=6 width=6 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:SAT(0s [(6, 1, 2, 3)]) ROT:unsat(0s) CPOLY:unsat(0s)
+  #19 n=17 H=6 width=4 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #20 n=23 H=6 width=7 polys=Counter({6: 24}) enc+solve 3s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(1s) ROTm+ZT+ZM:unsat(1s) PATH3+ZT+ZM:SAT(0s [(6, 5, 4, 2)]) ROT:SAT(0s [(1, 3, 2, 4, 5, 6)]) CPOLY:SAT(0s [(1, 3, 2, 4, 5, 6)])
+  #21 n=15 H=6 width=4 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #22 n=22 H=6 width=6 polys=Counter() enc+solve 1s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(1s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #23 n=25 H=6 width=6 polys=Counter({4: 8}) enc+solve 3s CPOLY+ZT:unsat(0s) CPOLYm+ZT:SAT(0s [(2, 4, 1, 3)]) ROT+ZT:unsat(1s) ROTm+ZT+ZM:SAT(2s [(1, 4, 2, 3)]) PATH3+ZT+ZM:SAT(0s [(1, 4, 2, 3)]) ROT:SAT(0s [(1, 4, 2, 3)]) CPOLY:SAT(0s [(1, 3, 2, 4)])
+  #24 n=18 H=6 width=4 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #25 n=17 H=6 width=5 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #26 n=16 H=6 width=4 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #27 n=21 H=6 width=6 polys=Counter({4: 24}) enc+solve 1s CPOLY+ZT:unsat(0s) CPOLYm+ZT:SAT(0s [(1, 3, 4, 5)]) ROT+ZT:unsat(1s) ROTm+ZT+ZM:SAT(0s [(4, 5, 3, 1)]) PATH3+ZT+ZM:SAT(0s [(3, 1, 5, 4)]) ROT:SAT(0s [(1, 3, 4, 5)]) CPOLY:SAT(0s [(1, 3, 4, 5)])
+  #28 n=24 H=6 width=7 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+  #29 n=16 H=6 width=4 polys=Counter() enc+solve 0s CPOLY+ZT:unsat(0s) CPOLYm+ZT:unsat(0s) ROT+ZT:unsat(0s) ROTm+ZT+ZM:unsat(0s) PATH3+ZT+ZM:unsat(0s) ROT:unsat(0s) CPOLY:unsat(0s)
+TOTAL ['CPOLY+ZT', 'CPOLYm+ZT', 'ROT+ZT', 'ROTm+ZT+ZM', 'PATH3+ZT+ZM', 'ROT', 'CPOLY'] ['planted', '6', '5', '3', '30', '3'] {'CPOLY+ZT': {'UNSAT': 30}, 'CPOLYm+ZT': {'UNSAT': 22, 'SAT': 8}, 'ROT+ZT': {'UNSAT': 30}, 'ROTm+ZT+ZM': {'UNSAT': 22, 'SAT': 8}, 'PATH3+ZT+ZM': {'UNSAT': 16, 'SAT': 14}, 'ROT': {'UNSAT': 19, 'SAT': 11}, 'CPOLY': {'UNSAT': 19, 'SAT': 11}}

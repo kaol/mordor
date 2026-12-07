@@ -677,5 +677,47 @@
   "section": "\u00a7325",
   "world": "W+ with NoFix and NoStar (uhb_probe.py wplus noStar)",
   "source": "worker direct325/uhb_KJs_planted_6_5_3_30_3_wplus_noStar.json"
+ },
+ {
+  "file": "s326_kfl_h6.json",
+  "statement": "KFL: in W0 (NoFix dropped) every K-edge bad pair has a mu-fixed frontier link",
+  "section": "\u00a7326",
+  "world": "W0 without NoFix or ColourGain (kfl_probe w0)",
+  "source": "brief run 31, brief326/cex/b31_kfl_h6.json"
+ },
+ {
+  "file": "s326_kflc_h6.json",
+  "statement": "KFLc / KFF: KFL with ColourGain at the colour rows",
+  "section": "\u00a7326",
+  "world": "W0 + ColourGain at colour rows, NoFix dropped (kfl_probe w0 cg)",
+  "source": "brief run 31, brief326/cex/b31_kflc_h6.json"
+ },
+ {
+  "file": "s326_kup_h6.json",
+  "statement": "KUP: some K-edge bad pair has D_p failing on its own frontier (per-pair K-frontier closure)",
+  "section": "\u00a7326",
+  "world": "W+ with NoFix, NoStar, ColourGain and Tb at colour rows (ks_probe VPK world / kfl_probe V0P world)",
+  "source": "brief run 31, brief326/cex/b31_kup_h6.json"
+ },
+ {
+  "file": "s326_skc_h6.json",
+  "statement": "SKC (SinkKClose, join form): every nonempty forward-closed colour set has a K-edge bad pair whose join (h 2, in Z) fails D_p",
+  "section": "\u00a7326",
+  "world": "W+ with NoFix, NoStar, ColourGain and Tb at colour rows (ks_probe VPK world / kfl_probe V0P world)",
+  "source": "brief run 31, brief326/cex/b31_skc_h6.json"
+ },
+ {
+  "file": "s326_sku_width_h8.json",
+  "statement": "SKU (SinkKUHB): every nonempty forward-closed colour set has a K-edge bad pair with a frontier PJ failing D_p (sink = 2-cycle {4,7}; violator lambda(17) = 8 = lambda(8))",
+  "section": "\u00a7326",
+  "world": "W+ with NoFix, NoStar, ColourGain and Tb at colour rows (ks_probe VPK world / kfl_probe V0P world)",
+  "source": "brief run 31, brief326/cex/b31_sku_width_h8.json"
+ },
+ {
+  "file": "s326_sku_lpath_h10.json",
+  "statement": "SKU at H 10: sink = 2-cycle {3,4}; frontier PJs 11, 12 land at 9 with lambda(9) = 9 (SKUL holds)",
+  "section": "\u00a7326",
+  "world": "W+ with NoFix, NoStar, ColourGain and Tb at colour rows (ks_probe VPK world / kfl_probe V0P world)",
+  "source": "worker direct326/ks_SKU2_lpath_10_4_5_6_6_maxn40.json (ks_probe down-set)"
  }
 ]

@@ -1,0 +1,5 @@
+uhb_probe ['V0P', 'SKU', 'SKC', 'KP', 'V2S'] corpus ['planted', '8', '7', '11', '8', '3'] maxn 40 | per lattice: exists F | SAT = the column has a model
+  #1 n=32 H=8 enc 123s V0P:SAT(1s wit [(1, 5, 'K', [1, 5])]) SKU:SAT(51s wit [([3, 4, 7], [[3, 4], [4, 7]]), ([4, 7], [[4, 7]])]) SKC:SAT(14s wit [([3, 4, 7], [[3, 7], [4, 7]]), ([4, 7], [[4, 7]])]) KP:SAT(0s wit [[1, 2]]) V2S:unsat(57s)
+  #2 n=28 H=8 enc 13s V0P:SAT(3s wit [(4, 5, 'K', [4, 5])]) SKU:unsat(8s) SKC:unsat(1s) KP:SAT(0s wit [[2, 5]]) V2S:unsat(0s)
+  #3 n=33 H=8 enc 79s V0P:SAT(1s wit [(3, 5, 'K', [5, 7]), (5, 7, 'K', [5, 7])]) SKU:unsat(58s) SKC:unsat(14s) KP:SAT(0s wit [[2, 3]]) V2S:unsat(5s)
+TOTAL ['V0P', 'SKU', 'SKC', 'KP', 'V2S'] ['planted', '8', '7', '11', '8', '3'] {'V0P': {'SAT': 3}, 'SKU': {'SAT': 1, 'UNSAT': 2}, 'SKC': {'SAT': 1, 'UNSAT': 2}, 'KP': {'SAT': 3}, 'V2S': {'UNSAT': 3}}

@@ -1,0 +1,5 @@
+uhb_probe ['V0P', 'SKUL'] corpus ['planted', '8', '7', '11', '8', '3'] maxn 40 | per lattice: exists F | SAT = the column has a model
+  #1 n=32 H=8 enc 125s V0P:SAT(4s wit [(1, 5, 'K', [1, 5])]) SKUL:unsat(121s)
+  #2 n=28 H=8 enc 14s V0P:SAT(2s wit [(4, 5, 'K', [4, 5])]) SKUL:unsat(11s)
+  #3 n=33 H=8 enc 65s V0P:SAT(1s wit [(3, 5, 'K', [5, 7]), (5, 7, 'K', [5, 7])]) SKUL:unsat(63s)
+TOTAL ['V0P', 'SKUL'] ['planted', '8', '7', '11', '8', '3'] {'V0P': {'SAT': 3}, 'SKUL': {'UNSAT': 3}}

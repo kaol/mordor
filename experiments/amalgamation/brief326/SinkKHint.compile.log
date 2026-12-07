@@ -1,0 +1,7 @@
+'Mordor.OrbitHeight.fixed_in_of_closedKHint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.certAtom_of_closedKHint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.fixFree_closed_kbad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.desc_meet_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.desc_meet_prefixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.staircase_exit_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.staircase_above_twoCycle' depends on axioms: [propext, Classical.choice, Quot.sound]

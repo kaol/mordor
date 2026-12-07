@@ -1,0 +1,12 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['VPK', 'SKU2', 'SKUL2', 'SKC2'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  VPK: guards ['NF', 'X', 'kE', 'nS', 'sS']
+  SKU2: guards ['NF', 'X', 'nS', 'sS', 'sk', 'skU']
+  SKUL2: guards ['NF', 'X', 'nS', 'sS', 'sk', 'skL', 'skU']
+  SKC2: guards ['NF', 'X', 'nS', 'sS', 'sk', 'skC']
+  #1 n=32 H=8 enc 1s VPK:SAT(1s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SKU2:SAT(16s N2 hd2 |C(m)|3 viol[8] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SKUL2:unsat(24s) SKC2:SAT(1s N2 hd1 |C(m)|2 viol[8] in{'hh': [True], 'bl': [True], 'bnd': [True]})
+  #2 n=28 H=8 enc 0s VPK:SAT(1s N2 hd1 |C(m)|2 viol[9] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SKU2:unsat(3s) SKUL2:unsat(0s) SKC2:unsat(0s)
+  #3 n=33 H=8 enc 1s VPK:SAT(1s N3 hd1 |C(m)|2 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SKU2:unsat(31s) SKUL2:unsat(0s) SKC2:unsat(7s)
+  #4 n=36 H=8 enc 1s VPK:SAT(3s N2 hd1 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) SKU2:unsat(23s) SKUL2:unsat(0s) SKC2:unsat(7s)
+  #7 n=36 H=8 enc 1s VPK:SAT(3s N2 hd2 |C(m)|2 viol[12] in{'hh': [False], 'bl': [True], 'bnd': [False]}) SKU2:unsat(45s) SKUL2:unsat(0s) SKC2:SAT(5s N2 hd1 |C(m)|2 viol[13] in{'hh': [True], 'bl': [True], 'bnd': [True]})
+TOTAL ['VPK', 'SKU2', 'SKUL2', 'SKC2'] ['planted', '8', '7', '11', '8', '3'] None {'VPK': {'SAT': 5}, 'SKU2': {'SAT': 1, 'UNSAT': 4}, 'SKUL2': {'UNSAT': 5}, 'SKC2': {'SAT': 2, 'UNSAT': 3}}
+exit 0

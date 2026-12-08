@@ -754,5 +754,19 @@
   "section": "\u00a7327",
   "world": "W with NoFix and NoStar, CG at colour rows dropped (ks_probe SKUw noCG)",
   "source": "worker direct327/ks_SKUw_planted_6_5_3_30_3_noCG.json"
+ },
+ {
+  "file": "s328_tcx_noCG_h8.json",
+  "statement": "TCX (2-cycle certificate form) without ColourGain at the colour rows: a 2-cycle whose frontier PJs satisfy D_p, have a clean landing step and are not Cert1 rows",
+  "section": "\u00a7328",
+  "world": "W with Tb at colour rows, NoFix and ColourGain dropped (ks_probe TCX cyc2 noCG)",
+  "source": "worker direct328/ks_TCX_planted_8_7_11_8_3_cyc2_noCG_maxn40.json"
+ },
+ {
+  "file": "s328_tcx_noCG_s281lat.json",
+  "statement": "TCX without ColourGain on the s281 lattice (H 12)",
+  "section": "\u00a7328",
+  "world": "W with Tb at colour rows, NoFix and ColourGain dropped (ks_probe TCX cyc2 noCG)",
+  "source": "worker direct328/ks_TCX_file_s281.json_cyc2_noCG.json"
  }
 ]

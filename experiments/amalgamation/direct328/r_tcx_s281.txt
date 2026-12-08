@@ -1,0 +1,13 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['TCX', 'TCXm'] corpus ['file', '../bank/s318_reachfix_w0_s281.json'] part None maxn None N>=None drop ['cyc2', 'noCG'] | per lattice: exists F | SAT = the column has a model:
+  TCX: guards ['sk', 'skL', 'skU', 'skX', 'tcb']
+  TCXm: guards ['sk', 'skL', 'skU', 'tcb']
+  #0 n=59 H=12 enc 3s TCX:SAT(381s N2 hd2 |C(m)|2 viol[11] in{'hh': [False], 'bl': [True], 'bnd': [False]}) TCXm:SAT(0s N2 hd2 |C(m)|2 viol[11] in{'hh': [False], 'bl': [True], 'bnd': [False]})
+TOTAL ['TCX', 'TCXm'] ['file', '../bank/s318_reachfix_w0_s281.json'] None {'TCX': {'SAT': 1}, 'TCXm': {'SAT': 1}}
+Traceback (most recent call last):
+  File "/home/user/mordor/experiments/amalgamation/direct328/../ks_probe.py", line 923, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/mordor/experiments/amalgamation/direct328/../ks_probe.py", line 920, in main
+    json.dump(ms, open(f'ks_{c}_{"_".join(args)}{"_" + "_".join(sorted(drop)) if drop else ""}{"_Nge" + str(nge) if nge else ""}{"_maxn" + str(maxn) if maxn else ""}{"_p" + str(part[0]) if part else ""}{tag}.json', 'w'))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'ks_TCX_file_../bank/s318_reachfix_w0_s281.json_cyc2_noCG.json'

@@ -1,0 +1,7 @@
+§34.3z³²⁸ worker, ks_probe.py (down-set), flag cyc2. Totals:
+TCX,TCXm planted 6 5 3 30 3                 TCX 0/30, TCXm 0/30 (silent)
+TCX,TCXm planted 8 7 11 8 3 maxn 40         TCX 0/5,  TCXm 1/5   (r_tcx_width.txt)
+TCX,TCXm lpath 10 4 5 6 6 maxn 40           TCX 0/4,  TCXm 1/4   (r_tcx_lp10.txt)
+TCX file s281.json (H 12, |L| 59)           TCX 0/1 (877 s)  (r_tcx_s281_cg.txt); TCXm 1/1 (373 s)
+TCX width noCG 2/5; noUnb 0/5; TbFr 0/5; noCG noUnb TbFr 2/5   (r_tcx_width_min.txt)
+TCX file s281.json noCG                     1/1 (r_tcx_s281_noCG.txt)

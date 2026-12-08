@@ -159,6 +159,7 @@ import Mordor.SelfWalk
 import Mordor.WalkAcyclic
 import Mordor.WalkHinge
 import Mordor.SinkKHint
+import Mordor.Cert1Fixed
 import Mordor.RiseHeight4
 import Mordor.GroundOH
 import Mordor.OHHeight4

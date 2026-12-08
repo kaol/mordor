@@ -115,3 +115,5 @@
 | s327_tcb_tbbad_h8.json | 2-cycle base of SKUL with Tb only at colours of bad pairs (needs Tb at a colour outside every bad pair) | §327 | W with NoFix, NoStar; Tb only at bad colours; no CG at colours, no unboundedness (ks_probe TCBw cyc2 TbBad noCG noUnb) | 32 | 8 | 8 | 1 | a | 3 cycle | 6 |
 | s327_skul_noStar_h6.json | SKUL with NoStar dropped | §327 | W+ with NoFix, NoStar dropped (ks_probe SKUs) | 15 | 6 | 4 | 2 | a | 2 fixed | 2 |
 | s327_skul_noCG_h6.json | SKUL in W without ColourGain at the colour rows | §327 | W with NoFix and NoStar, CG at colour rows dropped (ks_probe SKUw noCG) | 21 | 6 | 6 | 3 | a | 2 no landing | 5 |
+| s328_tcx_noCG_h8.json | TCX (2-cycle certificate form) without ColourGain at the colour rows: a 2-cycle whose frontier PJs satisfy D_p, have a clean landing step and are not Cert1 rows | §328 | W with Tb at colour rows, NoFix and ColourGain dropped (ks_probe TCX cyc2 noCG) | 32 | 8 | 8 | 2 | b | 3 cycle | 6 |
+| s328_tcx_noCG_s281lat.json | TCX without ColourGain on the s281 lattice (H 12) | §328 | W with Tb at colour rows, NoFix and ColourGain dropped (ks_probe TCX cyc2 noCG) | 59 | 12 | 11 | 2 | b | 3 no landing | 8 |

@@ -1,0 +1,8 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['TCX'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['TbFr', 'cyc2', 'noCG', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  TCX: guards ['sk', 'skL', 'skU', 'skX', 'tcb']
+  #1 n=32 H=8 enc 1s TCX:SAT(13s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #2 n=28 H=8 enc 0s TCX:unsat(8s)
+  #3 n=33 H=8 enc 1s TCX:SAT(9s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=36 H=8 enc 1s TCX:unsat(21s)
+  #7 n=36 H=8 enc 1s TCX:unsat(35s)
+TOTAL ['TCX'] ['planted', '8', '7', '11', '8', '3'] None {'TCX': {'SAT': 2, 'UNSAT': 3}}

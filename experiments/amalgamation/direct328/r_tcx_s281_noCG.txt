@@ -1,0 +1,4 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['TCX'] corpus ['file', 's281.json'] part None maxn None N>=None drop ['cyc2', 'noCG'] | per lattice: exists F | SAT = the column has a model:
+  TCX: guards ['sk', 'skL', 'skU', 'skX', 'tcb']
+  #0 n=59 H=12 enc 3s TCX:SAT(357s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['TCX'] ['file', 's281.json'] None {'TCX': {'SAT': 1}}

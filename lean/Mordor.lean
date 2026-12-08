@@ -161,6 +161,7 @@ import Mordor.WalkHinge
 import Mordor.SinkKHint
 import Mordor.Cert1Fixed
 import Mordor.TwoCycleJump
+import Mordor.TwoCycleMixed
 import Mordor.RiseHeight4
 import Mordor.GroundOH
 import Mordor.OHHeight4

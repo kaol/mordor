@@ -1,0 +1,5 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BW', 'BWj'] corpus ['file', 's281.json'] part None maxn None N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  BW: guards ['bw', 'bwv', 'w0']
+  BWj: guards ['bwj', 'bwv', 'w0']
+  #0 n=59 H=12 enc 10s BW:unsat(746s) BWj:SAT(55s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['BW', 'BWj'] ['file', 's281.json'] None {'BW': {'UNSAT': 1}, 'BWj': {'SAT': 1}}

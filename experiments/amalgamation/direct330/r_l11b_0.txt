@@ -1,0 +1,15 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWv', 'BW1', 'BW2', 'BW', 'BWa', 'BWj', 'STWv', 'STW', 'STWm'] corpus ['lpath', '11', '3', '9', '8', '7'] part (0, 2) maxn None N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  BWv: guards ['bwv', 'w0']
+  BW1: guards ['bw1', 'bwv', 'w0']
+  BW2: guards ['bw2', 'bwv', 'w0']
+  BW: guards ['bw', 'bwv', 'w0']
+  BWa: guards ['bwa', 'bwv', 'w0']
+  BWj: guards ['bwj', 'bwv', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  STW: guards ['stc', 'stf', 'stw', 'w0']
+  STWm: guards ['stf', 'stm', 'stw', 'w0']
+  #0 n=37 H=11 enc 34s BWv:SAT(79s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) BW1:unsat(1s) BW2:SAT(1s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) BW:unsat(1s) BWa:unsat(1s) BWj:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(30s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STW:unsat(8s) STWm:SAT(1s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #2 n=43 H=11 enc 44s BWv:unsat(118s) BW1:unsat(1s) BW2:unsat(1s) BW:unsat(1s) BWa:unsat(1s) BWj:unsat(0s) STWv:unsat(35s) STW:unsat(1s) STWm:unsat(1s)
+  #4 n=45 H=11 enc 58s BWv:SAT(167s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) BW1:unsat(34s) BW2:SAT(14s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) BW:unsat(34s) BWa:unsat(1s) BWj:SAT(1s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(89s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STW:unsat(37s) STWm:SAT(1s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #6 n=35 H=11 enc 35s BWv:unsat(44s) BW1:unsat(1s) BW2:unsat(1s) BW:unsat(1s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(18s) STW:unsat(1s) STWm:unsat(1s)
+TOTAL ['BWv', 'BW1', 'BW2', 'BW', 'BWa', 'BWj', 'STWv', 'STW', 'STWm'] ['lpath', '11', '3', '9', '8', '7'] (0, 2) {'BWv': {'SAT': 2, 'UNSAT': 2}, 'BW1': {'UNSAT': 4}, 'BW2': {'SAT': 2, 'UNSAT': 2}, 'BW': {'UNSAT': 4}, 'BWa': {'UNSAT': 4}, 'BWj': {'SAT': 2, 'UNSAT': 2}, 'STWv': {'SAT': 2, 'UNSAT': 2}, 'STW': {'UNSAT': 4}, 'STWm': {'SAT': 2, 'UNSAT': 2}}

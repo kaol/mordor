@@ -1,0 +1,19 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWv', 'BW1', 'BW2', 'BW', 'BWa', 'BWj', 'STWv', 'STW', 'STWm'] corpus ['planted', '8', '4', '9', '8', '5'] part None maxn None N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  BWv: guards ['bwv', 'w0']
+  BW1: guards ['bw1', 'bwv', 'w0']
+  BW2: guards ['bw2', 'bwv', 'w0']
+  BW: guards ['bw', 'bwv', 'w0']
+  BWa: guards ['bwa', 'bwv', 'w0']
+  BWj: guards ['bwj', 'bwv', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  STW: guards ['stc', 'stf', 'stw', 'w0']
+  STWm: guards ['stf', 'stm', 'stw', 'w0']
+  #0 n=21 H=8 enc 0s BWv:unsat(0s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(0s) STW:unsat(0s) STWm:unsat(0s)
+  #1 n=27 H=8 enc 1s BWv:unsat(4s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(2s) STW:unsat(0s) STWm:unsat(0s)
+  #2 n=28 H=8 enc 2s BWv:SAT(2s N2 hd1 |C(m)|4 viol[] in{'hh': [], 'bl': [], 'bnd': []}) BW1:SAT(0s N2 hd1 |C(m)|4 viol[] in{'hh': [], 'bl': [], 'bnd': []}) BW2:unsat(10s) BW:unsat(3s) BWa:SAT(0s N2 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) BWj:unsat(0s) STWv:SAT(1s N2 hd2 |C(m)|4 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STW:unsat(4s) STWm:SAT(0s N2 hd1 |C(m)|5 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #3 n=29 H=8 enc 4s BWv:unsat(7s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(3s) STW:unsat(0s) STWm:unsat(0s)
+  #4 n=19 H=8 enc 0s BWv:unsat(0s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(0s) STW:unsat(0s) STWm:unsat(0s)
+  #5 n=28 H=8 enc 2s BWv:unsat(4s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(1s) STW:unsat(0s) STWm:unsat(0s)
+  #6 n=24 H=8 enc 1s BWv:unsat(0s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(0s) STW:unsat(0s) STWm:unsat(0s)
+  #7 n=24 H=8 enc 1s BWv:unsat(0s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(0s) STW:unsat(0s) STWm:unsat(0s)
+TOTAL ['BWv', 'BW1', 'BW2', 'BW', 'BWa', 'BWj', 'STWv', 'STW', 'STWm'] ['planted', '8', '4', '9', '8', '5'] None {'BWv': {'UNSAT': 7, 'SAT': 1}, 'BW1': {'UNSAT': 7, 'SAT': 1}, 'BW2': {'UNSAT': 8}, 'BW': {'UNSAT': 8}, 'BWa': {'UNSAT': 7, 'SAT': 1}, 'BWj': {'UNSAT': 8}, 'STWv': {'UNSAT': 7, 'SAT': 1}, 'STW': {'UNSAT': 8}, 'STWm': {'UNSAT': 7, 'SAT': 1}}

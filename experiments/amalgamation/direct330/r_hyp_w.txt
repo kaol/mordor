@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWlS0', 'BWlB0', 'BWlS', 'BWlB'] corpus ['planted', '8', '7', '11', '8', '3'] part (1, 2) maxn 40 N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  BWlS0: guards ['bw', 'bwS', 'bwv', 'w0B', 'w0L']
+  BWlB0: guards ['bw', 'bwv', 'w0B', 'w0L']
+  BWlS: guards ['bw', 'bwS', 'bwv', 'w0A', 'w0B', 'w0L']
+  BWlB: guards ['bw', 'bwv', 'w0A', 'w0B', 'w0L']
+  #1 n=32 H=8 enc 8s BWlS0:SAT(4s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) BWlB0:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) BWlS:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]}) BWlB:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #3 n=33 H=8 enc 9s BWlS0:SAT(32s N2 hd1 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) BWlB0:SAT(0s N2 hd1 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) BWlS:SAT(0s N2 hd1 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]}) BWlB:SAT(0s N2 hd1 |C(m)|3 viol[17] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+  #7 n=36 H=8 enc 9s BWlS0:SAT(48s N2 hd1 |C(m)|2 viol[13] in{'hh': [True], 'bl': [False], 'bnd': [True]}) BWlB0:SAT(0s N2 hd1 |C(m)|2 viol[13] in{'hh': [True], 'bl': [False], 'bnd': [True]}) BWlS:SAT(0s N2 hd1 |C(m)|2 viol[13] in{'hh': [True], 'bl': [False], 'bnd': [True]}) BWlB:SAT(0s N2 hd1 |C(m)|2 viol[13] in{'hh': [True], 'bl': [False], 'bnd': [True]})
+TOTAL ['BWlS0', 'BWlB0', 'BWlS', 'BWlB'] ['planted', '8', '7', '11', '8', '3'] (1, 2) {'BWlS0': {'SAT': 3}, 'BWlB0': {'SAT': 3}, 'BWlS': {'SAT': 3}, 'BWlB': {'SAT': 3}}

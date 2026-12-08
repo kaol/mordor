@@ -1,0 +1,14 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWv', 'BW1', 'BW2', 'BW', 'BWa', 'BWj', 'STWv', 'STW', 'STWm'] corpus ['lpath', '11', '3', '8', '5', '6'] part (0, 2) maxn None N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  BWv: guards ['bwv', 'w0']
+  BW1: guards ['bw1', 'bwv', 'w0']
+  BW2: guards ['bw2', 'bwv', 'w0']
+  BW: guards ['bw', 'bwv', 'w0']
+  BWa: guards ['bwa', 'bwv', 'w0']
+  BWj: guards ['bwj', 'bwv', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  STW: guards ['stc', 'stf', 'stw', 'w0']
+  STWm: guards ['stf', 'stm', 'stw', 'w0']
+  #0 n=45 H=11 enc 13s BWv:unsat(123s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(99s) STW:unsat(0s) STWm:unsat(0s)
+  #2 n=35 H=11 enc 9s BWv:unsat(26s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(13s) STW:unsat(0s) STWm:unsat(0s)
+  #4 n=38 H=11 enc 11s BWv:unsat(58s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) BWj:unsat(0s) STWv:unsat(21s) STW:unsat(0s) STWm:unsat(0s)
+TOTAL ['BWv', 'BW1', 'BW2', 'BW', 'BWa', 'BWj', 'STWv', 'STW', 'STWm'] ['lpath', '11', '3', '8', '5', '6'] (0, 2) {'BWv': {'UNSAT': 3}, 'BW1': {'UNSAT': 3}, 'BW2': {'UNSAT': 3}, 'BW': {'UNSAT': 3}, 'BWa': {'UNSAT': 3}, 'BWj': {'UNSAT': 3}, 'STWv': {'UNSAT': 3}, 'STW': {'UNSAT': 3}, 'STWm': {'UNSAT': 3}}

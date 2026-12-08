@@ -1,0 +1,16 @@
+§34.3z³³⁰ worker, ks_probe.py columns BW*/STW* (§329) and the hypothesis-map columns BWl* (this round). World W0 without
+NoFix, flag noCG. SAT = the statement fails (BW, STW, BWl*) or the hypothesis/mutant has a model.
+corpus                                      BWv  BW1  BW2  BW   BWa  BWj  STWv STW  STWm
+planted 8 4 9 8 5 (k 5)                     1/8  1/8  0/8  0/8  1/8  0/8  1/8  0/8  1/8   (r_k5.txt)
+lpath 11 3 8 5 6 (H 11)                     0/5  0/5  0/5  0/5  0/5  0/5  0/5  0/5  0/5   (r_l11a_*; silent: no 2-cycle)
+lpath 11 3 9 8 7 (H 11)                     2/8  0/8  2/8  0/8  0/8  2/8  2/8  0/8  2/8   (r_l11b_*)
+file s281.json (H 12, |L| 59)               -    -    -    0/1  -    1/1  -    -    -     (r_s281_bw.txt; BW 746 s)
+Hypothesis map (BCert with Tb reduced; all with every Z row landing, guard w0L):
+                                            BWlv  BWl   BWlA  BWlB  BWlB0 BWlS  BWlS0
+planted 6 5 3 30 3                          20/30 20/30 20/30 6/30  6/30  0/30  0/30   (Tb at colours from the base world)
+planted 6 5 3 30 3 noTb                     20/30 20/30 20/30 6/30  19/30 0/30  19/30
+planted 8 7 11 8 3 maxn 40 part 1 2         -     -     -     3/3   3/3   3/3   3/3    (r_hyp_w.txt)
+lpath 10 4 5 6 6 maxn 40 part 1 4           -     -     -     1/1   1/1   1/1   1/1    (r_hyp_lp.txt)
+BWl: Tb only at colour rows; BWlA: + Tb at atom rows of Z; BWlB: + Tb at B; BWlS: BWlB + alternative "lambda(B) is a
+self-landing height-2 row of Z"; *0: without w0A.  Width/H10 BWlS failures: B is a cycle atom (B = c), lambda(B) = d,
+and c v d is a height-2 row of Z with lambda(c v d) = c v d (Tb fails there only).

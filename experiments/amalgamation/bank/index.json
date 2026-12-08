@@ -796,5 +796,26 @@
   "section": "\u00a7329",
   "world": "W0, NoFix and ColourGain dropped (brief ks_probe STCm noCG)",
   "source": "brief run 32 brief329/runs/r4_stc_width.txt (planted 8 7 11 8 3 #1, exact)"
+ },
+ {
+  "file": "s330_bcert_tbatoms_h6.json",
+  "statement": "BCert with Tb only at the colour and atom rows of Z (every Z row lands): fails in R1, B = c v d self-lands",
+  "section": "\u00a7330",
+  "world": "W0 with Tb dropped at the height-2 rows of Z; NoFix and ColourGain dropped (ks_probe BWlA noCG)",
+  "source": "worker direct330/ks_BWlA_planted_6_5_3_30_3_noCG_h.json"
+ },
+ {
+  "file": "s330_bcert_tbB_h6.json",
+  "statement": "BCert with Tb at the atom rows of Z and at B only: fails, lambda(B) is a height-2 row of Z that self-lands",
+  "section": "\u00a7330",
+  "world": "as BWlA plus Tb at B (ks_probe BWlB noCG)",
+  "source": "worker direct330/ks_BWlB_planted_6_5_3_30_3_noCG_h.json"
+ },
+ {
+  "file": "s330_bcertflat_width_h8.json",
+  "statement": "BCert-flat: with Tb at atoms of Z and at B, B is Cert1 or lambda(B) is a self-landing height-2 row of Z. Fails: B = c a cycle atom, lambda(B) = d, and c v d self-lands",
+  "section": "\u00a7330",
+  "world": "as BWlB (ks_probe BWlS noCG, width corpus)",
+  "source": "worker direct330/ks_BWlS_planted_8_7_11_8_3_noCG_maxn40_p1_h.json"
  }
 ]

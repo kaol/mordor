@@ -1,0 +1,19 @@
+§34.3z³²⁷ worker, ks_probe.py (down-set). Totals of foreground runs (full per-lattice output in r_*.txt where saved).
+TCB,TCB0,TCBn,TCBs,TCBw planted 6 5 3 30 3 cyc2           all UNSAT 30/30                      (r_tcb_h6.txt)
+TCV,TCB0 planted 6 5 3 30 3 cyc2                          TCV 20/30, TCB0 0/30
+TCV,TCB0 planted 8 4 7 10 4 cyc2                          TCV 8/10, TCB0 0/10
+TCV,TCB,TCB0,TCBn,TCBs,TCBw planted 8 7 11 8 3 maxn 40 cyc2   TCV 5/5 TCB 0 TCB0 1 TCBn 1 TCBs 0 TCBw 0   (r_tcb_width.txt)
+TCV,TCB,TCB0,TCBn,TCBs,TCBw lpath 10 4 5 6 6 maxn 40 cyc2     TCV 3/4 TCB 0 TCB0 1 TCBn 1 TCBs 0 TCBw 0   (r_tcb_lp10.txt)
+TCBw,TCV ... cyc2 noTb     width TCBw 5/5 (TCV 5/5); H10 TCBw 3/4 (TCV 3/4)
+TCBw,TCV ... cyc2 noCG     width 0/5 (5/5); H10 0/4 (3/4)
+TCBw,TCV ... cyc2 noUnb    width 0/5 (5/5); H10 0/4 (3/4)
+TCBw ... cyc2 noCG noUnb TbBad   width 2/5; H10 0/4
+TCBw ... cyc2 noCG noUnb TbFr    width 0/5; H10 0/4
+SKUs,SKUw planted 6 5 3 30 3      SKUs 26/30, SKUw 0/30
+SKUs,SKUw width                   SKUs 5/5, SKUw 0/5
+SKUw planted 8 4 7 10 4           0/10
+SKUw H6 noCG 13/30; noUnb 0/30; TbFr 0/30
+SKUw width TbFr noUnb             0/5
+SKUw lpath 10 4 5 6 6 maxn 40     0/4   (r_skuw_lp10.txt)
+SKUq H6 0/30; width 0/5; lpath H10 0/4   (r_skuq_lp10.txt)
+cornerland.py (samples): per-corner CornerLand fails on 17 corners of non-self kind over 415 distinct stored models.

@@ -719,5 +719,40 @@
   "section": "\u00a7326",
   "world": "W+ with NoFix, NoStar, ColourGain and Tb at colour rows (ks_probe VPK world / kfl_probe V0P world)",
   "source": "worker direct326/ks_SKU2_lpath_10_4_5_6_6_maxn40.json (ks_probe down-set)"
+ },
+ {
+  "file": "s327_tcb_noNF_h8.json",
+  "statement": "2-cycle base of SKUL with NoFix dropped: a 2-cycle whose frontier PJs and their PJ landings all satisfy D_p",
+  "section": "\u00a7327",
+  "world": "W+ and NoStar, NoFix dropped (ks_probe TCBn cyc2)",
+  "source": "worker direct327/ks_TCBn_planted_8_7_11_8_3_cyc2_maxn40.json"
+ },
+ {
+  "file": "s327_tcb_noTb_h8.json",
+  "statement": "2-cycle base of SKUL in W without Tb at the colour rows",
+  "section": "\u00a7327",
+  "world": "W with NoFix and NoStar, Tb at colour rows dropped (ks_probe TCBw cyc2 noTb)",
+  "source": "worker direct327/ks_TCBw_planted_8_7_11_8_3_cyc2_noTb_maxn40.json"
+ },
+ {
+  "file": "s327_tcb_tbbad_h8.json",
+  "statement": "2-cycle base of SKUL with Tb only at colours of bad pairs (needs Tb at a colour outside every bad pair)",
+  "section": "\u00a7327",
+  "world": "W with NoFix, NoStar; Tb only at bad colours; no CG at colours, no unboundedness (ks_probe TCBw cyc2 TbBad noCG noUnb)",
+  "source": "worker direct327/ks_TCBw_planted_8_7_11_8_3_TbBad_cyc2_noCG_noUnb_maxn40.json"
+ },
+ {
+  "file": "s327_skul_noStar_h6.json",
+  "statement": "SKUL with NoStar dropped",
+  "section": "\u00a7327",
+  "world": "W+ with NoFix, NoStar dropped (ks_probe SKUs)",
+  "source": "worker direct327/ks_SKUs_planted_6_5_3_30_3.json"
+ },
+ {
+  "file": "s327_skul_noCG_h6.json",
+  "statement": "SKUL in W without ColourGain at the colour rows",
+  "section": "\u00a7327",
+  "world": "W with NoFix and NoStar, CG at colour rows dropped (ks_probe SKUw noCG)",
+  "source": "worker direct327/ks_SKUw_planted_6_5_3_30_3_noCG.json"
  }
 ]

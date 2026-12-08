@@ -1,0 +1,38 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw'] corpus ['planted', '6', '5', '3', '30', '3'] part None maxn None N>=None drop ['cyc2'] | per lattice: exists F | SAT = the column has a model:
+  TCB: guards ['NF', 'X', 'nS', 'sS', 'sk', 'skL', 'skU', 'tcb']
+  TCB0: guards ['NF', 'X', 'nS', 'sS', 'sk', 'skU', 'tcb']
+  TCBn: guards ['X', 'nS', 'sS', 'sk', 'skL', 'skU', 'tcb']
+  TCBs: guards ['NF', 'X', 'sk', 'skL', 'skU', 'tcb']
+  TCBw: guards ['NF', 'nS', 'sS', 'sk', 'skL', 'skU', 'tcb']
+  #0 n=21 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #1 n=25 H=6 enc 0s TCB:unsat(2s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #2 n=19 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #3 n=21 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #4 n=20 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #5 n=25 H=6 enc 0s TCB:unsat(2s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #6 n=17 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #7 n=21 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #8 n=24 H=6 enc 0s TCB:unsat(2s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #9 n=19 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #10 n=18 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #11 n=17 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #12 n=25 H=6 enc 0s TCB:unsat(4s) TCB0:unsat(1s) TCBn:unsat(1s) TCBs:unsat(0s) TCBw:unsat(1s)
+  #13 n=18 H=6 enc 0s TCB:unsat(1s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #14 n=21 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #15 n=21 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #16 n=25 H=6 enc 0s TCB:unsat(2s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #17 n=21 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #18 n=20 H=6 enc 0s TCB:unsat(1s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #19 n=17 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #20 n=23 H=6 enc 0s TCB:unsat(2s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #21 n=15 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #22 n=22 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #23 n=25 H=6 enc 0s TCB:unsat(2s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #24 n=18 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #25 n=17 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #26 n=16 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #27 n=21 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #28 n=24 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+  #29 n=16 H=6 enc 0s TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(0s) TCBs:unsat(0s) TCBw:unsat(0s)
+TOTAL ['TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw'] ['planted', '6', '5', '3', '30', '3'] None {'TCB': {'UNSAT': 30}, 'TCB0': {'UNSAT': 30}, 'TCBn': {'UNSAT': 30}, 'TCBs': {'UNSAT': 30}, 'TCBw': {'UNSAT': 30}}
+exit 0

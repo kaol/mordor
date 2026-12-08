@@ -1,0 +1,13 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw'] corpus ['lpath', '10', '4', '5', '6', '6'] part None maxn 40 N>=None drop ['cyc2'] | per lattice: exists F | SAT = the column has a model:
+  TCV: guards ['NF', 'X', 'nS', 'sS']
+  TCB: guards ['NF', 'X', 'nS', 'sS', 'sk', 'skL', 'skU', 'tcb']
+  TCB0: guards ['NF', 'X', 'nS', 'sS', 'sk', 'skU', 'tcb']
+  TCBn: guards ['X', 'nS', 'sS', 'sk', 'skL', 'skU', 'tcb']
+  TCBs: guards ['NF', 'X', 'sk', 'skL', 'skU', 'tcb']
+  TCBw: guards ['NF', 'nS', 'sS', 'sk', 'skL', 'skU', 'tcb']
+  #0 n=35 H=10 enc 1s TCV:SAT(6s N2 hd1 |C(m)|2 viol[14] in{'hh': [True], 'bl': [False], 'bnd': [True]}) TCB:unsat(21s) TCB0:unsat(3s) TCBn:unsat(6s) TCBs:unsat(2s) TCBw:unsat(4s)
+  #1 n=40 H=10 enc 1s TCV:SAT(8s N2 hd1 |C(m)|2 viol[15] in{'hh': [True], 'bl': [False], 'bnd': [True]}) TCB:unsat(135s) TCB0:SAT(24s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [True], 'bnd': [False]}) TCBn:SAT(16s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) TCBs:unsat(23s) TCBw:unsat(32s)
+  #2 n=32 H=10 enc 1s TCV:unsat(7s) TCB:unsat(0s) TCB0:unsat(0s) TCBn:unsat(8s) TCBs:unsat(2s) TCBw:unsat(1s)
+  #4 n=38 H=10 enc 2s TCV:SAT(8s N2 hd2 |C(m)|2 viol[12] in{'hh': [True], 'bl': [False], 'bnd': [True]}) TCB:unsat(40s) TCB0:unsat(5s) TCBn:unsat(6s) TCBs:unsat(1s) TCBw:unsat(6s)
+TOTAL ['TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw'] ['lpath', '10', '4', '5', '6', '6'] None {'TCV': {'SAT': 3, 'UNSAT': 1}, 'TCB': {'UNSAT': 4}, 'TCB0': {'UNSAT': 3, 'SAT': 1}, 'TCBn': {'UNSAT': 3, 'SAT': 1}, 'TCBs': {'UNSAT': 4}, 'TCBw': {'UNSAT': 4}}
+exit 0

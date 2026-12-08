@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['SKUs', 'SKUw'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop [] | per lattice: exists F | SAT = the column has a model:
+  SKUs: guards ['NF', 'X', 'sk', 'skL', 'skU']
+  SKUw: guards ['NF', 'nS', 'sS', 'sk', 'skL', 'skU']
+  #1 n=32 H=8 enc 1s SKUs:SAT(0s N2 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [False], 'bnd': [False]}) SKUw:unsat(27s)
+  #2 n=28 H=8 enc 0s SKUs:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [False], 'bnd': [False]}) SKUw:unsat(4s)
+  #3 n=33 H=8 enc 1s SKUs:SAT(1s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [False], 'bnd': [False]}) SKUw:unsat(24s)
+  #4 n=36 H=8 enc 1s SKUs:SAT(1s N3 hd1 |C(m)|2 viol[10] in{'hh': [False], 'bl': [False], 'bnd': [False]}) SKUw:unsat(20s)
+  #7 n=36 H=8 enc 1s SKUs:SAT(1s N2 hd2 |C(m)|2 viol[13] in{'hh': [False], 'bl': [False], 'bnd': [False]}) SKUw:unsat(37s)
+TOTAL ['SKUs', 'SKUw'] ['planted', '8', '7', '11', '8', '3'] None {'SKUs': {'SAT': 5}, 'SKUw': {'UNSAT': 5}}

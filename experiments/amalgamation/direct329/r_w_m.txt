@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWj', 'STWm'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  BWj: guards ['bwj', 'bwv', 'w0']
+  STWm: guards ['stf', 'stm', 'stw', 'w0']
+  #1 n=32 H=8 enc 4s BWj:unsat(16s) STWm:SAT(4s N2 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #2 n=28 H=8 enc 3s BWj:unsat(7s) STWm:unsat(2s)
+  #3 n=33 H=8 enc 5s BWj:unsat(17s) STWm:SAT(0s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=36 H=8 enc 5s BWj:unsat(18s) STWm:unsat(13s)
+  #7 n=36 H=8 enc 5s BWj:unsat(29s) STWm:unsat(15s)
+TOTAL ['BWj', 'STWm'] ['planted', '8', '7', '11', '8', '3'] None {'BWj': {'UNSAT': 5}, 'STWm': {'SAT': 2, 'UNSAT': 3}}

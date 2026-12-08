@@ -1,0 +1,95 @@
+theorem plsTrap {H : ℕ} (hn : NoChain α (H + 1)) (hne : ∀ B, 2 < height H B → F ⊥ B ≠ ⊥)
+    {c₀ τ m y : α} {i₀ i₁ K : ℕ} (hc₀ : height H c₀ = 1) (hτ : height H τ = 1) (hcτ : c₀ ≠ τ)
+    (hc₀m : c₀ ≤ m) (hτm : τ ≤ m) (hm2 : height H m ≤ 2)
+    (hw : (F c₀)^[i₀] (⊤ : α) = m)
+    (hTb : ∀ B, 2 < height H B → ¬ F τ B ≤ τ) (hτy : τ ≤ y)
+    (hr : m ≤ (F y)^[K] (⊤ : α)) (hrh : 2 < height H ((F y)^[K] (⊤ : α)))
+    (hns : ¬ m ≤ (F y)^[K + 1] (⊤ : α)) (hτs : τ ≤ (F y)^[K + 1] (⊤ : α))
+    (hL : height H ((F τ)^[i₁] (⊤ : α)) ≤ 2) (hcL : c₀ ≤ (F τ)^[i₁] (⊤ : α)) : False := by
+  set r := (F y)^[K] (⊤ : α) with hrdef
+  set s := (F y)^[K + 1] (⊤ : α) with hsdef
+  obtain ⟨hmJ, hm2'⟩ := join_of_two_atoms hn hc₀ hτ hcτ hc₀m hτm hm2
+  have hpos : ∀ {z : α}, z ≠ ⊥ → 1 ≤ height H z := fun hz => by
+    have := height_strictMono hn (bot_lt_iff_ne_bot.2 hz); rw [height_bot_eq_zero] at this; omega
+  have hmono : ∀ {u v : α}, u ≤ v → height H u ≤ height H v := fun h => (height_strictMono hn).monotone h
+  have hanti : ∀ (x : α) {a b : ℕ}, a ≤ b → (F x)^[b] (⊤ : α) ≤ (F x)^[a] (⊤ : α) :=
+    fun x a b h => iter_antitone_of_le (F x).monotone (le_top : F x ⊤ ≤ ⊤) h
+  have hsucc : ∀ (x : α) (b : ℕ), (F x)^[b + 1] (⊤ : α) = F x ((F x)^[b] (⊤ : α)) :=
+    fun x b => Function.iterate_succ_apply' _ _ _
+  have hsr : s ≤ r := hanti y (Nat.le_succ K)
+  have hsF : s = F y r := hsucc y K
+  have hc₀s : ¬ c₀ ≤ s := fun h => hns (hmJ ▸ sup_le h hτs)
+  have hsm : s ⊓ m ≤ τ := by
+    have h1 : τ ≤ s ⊓ m := le_inf hτs hτm
+    have hlt : s ⊓ m < m := lt_of_le_of_ne inf_le_right (fun e => hns (e.symm.le.trans inf_le_left))
+    have := height_strictMono hn hlt
+    have := hmono h1
+    exact le_of_eq (eq_of_le_of_height_ge hn h1 (by omega)).symm
+  -- (Y) row `τ`'s descent against `r`
+  have hc₀r : c₀ ≤ r := hc₀m.trans hr
+  obtain ⟨b, hb, hYh, hPl⟩ := first_high_step (q := τ) hrh ((hmono inf_le_right).trans hL)
+  set Y := r ⊓ (F τ)^[b] (⊤ : α) with hYdef
+  set P := r ⊓ (F τ)^[b + 1] (⊤ : α) with hPdef
+  have hc₀P : c₀ ≤ P := le_inf hc₀r (hcL.trans (hanti τ (by omega)))
+  have hFr : F τ r ≤ s := hsF ▸ (F.mono hτy) r
+  have hFY : F τ Y ≤ s ⊓ P := by
+    have h1 : F τ Y ≤ s := ((F τ).mono inf_le_left).trans hFr
+    have h3 : F τ Y ≤ (F τ)^[b + 1] (⊤ : α) := (hsucc τ b) ▸ (F τ).mono inf_le_right
+    exact le_inf h1 (le_inf (h1.trans hsr) h3)
+  have hφY : F ⊥ Y ≤ F τ Y := (F.mono bot_le) Y
+  have hE0 : s ⊓ P ≠ ⊥ := fun e => hne Y hYh (le_bot_iff.1 (e ▸ hφY.trans hFY))
+  by_cases hτP : τ ≤ P
+  · -- `P = m`, and Tb at `τ` fails at `Y`
+    have hmP : m ≤ P := hmJ ▸ sup_le hc₀P hτP
+    have hPm : m = P := eq_of_le_of_height_ge hn hmP (by omega)
+    apply hTb Y hYh
+    calc F τ Y ≤ s ⊓ P := hFY
+      _ = s ⊓ m := by rw [hPm]
+      _ ≤ τ := hsm
+  · -- the second atom `E = s ⊓ P`
+    set E := s ⊓ P with hEdef
+    have hEs : E ≤ s := inf_le_left
+    have hEP : E < P := lt_of_le_of_ne inf_le_right (fun e => hc₀s (hc₀P.trans (e.symm.le.trans inf_le_left)))
+    have hE1 : height H E = 1 := by
+      have := height_strictMono hn hEP; have := hpos hE0; omega
+    have hEm : ¬ E ≤ m := fun h => hτP (by
+      have hEτ : E ≤ τ := (le_inf hEs h).trans hsm
+      have e : E = τ := eq_of_le_of_height_ge hn hEτ (by omega)
+      exact e.symm.le.trans inf_le_right)
+    have hcE : c₀ ≠ E := fun e => hc₀s (e.le.trans hEs)
+    obtain ⟨hPJ, hP2⟩ := join_of_two_atoms hn hc₀ hE1 hcE hc₀P inf_le_right hPl
+    -- (D) row `c₀`'s descent leaves `↑E` at step `a`
+    obtain ⟨a, ha, hEa, hEa1⟩ := exists_leave (x := c₀) (n := i₀) (hw ▸ hEm)
+    have hma : m ≤ (F c₀)^[a] (⊤ : α) := hw.symm.le.trans (hanti c₀ ha.le)
+    set A' := r ⊓ (F c₀)^[a] (⊤ : α) with hA'def
+    have hA'h : 2 < height H A' := by
+      have hmE : m ⊔ E ≤ A' := sup_le (le_inf hr hma) (le_inf (hEs.trans hsr) hEa)
+      have hlt : m < m ⊔ E := lt_of_le_of_ne le_sup_left (fun e => hEm (le_sup_right.trans e.symm.le))
+      have h1 := height_strictMono hn hlt
+      have h2 := hmono hmE
+      omega
+    have hPw : P ≤ (F c₀)^[a] (⊤ : α) := hPJ ▸ sup_le (hc₀m.trans hma) hEa
+    have hlow' : height H (A' ⊓ (F τ)^[b + 1] (⊤ : α)) ≤ 2 :=
+      (hmono (le_inf (inf_le_left.trans inf_le_left) inf_le_right : A' ⊓ (F τ)^[b + 1] (⊤ : α) ≤ P)).trans hPl
+    obtain ⟨b', hb', hDh, hD'l⟩ := first_high_step (q := τ) hA'h hlow'
+    set D := A' ⊓ (F τ)^[b'] (⊤ : α) with hDdef
+    set D' := A' ⊓ (F τ)^[b' + 1] (⊤ : α) with hD'def
+    have hPD' : P ≤ D' := le_inf (le_inf inf_le_left hPw) (inf_le_right.trans (hanti τ (by omega)))
+    have hD'P : P = D' := eq_of_le_of_height_ge hn hPD' (by omega)
+    have hφc : F ⊥ D ≤ (F c₀)^[a + 1] (⊤ : α) :=
+      (hsucc c₀ a) ▸ ((F.mono bot_le) D).trans ((F c₀).mono (inf_le_left.trans inf_le_right))
+    have hφτ : F ⊥ D ≤ (F τ)^[b' + 1] (⊤ : α) :=
+      (hsucc τ b') ▸ ((F.mono bot_le) D).trans ((F τ).mono inf_le_right)
+    have hφs : F ⊥ D ≤ s := hsF ▸ ((F.mono bot_le) D).trans ((F y).mono (inf_le_left.trans inf_le_left))
+    have hφD' : F ⊥ D ≤ D' :=
+      le_inf (le_inf (hφs.trans hsr) (hφc.trans (hanti c₀ (Nat.le_succ a)))) hφτ
+    have hφE : F ⊥ D ≤ E ⊓ (F c₀)^[a + 1] (⊤ : α) := le_inf (le_inf hφs (hD'P ▸ hφD')) hφc
+    have hEw1 : E ⊓ (F c₀)^[a + 1] (⊤ : α) = ⊥ := by
+      by_contra h0
+      have hlt : E ⊓ (F c₀)^[a + 1] (⊤ : α) < E :=
+        lt_of_le_of_ne inf_le_left (fun e => hEa1 (e.symm.le.trans inf_le_right))
+      have := height_strictMono hn hlt; have := hpos h0; omega
+    exact hne D hDh (le_bot_iff.1 (hφE.trans (le_of_eq hEw1)))
+
+/-- **PLS in W0.**  The hypothesis `hPLS` of `certAtom_of_hint_pls` (and of `certAtom_of_colourUniv`) holds in
+W0: a colour `c₀` landing at `m ≥ c₀` with `c₀` below the landing of every other high-column `φ`-atom of `m`

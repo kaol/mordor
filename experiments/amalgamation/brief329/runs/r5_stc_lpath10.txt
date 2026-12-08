@@ -1,0 +1,8 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['STC', 'STCm'] corpus ['lpath', '10', '4', '5', '6', '6'] part None maxn 40 N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  STC: guards ['stc', 'w0']
+  STCm: guards ['stcm', 'w0']
+  #0 n=35 H=10 enc 1s STC:unsat(21s) STCm:unsat(4s)
+  #1 n=40 H=10 enc 2s STC:unsat(111s) STCm:SAT(17s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #2 n=32 H=10 enc 1s STC:unsat(10s) STCm:unsat(0s)
+  #4 n=38 H=10 enc 1s STC:unsat(32s) STCm:unsat(5s)
+TOTAL ['STC', 'STCm'] ['lpath', '10', '4', '5', '6', '6'] None {'STC': {'UNSAT': 4}, 'STCm': {'UNSAT': 3, 'SAT': 1}}

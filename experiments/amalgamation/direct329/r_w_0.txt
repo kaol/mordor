@@ -1,0 +1,12 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STWv', 'STW', 'STWf'] corpus ['planted', '8', '7', '11', '8', '3'] part (0, 2) maxn 40 N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  BWv: guards ['bwv', 'w0']
+  BW1: guards ['bw1', 'bwv', 'w0']
+  BW2: guards ['bw2', 'bwv', 'w0']
+  BW: guards ['bw', 'bwv', 'w0']
+  BWa: guards ['bwa', 'bwv', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  STW: guards ['stc', 'stf', 'stw', 'w0']
+  STWf: guards ['stc', 'stw', 'w0']
+  #2 n=28 H=8 enc 5s BWv:unsat(10s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) STWv:unsat(5s) STW:unsat(0s) STWf:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=36 H=8 enc 8s BWv:unsat(43s) BW1:unsat(0s) BW2:unsat(0s) BW:unsat(0s) BWa:unsat(0s) STWv:unsat(30s) STW:unsat(0s) STWf:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STWv', 'STW', 'STWf'] ['planted', '8', '7', '11', '8', '3'] (0, 2) {'BWv': {'UNSAT': 2}, 'BW1': {'UNSAT': 2}, 'BW2': {'UNSAT': 2}, 'BW': {'UNSAT': 2}, 'BWa': {'UNSAT': 2}, 'STWv': {'UNSAT': 2}, 'STW': {'UNSAT': 2}, 'STWf': {'SAT': 2}}

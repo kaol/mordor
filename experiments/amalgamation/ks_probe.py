@@ -24,6 +24,19 @@
 #   TCXm  mutant: TCX without the Cert1 alternative (= TCBw with NoFix dropped)
 #   SKUs / SKUw  SKUL2 with NoStar dropped / with W+ dropped (W only)
 #   SKUq  SKUL with the stronger conclusion lambda(w) = w (SAT: D_p at frontier PJs z, and lambda(z) a PJ w => lambda(w) != w)
+# §34.3z³²⁹ (worker): second, independent encoding of brief run 32's BC / STC (brief329/brief.md), written from the
+#   statements, not from brief329/probes/ks_probe.py.  World W0 (guard w0: every Z row lands, Tb at every Z row), NoFix
+#   NOT imposed; run with noCG (and noUnb / noPJ to drop the tester's standing extras).  A 2-cycle here is ANY pair of
+#   atoms c < d of Z with lambda(c) = d, lambda(d) = c (no colour requirement, no flag cyc2).  B = u_{i(c)-1} ^ v_{i(d)-1}.
+#   BWv   hypothesis models: some 2-cycle            BW1 / BW2  some 2-cycle in regime R1 (c v d <= B) / R2 (not)
+#   BW    SAT = some 2-cycle whose B is not a Cert1 row (B = bot counts as not Cert1)         (BCert fails; lead)
+#   BWa   SAT = some 2-cycle whose B is not (an atom and Cert1)                                (mutant; fails on R1)
+#   STW   SAT = some nonempty set S of colours, forward-closed under K, with no mu-fixed member and no 2-cycle
+#         (c, d in S, lambda(c) = d, lambda(d) = c)                                              (STC fails)
+#   STWf  STW without "no mu-fixed member"                                                       (mutant)
+#   STWv  hypothesis models: some nonempty forward-closed colour set with no mu-fixed member
+#   STWm  SAT = some such set has a member on no 2-cycle inside it (mutant: every fix-free closed set is a union of 2-cycles)
+#   BWj   SAT = some 2-cycle whose join c v d is not a Cert1 row (mutant; TCJ2 in this encoding)
 r"""BRIEF RUN 28 PATCH:
 Build ks_probe.py from uc_probe.py @ ec35dbc (brief run 28).  Every anchor must match exactly once.
 New world/columns (see the docstring block NEW in the output):
@@ -160,7 +173,7 @@ def check(L, F, drop=frozenset()):
     plsconf = [c0 for c0 in cols if _land and lam(c0) in Zs and h[lam(c0)] == 2 and le[c0][lam(c0)]
                and all(lam(t) is not None and le[c0][lam(t)] for t in atoms if t != c0 and le[t][lam(c0)] and any(phi[X_] == t for X_ in hi))]
     W = (('noPLS' not in drop or not plsconf) and ('noSelfBad' not in drop or not selfbadc) and ('selfBad' not in drop or bool(selfbadc)) and (cyc2 or 'cyc2' not in drop) and (cyc3 or 'cyc3' not in drop) and mono and (abot or 'noAbot' in drop) and h[top] >= 3 and all(h[z] <= 2 for z in Z) and any(h[z] == 2 for z in Z)
-         and ('noUnb' in drop or not any(all(le[c][z] for c in cols) for z in Z)) and len(PJ) > 0
+         and ('noUnb' in drop or not any(all(le[c][z] for c in cols) for z in Z)) and (len(PJ) > 0 or 'noPJ' in drop)
          and all(lam(c) is not None and ('noTb' in drop or c not in tbset or tb(c)) and ('noCG' in drop or c not in cgset or cg(c)) for c in cols)
          and all(lam(m) is not None for m in PJ)
          )
@@ -312,6 +325,28 @@ def check(L, F, drop=frozenset()):
                SKUq=_W326 and any(all(_clean(P, False, True) for P in _ins(S_)) for S_ in _cl326))
     col.update(TCF2=W0all and any(not any(_cert1(z_) for z_ in _inner(c_, d_)) for c_, d_ in _cy2),
                TCJ2=W0all and any(not _cert1(L.join[c_][d_]) for c_, d_ in _cy2))
+    # §329 (worker, from the statements)
+    def _c1w(z_): return z_ in Zs and z_ != bot and lam(z_) is not None and lam(z_) not in Zs and le[phi[lam(z_)]][z_]
+    _cyw = [(c_, d_) for c_, d_ in itertools.combinations([a_ for a_ in atoms if a_ in Zs], 2) if lam(c_) == d_ and lam(d_) == c_]
+    def _Bw(c_, d_): return L.meet[desc(c_)[lidx(c_) - 1]][desc(d_)[lidx(d_) - 1]]
+    col.update(BWv=W0all and bool(_cyw), BW1=W0all and any(le[L.join[c_][d_]][_Bw(c_, d_)] for c_, d_ in _cyw),
+               BW2=W0all and any(not le[L.join[c_][d_]][_Bw(c_, d_)] for c_, d_ in _cyw),
+               BW=W0all and any(not _c1w(_Bw(c_, d_)) for c_, d_ in _cyw),
+               BWa=W0all and any(not (h[_Bw(c_, d_)] == 1 and _c1w(_Bw(c_, d_))) for c_, d_ in _cyw),
+               BWj=W0all and any(not _c1w(L.join[c_][d_]) for c_, d_ in _cyw))
+    _fxw = {q for q in atoms if q in Zs and lam(q) is not None and lam(q) not in Zs and phi[lam(q)] == q}
+    def _clw(c_):
+        S_ = {c_}; fr_ = [c_]
+        while fr_:
+            x_ = fr_.pop()
+            for e_ in cols:
+                if e_ not in S_ and lam(x_) is not None and le[e_][lam(x_)]: S_.add(e_); fr_.append(e_)
+        return S_
+    def _stw(S_, fix=True, cyc=True):
+        return (not fix or not (S_ & _fxw)) and (not cyc or not any(c_ in S_ and d_ in S_ for c_, d_ in _cyw))
+    col.update(STW=W0all and any(_stw(_clw(c_)) for c_ in cols), STWf=W0all and any(_stw(_clw(c_), False) for c_ in cols),
+               STWv=W0all and any(_stw(_clw(c_), True, False) for c_ in cols),
+               STWm=W0all and any(_stw(_clw(c_), True, False) and not any((c_, x_) in _cyw or (x_, c_) in _cyw for x_ in _clw(c_)) for c_ in cols))
     viol = [m for m in Z if h[m] == 2 and lam(m) is not None and le[lam(m)][m]]
     tb_ = desc(bot); nz = [t for t in tb_ if t != bot]; d = nz[-1] if nz else None
     info = dict(stars=stars, nofix=_nofix, st=st, cols=cols, PJ=PJ, violIn=dict(hh=[m in hh for m in viol], bl=[m in bl for m in viol], bnd=[m in bnd for m in viol]), lam={c: lam(c) for c in cols}, bad=bad, viol=viol, J=J,
@@ -320,14 +355,14 @@ def check(L, F, drop=frozenset()):
                 Cm=max((sum(le[c][m] for c in cols) for m in PJ), default=0))
     return col, info
 
-COLS_ALL = ('TCX', 'TCXm', 'SKUs', 'SKUw', 'TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw', 'SKUq', 'TCF2', 'TCJ2', 'VPK', 'SKU2', 'SKUL2', 'SKC2', 'SSL0', 'SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
+COLS_ALL = ('BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'TCX', 'TCXm', 'SKUs', 'SKUw', 'TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw', 'SKUq', 'TCF2', 'TCJ2', 'VPK', 'SKU2', 'SKUL2', 'SKC2', 'SSL0', 'SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
 GUARDS = dict(TCX={'sk', 'skU', 'skL', 'tcb', 'skX'}, TCXm={'sk', 'skU', 'skL', 'tcb'}, SKUs={'X', 'sk', 'skU', 'skL'}, SKUw={'nS', 'sS', 'sk', 'skU', 'skL'}, TCV={'X', 'nS', 'sS'}, TCB={'X', 'nS', 'sS', 'sk', 'skU', 'skL', 'tcb'}, TCB0={'X', 'nS', 'sS', 'sk', 'skU', 'tcb'},
               TCBn={'X', 'nS', 'sS', 'sk', 'skU', 'skL', 'tcb'}, TCBs={'X', 'sk', 'skU', 'skL', 'tcb'}, TCBw={'nS', 'sS', 'sk', 'skU', 'skL', 'tcb'},
-              SKUq={'X', 'nS', 'sS', 'sk', 'skU', 'skQ'}, TCF2={'w0', 'tcf'}, TCJ2={'w0', 'tcj'}, VPK={'X', 'nS', 'sS', 'kE'}, SKU2={'X', 'nS', 'sS', 'sk', 'skU'}, SKUL2={'X', 'nS', 'sS', 'sk', 'skU', 'skL'}, SKC2={'X', 'nS', 'sS', 'sk', 'skC'}, SSL0={'nK', 'sS', 'nSS', 'nd'}, SSL={'H', 'nK', 'sS', 'nSS'}, FR={'w0', 'fr'}, KE={'H', 'X', 'nS', 'nK', 'sS'}, KEm={'H', 'X', 'nS', 'yK', 'sS'}, FH={'w0', 'fh'}, FHp={'w0', 'fhp'}, KS={'H', 'X', 'jK2', 'sS'}, KAS={'H', 'X', 'jKa', 'sS'}, KJS={'H', 'X', 'jKj', 'sS'}, SL={'H', 'X', 'sS'},
+              SKUq={'X', 'nS', 'sS', 'sk', 'skU', 'skQ'}, TCF2={'w0', 'tcf'}, BWv={'w0', 'bwv'}, BW1={'w0', 'bwv', 'bw1'}, BW2={'w0', 'bwv', 'bw2'}, BW={'w0', 'bwv', 'bw'}, BWa={'w0', 'bwv', 'bwa'}, STW={'w0', 'stw', 'stf', 'stc'}, STWf={'w0', 'stw', 'stc'}, STWv={'w0', 'stw', 'stf'}, STWm={'w0', 'stw', 'stf', 'stm'}, BWj={'w0', 'bwv', 'bwj'}, TCJ2={'w0', 'tcj'}, VPK={'X', 'nS', 'sS', 'kE'}, SKU2={'X', 'nS', 'sS', 'sk', 'skU'}, SKUL2={'X', 'nS', 'sS', 'sk', 'skU', 'skL'}, SKC2={'X', 'nS', 'sS', 'sk', 'skC'}, SSL0={'nK', 'sS', 'nSS', 'nd'}, SSL={'H', 'nK', 'sS', 'nSS'}, FR={'w0', 'fr'}, KE={'H', 'X', 'nS', 'nK', 'sS'}, KEm={'H', 'X', 'nS', 'yK', 'sS'}, FH={'w0', 'fh'}, FHp={'w0', 'fhp'}, KS={'H', 'X', 'jK2', 'sS'}, KAS={'H', 'X', 'jKa', 'sS'}, KJS={'H', 'X', 'jKj', 'sS'}, SL={'H', 'X', 'sS'},
               STX={'X', 'stx'}, VW={'w0', 'cgA'}, HW={'H', 'w0', 'cgA'}, HWc={'H', 'w0'}, DDL={'H', 'X', 'jL', 'pP'}, DJL={'H', 'X', 'jL'}, DDK={'H', 'X', 'jK', 'pP'}, JK={'H', 'X', 'jK'}, J2={'H', 'X', 'j2'}, JA={'H', 'X', 'jA'}, DD={'H', 'X', 'jJ', 'pP'}, DJ={'H', 'X', 'jJ'}, DPL={'H', 'X', 'pP'}, SP5={'H', 'Ttt'}, SP4={'H', 'T'}, SP3={'H', 'D'}, SP2={'H', 'E'}, SP={'H', 'F'}, USL={'H', 'A'}, UBSS={'H', 'Z'}, UBS={'H', 'V'}, UBN={'H', 'W'}, SA={'H', 'G', 'I', 'N'}, SB0={'H', 'G', 'I'}, SC={'H', 'G', 'I', 'K'}, SC1={'H', 'G', 'I', 'M'}, FB0={'H', 'I'}, FC={'H', 'I', 'K'}, UP={'H', 'Y'}, UHH={'H', 'R'}, UHL={'H', 'S'}, UHB={'H', 'B'}, UHO={'H', 'O'}, UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
 
 for _c in list(GUARDS):
-    if _c not in ('VW', 'HW', 'HWc', 'FH', 'FHp', 'TCF2', 'TCJ2', 'TCBn', 'TCX', 'TCXm'): GUARDS[_c] = GUARDS[_c] | {'NF'}
+    if _c not in ('VW', 'HW', 'HWc', 'FH', 'FHp', 'TCF2', 'TCJ2', 'TCBn', 'TCX', 'TCXm', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj'): GUARDS[_c] = GUARDS[_c] | {'NF'}
 
 def encode(L, need, nge=None, drop=frozenset()):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
@@ -339,7 +374,7 @@ def encode(L, need, nge=None, drop=frozenset()):
     low = [x for x in range(n) if h[x] <= 2]; hi = [y for y in range(n) if h[y] > 2]; h3 = [y for y in range(n) if h[y] == 3]
     atoms = [x for x in range(n) if h[x] == 1]; two = [x for x in range(n) if h[x] == 2]
     g = {k: v('guard', k) for k in 'HLUCPJXQRSBOYGIKMNVWZAFEDT'}; g['Ttt'] = v('guard', 'Ttt'); g['jJ'] = v('guard', 'jJ'); g['pP'] = v('guard', 'pP')
-    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS', 'nd', 'kE', 'sk', 'skU', 'skL', 'skC', 'tcf', 'tcj', 'tcb', 'skQ', 'skX'): g[k_] = v('guard', k_)
+    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS', 'nd', 'kE', 'sk', 'skU', 'skL', 'skC', 'tcf', 'tcj', 'tcb', 'skQ', 'skX', 'bwv', 'bw1', 'bw2', 'bw', 'bwa', 'stw', 'stf', 'stc', 'stm', 'bwj'): g[k_] = v('guard', k_)
     T = v('true'); add([T])
     def b(x, y, u):
         if h[x] > 2: return T
@@ -380,7 +415,7 @@ def encode(L, need, nge=None, drop=frozenset()):
         for c, c2 in itertools.combinations([a for a in atoms if le[a][m]], 2):
             w = v('pjw', m, c, c2); ws.append(w); add([-w, col[c]]); add([-w, col[c2]]); add([pj[m], -Z(m), -col[c], -col[c2]])
         add([-pj[m], Z(m)]); add([-pj[m]] + ws)
-    add(list(pj.values()) or [-T])                              # some pair-join
+    if 'noPJ' not in drop: add(list(pj.values()) or [-T])       # some pair-join
     NJ = h[top]
     def D(x, j, u):
         if j == 0 or u == bot: return T
@@ -608,6 +643,39 @@ def encode(L, need, nge=None, drop=frozenset()):
                             notcert1(z, [-g['tcf'], -cy, -pre(c, j + 1), -pre(c2, k + 1), -hvt(c, c2, j - 1, k), -hvt(c, c2, j, k - 1)] + isz)
             zj = L.join[c][c2]
             if 'tcj' in need and h[zj] <= 2: notcert1(zj, [-g['tcj'], -cy])
+    if need & {'bwv', 'stw'}:                                    # §329 (worker): BCert / STC, second encoding
+        sels = []
+        for c, d in itertools.combinations(atoms, 2):
+            s_ = v('bws', c, d); sels.append(s_); add([-s_, Z(c)]); add([-s_, Z(d)]); add([-s_, lam(c, d)]); add([-s_, lam(d, c)])
+            J_ = L.join[c][d]
+            for j in range(NJ):
+                for k in range(NJ):
+                    pre_ = [-s_, -first(c, j + 1), -first(d, k + 1)]
+                    add(pre_ + [-g['bw1'], Mv(c, d, j, k, J_)]); add(pre_ + [-g['bw2'], -Mv(c, d, j, k, J_)])
+                    for z in low:
+                        if z == bot: continue
+                        isB = [-Mv(c, d, j, k, z)] + [Mv(c, d, j, k, z2) for z2 in L.covers_up[z]]
+                        for p_ in low:
+                            nc = [-Z(z), -lam(z, p_), Z(p_)] + [b(bot, p_, u) for u in range(n) if not le[u][z]]
+                            add(pre_ + [-g['bw']] + isB + nc)
+                            if h[z] == 1: add(pre_ + [-g['bwa']] + isB + nc)
+            if h[J_] <= 2:                                       # mutant BWj: the join c v d is not Cert1
+                for p_ in low: add([-g['bwj'], -s_, -Z(J_), -lam(J_, p_), Z(p_)] + [b(bot, p_, u) for u in range(n) if not le[u][J_]])
+        add([-g['bwv']] + sels)
+        tS = {c: v('tS', c) for c in atoms}
+        add([-g['stw']] + list(tS.values()))
+        for c in atoms:
+            add([-g['stw'], -tS[c], col[c]])
+            for e_ in atoms:
+                if e_ != c: add([-g['stw'], -tS[c], -KK(c, e_), tS[e_]])
+            for p_ in low: add([-g['stf'], -tS[c], -lam(c, p_), Z(p_), -eqv(bot, p_, c)])
+        for c, d in itertools.combinations(atoms, 2): add([-g['stc'], -tS[c], -tS[d], -lam(c, d), -lam(d, c)])
+        nsl = []                                                 # mutant STWm: some member of S lies on no 2-cycle inside S
+        for e_ in atoms:
+            w_ = v('stns', e_); nsl.append(w_); add([-w_, tS[e_]])
+            for f_ in atoms:
+                if f_ != e_: add([-w_, -tS[f_], -lam(e_, f_), -lam(f_, e_)])
+        add([-g['stm']] + nsl)
     if 'kE' in need:                                             # §326: some K-edge bad pair
         kes = []
         for c, c2 in itertools.combinations(atoms, 2):
@@ -891,7 +959,7 @@ def main():
     if 'part' in args: i = args.index('part'); part = (int(args[i + 1]), int(args[i + 2])); args = args[:i] + args[i + 3:]
     if 'tag' in args: i = args.index('tag'); tag = args[i + 1]; args = args[:i] + args[i + 2:]
     maxn = None; nge = None
-    DROPS = ('noStar', 'noNF', 'noCG', 'noTb', 'noUnb', 'noAbot', 'TbBad', 'CGBad', 'TbBadK', 'TbFr', 'TbFrB', 'cyc2', 'cyc3', 'Sge4', 'noSelfBad', 'selfBad', 'noPLS'); drop = frozenset(x for x in args if x in DROPS); args = [x for x in args if x not in DROPS]
+    DROPS = ('noStar', 'noNF', 'noCG', 'noTb', 'noUnb', 'noAbot', 'TbBad', 'CGBad', 'TbBadK', 'TbFr', 'TbFrB', 'cyc2', 'cyc3', 'Sge4', 'noSelfBad', 'selfBad', 'noPLS', 'noPJ'); drop = frozenset(x for x in args if x in DROPS); args = [x for x in args if x not in DROPS]
     if 'Nge' in args: i = args.index('Nge'); nge = int(args[i + 1]); args = args[:i] + args[i + 2:]
     if 'maxn' in args: i = args.index('maxn'); maxn = int(args[i + 1]); args = args[:i] + args[i + 2:]
     assert all(c in COLS_ALL for c in COLS), COLS

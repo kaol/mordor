@@ -768,5 +768,33 @@
   "section": "\u00a7328",
   "world": "W with Tb at colour rows, NoFix and ColourGain dropped (ks_probe TCX cyc2 noCG)",
   "source": "worker direct328/ks_TCX_file_s281.json_cyc2_noCG.json"
+ },
+ {
+  "file": "s329_tcj2_lpath_h10.json",
+  "statement": "TCJ2 (TwoCycleFC's mutant): the join c v d of every 2-cycle of atom landings is a Cert1 row. Fails in regime R2 (join 25 of height 4; B = 2 is Cert1)",
+  "section": "\u00a7329",
+  "world": "W0, NoFix and ColourGain dropped (ks_probe TCJ2 cyc2 noCG)",
+  "source": "brief run 32 brief329/runs/r3_bc_lpath10.txt (lpath 10 4 5 6 6 #1, exact)"
+ },
+ {
+  "file": "s329_bcertw_w_h8.json",
+  "statement": "BCertW: BCert's alternatives in world W (lambda(B) <= B, or lambda(B) a PJ w with lambda(w) <= w, or B Cert1). Fails: B = 2 a colour atom landing at the cycle atom 3",
+  "section": "\u00a7329",
+  "world": "W (Tb + CG at colour rows, colour and PJ rows land) with NoFix",
+  "source": "brief run 32, stored model direct309/uc_JD_planted_8_4_7_10_4_p0.json"
+ },
+ {
+  "file": "s329_bcertk_w0_h6.json",
+  "statement": "BCertK: for every K-edge bad pair (c, c'), B = u_{i(c)-1} meet v_{i(c')-1} is a Cert1 row. Fails at (2, 4): B = 8 of height 2, lambda(B) = 14",
+  "section": "\u00a7329",
+  "world": "W0, NoFix and ColourGain dropped",
+  "source": "brief run 32, bank s326_kflc_h6.json"
+ },
+ {
+  "file": "s329_stcm_width_h8.json",
+  "statement": "STCm (mutant of SinkToCycle): every nonempty forward-closed colour set with no mu-fixed member is a union of 2-cycles. Fails: S = {4, 5, 7}, 5 -> 7 <-> 4 (STC holds)",
+  "section": "\u00a7329",
+  "world": "W0, NoFix and ColourGain dropped (brief ks_probe STCm noCG)",
+  "source": "brief run 32 brief329/runs/r4_stc_width.txt (planted 8 7 11 8 3 #1, exact)"
  }
 ]

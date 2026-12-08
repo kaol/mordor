@@ -1,0 +1,5 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BC', 'TCJ2', 'BR1', 'BR2'] corpus ['file', 's281.json'] part None maxn None N>=None drop ['cyc2', 'noCG'] | per lattice: exists F | SAT = the column has a model:
+  BC: guards ['bc', 'w0']
+  TCJ2: guards ['tcj', 'w0']
+  BR1: guards ['br1', 'w0']
+  BR2: guards ['br2', 'w0']

@@ -1,0 +1,11 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BC', 'TCJ2', 'BR1', 'BR2'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['cyc2', 'noCG'] | per lattice: exists F | SAT = the column has a model:
+  BC: guards ['bc', 'w0']
+  TCJ2: guards ['tcj', 'w0']
+  BR1: guards ['br1', 'w0']
+  BR2: guards ['br2', 'w0']
+  #1 n=32 H=8 enc 3s BC:unsat(25s) TCJ2:unsat(0s) BR1:SAT(0s N2 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) BR2:unsat(0s)
+  #2 n=28 H=8 enc 3s BC:unsat(6s) TCJ2:unsat(0s) BR1:unsat(0s) BR2:unsat(0s)
+  #3 n=33 H=8 enc 5s BC:unsat(17s) TCJ2:unsat(1s) BR1:SAT(0s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) BR2:unsat(0s)
+  #4 n=36 H=8 enc 3s BC:unsat(17s) TCJ2:unsat(0s) BR1:unsat(0s) BR2:unsat(0s)
+  #7 n=36 H=8 enc 4s BC:unsat(29s) TCJ2:unsat(2s) BR1:unsat(0s) BR2:unsat(0s)
+TOTAL ['BC', 'TCJ2', 'BR1', 'BR2'] ['planted', '8', '7', '11', '8', '3'] None {'BC': {'UNSAT': 5}, 'TCJ2': {'UNSAT': 5}, 'BR1': {'SAT': 2, 'UNSAT': 3}, 'BR2': {'UNSAT': 5}}

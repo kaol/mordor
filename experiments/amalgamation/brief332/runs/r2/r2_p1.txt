@@ -1,0 +1,16 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWv', 'STWv', 'LFX', 'LFJ', 'LPC', 'LPZ', 'LPP', 'LPB', 'JZ', 'NAC', 'AAS', 'AAC'] corpus ['lpath', '11', '3', '9', '8', '7'] part (1, 4) maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  BWv: guards ['bwv', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  LFX: guards ['lfx', 'stf', 'stw', 'w0']
+  LFJ: guards ['lfj', 'stf', 'stw', 'w0']
+  LPC: guards ['bwv', 'lpp', 'lpz', 'w0']
+  LPZ: guards ['bwv', 'lpz', 'w0']
+  LPP: guards ['bwv', 'lpp', 'w0']
+  LPB: guards ['bwv', 'lpb', 'w0']
+  JZ: guards ['bwv', 'jz', 'w0']
+  NAC: guards ['nac', 'w0']
+  AAS: guards ['aah', 'scc', 'stf', 'stw', 'w0']
+  AAC: guards ['aah', 'stf', 'stw', 'w0']
+  #1 n=39 H=11 enc 30s BWv:unsat(91s) STWv:unsat(15s) LFX:unsat(1s) LFJ:unsat(1s) LPC:unsat(1s) LPZ:unsat(0s) LPP:unsat(0s) LPB:unsat(1s) JZ:unsat(1s) NAC:unsat(11s) AAS:unsat(4s) AAC:unsat(0s)
+  #5 n=39 H=11 enc 30s BWv:unsat(123s) STWv:unsat(31s) LFX:unsat(1s) LFJ:unsat(1s) LPC:unsat(20s) LPZ:unsat(5s) LPP:unsat(0s) LPB:unsat(1s) JZ:unsat(1s) NAC:unsat(17s) AAS:unsat(22s) AAC:unsat(4s)
+TOTAL ['BWv', 'STWv', 'LFX', 'LFJ', 'LPC', 'LPZ', 'LPP', 'LPB', 'JZ', 'NAC', 'AAS', 'AAC'] ['lpath', '11', '3', '9', '8', '7'] (1, 4) {'BWv': {'UNSAT': 2}, 'STWv': {'UNSAT': 2}, 'LFX': {'UNSAT': 2}, 'LFJ': {'UNSAT': 2}, 'LPC': {'UNSAT': 2}, 'LPZ': {'UNSAT': 2}, 'LPP': {'UNSAT': 2}, 'LPB': {'UNSAT': 2}, 'JZ': {'UNSAT': 2}, 'NAC': {'UNSAT': 2}, 'AAS': {'UNSAT': 2}, 'AAC': {'UNSAT': 2}}

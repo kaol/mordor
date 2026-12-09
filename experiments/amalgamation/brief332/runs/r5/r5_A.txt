@@ -1,0 +1,4 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['LFX', 'LFJ', 'STWv'] corpus ['file', 's281.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  LFX: guards ['lfx', 'stf', 'stw', 'w0']
+  LFJ: guards ['lfj', 'stf', 'stw', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']

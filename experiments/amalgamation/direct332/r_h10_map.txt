@@ -1,0 +1,10 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['NLSf', 'NLSA', 'ADNA', 'AASA'] corpus ['lpath', '10', '4', '5', '6', '6'] part None maxn 40 N>=None drop ['noCG', 'noPJ', 'noTb', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  NLSf: guards ['nls', 'rt', 'stw', 'w0']
+  NLSA: guards ['nls', 'rt', 'stf', 'stw', 'w0A', 'w0L']
+  ADNA: guards ['adn', 'stf', 'stw', 'w0A', 'w0L']
+  AASA: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0A', 'w0L']
+  #0 n=35 H=10 enc 23s NLSf:SAT(3s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) NLSA:SAT(6s N2 hd1 |C(m)|2 viol[16] in{'hh': [False], 'bl': [False], 'bnd': [False]}) ADNA:SAT(0s N3 hd1 |C(m)|2 viol[16] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AASA:SAT(0s N3 hd1 |C(m)|2 viol[16] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #1 n=40 H=10 enc 21s NLSf:SAT(2s N1 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) NLSA:SAT(0s N2 hd1 |C(m)|0 viol[14] in{'hh': [False], 'bl': [False], 'bnd': [False]}) ADNA:SAT(0s N2 hd1 |C(m)|0 viol[14] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AASA:SAT(0s N2 hd1 |C(m)|0 viol[14] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #2 n=32 H=10 enc 12s NLSf:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) NLSA:SAT(0s N2 hd1 |C(m)|0 viol[11] in{'hh': [False], 'bl': [False], 'bnd': [False]}) ADNA:SAT(0s N2 hd1 |C(m)|0 viol[11] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AASA:SAT(0s N2 hd1 |C(m)|0 viol[11] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #4 n=38 H=10 enc 24s NLSf:SAT(1s N1 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) NLSA:SAT(0s N1 hd1 |C(m)|0 viol[10] in{'hh': [False], 'bl': [False], 'bnd': [False]}) ADNA:SAT(0s N1 hd2 |C(m)|2 viol[10] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AASA:SAT(0s N1 hd2 |C(m)|2 viol[10] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+TOTAL ['NLSf', 'NLSA', 'ADNA', 'AASA'] ['lpath', '10', '4', '5', '6', '6'] None {'NLSf': {'SAT': 4}, 'NLSA': {'SAT': 4}, 'ADNA': {'SAT': 4}, 'AASA': {'SAT': 4}}

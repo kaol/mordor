@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['NLSm', 'NLSf', 'ADN', 'ADM', 'NAC', 'BWv', 'AAm', 'AAS'] corpus ['file', 's281.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  NLSm: guards ['nls', 'rt', 'stf', 'stw', 'w0']
+  NLSf: guards ['nls', 'rt', 'stw', 'w0']
+  ADN: guards ['adn', 'stf', 'stw', 'w0']
+  ADM: guards ['adm', 'stf', 'stw', 'w0']
+  NAC: guards ['nac', 'w0']
+  BWv: guards ['bwv', 'w0']
+  AAm: guards ['aas', 'rt', 'stf', 'stw', 'w0']
+  AAS: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0']

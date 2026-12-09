@@ -1,0 +1,22 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWv', 'STWv', 'LFX', 'LFJ', 'LPC', 'LPZ', 'LPP', 'LPB', 'JZ', 'NAC', 'AAS', 'AAC'] corpus ['planted', '8', '4', '9', '8', '5'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  BWv: guards ['bwv', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  LFX: guards ['lfx', 'stf', 'stw', 'w0']
+  LFJ: guards ['lfj', 'stf', 'stw', 'w0']
+  LPC: guards ['bwv', 'lpp', 'lpz', 'w0']
+  LPZ: guards ['bwv', 'lpz', 'w0']
+  LPP: guards ['bwv', 'lpp', 'w0']
+  LPB: guards ['bwv', 'lpb', 'w0']
+  JZ: guards ['bwv', 'jz', 'w0']
+  NAC: guards ['nac', 'w0']
+  AAS: guards ['aah', 'scc', 'stf', 'stw', 'w0']
+  AAC: guards ['aah', 'stf', 'stw', 'w0']
+  #0 n=21 H=8 enc 1s BWv:SAT(2s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(0s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LFX:unsat(1s) LFJ:unsat(0s) LPC:unsat(0s) LPZ:unsat(0s) LPP:SAT(0s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPB:unsat(1s) JZ:unsat(0s) NAC:unsat(0s) AAS:unsat(0s) AAC:unsat(0s)
+  #1 n=27 H=8 enc 3s BWv:unsat(7s) STWv:unsat(3s) LFX:unsat(0s) LFJ:unsat(0s) LPC:unsat(2s) LPZ:unsat(2s) LPP:unsat(0s) LPB:unsat(0s) JZ:unsat(0s) NAC:unsat(1s) AAS:unsat(1s) AAC:unsat(0s)
+  #2 n=28 H=8 enc 5s BWv:SAT(11s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(3s N1 hd2 |C(m)|4 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LFX:unsat(3s) LFJ:unsat(1s) LPC:unsat(3s) LPZ:unsat(2s) LPP:SAT(0s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPB:unsat(1s) JZ:unsat(0s) NAC:unsat(2s) AAS:unsat(2s) AAC:unsat(0s)
+  #3 n=29 H=8 enc 6s BWv:unsat(15s) STWv:unsat(2s) LFX:unsat(0s) LFJ:unsat(0s) LPC:unsat(0s) LPZ:unsat(0s) LPP:unsat(0s) LPB:unsat(0s) JZ:unsat(0s) NAC:unsat(4s) AAS:unsat(1s) AAC:unsat(0s)
+  #4 n=19 H=8 enc 1s BWv:unsat(1s) STWv:unsat(0s) LFX:unsat(0s) LFJ:unsat(0s) LPC:unsat(0s) LPZ:unsat(0s) LPP:unsat(0s) LPB:unsat(0s) JZ:unsat(0s) NAC:unsat(0s) AAS:unsat(0s) AAC:unsat(0s)
+  #5 n=28 H=8 enc 3s BWv:unsat(8s) STWv:unsat(1s) LFX:unsat(0s) LFJ:unsat(0s) LPC:unsat(0s) LPZ:unsat(0s) LPP:unsat(0s) LPB:unsat(0s) JZ:unsat(0s) NAC:unsat(2s) AAS:unsat(1s) AAC:unsat(0s)
+  #6 n=24 H=8 enc 1s BWv:SAT(1s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(0s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LFX:unsat(2s) LFJ:unsat(0s) LPC:unsat(0s) LPZ:unsat(0s) LPP:SAT(0s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPB:unsat(0s) JZ:unsat(0s) NAC:unsat(0s) AAS:unsat(1s) AAC:unsat(0s)
+  #7 n=24 H=8 enc 1s BWv:SAT(2s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(0s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LFX:unsat(3s) LFJ:unsat(0s) LPC:unsat(0s) LPZ:unsat(1s) LPP:SAT(0s N1 hd2 |C(m)|4 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPB:unsat(1s) JZ:unsat(0s) NAC:unsat(0s) AAS:unsat(0s) AAC:unsat(0s)
+TOTAL ['BWv', 'STWv', 'LFX', 'LFJ', 'LPC', 'LPZ', 'LPP', 'LPB', 'JZ', 'NAC', 'AAS', 'AAC'] ['planted', '8', '4', '9', '8', '5'] None {'BWv': {'SAT': 4, 'UNSAT': 4}, 'STWv': {'SAT': 4, 'UNSAT': 4}, 'LFX': {'UNSAT': 8}, 'LFJ': {'UNSAT': 8}, 'LPC': {'UNSAT': 8}, 'LPZ': {'UNSAT': 8}, 'LPP': {'SAT': 4, 'UNSAT': 4}, 'LPB': {'UNSAT': 8}, 'JZ': {'UNSAT': 8}, 'NAC': {'UNSAT': 8}, 'AAS': {'UNSAT': 8}, 'AAC': {'UNSAT': 8}}

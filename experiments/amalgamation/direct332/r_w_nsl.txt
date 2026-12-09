@@ -1,0 +1,12 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['AASN', 'NLSN', 'ADNN', 'NLSf', 'ADM'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG', 'noPJ', 'noTb', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  AASN: guards ['aas', 'nsl', 'rt', 'scn', 'stf', 'stw', 'w0A', 'w0L']
+  NLSN: guards ['nls', 'nsl', 'rt', 'stf', 'stw', 'w0A', 'w0L']
+  ADNN: guards ['adn', 'nsl', 'stf', 'stw', 'w0A', 'w0L']
+  NLSf: guards ['nls', 'rt', 'stw', 'w0']
+  ADM: guards ['adm', 'stf', 'stw', 'w0']
+  #1 n=32 H=8 enc 5s AASN:unsat(20s) NLSN:unsat(2s) ADNN:unsat(2s) NLSf:SAT(0s N4 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) ADM:unsat(3s)
+  #2 n=28 H=8 enc 3s AASN:unsat(7s) NLSN:unsat(1s) ADNN:unsat(0s) NLSf:SAT(0s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) ADM:unsat(1s)
+  #3 n=33 H=8 enc 7s AASN:unsat(28s) NLSN:unsat(5s) ADNN:unsat(3s) NLSf:SAT(0s N4 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) ADM:SAT(0s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=36 H=8 enc 6s AASN:unsat(25s) NLSN:unsat(4s) ADNN:unsat(1s) NLSf:SAT(0s N3 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) ADM:unsat(4s)
+  #7 n=36 H=8 enc 6s AASN:unsat(34s) NLSN:unsat(4s) ADNN:unsat(2s) NLSf:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) ADM:unsat(6s)
+TOTAL ['AASN', 'NLSN', 'ADNN', 'NLSf', 'ADM'] ['planted', '8', '7', '11', '8', '3'] None {'AASN': {'UNSAT': 5}, 'NLSN': {'UNSAT': 5}, 'ADNN': {'UNSAT': 5}, 'NLSf': {'SAT': 5}, 'ADM': {'UNSAT': 4, 'SAT': 1}}

@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWv', 'LPC', 'LPZ', 'LPP', 'LPB', 'JZ'] corpus ['lpath', '10', '4', '5', '6', '6'] part (1, 2) maxn 40 N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  BWv: guards ['bwv', 'w0']
+  LPC: guards ['bwv', 'lpp', 'lpz', 'w0']
+  LPZ: guards ['bwv', 'lpz', 'w0']
+  LPP: guards ['bwv', 'lpp', 'w0']
+  LPB: guards ['bwv', 'lpb', 'w0']
+  JZ: guards ['bwv', 'jz', 'w0']
+  #1 n=40 H=10 enc 26s BWv:SAT(94s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPC:unsat(2s) LPZ:SAT(0s N3 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPP:unsat(0s) LPB:unsat(1s) JZ:unsat(1s)
+TOTAL ['BWv', 'LPC', 'LPZ', 'LPP', 'LPB', 'JZ'] ['lpath', '10', '4', '5', '6', '6'] (1, 2) {'BWv': {'SAT': 1}, 'LPC': {'UNSAT': 1}, 'LPZ': {'SAT': 1}, 'LPP': {'UNSAT': 1}, 'LPB': {'UNSAT': 1}, 'JZ': {'UNSAT': 1}}

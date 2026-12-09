@@ -1,0 +1,12 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['AASl', 'AASA', 'AAS', 'AAm', 'NLSf'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG', 'noPJ', 'noTb', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  AASl: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0L']
+  AASA: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0A', 'w0L']
+  AAS: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0']
+  AAm: guards ['aas', 'rt', 'stf', 'stw', 'w0']
+  NLSf: guards ['nls', 'rt', 'stw', 'w0']
+  #1 n=32 H=8 enc 5s AASl:SAT(1s N1 hd2 |C(m)|2 viol[17] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AASA:SAT(0s N1 hd2 |C(m)|2 viol[17] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AAS:unsat(16s) AAm:unsat(1s) NLSf:SAT(0s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #2 n=28 H=8 enc 3s AASl:SAT(0s N2 hd1 |C(m)|0 viol[9] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AASA:SAT(0s N2 hd1 |C(m)|0 viol[9] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AAS:unsat(5s) AAm:unsat(0s) NLSf:SAT(0s N1 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #3 n=33 H=8 enc 7s AASl:SAT(1s N1 hd2 |C(m)|2 viol[12] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AASA:SAT(0s N1 hd2 |C(m)|2 viol[12] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AAS:unsat(17s) AAm:SAT(0s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) NLSf:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=36 H=8 enc 5s AASl:SAT(1s N1 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) AASA:SAT(0s N1 hd2 |C(m)|2 viol[8] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AAS:unsat(18s) AAm:unsat(2s) NLSf:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #7 n=36 H=8 enc 5s AASl:SAT(1s N1 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) AASA:SAT(0s N2 hd1 |C(m)|2 viol[9] in{'hh': [False], 'bl': [False], 'bnd': [False]}) AAS:unsat(25s) AAm:unsat(4s) NLSf:SAT(1s N6 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['AASl', 'AASA', 'AAS', 'AAm', 'NLSf'] ['planted', '8', '7', '11', '8', '3'] None {'AASl': {'SAT': 5}, 'AASA': {'SAT': 5}, 'AAS': {'UNSAT': 5}, 'AAm': {'UNSAT': 4, 'SAT': 1}, 'NLSf': {'SAT': 5}}

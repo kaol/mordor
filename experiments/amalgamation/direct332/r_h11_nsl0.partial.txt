@@ -1,0 +1,5 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['AASN', 'NLSN', 'ADNN'] corpus ['lpath', '11', '3', '9', '8', '7'] part (0, 2) maxn None N>=None drop ['noCG', 'noPJ', 'noTb', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  AASN: guards ['aas', 'nsl', 'rt', 'scn', 'stf', 'stw', 'w0A', 'w0L']
+  NLSN: guards ['nls', 'nsl', 'rt', 'stf', 'stw', 'w0A', 'w0L']
+  ADNN: guards ['adn', 'nsl', 'stf', 'stw', 'w0A', 'w0L']
+  #0 n=37 H=11 enc 21s AASN:unsat(93s) NLSN:unsat(12s) ADNN:unsat(5s)

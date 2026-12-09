@@ -1,0 +1,17 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['BWv', 'STWv', 'LFX', 'LFJ', 'LPC', 'LPZ', 'LPP', 'LPB', 'JZ', 'NAC', 'AAS', 'AAC'] corpus ['planted', '8', '7', '11', '8', '3'] part (1, 2) maxn 40 N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  BWv: guards ['bwv', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  LFX: guards ['lfx', 'stf', 'stw', 'w0']
+  LFJ: guards ['lfj', 'stf', 'stw', 'w0']
+  LPC: guards ['bwv', 'lpp', 'lpz', 'w0']
+  LPZ: guards ['bwv', 'lpz', 'w0']
+  LPP: guards ['bwv', 'lpp', 'w0']
+  LPB: guards ['bwv', 'lpb', 'w0']
+  JZ: guards ['bwv', 'jz', 'w0']
+  NAC: guards ['nac', 'w0']
+  AAS: guards ['aah', 'scc', 'stf', 'stw', 'w0']
+  AAC: guards ['aah', 'stf', 'stw', 'w0']
+  #1 n=32 H=8 enc 5s BWv:SAT(14s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(2s N3 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LFX:unsat(6s) LFJ:unsat(2s) LPC:unsat(3s) LPZ:unsat(1s) LPP:SAT(0s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPB:unsat(0s) JZ:unsat(0s) NAC:unsat(2s) AAS:unsat(3s) AAC:unsat(1s)
+  #3 n=33 H=8 enc 7s BWv:SAT(21s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(5s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LFX:unsat(4s) LFJ:unsat(1s) LPC:unsat(5s) LPZ:unsat(1s) LPP:SAT(0s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPB:unsat(1s) JZ:unsat(0s) NAC:unsat(1s) AAS:unsat(5s) AAC:SAT(0s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #7 n=36 H=8 enc 6s BWv:unsat(28s) STWv:unsat(12s) LFX:unsat(0s) LFJ:unsat(0s) LPC:unsat(7s) LPZ:unsat(1s) LPP:unsat(0s) LPB:unsat(0s) JZ:unsat(0s) NAC:unsat(2s) AAS:unsat(5s) AAC:unsat(1s)
+TOTAL ['BWv', 'STWv', 'LFX', 'LFJ', 'LPC', 'LPZ', 'LPP', 'LPB', 'JZ', 'NAC', 'AAS', 'AAC'] ['planted', '8', '7', '11', '8', '3'] (1, 2) {'BWv': {'SAT': 2, 'UNSAT': 1}, 'STWv': {'SAT': 2, 'UNSAT': 1}, 'LFX': {'UNSAT': 3}, 'LFJ': {'UNSAT': 3}, 'LPC': {'UNSAT': 3}, 'LPZ': {'UNSAT': 3}, 'LPP': {'SAT': 2, 'UNSAT': 1}, 'LPB': {'UNSAT': 3}, 'JZ': {'UNSAT': 3}, 'NAC': {'UNSAT': 3}, 'AAS': {'UNSAT': 3}, 'AAC': {'UNSAT': 2, 'SAT': 1}}

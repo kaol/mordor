@@ -1,0 +1,18 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['AAS', 'AAm', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'STWv'] corpus ['planted', '8', '4', '9', '8', '5'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  AAS: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0']
+  AAm: guards ['aas', 'rt', 'stf', 'stw', 'w0']
+  NLS: guards ['nls', 'rt', 'scn', 'stf', 'stw', 'w0']
+  NLSm: guards ['nls', 'rt', 'stf', 'stw', 'w0']
+  ADN: guards ['adn', 'stf', 'stw', 'w0']
+  ADM: guards ['adm', 'stf', 'stw', 'w0']
+  NAC: guards ['nac', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  #0 n=21 H=8 enc 1s AAS:unsat(2s) AAm:unsat(0s) NLS:unsat(0s) NLSm:unsat(0s) ADN:unsat(1s) ADM:unsat(0s) NAC:unsat(0s) STWv:SAT(0s N1 hd2 |C(m)|4 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #1 n=27 H=8 enc 3s AAS:unsat(9s) AAm:unsat(0s) NLS:unsat(1s) NLSm:unsat(0s) ADN:unsat(0s) ADM:unsat(0s) NAC:unsat(4s) STWv:unsat(0s)
+  #2 n=28 H=8 enc 5s AAS:unsat(15s) AAm:unsat(0s) NLS:unsat(1s) NLSm:unsat(0s) ADN:unsat(2s) ADM:unsat(0s) NAC:unsat(6s) STWv:SAT(0s N1 hd2 |C(m)|5 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #3 n=29 H=8 enc 7s AAS:unsat(12s) AAm:unsat(0s) NLS:unsat(1s) NLSm:unsat(0s) ADN:unsat(0s) ADM:unsat(0s) NAC:unsat(4s) STWv:unsat(1s)
+  #4 n=19 H=8 enc 0s AAS:unsat(1s) AAm:unsat(0s) NLS:unsat(0s) NLSm:unsat(0s) ADN:unsat(0s) ADM:unsat(0s) NAC:unsat(0s) STWv:unsat(0s)
+  #5 n=28 H=8 enc 2s AAS:unsat(8s) AAm:unsat(0s) NLS:unsat(0s) NLSm:unsat(0s) ADN:unsat(0s) ADM:unsat(0s) NAC:unsat(3s) STWv:unsat(1s)
+  #6 n=24 H=8 enc 1s AAS:unsat(2s) AAm:unsat(0s) NLS:unsat(0s) NLSm:unsat(0s) ADN:unsat(1s) ADM:unsat(0s) NAC:unsat(1s) STWv:SAT(0s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #7 n=24 H=8 enc 1s AAS:unsat(3s) AAm:unsat(0s) NLS:unsat(0s) NLSm:unsat(0s) ADN:unsat(1s) ADM:unsat(0s) NAC:unsat(1s) STWv:SAT(0s N1 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['AAS', 'AAm', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'STWv'] ['planted', '8', '4', '9', '8', '5'] None {'AAS': {'UNSAT': 8}, 'AAm': {'UNSAT': 8}, 'NLS': {'UNSAT': 8}, 'NLSm': {'UNSAT': 8}, 'ADN': {'UNSAT': 8}, 'ADM': {'UNSAT': 8}, 'NAC': {'UNSAT': 8}, 'STWv': {'SAT': 4, 'UNSAT': 4}}

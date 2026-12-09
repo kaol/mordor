@@ -1,0 +1,14 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['AAS', 'AAm', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'STWv'] corpus ['lpath', '10', '4', '5', '6', '6'] part None maxn 40 N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  AAS: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0']
+  AAm: guards ['aas', 'rt', 'stf', 'stw', 'w0']
+  NLS: guards ['nls', 'rt', 'scn', 'stf', 'stw', 'w0']
+  NLSm: guards ['nls', 'rt', 'stf', 'stw', 'w0']
+  ADN: guards ['adn', 'stf', 'stw', 'w0']
+  ADM: guards ['adm', 'stf', 'stw', 'w0']
+  NAC: guards ['nac', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  #0 n=35 H=10 enc 27s AAS:unsat(46s) AAm:unsat(3s) NLS:unsat(2s) NLSm:unsat(0s) ADN:unsat(1s) ADM:unsat(1s) NAC:unsat(18s) STWv:unsat(3s)
+  #1 n=40 H=10 enc 26s AAS:unsat(151s) AAm:SAT(15s N3 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) NLS:unsat(29s) NLSm:unsat(1s) ADN:unsat(17s) ADM:SAT(3s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) NAC:unsat(29s) STWv:SAT(5s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #2 n=32 H=10 enc 12s AAS:unsat(18s) AAm:unsat(0s) NLS:unsat(0s) NLSm:unsat(0s) ADN:unsat(0s) ADM:unsat(0s) NAC:unsat(8s) STWv:unsat(1s)
+  #4 n=38 H=10 enc 27s AAS:unsat(53s) AAm:unsat(4s) NLS:unsat(2s) NLSm:unsat(0s) ADN:unsat(2s) ADM:unsat(1s) NAC:unsat(16s) STWv:unsat(4s)
+TOTAL ['AAS', 'AAm', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'STWv'] ['lpath', '10', '4', '5', '6', '6'] None {'AAS': {'UNSAT': 4}, 'AAm': {'UNSAT': 3, 'SAT': 1}, 'NLS': {'UNSAT': 4}, 'NLSm': {'UNSAT': 4}, 'ADN': {'UNSAT': 4}, 'ADM': {'UNSAT': 3, 'SAT': 1}, 'NAC': {'UNSAT': 4}, 'STWv': {'UNSAT': 3, 'SAT': 1}}

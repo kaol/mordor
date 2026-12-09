@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['LFX', 'LFJ', 'STWv', 'AAS', 'AAC', 'NAC'] corpus ['lpath', '11', '3', '9', '8', '7'] part (4, 8) maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  LFX: guards ['lfx', 'stf', 'stw', 'w0']
+  LFJ: guards ['lfj', 'stf', 'stw', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  AAS: guards ['aah', 'scc', 'stf', 'stw', 'w0']
+  AAC: guards ['aah', 'stf', 'stw', 'w0']
+  NAC: guards ['nac', 'w0']
+  #4 n=45 H=11 enc 56s LFX:unsat(282s) LFJ:SAT(18s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) AAS:unsat(33s) AAC:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) NAC:unsat(106s)
+TOTAL ['LFX', 'LFJ', 'STWv', 'AAS', 'AAC', 'NAC'] ['lpath', '11', '3', '9', '8', '7'] (4, 8) {'LFX': {'UNSAT': 1}, 'LFJ': {'SAT': 1}, 'STWv': {'SAT': 1}, 'AAS': {'UNSAT': 1}, 'AAC': {'SAT': 1}, 'NAC': {'UNSAT': 1}}

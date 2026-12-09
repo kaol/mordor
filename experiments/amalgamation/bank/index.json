@@ -817,5 +817,40 @@
   "section": "\u00a7330",
   "world": "as BWlB (ks_probe BWlS noCG, width corpus)",
   "source": "worker direct330/ks_BWlS_planted_8_7_11_8_3_noCG_maxn40_p1_h.json"
+ },
+ {
+  "file": "s332_lppcert_s281lat_h12.json",
+  "section": "\u00a7332",
+  "source": "brief run 33 brief332/cex/b33_lppcert_s281lat_h12.json (exact LPC run on s281 lattice)",
+  "statement": "LppCert / LppB / LppFix / JZR1 fail: 2-cycle (1, 2) non-mixed R2 with c v d = 6 in Z (height 2, lambda(6) = 11 in Z, lpp(6) = 6); B = 4 a third mu-fixed atom not below c v d (\"R2z\")",
+  "world": "W0 without NoFix and CG (b33_probe LPC noCG noUnb noPJ)"
+ },
+ {
+  "file": "s332_scfull_closed_h8.json",
+  "section": "\u00a7332",
+  "source": "brief run 33 brief332/cex/b33_scfull_closed_h8.json (stored-model search)",
+  "statement": "SC-full fails: fix-free closed S = {2, 4, 6} containing the 2-cycle {2, 4} (lambda(6) = 15); the meet of the last highs over S is 4, a cycle atom with lambda(4) = 2 in Z, not Cert1. SC_min holds on the sink {2, 4}",
+  "world": "W0 without NoFix and CG"
+ },
+ {
+  "file": "s332_aas_tbatoms_h8.json",
+  "section": "\u00a7332",
+  "source": "worker direct332/ks_AASA_planted_8_7_11_8_3_noCG_noPJ_noTb_noUnb_maxn40.json",
+  "statement": "AllAtomSink with Tb only at the atom rows of Z: fails, a fix-free sink member lands at a height-2 row m of Z that self-lands (lambda(m) = m)",
+  "world": "Z rows land, Tb at atom rows of Z (ks_probe AASA noCG noPJ noUnb noTb, width corpus)"
+ },
+ {
+  "file": "s332_nolineclosed_tbatoms_h8.json",
+  "section": "\u00a7332",
+  "source": "worker direct332/ks_NLSA_planted_8_7_11_8_3_noCG_noPJ_noTb_noUnb_maxn40.json",
+  "statement": "NoLineClosed with Tb only at the atom rows of Z: fails, a fix-free closed colour set all landing at a self-landing height-2 row of Z",
+  "world": "as AASA (ks_probe NLSA)"
+ },
+ {
+  "file": "s332_atomdown_tbatoms_h8.json",
+  "section": "\u00a7332",
+  "source": "worker direct332/ks_ADNA_planted_8_7_11_8_3_noCG_noPJ_noTb_noUnb_maxn40.json",
+  "statement": "AtomDown with Tb only at the atom rows of Z: fails, an atom lander c in a fix-free closed set has lambda(c) landing at a self-landing height-2 row of Z",
+  "world": "as AASA (ks_probe ADNA)"
  }
 ]

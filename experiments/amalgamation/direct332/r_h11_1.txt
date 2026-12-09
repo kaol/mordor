@@ -1,0 +1,14 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['AAS', 'AAm', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'STWv'] corpus ['lpath', '11', '3', '9', '8', '7'] part (1, 2) maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  AAS: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0']
+  AAm: guards ['aas', 'rt', 'stf', 'stw', 'w0']
+  NLS: guards ['nls', 'rt', 'scn', 'stf', 'stw', 'w0']
+  NLSm: guards ['nls', 'rt', 'stf', 'stw', 'w0']
+  ADN: guards ['adn', 'stf', 'stw', 'w0']
+  ADM: guards ['adm', 'stf', 'stw', 'w0']
+  NAC: guards ['nac', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  #1 n=39 H=11 enc 35s AAS:unsat(82s) AAm:unsat(7s) NLS:unsat(2s) NLSm:unsat(0s) ADN:unsat(1s) ADM:unsat(1s) NAC:unsat(23s) STWv:unsat(9s)
+  #3 n=33 H=11 enc 18s AAS:unsat(36s) AAm:unsat(3s) NLS:unsat(1s) NLSm:unsat(0s) ADN:unsat(1s) ADM:unsat(1s) NAC:unsat(9s) STWv:unsat(1s)
+  #5 n=39 H=11 enc 27s AAS:unsat(131s) AAm:unsat(8s) NLS:unsat(5s) NLSm:unsat(0s) ADN:unsat(2s) ADM:unsat(1s) NAC:unsat(44s) STWv:unsat(6s)
+  #7 n=44 H=11 enc 33s AAS:unsat(131s) AAm:unsat(6s) NLS:unsat(3s) NLSm:unsat(0s) ADN:unsat(3s) ADM:unsat(1s) NAC:unsat(50s) STWv:unsat(11s)
+TOTAL ['AAS', 'AAm', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'STWv'] ['lpath', '11', '3', '9', '8', '7'] (1, 2) {'AAS': {'UNSAT': 4}, 'AAm': {'UNSAT': 4}, 'NLS': {'UNSAT': 4}, 'NLSm': {'UNSAT': 4}, 'ADN': {'UNSAT': 4}, 'ADM': {'UNSAT': 4}, 'NAC': {'UNSAT': 4}, 'STWv': {'UNSAT': 4}}

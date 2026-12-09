@@ -1,0 +1,6 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['LPC', 'LPZ', 'LPB'] corpus ['file', 's281.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  LPC: guards ['bwv', 'lpp', 'lpz', 'w0']
+  LPZ: guards ['bwv', 'lpz', 'w0']
+  LPB: guards ['bwv', 'lpb', 'w0']
+  #0 n=59 H=12 enc 24s LPC:SAT(97s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPZ:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LPB:SAT(309s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['LPC', 'LPZ', 'LPB'] ['file', 's281.json'] None {'LPC': {'SAT': 1}, 'LPZ': {'SAT': 1}, 'LPB': {'SAT': 1}}

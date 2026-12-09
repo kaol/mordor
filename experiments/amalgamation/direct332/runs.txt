@@ -1,0 +1,16 @@
+# §332 worker runs (cd direct332; PYTHONPATH=..:../../separation). SAT = the column's statement fails.
+python3 ../ks_probe.py AAS,AAm,NLS,NLSm,ADN,ADM,NAC,STWv planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb            > r_w.txt
+python3 ../ks_probe.py AAS,AAm,NLS,NLSm,ADN,ADM,NAC,STWv lpath 11 3 9 8 7 noCG noPJ noUnb part 0 2 / part 1 2  > r_h11_0.txt, r_h11_1.txt
+python3 ../ks_probe.py AAS,AAm,NLS,NLSm,ADN,ADM,NAC,STWv planted 8 4 9 8 5 noCG noPJ noUnb                     > r_k5.txt
+python3 ../ks_probe.py AAS,AAm,NLS,NLSm,ADN,ADM,NAC,STWv lpath 10 4 5 6 6 maxn 40 noCG noPJ noUnb              > r_h10.txt
+python3 ../ks_probe.py AASl,AASA,AAS,AAm,NLSf planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb noTb                 > r_w_noTb.txt
+python3 ../ks_probe.py NLSA,ADNA,NLSf planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb noTb                          > r_w_map2.txt
+python3 ../ks_probe.py NLSf,NLSA,ADNA,AASA planted 8 4 9 8 5 noCG noPJ noUnb noTb                              > r_k5_map.txt
+python3 ../ks_probe.py NLSf,NLSA,ADNA,AASA lpath 10 4 5 6 6 maxn 40 noCG noPJ noUnb noTb                       > r_h10_map.txt
+python3 ../ks_probe.py AASN,NLSN,ADNN,NLSf,ADM planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb noTb                 > r_w_nsl.txt
+python3 ../ks_probe.py AASN,NLSN,ADNN planted 8 4 9 8 5 noCG noPJ noUnb noTb                                   > r_k5_nsl.txt
+python3 ../ks_probe.py AASN,NLSN,ADNN lpath 10 4 5 6 6 maxn 40 noCG noPJ noUnb noTb                            > r_h10_nsl.txt
+python3 ../ks_probe.py AASN,NLSN,ADNN lpath 11 3 9 8 7 noCG noPJ noUnb noTb part 0 2 / part 1 2                > r_h11_nsl0.txt, r_h11_nsl1.txt
+python3 ../ks_probe.py NLSm,NLSf,ADN,ADM,NAC,BWv,AAm,AAS file s281.json noCG noPJ noUnb                         > r_h12.txt
+# *.partial.txt: the same runs cut off by a worker restart (kept; no SAT line in them).
+# rp.py: replay brief models through check(); anat332.py: anatomy of sinks and failing Tb rows.

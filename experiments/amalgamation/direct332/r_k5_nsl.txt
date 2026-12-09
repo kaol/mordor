@@ -1,0 +1,13 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['AASN', 'NLSN', 'ADNN'] corpus ['planted', '8', '4', '9', '8', '5'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noTb', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  AASN: guards ['aas', 'nsl', 'rt', 'scn', 'stf', 'stw', 'w0A', 'w0L']
+  NLSN: guards ['nls', 'nsl', 'rt', 'stf', 'stw', 'w0A', 'w0L']
+  ADNN: guards ['adn', 'nsl', 'stf', 'stw', 'w0A', 'w0L']
+  #0 n=21 H=8 enc 1s AASN:unsat(2s) NLSN:unsat(0s) ADNN:unsat(0s)
+  #1 n=27 H=8 enc 2s AASN:unsat(8s) NLSN:unsat(1s) ADNN:unsat(0s)
+  #2 n=28 H=8 enc 3s AASN:unsat(12s) NLSN:unsat(1s) ADNN:unsat(2s)
+  #3 n=29 H=8 enc 5s AASN:unsat(10s) NLSN:unsat(1s) ADNN:unsat(1s)
+  #4 n=19 H=8 enc 0s AASN:unsat(1s) NLSN:unsat(0s) ADNN:unsat(0s)
+  #5 n=28 H=8 enc 2s AASN:unsat(7s) NLSN:unsat(1s) ADNN:unsat(1s)
+  #6 n=24 H=8 enc 1s AASN:unsat(3s) NLSN:unsat(0s) ADNN:unsat(0s)
+  #7 n=24 H=8 enc 1s AASN:unsat(3s) NLSN:unsat(0s) ADNN:unsat(1s)
+TOTAL ['AASN', 'NLSN', 'ADNN'] ['planted', '8', '4', '9', '8', '5'] None {'AASN': {'UNSAT': 8}, 'NLSN': {'UNSAT': 8}, 'ADNN': {'UNSAT': 8}}

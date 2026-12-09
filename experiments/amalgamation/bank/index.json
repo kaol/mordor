@@ -922,5 +922,12 @@
   "source": "worker direct336/ks_RFA_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
   "statement": "ReflectPhi fails in W0A (Tb only at the atom rows of Z; no condition at lines): cut w = 13, atom q = 3 with Tb_w, restricted landing p = 8 with phi(8) = 3; row q lands at the line l = 11 of Z (l meet w = q) and l self-lands (lambda(11) = 11). W0N (no self-landing line of Z) restores ReflectPhi",
   "world": "W0A (Z rows land, Tb at atom rows of Z; ks_probe RFA noCG noPJ noUnb)"
+ },
+ {
+  "file": "s337_lineself_w0A_width_h8.json",
+  "section": "\u00a7337",
+  "source": "worker direct337/ks_GLS_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
+  "statement": "General LineSelf fails in W0A: atom q = 3 of Z lands at the line l = 11 of Z (q <= l) but lambda(11) = 10 is not <= 11. Here l meet phi(top) = 5 is not <= q; with l meet phi(top) <= q (GLSf, the form used by reflectPhi_W0N via trap_line) the line self-lands (0/5 width)",
+  "world": "W0A (Z rows land, Tb at atom rows of Z; ks_probe GLS noCG noPJ noUnb)"
  }
 ]

@@ -1,0 +1,8 @@
+§34.3z³³⁷ direct round: LineSelf in its trap form; ReflectΦ_N and P3 proved.
+All runs exact, ks_probe.py, flags noCG noPJ noUnb, maxn 40.
+
+GLS   (W0A; atom q ∈ Z, λ(q) = l line of Z, q ≤ l; SAT = λ(l) ≰ l)            planted 8 7 11 8 3: 5/5 SAT
+GLSx  (as GLS without the q ≤ l guard glu)                                     planted 8 7 11 8 3: 5/5 SAT
+GLSf  (GLS + l ⊓ φ(⊤) ≤ q, i.e. no atom a ≠ q of φ(⊤) below l)                  planted 8 7 11 8 3: 0/5
+  -> GLS refuted (bank s337_lineself_w0A_width_h8); GLSf holds with power (mutant GLS 5/5),
+     and is now a theorem (trap_line / line_selfLand, ReflectW0N.lean), so no further runs.

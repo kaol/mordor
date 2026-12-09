@@ -7,3 +7,5 @@ ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['NLSm', 'NLSf', 'ADN', 'ADM'
   BWv: guards ['bwv', 'w0']
   AAm: guards ['aas', 'rt', 'stf', 'stw', 'w0']
   AAS: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0']
+  #0 n=59 H=12 enc 33s NLSm:unsat(755s) NLSf:SAT(0s N2 hd2 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) ADN:SAT(128s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) ADM:SAT(8s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) NAC:unsat(174s) BWv:SAT(13s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) AAm:SAT(79s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) AAS:SAT(22s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['NLSm', 'NLSf', 'ADN', 'ADM', 'NAC', 'BWv', 'AAm', 'AAS'] ['file', 's281.json'] None {'NLSm': {'UNSAT': 1}, 'NLSf': {'SAT': 1}, 'ADN': {'SAT': 1}, 'ADM': {'SAT': 1}, 'NAC': {'UNSAT': 1}, 'BWv': {'SAT': 1}, 'AAm': {'SAT': 1}, 'AAS': {'SAT': 1}}

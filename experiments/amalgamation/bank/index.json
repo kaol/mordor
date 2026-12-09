@@ -852,5 +852,19 @@
   "source": "worker direct332/ks_ADNA_planted_8_7_11_8_3_noCG_noPJ_noTb_noUnb_maxn40.json",
   "statement": "AtomDown with Tb only at the atom rows of Z: fails, an atom lander c in a fix-free closed set has lambda(c) landing at a self-landing height-2 row of Z",
   "world": "as AASA (ks_probe ADNA)"
+ },
+ {
+  "file": "s332_allatomsink_s281lat_h12.json",
+  "section": "\u00a7332",
+  "source": "worker direct332/ks_AAS_file_s281.json_noCG_noPJ_noUnb.json (exact run on s281 lattice)",
+  "statement": "AllAtomSink fails (and STC, ACyc): fix-free sink {1, 2, 5} with lambda(2) = 5 an atom of Z and lambda(1) = lambda(5) = 6 a line outside Z exiting to 2 <= 6; no 2-cycle of atom landings; mu-fixed atom 4 outside the sink is the meet of the last highs (SC_min holds)",
+  "world": "W0 without NoFix and CG (ks_probe AAS noCG noPJ noUnb)"
+ },
+ {
+  "file": "s332_atomdown_s281lat_h12.json",
+  "section": "\u00a7332",
+  "source": "worker direct332/ks_ADN_file_s281.json_noCG_noPJ_noUnb.json (exact run on s281 lattice)",
+  "statement": "AtomDown fails: fix-free sink {2, 5}, lambda(2) = 5 an atom, lambda(5) = 6 a line exiting to 2; SC_min holds (meet of last highs = mu-fixed atom 4)",
+  "world": "W0 without NoFix and CG (ks_probe ADN noCG noPJ noUnb)"
  }
 ]

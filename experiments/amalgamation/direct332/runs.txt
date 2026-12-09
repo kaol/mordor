@@ -14,3 +14,4 @@ python3 ../ks_probe.py AASN,NLSN,ADNN lpath 11 3 9 8 7 noCG noPJ noUnb noTb part
 python3 ../ks_probe.py NLSm,NLSf,ADN,ADM,NAC,BWv,AAm,AAS file s281.json noCG noPJ noUnb                         > r_h12.txt
 # *.partial.txt: the same runs cut off by a worker restart (kept; no SAT line in them).
 # rp.py: replay brief models through check(); anat332.py: anatomy of sinks and failing Tb rows.
+# r_h12.txt result: AAS, ADN SAT (refuted, re-checked with brief332/probes/mdl.py); NLSm, NAC UNSAT; NLSf, ADM, BWv, AAm SAT.

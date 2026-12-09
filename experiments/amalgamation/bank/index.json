@@ -880,5 +880,40 @@
   "source": "worker direct334/ks_PKM_file_hits.json_noCG_noPJ_noUnb.json (exact run on roomy corpus lattice tall 12 5 16 8 #2, n=44, width 11)",
   "statement": "KEdgeCert and BCert fail: fix-free sink is the 2-cycle {1, 4} (lambda(1) = 4, lambda(4) = 1, non-mixed R2) with U_1 = 20, U_4 = 15 and U_1 ^ U_4 = bot, so no K-edge meet of the sink is a Cert1 row and B = bot is not Cert1. CertAtom holds via the mu-fixed atom 3 of the other sink {2, 3} (lambda(3) = 6 outside Z, phi(6) = 3)",
   "world": "W0 without NoFix and CG (ks_probe PKM noCG noPJ noUnb)"
+ },
+ {
+  "file": "s335_reflect_noTbw_h12.json",
+  "section": "\u00a7335",
+  "source": "brief run 34 cex/rfxn_reflect_without_tbw_h12.json (exact, lattice hits2 #1)",
+  "statement": "ReflectPhi without Tb_w fails: W0, high w < top with phi(top) <= w, an atom q of Z below w that is mu-fixed in the restriction F_w = F meet w but not mu-fixed in F (ks_probe RF2n / brief RFXn)",
+  "world": "W0 without NoFix and CG (ks_probe noCG noPJ noUnb)"
+ },
+ {
+  "file": "s335_reducephi_fullcut_h12.json",
+  "section": "\u00a7335",
+  "source": "brief run 34 cex/rdx_fullcut_w0_h12.json (exact, lattice hits #2)",
+  "statement": "ReducePhi full-cut relaxation fails: a non-base W0 model (unbounded colours, a PJ, >= 3 colours, hint failing, N >= 2) where every high w < top with phi(top) <= w has a row x of Z below w and a high y <= w with F(x,y) meet w <= x",
+  "world": "W0 (brief ks_probe34 RDX, noCG)"
+ },
+ {
+  "file": "s335_reducephi_atomcut_w0n_h12.json",
+  "section": "\u00a7335",
+  "source": "brief run 34 cex/rda_atomcut_w0n_h12.json (exact, lattice hits #2)",
+  "statement": "ReducePhi atom-cut relaxation fails in W0N: a non-base W0N model with no candidate cut satisfying Tb_w at the atom rows of Z below w",
+  "world": "W0N (Z rows land, Tb at atom rows of Z, no self-landing line; brief RDA, noCG)"
+ },
+ {
+  "file": "s335_reducephi_fixcut_h12.json",
+  "section": "\u00a7335",
+  "source": "brief run 34 cex/fxa_fixcut_w0_h12.json (exact, s281 lattice)",
+  "statement": "ReducePhi fixed-exception cut fails: a non-base model (in W0) with no candidate cut whose atom-row Tb_w violators are all mu-fixed atoms; violators are atoms whose mu-orbit ends at the fixed atom 2",
+  "world": "W0 (brief FXA, noCG)"
+ },
+ {
+  "file": "s335_leakstep_width_h8.json",
+  "section": "\u00a7335",
+  "source": "worker verdict335/ks_LKS_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
+  "statement": "LeakStep (and landing reflection) fails: cut w = 20 (phi(top) <= w), atom q = 2 with Tb_w; restricted descent 20 -> 17 = p with phi(17) = 2; row q passes u = 21 (height 3) with u meet w = p and p not <= F(q,u); row q lands at 8 != p, still with phi(8) = 2, so q stays mu-fixed (ReflectPhi holds, landing differs)",
+  "world": "W0 without NoFix and CG (ks_probe noCG noPJ noUnb)"
  }
 ]

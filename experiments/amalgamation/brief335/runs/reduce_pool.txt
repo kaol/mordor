@@ -1,0 +1,8 @@
+('has W0 reduction', False) 20
+('has W0 reduction', True) 612
+('has reflecting reduction', False) 20
+('has reflecting reduction', True) 612
+('some W0 reduction with NO fixed atom (CertAtom cex at smaller size!)', False) 632
+('some W0 reduction with a NEW fixed atom', False) 605
+('some W0 reduction with a NEW fixed atom', True) 27
+[(19, 'ments/amalgamation/brief329/runs/w0_models.json.gz', 8, {'notW0': 1}), (29, 'ments/amalgamation/brief329/runs/w0_models.json.gz', 7, {}), (37, 'ments/amalgamation/brief329/runs/w0_models.json.gz', 5, {}), (48, 'ments/amalgamation/brief329/runs/w0_models.json.gz', 9, {'notW0': 1}), (53, 'ments/amalgamation/brief329/runs/w0_models.json.gz', 5, {}), (54, 'ments/amalgamation/brief329/runs/w0_models.json.gz', 5, {}), (95, 'ments/amalgamation/brief329/runs/w0_models.json.gz', 6, {}), (107, 'ments/amalgamation/brief329/runs/w0_models.json.gz', 10, {'notW0': 1})]

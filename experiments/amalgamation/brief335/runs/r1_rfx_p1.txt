@@ -1,0 +1,7 @@
+ks_probe34 (ks_probe @ c69f0c4 + brief run 34 patch: RFX RFXn RFnP RDX RDXa) ['RFX', 'RFXn', 'RFnP'] corpus ['file', 'hits.json', 'hits2.json', 's281.json'] part (1, 3) maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  RFX: guards ['rfP', 'rfT', 'rfx', 'w0']
+  RFXn: guards ['rfP', 'rfx', 'w0']
+  RFnP: guards ['rfT', 'rfx', 'w0']
+  #1 n=46 H=12 enc 2s RFX:unsat(73s) RFXn:SAT(0s N1 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) RFnP:SAT(1s N3 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=40 H=12 enc 1s RFX:unsat(30s) RFXn:SAT(1s N1 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) RFnP:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['RFX', 'RFXn', 'RFnP'] ['file', 'hits.json', 'hits2.json', 's281.json'] (1, 3) {'RFX': {'UNSAT': 2}, 'RFXn': {'SAT': 2}, 'RFnP': {'SAT': 2}}

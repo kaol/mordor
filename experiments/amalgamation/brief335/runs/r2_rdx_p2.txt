@@ -1,0 +1,6 @@
+ks_probe34 (ks_probe @ c69f0c4 + brief run 34 patch: RFX RFXn RFnP RDX RDXa NFN NFA RDA RDXN FXA) ['RDX', 'RDXa'] corpus ['file', 'hits.json', 'hits2.json', 's281.json'] part (2, 3) maxn None N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  RDX: guards ['H', 'rd3', 'rdn', 'rdx', 'w0']
+  RDXa: guards ['H', 'rd3', 'rda', 'rdn', 'w0']
+  #2 n=44 H=12 enc 1s RDX:SAT(4s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) RDXa:SAT(0s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #5 n=59 H=12 enc 4s RDX:SAT(25s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) RDXa:SAT(0s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['RDX', 'RDXa'] ['file', 'hits.json', 'hits2.json', 's281.json'] (2, 3) {'RDX': {'SAT': 2}, 'RDXa': {'SAT': 2}}

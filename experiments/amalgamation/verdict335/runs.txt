@@ -1,0 +1,14 @@
+§34.3z³³⁵ verdict round on brief run 34 (worker). cwd experiments/amalgamation/verdict335, PYTHONPATH=..:../../separation
+World W0 without NoFix and CG: flags noCG noPJ noUnb. Columns (ks_probe.py, worker encoding, written from the statement):
+  RF2  : SAT = W0 model, high w < top with phi(top) <= w, atom q of Z below w with Tb_w at q (F(q,y) meet w not <= q for
+         high y <= w), restricted descent (y -> F(q,y) meet w from w) first low at p with phi(p) = q, and q NOT mu-fixed
+         in F (ReflectPhi fails).  RF2n: the same without Tb_w (mutant).
+  LKS  : same hypotheses (with Tb_w); SAT = some descent element u != p of row q from top with u meet w = p and
+         p not <= F(q,u) (LeakStep fails).  LKE: some such u at all (a leak exists).
+hits.json hits2.json s281.json = copies of direct334's (6 H12 lattices, |L| 40-59, width 10-11).
+push.json = 4 roomy lattices of width 13 (|L| 49-52, H12) + 4 of H13 (|L| 41-42, width 10).
+
+  python3 ../ks_probe.py LKE,LKS,RF2 planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb   (stdout; dumps ks_LKE_*, ks_LKS_*)  LKE 5/5, LKS 5/5, RF2 0/5
+  python3 ../ks_probe.py RF2,LKE file hits.json hits2.json s281.json noCG noPJ noUnb part k 3 > r_rf2_k.txt   RF2 0/6, LKE 6/6
+  python3 ../ks_probe.py RF2n file hits.json hits2.json s281.json noCG noPJ noUnb part k 3 > r_rf2n_k.txt     RF2n 6/6
+  python3 ../ks_probe.py RF2,RF2n file push.json noCG noPJ noUnb part k 2 > r_push_k.txt                      RF2 0/8, RF2n 7/8

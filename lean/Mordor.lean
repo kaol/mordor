@@ -167,6 +167,7 @@ import Mordor.ReflectTop
 import Mordor.ReflectCases
 import Mordor.ReflectW0N
 import Mordor.LineCert
+import Mordor.IntervalCut
 import Mordor.RiseHeight4
 import Mordor.GroundOH
 import Mordor.OHHeight4

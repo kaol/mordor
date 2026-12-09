@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['UFX', 'UFXm'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  UFX: guards ['rt', 'scf', 'scn', 'stf', 'stw', 'ufx', 'w0']
+  UFXm: guards ['rt', 'scf', 'scn', 'stf', 'stw', 'ufm', 'w0']
+  #1 n=32 H=8 enc 6s UFX:unsat(20s) UFXm:unsat(3s)
+  #2 n=28 H=8 enc 3s UFX:unsat(8s) UFXm:unsat(1s)
+  #3 n=33 H=8 enc 9s UFX:unsat(30s) UFXm:unsat(5s)
+  #4 n=36 H=8 enc 7s UFX:unsat(30s) UFXm:unsat(7s)
+  #7 n=36 H=8 enc 7s UFX:unsat(33s) UFXm:unsat(3s)
+TOTAL ['UFX', 'UFXm'] ['planted', '8', '7', '11', '8', '3'] None {'UFX': {'UNSAT': 5}, 'UFXm': {'UNSAT': 5}}

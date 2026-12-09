@@ -1,0 +1,4 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['KE2'] corpus ['file', 's281.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  KE2: guards ['ke2', 'stf', 'stw', 'w0', 'wsc']
+  #0 n=59 H=12 enc 32s KE2:unsat(1190s)
+TOTAL ['KE2'] ['file', 's281.json'] None {'KE2': {'UNSAT': 1}}

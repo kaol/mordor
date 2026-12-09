@@ -1,0 +1,26 @@
+§34.3z³³⁴ direct round (worker). cwd experiments/amalgamation/direct334, PYTHONPATH=..:../../separation
+flags everywhere: noCG noPJ noUnb (W0 without NoFix and CG)
+
+Roomy corpus (H >= 12, width >= 10), from tight_probe 'tall' generators, filtered by height and width:
+  roomy.json      350 lattices: tall 12 5 * 8 (192), tall 13 4 * 8 (91), tall 12 4 * 8 (67); seeds 1..40; n 38..62
+                  widths 10:136 11:99 12:63 13:38 14:11 15:2 16:1
+  roomyA_k.json   roomy.json in three chunks (117, 117, 116)
+  roomy11_k.json  width >= 11 subset (214) in three chunks (72, 71, 71)
+
+Second encoding of KEdgeCert (KE2: root selector r2sel, Warshall reachability RW, forced meet ke2eq):
+  python3 ../ks_probe.py KE2 planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb   > r_ke2_w.txt    KE2 0/5
+  python3 ../ks_probe.py KE2 file s281.json noCG noPJ noUnb               > r_ke2_h12.txt  KE2 0/1 (1190 s)
+
+Screens (stopped partway; per-lattice lines are exact):
+  python3 ../ks_probe.py STWv file roomy11_k.json noCG noPJ noUnb > r_scr_k.txt   34/214 done, 4 hits
+  python3 ../ks_probe.py STW  file roomyA_k.json  noCG noPJ noUnb > r_stw_k.txt   28/350 done, 1 hit
+  hits.py -> hits.json (first three STWv hits); hits2.json = roomy11_2 #8 (STWv hit), roomyA_1 #2 (STW hit)
+
+  python3 ../ks_probe.py PKE,SCM,AAS,STW,PKM file hits.json noCG noPJ noUnb > r_hits1.txt
+      #2 (tall 12 5 16 8 #2, n 44, width 11): PKM SAT -> KEdgeCert and BCert refuted (bank s334_bcert_kedge_tall12_h12)
+  python3 ../ks_probe.py PKM,PKE,BW,NLS,NAC,SCM file hits2.json noCG noPJ noUnb > r_hits2.txt   all UNSAT (silent: PKE UNSAT)
+
+UFix (UFX: some fix-free sink S with no mu-fixed atom below U_c for every c in S; mutant UFXm: for some c in S):
+  python3 ../ks_probe.py UFX,UFXm file hits.json noCG noPJ noUnb            > r_ufx_hits.txt  UFX 0/3, UFXm 1/3 (#2)
+  python3 ../ks_probe.py UFX,UFXm file s281.json noCG noPJ noUnb            > r_ufx_s281.txt  UFX 0/1, UFXm 1/1
+  python3 ../ks_probe.py UFX,UFXm planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb > r_ufx_w.txt    UFX 0/5, UFXm 0/5 (silent)

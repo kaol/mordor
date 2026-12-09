@@ -1,0 +1,10 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['PKE', 'SCM', 'AAS', 'STW', 'PKM'] corpus ['file', 'hits.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  PKE: guards ['pke', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  SCM: guards ['rt', 'scf', 'scm', 'scn', 'stf', 'stw', 'w0']
+  AAS: guards ['aas', 'rt', 'scn', 'stf', 'stw', 'w0']
+  STW: guards ['stc', 'stf', 'stw', 'w0']
+  PKM: guards ['pkm', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  #0 n=47 H=12 enc 18s PKE:unsat(139s) SCM:unsat(90s) AAS:unsat(25s) STW:unsat(16s) PKM:unsat(3s)
+  #1 n=46 H=12 enc 18s PKE:unsat(130s) SCM:unsat(98s) AAS:unsat(21s) STW:unsat(10s) PKM:unsat(0s)
+  #2 n=44 H=12 enc 8s PKE:SAT(13s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) SCM:SAT(14s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) AAS:SAT(11s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STW:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) PKM:SAT(19s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['PKE', 'SCM', 'AAS', 'STW', 'PKM'] ['file', 'hits.json'] None {'PKE': {'UNSAT': 2, 'SAT': 1}, 'SCM': {'UNSAT': 2, 'SAT': 1}, 'AAS': {'UNSAT': 2, 'SAT': 1}, 'STW': {'UNSAT': 2, 'SAT': 1}, 'PKM': {'UNSAT': 2, 'SAT': 1}}

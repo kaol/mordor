@@ -1,0 +1,10 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['STW'] corpus ['file', 'roomyA_2.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  STW: guards ['stc', 'stf', 'stw', 'w0']
+  #0 n=38 H=12 enc 1s STW:unsat(4s)
+  #1 n=39 H=12 enc 21s STW:unsat(39s)
+  #2 n=40 H=12 enc 33s STW:unsat(77s)
+  #3 n=42 H=12 enc 29s STW:unsat(69s)
+  #4 n=42 H=13 enc 8s STW:unsat(35s)
+  #5 n=43 H=12 enc 32s STW:unsat(189s)
+  #6 n=43 H=12 enc 11s STW:unsat(63s)
+  #7 n=44 H=12 enc 2s STW:unsat(35s)

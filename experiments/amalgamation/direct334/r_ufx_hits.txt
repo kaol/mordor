@@ -1,0 +1,7 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['UFX', 'UFXm'] corpus ['file', 'hits.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  UFX: guards ['rt', 'scf', 'scn', 'stf', 'stw', 'ufx', 'w0']
+  UFXm: guards ['rt', 'scf', 'scn', 'stf', 'stw', 'ufm', 'w0']
+  #0 n=47 H=12 enc 17s UFX:unsat(151s) UFXm:unsat(16s)
+  #1 n=46 H=12 enc 18s UFX:unsat(168s) UFXm:unsat(15s)
+  #2 n=44 H=12 enc 8s UFX:unsat(67s) UFXm:SAT(16s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['UFX', 'UFXm'] ['file', 'hits.json'] None {'UFX': {'UNSAT': 3}, 'UFXm': {'UNSAT': 2, 'SAT': 1}}

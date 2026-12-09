@@ -1,0 +1,10 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['PKM', 'PKE', 'BW', 'NLS', 'NAC', 'SCM'] corpus ['file', 'hits2.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  PKM: guards ['pkm', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  PKE: guards ['pke', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  BW: guards ['bw', 'bwv', 'w0']
+  NLS: guards ['nls', 'rt', 'scn', 'stf', 'stw', 'w0']
+  NAC: guards ['nac', 'w0']
+  SCM: guards ['rt', 'scf', 'scm', 'scn', 'stf', 'stw', 'w0']
+  #0 n=48 H=12 enc 48s PKM:unsat(445s) PKE:unsat(64s) BW:unsat(246s) NLS:unsat(121s) NAC:unsat(71s) SCM:unsat(85s)
+  #1 n=40 H=12 enc 9s PKM:unsat(80s) PKE:unsat(14s) BW:unsat(36s) NLS:unsat(19s) NAC:unsat(11s) SCM:unsat(12s)
+TOTAL ['PKM', 'PKE', 'BW', 'NLS', 'NAC', 'SCM'] ['file', 'hits2.json'] None {'PKM': {'UNSAT': 2}, 'PKE': {'UNSAT': 2}, 'BW': {'UNSAT': 2}, 'NLS': {'UNSAT': 2}, 'NAC': {'UNSAT': 2}, 'SCM': {'UNSAT': 2}}

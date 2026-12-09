@@ -1,0 +1,8 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['KE2'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  KE2: guards ['ke2', 'stf', 'stw', 'w0', 'wsc']
+  #1 n=32 H=8 enc 8s KE2:unsat(36s)
+  #2 n=28 H=8 enc 5s KE2:unsat(10s)
+  #3 n=33 H=8 enc 10s KE2:unsat(35s)
+  #4 n=36 H=8 enc 8s KE2:unsat(34s)
+  #7 n=36 H=8 enc 8s KE2:unsat(47s)
+TOTAL ['KE2'] ['planted', '8', '7', '11', '8', '3'] None {'KE2': {'UNSAT': 5}}

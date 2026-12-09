@@ -873,5 +873,12 @@
   "source": "worker direct333/ks_SCM_file_s281.json_noCG_noPJ_noUnb.json (exact run on s281 lattice)",
   "statement": "SC_min fails: fix-free sink {1, 2, 5} (lambda(1) = 2, lambda(2) = 5 atoms of Z; lambda(5) = 6 a line outside Z exiting to 2, K(5) = {1, 2}); the meet of the three last highs is bot, not Cert1. The pair meet U_2 ^ U_5 = 4 is the mu-fixed atom (Cert1); U_1 ^ U_2 = bot",
   "world": "W0 without NoFix and CG (ks_probe SCM noCG noPJ noUnb)"
+ },
+ {
+  "file": "s334_bcert_kedge_tall12_h12.json",
+  "section": "\u00a7334",
+  "source": "worker direct334/ks_PKM_file_hits.json_noCG_noPJ_noUnb.json (exact run on roomy corpus lattice tall 12 5 16 8 #2, n=44, width 11)",
+  "statement": "KEdgeCert and BCert fail: fix-free sink is the 2-cycle {1, 4} (lambda(1) = 4, lambda(4) = 1, non-mixed R2) with U_1 = 20, U_4 = 15 and U_1 ^ U_4 = bot, so no K-edge meet of the sink is a Cert1 row and B = bot is not Cert1. CertAtom holds via the mu-fixed atom 3 of the other sink {2, 3} (lambda(3) = 6 outside Z, phi(6) = 3)",
+  "world": "W0 without NoFix and CG (ks_probe PKM noCG noPJ noUnb)"
  }
 ]

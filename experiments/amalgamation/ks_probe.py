@@ -397,7 +397,9 @@ def check(L, F, drop=frozenset()):
         return all(_c1w(L.meet[desc(a_)[lidx(a_) - 1]][desc(b_)[lidx(b_) - 1]]) is False
                    for a_, b_ in itertools.combinations(sorted(S_), 2) if not kedge or le[a_][lam(b_)] or le[b_][lam(a_)])
     col.update(SCM=W0all and _SCM, SCf=W0all and _SCF, PCM=W0all and any(_pc(S_) for S_ in _sinks),
-               PCf=W0all and any(_pc(S_) for S_ in _ccl), PKM=W0all and any(_pc(S_, True) for S_ in _sinks),
+               PCf=W0all and any(_pc(S_) for S_ in _ccl), PKM=W0all and any(_pc(S_, True) for S_ in _sinks), KE2=W0all and any(_pc(S_, True) for S_ in _sinks),
+               UFX=W0all and any(all(not any(le[q_][desc(c_)[lidx(c_) - 1]] for q_ in _fxw) for c_ in S_) for S_ in _sinks),
+               UFXm=W0all and any(not any(le[q_][desc(c_)[lidx(c_) - 1]] for q_ in _fxw) for S_ in _sinks for c_ in S_),
                PKE=W0all and any(_c1w(L.meet[desc(a_)[lidx(a_) - 1]][desc(b_)[lidx(b_) - 1]]) is False for S_ in _sinks for a_ in S_ for b_ in S_ if a_ != b_ and le[b_][lam(a_)]))
     col.update(AAS=W0all and _AAS, AAm=W0all and _AAm, AASl=_W0L and _AAS, AASA=_W0A and _AAS,
                NLS=W0all and _NLS, NLSm=W0all and _NLm, NLSf=W0all and _NLf, NLSA=_W0A and _NLm, ADNA=_W0A and _ADN,
@@ -410,8 +412,8 @@ def check(L, F, drop=frozenset()):
                 Cm=max((sum(le[c][m] for c in cols) for m in PJ), default=0))
     return col, info
 
-COLS_ALL = ('PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0', 'TCX', 'TCXm', 'SKUs', 'SKUw', 'TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw', 'SKUq', 'TCF2', 'TCJ2', 'VPK', 'SKU2', 'SKUL2', 'SKC2', 'SSL0', 'SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
-GUARDS = dict(PKE={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pke'}, PCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pcm'}, PCf={'w0', 'stw', 'stf', 'pcm'}, PKM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pkm'}, SCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'scm'}, SCf={'w0', 'stw', 'stf', 'scm'},
+COLS_ALL = ('UFX', 'UFXm', 'KE2', 'PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0', 'TCX', 'TCXm', 'SKUs', 'SKUw', 'TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw', 'SKUq', 'TCF2', 'TCJ2', 'VPK', 'SKU2', 'SKUL2', 'SKC2', 'SSL0', 'SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
+GUARDS = dict(UFX={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufx'}, UFXm={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufm'}, KE2={'w0', 'stw', 'stf', 'wsc', 'ke2'}, PKE={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pke'}, PCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pcm'}, PCf={'w0', 'stw', 'stf', 'pcm'}, PKM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pkm'}, SCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'scm'}, SCf={'w0', 'stw', 'stf', 'scm'},
               AAS={'w0', 'stw', 'stf', 'rt', 'aas', 'scn'}, AAm={'w0', 'stw', 'stf', 'rt', 'aas'}, AASl={'w0L', 'stw', 'stf', 'rt', 'aas', 'scn'}, AASA={'w0L', 'w0A', 'stw', 'stf', 'rt', 'aas', 'scn'},
               NLS={'w0', 'stw', 'stf', 'rt', 'nls', 'scn'}, NLSm={'w0', 'stw', 'stf', 'rt', 'nls'}, NLSf={'w0', 'stw', 'rt', 'nls'}, AASN={'w0L', 'w0A', 'nsl', 'stw', 'stf', 'rt', 'aas', 'scn'}, NLSN={'w0L', 'w0A', 'nsl', 'stw', 'stf', 'rt', 'nls'}, ADNN={'w0L', 'w0A', 'nsl', 'stw', 'stf', 'adn'}, NLSA={'w0L', 'w0A', 'stw', 'stf', 'rt', 'nls'}, ADNA={'w0L', 'w0A', 'stw', 'stf', 'adn'}, ADN={'w0', 'stw', 'stf', 'adn'}, ADM={'w0', 'stw', 'stf', 'adm'}, NAC={'w0', 'nac'},
               TCX={'sk', 'skU', 'skL', 'tcb', 'skX'}, TCXm={'sk', 'skU', 'skL', 'tcb'}, SKUs={'X', 'sk', 'skU', 'skL'}, SKUw={'nS', 'sS', 'sk', 'skU', 'skL'}, TCV={'X', 'nS', 'sS'}, TCB={'X', 'nS', 'sS', 'sk', 'skU', 'skL', 'tcb'}, TCB0={'X', 'nS', 'sS', 'sk', 'skU', 'tcb'},
@@ -420,7 +422,7 @@ GUARDS = dict(PKE={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pke'}, PCM={'w0', 's
               STX={'X', 'stx'}, VW={'w0', 'cgA'}, HW={'H', 'w0', 'cgA'}, HWc={'H', 'w0'}, DDL={'H', 'X', 'jL', 'pP'}, DJL={'H', 'X', 'jL'}, DDK={'H', 'X', 'jK', 'pP'}, JK={'H', 'X', 'jK'}, J2={'H', 'X', 'j2'}, JA={'H', 'X', 'jA'}, DD={'H', 'X', 'jJ', 'pP'}, DJ={'H', 'X', 'jJ'}, DPL={'H', 'X', 'pP'}, SP5={'H', 'Ttt'}, SP4={'H', 'T'}, SP3={'H', 'D'}, SP2={'H', 'E'}, SP={'H', 'F'}, USL={'H', 'A'}, UBSS={'H', 'Z'}, UBS={'H', 'V'}, UBN={'H', 'W'}, SA={'H', 'G', 'I', 'N'}, SB0={'H', 'G', 'I'}, SC={'H', 'G', 'I', 'K'}, SC1={'H', 'G', 'I', 'M'}, FB0={'H', 'I'}, FC={'H', 'I', 'K'}, UP={'H', 'Y'}, UHH={'H', 'R'}, UHL={'H', 'S'}, UHB={'H', 'B'}, UHO={'H', 'O'}, UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
 
 for _c in list(GUARDS):
-    if _c not in ('PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'VW', 'HW', 'HWc', 'FH', 'FHp', 'TCF2', 'TCJ2', 'TCBn', 'TCX', 'TCXm', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0'): GUARDS[_c] = GUARDS[_c] | {'NF'}
+    if _c not in ('UFX', 'UFXm', 'KE2', 'PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'VW', 'HW', 'HWc', 'FH', 'FHp', 'TCF2', 'TCJ2', 'TCBn', 'TCX', 'TCXm', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0'): GUARDS[_c] = GUARDS[_c] | {'NF'}
 
 def encode(L, need, nge=None, drop=frozenset()):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
@@ -432,7 +434,7 @@ def encode(L, need, nge=None, drop=frozenset()):
     low = [x for x in range(n) if h[x] <= 2]; hi = [y for y in range(n) if h[y] > 2]; h3 = [y for y in range(n) if h[y] == 3]
     atoms = [x for x in range(n) if h[x] == 1]; two = [x for x in range(n) if h[x] == 2]
     g = {k: v('guard', k) for k in 'HLUCPJXQRSBOYGIKMNVWZAFEDT'}; g['Ttt'] = v('guard', 'Ttt'); g['jJ'] = v('guard', 'jJ'); g['pP'] = v('guard', 'pP')
-    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS', 'nd', 'kE', 'sk', 'skU', 'skL', 'skC', 'tcf', 'tcj', 'tcb', 'skQ', 'skX', 'bwv', 'bw1', 'bw2', 'bw', 'bwa', 'stw', 'stf', 'stc', 'stm', 'bwj', 'w0L', 'w0A', 'w0B', 'bwS', 'rt', 'aas', 'scn', 'nls', 'adn', 'adm', 'nac', 'nsl', 'scf', 'scm', 'pcm', 'pkm', 'pke'): g[k_] = v('guard', k_)
+    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS', 'nd', 'kE', 'sk', 'skU', 'skL', 'skC', 'tcf', 'tcj', 'tcb', 'skQ', 'skX', 'bwv', 'bw1', 'bw2', 'bw', 'bwa', 'stw', 'stf', 'stc', 'stm', 'bwj', 'w0L', 'w0A', 'w0B', 'bwS', 'rt', 'aas', 'scn', 'nls', 'adn', 'adm', 'nac', 'nsl', 'scf', 'scm', 'pcm', 'pkm', 'pke', 'wsc', 'ke2', 'ufx', 'ufm'): g[k_] = v('guard', k_)
     T = v('true'); add([T])
     def b(x, y, u):
         if h[x] > 2: return T
@@ -777,7 +779,7 @@ def encode(L, need, nge=None, drop=frozenset()):
                 add([-ms_] + ws)
             if h[z] <= 2 and z != bot:
                 for p_ in low: add([-g['scm'], -ms_, -Z(z), -lam(z, p_), Z(p_)] + [b(bot, p_, u) for u in range(n) if not le[u][z]])
-        if need & {'pcm', 'pkm', 'pke'}:                                # §333 PairCert: u <= U_c variables, pair meets not Cert1
+        if need & {'pcm', 'pkm', 'pke', 'ufx', 'ufm'}:                                # §333 PairCert: u <= U_c variables, pair meets not Cert1
             def Uc(c, u):
                 kk = ('Uc', c, u)
                 if kk not in V:
@@ -803,6 +805,42 @@ def encode(L, need, nge=None, drop=frozenset()):
                 for b_ in atoms:
                     if a_ != b_: w_ = v('pkes', a_, b_); pke.append(w_); add([-w_, tS[a_]]); add([-w_, tS[b_]]); add([-w_, KK(a_, b_)])
             add([-g['pke']] + pke)
+            if need & {'ufx', 'ufm'}:                            # §334 UFix: no mu-fixed atom below U_c (all c in S | some c in S)
+                ufs = []
+                for c in atoms:
+                    w_ = v('ufs', c); ufs.append(w_); add([-w_, tS[c]])
+                    for q_ in atoms:
+                        for p_ in low:
+                            nc = [-Z(q_), -lam(q_, p_), Z(p_)] + [b(bot, p_, u) for u in range(n) if not le[u][q_]]
+                            add([-g['ufx'], -tS[c], -Uc(c, q_)] + nc); add([-w_, -Uc(c, q_)] + nc)
+                add([-g['ufm']] + ufs)
+        if need & {'wsc', 'ke2'}:                                # §334 second encoding of KEdgeCert
+            A_ = list(atoms); r2 = {c: v('r2sel', c) for c in A_}; add([-g['wsc']] + list(r2.values()))
+            for c in A_: add([-r2[c], tS[c]])
+            def RW(k, x, y):                                     # path x -> y with intermediates among A_[:k] (sound direction)
+                if x == y: return T
+                kk = ('RW', k, x, y)
+                if kk not in V:
+                    w_ = v(*kk)
+                    if k == 0: add([-w_, KK(x, y)])
+                    else:
+                        a_ = A_[k - 1]; x_ = v('RWx', k, x, y)
+                        add([-w_, RW(k - 1, x, y), x_]); add([-x_, RW(k - 1, x, a_)]); add([-x_, RW(k - 1, a_, y)])
+                return V[kk]
+            for e_ in A_:
+                for r_ in A_:
+                    if e_ != r_: add([-g['wsc'], -tS[e_], -r2[r_], RW(len(A_), e_, r_)]); add([-g['wsc'], -tS[e_], -r2[r_], RW(len(A_), r_, e_)])
+            for a_ in A_:
+                for b_ in A_:
+                    if a_ == b_: continue
+                    for z in low:
+                        if z == bot: continue
+                        eq_ = v('ke2eq', a_, b_, z)                  # forced: z = U_a meet U_b (a, b in S)
+                        for j in range(NJ):
+                            for k in range(NJ):
+                                add([eq_, -tS[a_], -tS[b_], -first(a_, j + 1), -first(b_, k + 1), -Mv(a_, b_, j, k, z)] + [Mv(a_, b_, j, k, z2) for z2 in L.covers_up[z]])
+                        for p_ in low:
+                            add([-g['ke2'], -eq_, -KK(a_, b_), -Z(z), -lam(z, p_), Z(p_)] + [b(bot, p_, u) for u in range(n) if not le[u][z]])
         ads = []; adm = []
         for c in atoms:
             for e_ in atoms:

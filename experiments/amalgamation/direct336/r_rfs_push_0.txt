@@ -1,0 +1,7 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['RFS'] corpus ['file', 'push.json'] part (0, 2) maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  RFS: guards ['rf2', 'rfs', 'rfw', 'rtb', 'w0A', 'w0L']
+  #0 n=49 H=12 enc 4s RFS:unsat(164s)
+  #2 n=51 H=12 enc 3s RFS:unsat(363s)
+  #4 n=41 H=13 enc 1s RFS:unsat(38s)
+  #6 n=42 H=13 enc 1s RFS:unsat(68s)
+TOTAL ['RFS'] ['file', 'push.json'] (0, 2) {'RFS': {'UNSAT': 4}}

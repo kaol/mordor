@@ -1,0 +1,15 @@
+§34.3z³³⁶ direct round (worker). cwd experiments/amalgamation/direct336, PYTHONPATH=..:../../separation; flags noCG noPJ noUnb.
+Corpora: hits.json hits2.json s281.json (6 H12 lattices), push.json (4 width 13 at H12, 4 at H13), copies of verdict335's.
+Columns (ks_probe.py; ReflectPhi hypotheses as RF2: cut w, atom q of Z below w, Tb_w at q, restricted landing p, phi(p) = q):
+  RFN = ReflectPhi fails in W0N (Z rows land, Tb at atom rows of Z, no line of Z self-lands)
+  RFA = ... in W0A (no line condition); RFL = in W0L (Z rows land only); RFq = W0L + Tb in F at q
+  LQN / LQA = q not <= lam(q) in W0N / W0A; LQn = LQA without Tb_w (mutant)
+  RFS = ReflectPhi fails in W0A AND lam(q) in Z does not self-land (lam(lam(q)) not <= lam(q))
+  python3 ../ks_probe.py RFL,RFq,RFA planted 8 7 11 8 3 maxn 40 ...   (stdout)  RFL 5/5, RFq 5/5, RFA 5/5
+  python3 ../ks_probe.py RFN planted 8 7 11 8 3 maxn 40 ...           (stdout)  RFN 0/5
+  python3 ../ks_probe.py LQN / LQA / LQn planted 8 7 11 8 3 maxn 40 ... (stdout) 0/5, 0/5, 5/5
+  python3 ../ks_probe.py RFS planted 8 7 11 8 3 maxn 40 ...           (stdout)  RFS 0/5
+  python3 ../ks_probe.py RFN,RFA file hits.json hits2.json s281.json ... part k 3 > r_rfn_k.txt     RFN 0/6, RFA 6/6
+  python3 ../ks_probe.py RFN,RFA,LQN file push.json ... part k 2 > r_push_k.txt                    RFN 0/8, RFA 8/8, LQN 0/8
+  python3 ../ks_probe.py RFS,LQA,LQn file hits.json hits2.json s281.json ... part k 3 > r_rfs_k.txt RFS 0/6, LQA 0/6, LQn 6/6
+  python3 ../ks_probe.py RFS file push.json ... part k 2 > r_rfs_push_k.txt                        RFS 0/8

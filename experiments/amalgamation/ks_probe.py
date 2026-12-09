@@ -396,8 +396,8 @@ def check(L, F, drop=frozenset()):
     def _pc(S_, kedge=False):                                    # every (K-edge) pair of S has a non-Cert1 last-high meet
         return all(_c1w(L.meet[desc(a_)[lidx(a_) - 1]][desc(b_)[lidx(b_) - 1]]) is False
                    for a_, b_ in itertools.combinations(sorted(S_), 2) if not kedge or le[a_][lam(b_)] or le[b_][lam(a_)])
-    _rf = [False, False, False, False]                          # §335 ReflectPhi family: RF2, LKS, LKE, RF2n
-    if W0all:
+    _rf = [False] * 8                                           # [6]: LQ fails without Tb_w; [7]: failure with lam(l) not <= l; §335 ReflectPhi family: RF2, LKS, LKE, RF2n, (§336) fail with Tb at q, q not <= lam(q)
+    if _W0L:
         for w_ in hi:
             if w_ == top or not le[phi[top]][w_]: continue
             for q_ in atoms:
@@ -408,13 +408,20 @@ def check(L, F, drop=frozenset()):
                 if h[z_] > 2 or z_ == bot or phi[z_] != q_: continue      # q mu-fixed in F_w at landing p = z_
                 p_ = z_
                 if not (lam(q_) == p_ and p_ not in Zs) and not (lam(q_) is not None and lam(q_) not in Zs and phi[lam(q_)] == q_): _rf[3] = True
+                if lam(q_) is None or not le[q_][lam(q_)]: _rf[6] = True
                 if not tbw_: continue
-                if not (lam(q_) is not None and lam(q_) not in Zs and phi[lam(q_)] == q_): _rf[0] = True
+                if lam(q_) is None or not le[q_][lam(q_)]: _rf[5] = True
+                if not (lam(q_) is not None and lam(q_) not in Zs and phi[lam(q_)] == q_):
+                    _rf[0] = True
+                    if tb(q_): _rf[4] = True
+                    l_ = lam(q_)
+                    if l_ is not None and l_ in Zs and (lam(l_) is None or not le[lam(l_)][l_]): _rf[7] = True
                 for u_ in desc(q_):
                     if u_ != p_ and L.meet[u_][w_] == p_:
                         _rf[2] = True
                         if not le[p_][F[q_][u_]]: _rf[1] = True
-    col.update(RF2=_rf[0], LKS=_rf[1], LKE=_rf[2], RF2n=_rf[3])
+    col.update(RF2=W0all and _rf[0], LKS=W0all and _rf[1], LKE=W0all and _rf[2], RF2n=W0all and _rf[3],
+               RFA=_W0A and _rf[0], RFL=_W0L and _rf[0], RFq=_W0L and _rf[4], RFN=_W0N and _rf[0], LQN=_W0N and _rf[5], LQA=_W0A and _rf[5], LQn=_W0A and _rf[6], RFS=_W0A and _rf[7])
     col.update(SCM=W0all and _SCM, SCf=W0all and _SCF, PCM=W0all and any(_pc(S_) for S_ in _sinks),
                PCf=W0all and any(_pc(S_) for S_ in _ccl), PKM=W0all and any(_pc(S_, True) for S_ in _sinks), KE2=W0all and any(_pc(S_, True) for S_ in _sinks),
                UFX=W0all and any(all(not any(le[q_][desc(c_)[lidx(c_) - 1]] for q_ in _fxw) for c_ in S_) for S_ in _sinks),
@@ -431,8 +438,8 @@ def check(L, F, drop=frozenset()):
                 Cm=max((sum(le[c][m] for c in cols) for m in PJ), default=0))
     return col, info
 
-COLS_ALL = ('RF2', 'RF2n', 'LKS', 'LKE', 'UFX', 'UFXm', 'KE2', 'PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0', 'TCX', 'TCXm', 'SKUs', 'SKUw', 'TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw', 'SKUq', 'TCF2', 'TCJ2', 'VPK', 'SKU2', 'SKUL2', 'SKC2', 'SSL0', 'SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
-GUARDS = dict(RF2={'w0', 'rfw', 'rtb', 'rf2'}, RF2n={'w0', 'rfw', 'rf2'}, LKS={'w0', 'rfw', 'rtb', 'lks'}, LKE={'w0', 'rfw', 'rtb', 'lke'}, UFX={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufx'}, UFXm={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufm'}, KE2={'w0', 'stw', 'stf', 'wsc', 'ke2'}, PKE={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pke'}, PCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pcm'}, PCf={'w0', 'stw', 'stf', 'pcm'}, PKM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pkm'}, SCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'scm'}, SCf={'w0', 'stw', 'stf', 'scm'},
+COLS_ALL = ('RFS', 'LQn', 'LQA', 'LQN', 'RFN', 'RFA', 'RFL', 'RFq', 'RF2', 'RF2n', 'LKS', 'LKE', 'UFX', 'UFXm', 'KE2', 'PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0', 'TCX', 'TCXm', 'SKUs', 'SKUw', 'TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw', 'SKUq', 'TCF2', 'TCJ2', 'VPK', 'SKU2', 'SKUL2', 'SKC2', 'SSL0', 'SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
+GUARDS = dict(RFS={'w0L', 'w0A', 'rfw', 'rtb', 'rf2', 'rfs'}, LQn={'w0L', 'w0A', 'rfw', 'lq'}, LQA={'w0L', 'w0A', 'rfw', 'rtb', 'lq'}, LQN={'w0L', 'w0A', 'nsl', 'rfw', 'rtb', 'lq'}, RFN={'w0L', 'w0A', 'nsl', 'rfw', 'rtb', 'rf2'}, RFA={'w0L', 'w0A', 'rfw', 'rtb', 'rf2'}, RFL={'w0L', 'rfw', 'rtb', 'rf2'}, RFq={'w0L', 'rfw', 'rtb', 'rf2', 'rtq'}, RF2={'w0', 'rfw', 'rtb', 'rf2'}, RF2n={'w0', 'rfw', 'rf2'}, LKS={'w0', 'rfw', 'rtb', 'lks'}, LKE={'w0', 'rfw', 'rtb', 'lke'}, UFX={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufx'}, UFXm={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufm'}, KE2={'w0', 'stw', 'stf', 'wsc', 'ke2'}, PKE={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pke'}, PCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pcm'}, PCf={'w0', 'stw', 'stf', 'pcm'}, PKM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pkm'}, SCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'scm'}, SCf={'w0', 'stw', 'stf', 'scm'},
               AAS={'w0', 'stw', 'stf', 'rt', 'aas', 'scn'}, AAm={'w0', 'stw', 'stf', 'rt', 'aas'}, AASl={'w0L', 'stw', 'stf', 'rt', 'aas', 'scn'}, AASA={'w0L', 'w0A', 'stw', 'stf', 'rt', 'aas', 'scn'},
               NLS={'w0', 'stw', 'stf', 'rt', 'nls', 'scn'}, NLSm={'w0', 'stw', 'stf', 'rt', 'nls'}, NLSf={'w0', 'stw', 'rt', 'nls'}, AASN={'w0L', 'w0A', 'nsl', 'stw', 'stf', 'rt', 'aas', 'scn'}, NLSN={'w0L', 'w0A', 'nsl', 'stw', 'stf', 'rt', 'nls'}, ADNN={'w0L', 'w0A', 'nsl', 'stw', 'stf', 'adn'}, NLSA={'w0L', 'w0A', 'stw', 'stf', 'rt', 'nls'}, ADNA={'w0L', 'w0A', 'stw', 'stf', 'adn'}, ADN={'w0', 'stw', 'stf', 'adn'}, ADM={'w0', 'stw', 'stf', 'adm'}, NAC={'w0', 'nac'},
               TCX={'sk', 'skU', 'skL', 'tcb', 'skX'}, TCXm={'sk', 'skU', 'skL', 'tcb'}, SKUs={'X', 'sk', 'skU', 'skL'}, SKUw={'nS', 'sS', 'sk', 'skU', 'skL'}, TCV={'X', 'nS', 'sS'}, TCB={'X', 'nS', 'sS', 'sk', 'skU', 'skL', 'tcb'}, TCB0={'X', 'nS', 'sS', 'sk', 'skU', 'tcb'},
@@ -441,7 +448,7 @@ GUARDS = dict(RF2={'w0', 'rfw', 'rtb', 'rf2'}, RF2n={'w0', 'rfw', 'rf2'}, LKS={'
               STX={'X', 'stx'}, VW={'w0', 'cgA'}, HW={'H', 'w0', 'cgA'}, HWc={'H', 'w0'}, DDL={'H', 'X', 'jL', 'pP'}, DJL={'H', 'X', 'jL'}, DDK={'H', 'X', 'jK', 'pP'}, JK={'H', 'X', 'jK'}, J2={'H', 'X', 'j2'}, JA={'H', 'X', 'jA'}, DD={'H', 'X', 'jJ', 'pP'}, DJ={'H', 'X', 'jJ'}, DPL={'H', 'X', 'pP'}, SP5={'H', 'Ttt'}, SP4={'H', 'T'}, SP3={'H', 'D'}, SP2={'H', 'E'}, SP={'H', 'F'}, USL={'H', 'A'}, UBSS={'H', 'Z'}, UBS={'H', 'V'}, UBN={'H', 'W'}, SA={'H', 'G', 'I', 'N'}, SB0={'H', 'G', 'I'}, SC={'H', 'G', 'I', 'K'}, SC1={'H', 'G', 'I', 'M'}, FB0={'H', 'I'}, FC={'H', 'I', 'K'}, UP={'H', 'Y'}, UHH={'H', 'R'}, UHL={'H', 'S'}, UHB={'H', 'B'}, UHO={'H', 'O'}, UH={'H', 'Q'}, V0={'H'}, M1={'H', 'L'}, M2={'L', 'U'}, UC={'H', 'C'}, PS={'P'}, JD={'J'}, PH={'H', 'X'}, PC={'H', 'C', 'X'})
 
 for _c in list(GUARDS):
-    if _c not in ('RF2', 'RF2n', 'LKS', 'LKE', 'UFX', 'UFXm', 'KE2', 'PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'VW', 'HW', 'HWc', 'FH', 'FHp', 'TCF2', 'TCJ2', 'TCBn', 'TCX', 'TCXm', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0'): GUARDS[_c] = GUARDS[_c] | {'NF'}
+    if _c not in ('RFS', 'LQn', 'LQA', 'LQN', 'RFN', 'RFA', 'RFL', 'RFq', 'RF2', 'RF2n', 'LKS', 'LKE', 'UFX', 'UFXm', 'KE2', 'PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'VW', 'HW', 'HWc', 'FH', 'FHp', 'TCF2', 'TCJ2', 'TCBn', 'TCX', 'TCXm', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0'): GUARDS[_c] = GUARDS[_c] | {'NF'}
 
 def encode(L, need, nge=None, drop=frozenset()):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
@@ -453,7 +460,7 @@ def encode(L, need, nge=None, drop=frozenset()):
     low = [x for x in range(n) if h[x] <= 2]; hi = [y for y in range(n) if h[y] > 2]; h3 = [y for y in range(n) if h[y] == 3]
     atoms = [x for x in range(n) if h[x] == 1]; two = [x for x in range(n) if h[x] == 2]
     g = {k: v('guard', k) for k in 'HLUCPJXQRSBOYGIKMNVWZAFEDT'}; g['Ttt'] = v('guard', 'Ttt'); g['jJ'] = v('guard', 'jJ'); g['pP'] = v('guard', 'pP')
-    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS', 'nd', 'kE', 'sk', 'skU', 'skL', 'skC', 'tcf', 'tcj', 'tcb', 'skQ', 'skX', 'bwv', 'bw1', 'bw2', 'bw', 'bwa', 'stw', 'stf', 'stc', 'stm', 'bwj', 'w0L', 'w0A', 'w0B', 'bwS', 'rt', 'aas', 'scn', 'nls', 'adn', 'adm', 'nac', 'nsl', 'scf', 'scm', 'pcm', 'pkm', 'pke', 'wsc', 'ke2', 'ufx', 'ufm', 'rfw', 'rf2', 'lks', 'lke', 'rtb'): g[k_] = v('guard', k_)
+    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS', 'nd', 'kE', 'sk', 'skU', 'skL', 'skC', 'tcf', 'tcj', 'tcb', 'skQ', 'skX', 'bwv', 'bw1', 'bw2', 'bw', 'bwa', 'stw', 'stf', 'stc', 'stm', 'bwj', 'w0L', 'w0A', 'w0B', 'bwS', 'rt', 'aas', 'scn', 'nls', 'adn', 'adm', 'nac', 'nsl', 'scf', 'scm', 'pcm', 'pkm', 'pke', 'wsc', 'ke2', 'ufx', 'ufm', 'rfw', 'rf2', 'lks', 'lke', 'rtb', 'rtq', 'lq', 'rfs'): g[k_] = v('guard', k_)
     T = v('true'); add([T])
     def b(x, y, u):
         if h[x] > 2: return T
@@ -886,7 +893,12 @@ def encode(L, need, nge=None, drop=frozenset()):
                 if not le[q_][w_]: add([-ws_[w_], -qs_[q_]])
                 for y_ in hi:                                               # Tb_w at q
                     if le[y_][w_]: add([-g['rtb'], -ws_[w_], -qs_[q_]] + [b(q_, y_, u) for u in range(n) if le[u][w_] and not le[u][q_]])
-        for q_ in atoms: add([-qs_[q_], Z(q_)])
+        for q_ in atoms:
+            add([-qs_[q_], Z(q_)])
+            for y_ in hi: add([-g['rtq'], -qs_[q_]] + notle(q_, y_, q_))     # §336: Tb in F at q
+            add([-g['lq'], -qs_[q_], -LD(q_, q_)])                             # §336 LQ fails: q not <= lam(q)
+            for p2 in low:                                                      # §336 RFS: lam(q) in Z does not self-land
+                if p2 != bot: add([-g['rfs'], -qs_[q_], -lam(q_, p2), -Z(p2)] + [LD(p2, u) for u in range(n) if not le[u][p2]])
         def R(j, u):
             if u == bot: return T
             return v('rR', j, u)

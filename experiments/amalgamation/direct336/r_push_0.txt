@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['RFN', 'RFA', 'LQN'] corpus ['file', 'push.json'] part (0, 2) maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  RFN: guards ['nsl', 'rf2', 'rfw', 'rtb', 'w0A', 'w0L']
+  RFA: guards ['rf2', 'rfw', 'rtb', 'w0A', 'w0L']
+  LQN: guards ['lq', 'nsl', 'rfw', 'rtb', 'w0A', 'w0L']
+  #0 n=49 H=12 enc 3s RFN:unsat(140s) RFA:SAT(2s N3 hd1 |C(m)|0 viol[14] in{'hh': [False], 'bl': [False], 'bnd': [False]}) LQN:unsat(37s)
+  #2 n=51 H=12 enc 3s RFN:unsat(214s) RFA:SAT(0s N3 hd1 |C(m)|0 viol[15] in{'hh': [False], 'bl': [False], 'bnd': [False]}) LQN:unsat(56s)
+  #4 n=41 H=13 enc 1s RFN:unsat(37s) RFA:SAT(0s N2 hd1 |C(m)|0 viol[8] in{'hh': [False], 'bl': [False], 'bnd': [False]}) LQN:unsat(7s)
+  #6 n=42 H=13 enc 1s RFN:unsat(49s) RFA:SAT(0s N1 hd1 |C(m)|0 viol[8] in{'hh': [False], 'bl': [False], 'bnd': [False]}) LQN:unsat(8s)
+TOTAL ['RFN', 'RFA', 'LQN'] ['file', 'push.json'] (0, 2) {'RFN': {'UNSAT': 4}, 'RFA': {'SAT': 4}, 'LQN': {'UNSAT': 4}}

@@ -1,0 +1,7 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['RFS', 'LQA', 'LQn'] corpus ['file', 'hits.json', 'hits2.json', 's281.json'] part (0, 3) maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  RFS: guards ['rf2', 'rfs', 'rfw', 'rtb', 'w0A', 'w0L']
+  LQA: guards ['lq', 'rfw', 'rtb', 'w0A', 'w0L']
+  LQn: guards ['lq', 'rfw', 'w0A', 'w0L']
+  #0 n=47 H=12 enc 2s RFS:unsat(247s) LQA:unsat(31s) LQn:SAT(0s N2 hd1 |C(m)|2 viol[13] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+  #3 n=48 H=12 enc 2s RFS:unsat(334s) LQA:unsat(85s) LQn:SAT(9s N1 hd2 |C(m)|2 viol[15] in{'hh': [False], 'bl': [False], 'bnd': [False]})
+TOTAL ['RFS', 'LQA', 'LQn'] ['file', 'hits.json', 'hits2.json', 's281.json'] (0, 3) {'RFS': {'UNSAT': 2}, 'LQA': {'UNSAT': 2}, 'LQn': {'SAT': 2}}

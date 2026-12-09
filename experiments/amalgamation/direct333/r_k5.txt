@@ -1,0 +1,12 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['SCM', 'SCf'] corpus ['planted', '8', '4', '9', '8', '5'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  SCM: guards ['rt', 'scf', 'scm', 'scn', 'stf', 'stw', 'w0']
+  SCf: guards ['scm', 'stf', 'stw', 'w0']
+  #0 n=21 H=8 enc 1s SCM:unsat(2s) SCf:unsat(0s)
+  #1 n=27 H=8 enc 3s SCM:unsat(8s) SCf:unsat(0s)
+  #2 n=28 H=8 enc 4s SCM:unsat(15s) SCf:unsat(1s)
+  #3 n=29 H=8 enc 6s SCM:unsat(10s) SCf:unsat(0s)
+  #4 n=19 H=8 enc 0s SCM:unsat(1s) SCf:unsat(0s)
+  #5 n=28 H=8 enc 3s SCM:unsat(7s) SCf:unsat(0s)
+  #6 n=24 H=8 enc 1s SCM:unsat(3s) SCf:unsat(0s)
+  #7 n=24 H=8 enc 1s SCM:unsat(4s) SCf:unsat(0s)
+TOTAL ['SCM', 'SCf'] ['planted', '8', '4', '9', '8', '5'] None {'SCM': {'UNSAT': 8}, 'SCf': {'UNSAT': 8}}

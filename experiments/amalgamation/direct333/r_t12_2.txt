@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['STWv', 'PKE', 'PKM', 'PCM', 'SCM'] corpus ['tall', '12', '4', '1', '8'] part (2, 3) maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  STWv: guards ['stf', 'stw', 'w0']
+  PKE: guards ['pke', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  PKM: guards ['pkm', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  PCM: guards ['pcm', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  SCM: guards ['rt', 'scf', 'scm', 'scn', 'stf', 'stw', 'w0']
+  #2 n=32 H=12 enc 0s STWv:unsat(5s) PKE:unsat(0s) PKM:unsat(0s) PCM:unsat(0s) SCM:unsat(0s)
+  #5 n=59 H=12 enc 25s STWv:SAT(503s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) PKE:SAT(229s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) PKM:unsat(299s) PCM:unsat(154s) SCM:SAT(3s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['STWv', 'PKE', 'PKM', 'PCM', 'SCM'] ['tall', '12', '4', '1', '8'] (2, 3) {'STWv': {'UNSAT': 1, 'SAT': 1}, 'PKE': {'UNSAT': 1, 'SAT': 1}, 'PKM': {'UNSAT': 2}, 'PCM': {'UNSAT': 2}, 'SCM': {'UNSAT': 1, 'SAT': 1}}

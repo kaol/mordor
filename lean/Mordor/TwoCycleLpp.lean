@@ -239,5 +239,22 @@ theorem atomLanding_colour {H : ℕ} (hn : NoChain α (H + 1)) (hk2 : ∀ z ∈ 
     rw [height_bot_eq_zero] at h1
     exact eq_of_le_of_height_ge hn hle (by rw [hd]; omega)
 
+/-- **Last-high meets of rows with disjoint landings lie in `Z`** (worker, §333).  Rows `x`, `y` whose descents reach
+`l`, `l'` at indices `n+1`, `m+1` with `l ⊓ l' = ⊥`: `φ(x_n ⊓ y_m) = ⊥`.  No hypothesis on `F`.  This covers a K-edge of a
+fix-free sink whose landings share no atom, e.g. an atom landing `λ(c) = c'` next to an exiting line `λ(c') ∌ c'`
+(the H 12 sink of §34.3z³³³), where `lastHigh_meet_Z` (two atom landings) does not apply. -/
+theorem lastHigh_meet_Z_of_inf {x y l l' : α} {n m : ℕ}
+    (hx : (F x)^[n + 1] (⊤ : α) = l) (hy : (F y)^[m + 1] (⊤ : α) = l') (hll : l ⊓ l' = ⊥) :
+    F ⊥ ((F x)^[n] (⊤ : α) ⊓ (F y)^[m] (⊤ : α)) = ⊥ := by
+  have h1 : F ⊥ ((F x)^[n] (⊤ : α) ⊓ (F y)^[m] (⊤ : α)) ≤ l := by
+    rw [← hx, Function.iterate_succ_apply']
+    exact ((F.mono bot_le) _).trans ((F x).mono inf_le_left)
+  have h2 : F ⊥ ((F x)^[n] (⊤ : α) ⊓ (F y)^[m] (⊤ : α)) ≤ l' := by
+    rw [← hy, Function.iterate_succ_apply']
+    exact ((F.mono bot_le) _).trans ((F y).mono inf_le_right)
+  have := le_inf h1 h2
+  rw [hll] at this
+  exact le_bot_iff.1 this
+
 end Mordor.OrbitHeight
 

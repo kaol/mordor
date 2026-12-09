@@ -1,0 +1,9 @@
+# §333 worker runs (cd direct333; PYTHONPATH=..:../../separation). SAT = the column's statement fails.
+python3 ../ks_probe.py SCM,SCf,STWv planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb        > r_w.txt
+python3 ../ks_probe.py SCM,SCf planted 8 4 9 8 5 noCG noPJ noUnb                       > r_k5.txt
+python3 ../ks_probe.py SCM,SCf lpath 10 4 5 6 6 maxn 40 noCG noPJ noUnb                > r_h10.txt
+python3 ../ks_probe.py SCM,SCf lpath 11 3 9 8 7 noCG noPJ noUnb part 0 2 / part 1 2    > r_h11_0.txt (cut off by turn end after 2 lattices), r_h11_1.txt
+python3 ../ks_probe.py SCM,SCf,STWv file s281.json noCG noPJ noUnb                     > r_h12.txt     (SCM SAT: SC_min refuted)
+python3 ../ks_probe.py PCM,PKM,PKE,PCf planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb      > r_w_pc.txt
+python3 ../ks_probe.py PKE,PKM,PCM file s281.json noCG noPJ noUnb                      > r_h12_pc.txt  (PKE SAT; PKM, PCM UNSAT)
+python3 ../ks_probe.py STWv,PKE,PKM,PCM,SCM tall 12 4 1 8 noCG noPJ noUnb part k 3     > r_t12_k.txt   (only #5 = s281's lattice has a fix-free closed set)

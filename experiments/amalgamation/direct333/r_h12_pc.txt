@@ -1,0 +1,6 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['PKE', 'PKM', 'PCM'] corpus ['file', 's281.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  PKE: guards ['pke', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  PKM: guards ['pkm', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  PCM: guards ['pcm', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  #0 n=59 H=12 enc 25s PKE:SAT(376s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) PKM:unsat(995s) PCM:unsat(319s)
+TOTAL ['PKE', 'PKM', 'PCM'] ['file', 's281.json'] None {'PKE': {'SAT': 1}, 'PKM': {'UNSAT': 1}, 'PCM': {'UNSAT': 1}}

@@ -866,5 +866,12 @@
   "source": "worker direct332/ks_ADN_file_s281.json_noCG_noPJ_noUnb.json (exact run on s281 lattice)",
   "statement": "AtomDown fails: fix-free sink {2, 5}, lambda(2) = 5 an atom, lambda(5) = 6 a line exiting to 2; SC_min holds (meet of last highs = mu-fixed atom 4)",
   "world": "W0 without NoFix and CG (ks_probe ADN noCG noPJ noUnb)"
+ },
+ {
+  "file": "s333_scmin_s281lat_h12.json",
+  "section": "\u00a7333",
+  "source": "worker direct333/ks_SCM_file_s281.json_noCG_noPJ_noUnb.json (exact run on s281 lattice)",
+  "statement": "SC_min fails: fix-free sink {1, 2, 5} (lambda(1) = 2, lambda(2) = 5 atoms of Z; lambda(5) = 6 a line outside Z exiting to 2, K(5) = {1, 2}); the meet of the three last highs is bot, not Cert1. The pair meet U_2 ^ U_5 = 4 is the mu-fixed atom (Cert1); U_1 ^ U_2 = bot",
+  "world": "W0 without NoFix and CG (ks_probe SCM noCG noPJ noUnb)"
  }
 ]

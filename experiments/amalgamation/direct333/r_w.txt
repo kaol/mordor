@@ -1,0 +1,10 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['SCM', 'SCf', 'STWv'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  SCM: guards ['rt', 'scf', 'scm', 'scn', 'stf', 'stw', 'w0']
+  SCf: guards ['scm', 'stf', 'stw', 'w0']
+  STWv: guards ['stf', 'stw', 'w0']
+  #1 n=32 H=8 enc 5s SCM:unsat(24s) SCf:unsat(1s) STWv:SAT(0s N2 hd2 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #2 n=28 H=8 enc 4s SCM:unsat(7s) SCf:unsat(0s) STWv:unsat(0s)
+  #3 n=33 H=8 enc 8s SCM:unsat(24s) SCf:SAT(1s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []}) STWv:SAT(0s N2 hd1 |C(m)|3 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=36 H=8 enc 7s SCM:unsat(23s) SCf:unsat(2s) STWv:unsat(0s)
+  #7 n=36 H=8 enc 6s SCM:unsat(31s) SCf:unsat(3s) STWv:unsat(0s)
+TOTAL ['SCM', 'SCf', 'STWv'] ['planted', '8', '7', '11', '8', '3'] None {'SCM': {'UNSAT': 5}, 'SCf': {'UNSAT': 4, 'SAT': 1}, 'STWv': {'SAT': 2, 'UNSAT': 3}}

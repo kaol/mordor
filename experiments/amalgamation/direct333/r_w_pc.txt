@@ -1,0 +1,11 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['PCM', 'PKM', 'PKE', 'PCf'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  PCM: guards ['pcm', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  PKM: guards ['pkm', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  PKE: guards ['pke', 'rt', 'scf', 'scn', 'stf', 'stw', 'w0']
+  PCf: guards ['pcm', 'stf', 'stw', 'w0']
+  #1 n=32 H=8 enc 6s PCM:unsat(25s) PKM:unsat(1s) PKE:unsat(0s) PCf:unsat(1s)
+  #2 n=28 H=8 enc 4s PCM:unsat(7s) PKM:unsat(0s) PKE:unsat(0s) PCf:unsat(0s)
+  #3 n=33 H=8 enc 8s PCM:unsat(25s) PKM:unsat(1s) PKE:unsat(0s) PCf:unsat(0s)
+  #4 n=36 H=8 enc 6s PCM:unsat(25s) PKM:unsat(0s) PKE:unsat(0s) PCf:unsat(3s)
+  #7 n=36 H=8 enc 7s PCM:unsat(35s) PKM:unsat(0s) PKE:unsat(0s) PCf:unsat(4s)
+TOTAL ['PCM', 'PKM', 'PKE', 'PCf'] ['planted', '8', '7', '11', '8', '3'] None {'PCM': {'UNSAT': 5}, 'PKM': {'UNSAT': 5}, 'PKE': {'UNSAT': 5}, 'PCf': {'UNSAT': 5}}

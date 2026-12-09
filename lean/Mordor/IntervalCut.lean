@@ -267,4 +267,93 @@ theorem certAtom_of_reduceA {H : ℕ}
     ∀ (β : Type u) [CompleteLattice β], NoChain β (H + 1) → ∀ G : β →o β →o β, CertAtom G H :=
   certAtom_of_reduceA_IH fun β _ hn G _ => hR β hn G
 
+/-- **No candidate cut (§34.3z³³⁹).** In W0, if every `w ≠ ⊤` above `φ(⊤)` is low, every row of `Z` lands in one
+step, and `F` has a μ-fixed atom: `φ(⊤)` itself if it is an atom (otherwise its landing is a self-landing line), and
+`φ(φ(⊤))` if `φ(⊤)` is a line. -/
+theorem certAtom_of_noCut {H : ℕ} (hn : NoChain α (H + 1)) (ha : a F ⊥ = ⊥)
+    (hk2 : ∀ z ∈ Rk F 2, height H z ≤ 2) (htop : 2 < height H (⊤ : α))
+    (hnocut : ∀ w : α, w ≠ ⊤ → F ⊥ ⊤ ≤ w → height H w ≤ 2) :
+    ∃ q ∈ Rk F 1, height H q = 1 ∧ ∃ i, height H ((F q)^[i] (⊤ : α)) ≤ 2 ∧
+      (∀ j < i, 2 < height H ((F q)^[j] (⊤ : α))) ∧ F ⊥ ((F q)^[i] (⊤ : α)) = q := by
+  obtain ⟨hZT, hTa, -, hTbZ, hNSL⟩ := w0_facts hn ha hk2 htop
+  have hz0 : ∀ x : α, height H x < 1 → x = ⊥ := fun x hx => by
+    by_contra h
+    have := height_strictMono hn (bot_lt_iff_ne_bot.2 h); rw [height_bot_eq_zero] at this; omega
+  have hpos : ∀ x : α, x ≠ ⊥ → 0 < height H x := fun x h => by
+    have := height_strictMono hn (bot_lt_iff_ne_bot.2 h); rwa [height_bot_eq_zero] at this
+  have key : ∀ x z : α, x ≤ z → F ⊥ z = x → x ≠ ⊥ → F ⊥ x < x := fun x z hxz hz hx0 => by
+    have hle : F ⊥ x ≤ x := le_of_le_of_eq ((F ⊥).mono hxz) hz
+    refine lt_of_le_of_ne hle (fun e => hx0 ?_)
+    have := le_a (F := F) e.ge; rw [ha] at this; exact le_bot_iff.1 this
+  set t := F ⊥ ⊤ with ht
+  have ht0 : t ≠ ⊥ := fun e => by have := hZT ⊤ e; omega
+  have httop : t ≠ ⊤ := fun e => by
+    have h := le_a (F := F) (show (⊤ : α) ≤ F ⊥ ⊤ from e.ge); rw [ha] at h
+    have := hz0 ⊤ (by rw [le_bot_iff.1 h, height_bot_eq_zero]; omega); rw [this, height_bot_eq_zero] at htop; omega
+  have ht2 : height H t ≤ 2 := hnocut t httop le_rfl
+  -- every row of `Z` lands at its first step
+  have hrow : ∀ x, F ⊥ x = ⊥ → t ≤ F x ⊤ ∧ height H (F x ⊤) ≤ 2 := fun x hx =>
+    ⟨(F.mono bot_le) ⊤, hnocut _ (fun e => hTa x hx ⊤ htop e.ge) ((F.mono bot_le) ⊤)⟩
+  have hmin1 : ∀ x : α, ∀ j < 1, 2 < height H ((F x)^[j] (⊤ : α)) := fun x j hj => by
+    obtain rfl : j = 0 := by omega
+    exact htop
+  have hself : ∀ l, F ⊥ l = ⊥ → height H l = 2 → ¬ l ≤ F l ⊤ := fun l hl0 hl2 hle => by
+    have heq := eq_of_le_of_height_ge hn hle (by have := (hrow l hl0).2; omega)
+    exact hNSL l hl0 hl2 ⟨1, by rw [Function.iterate_one]; exact heq.symm, hmin1 l⟩
+  have hst := key t ⊤ le_top rfl ht0
+  have h0t := hpos t ht0
+  rcases (show height H t = 1 ∨ height H t = 2 by omega) with h1 | h2
+  · -- `φ(⊤) = t` an atom of `Z`
+    have htZ : F ⊥ t = ⊥ := hz0 _ (by have := height_strictMono hn hst; omega)
+    obtain ⟨hlt, hl2⟩ := hrow t htZ
+    set l := F t ⊤ with hl
+    by_cases hfix : F ⊥ l = t
+    · exact ⟨t, (mem_one_iff ha).2 htZ, h1, 1, by rw [Function.iterate_one]; exact hl2, hmin1 t,
+        by rw [Function.iterate_one]; exact hfix⟩
+    · exfalso
+      have hφl : F ⊥ l ≤ t := (F ⊥).mono le_top
+      have hlZ : F ⊥ l = ⊥ := hz0 _ (by have := height_strictMono hn (lt_of_le_of_ne hφl hfix); omega)
+      have hne : t ≠ l := fun e => hTbZ t htZ ⊤ htop (by rw [← hl, ← e])
+      have hl2' : height H l = 2 := by have := height_strictMono hn (lt_of_le_of_ne hlt hne); omega
+      exact hself l hlZ hl2' ((F.mono hlt) ⊤)
+  · -- `φ(⊤) = t` a line; `s = φ(t)` is a μ-fixed atom
+    set s := F ⊥ t with hs
+    have hs0 : s ≠ ⊥ := fun e => hself t e h2 (hrow t e).1
+    have hs1 : height H s = 1 := by have := height_strictMono hn hst; have := hpos s hs0; omega
+    have hsZ : F ⊥ s = ⊥ := hz0 _ (by have := height_strictMono hn (key s t hst.le rfl hs0); omega)
+    obtain ⟨hlt, hl2⟩ := hrow s hsZ
+    have heq : t = F s ⊤ := eq_of_le_of_height_ge hn hlt (by omega)
+    exact ⟨s, (mem_one_iff ha).2 hsZ, hs1, 1, by rw [Function.iterate_one]; exact hl2, hmin1 s,
+      by rw [Function.iterate_one, ← heq]⟩
+
+/-- **ReduceΦ_A, cut form**: as `ReduceA`, but only when some candidate cut (a high `w ≠ ⊤` above `φ(⊤)`) exists. -/
+def ReduceAc {β : Type u} [CompleteLattice β] (G : β →o β →o β) (H : ℕ) : Prop :=
+  a G ⊥ = ⊥ → (∀ z ∈ Rk G 2, height H z ≤ 2) → (⊤ : β) ∉ Rk G 2 → ¬ (∀ z ∈ Rk G 1, height H z ≤ 1) →
+    (¬ ∃ q ∈ Rk G 1, height H q = 1 ∧ ∃ i, height H ((G q)^[i] (⊤ : β)) ≤ 2 ∧
+        (∀ j < i, 2 < height H ((G q)^[j] (⊤ : β))) ∧ G ⊥ ((G q)^[i] (⊤ : β)) = q) →
+    (∃ w : β, w ≠ ⊤ ∧ G ⊥ ⊤ ≤ w ∧ 2 < height H w) →
+    ∃ w : β, w ≠ ⊤ ∧ G ⊥ ⊤ ≤ w ∧ 2 < height H w ∧
+      ∀ c, G ⊥ c = ⊥ → height H c = 1 → c ≤ w → ∀ y, 2 < height H y → y ≤ w → ¬ G c y ⊓ w ≤ c
+
+/-- The candidate-cut hypothesis of `ReduceAc` is free: without a candidate cut, `certAtom_of_noCut`. -/
+theorem reduceA_of_reduceAc {H : ℕ} (hn : NoChain α (H + 1)) (h : ReduceAc F H) : ReduceA F H := by
+  intro ha hk2 htR hnt hno
+  have htop : 2 < height H (⊤ : α) := by
+    obtain ⟨z, hzR, hz1⟩ : ∃ z ∈ Rk F 1, 1 < height H z := by
+      by_contra hc; push_neg at hc; exact hnt hc
+    have hz2 := hk2 z (Rk_mono (F := F) (by norm_num) hzR)
+    have hzt : z ≠ ⊤ := fun e => htR (e ▸ Rk_mono (F := F) (by norm_num) hzR)
+    have := height_strictMono hn (lt_top_iff_ne_top.2 hzt); omega
+  by_cases hc : ∃ w : α, w ≠ ⊤ ∧ F ⊥ ⊤ ≤ w ∧ 2 < height H w
+  · exact h ha hk2 htR hnt hno hc
+  · exfalso; push_neg at hc
+    exact hno (certAtom_of_noCut hn ha hk2 htop fun w hw hφ => hc w hw hφ)
+
+/-- **CertAtom ⟸ ReduceΦ_A (cut form, IH form)** (§34.3z³³⁹). -/
+theorem certAtom_of_reduceAc_IH {H : ℕ}
+    (hR : ∀ (β : Type u) [CompleteLattice β], NoChain β (H + 1) → ∀ G : β →o β →o β,
+      (∀ w : β, w ≠ ⊤ → ∀ G' : Set.Iic w →o Set.Iic w →o Set.Iic w, CertAtom G' H) → ReduceAc G H) :
+    ∀ (β : Type u) [CompleteLattice β], NoChain β (H + 1) → ∀ G : β →o β →o β, CertAtom G H :=
+  certAtom_of_reduceA_IH fun β _ hn G hIH => reduceA_of_reduceAc hn (hR β hn G hIH)
+
 end Mordor.OrbitHeight

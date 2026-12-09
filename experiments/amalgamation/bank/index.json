@@ -929,5 +929,12 @@
   "source": "worker direct337/ks_GLS_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
   "statement": "General LineSelf fails in W0A: atom q = 3 of Z lands at the line l = 11 of Z (q <= l) but lambda(11) = 10 is not <= 11. Here l meet phi(top) = 5 is not <= q; with l meet phi(top) <= q (GLSf, the form used by reflectPhi_W0N via trap_line) the line self-lands (0/5 width)",
   "world": "W0A (Z rows land, Tb at atom rows of Z; ks_probe GLS noCG noPJ noUnb)"
+ },
+ {
+  "file": "s339_violator_notfixed_width_h8.json",
+  "section": "\u00a7339",
+  "source": "worker direct339/ks_VFc_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
+  "statement": "A Tb_w violator need not be mu-fixed: cut w = 29 (phi(top) = 16 <= w), atom c = 5 of Z, high y = 15 <= w with F(c,y) meet w <= c, and c is not mu-fixed (mu(c) = 1); the fixed atoms are [1]",
+  "world": "W0 without NoFix and CG (ks_probe VFc noCG noPJ noUnb)"
  }
 ]

@@ -1,0 +1,20 @@
+§34.3z³³⁹ direct round: ViolFix (Tb_w violators) — untestable here; no-cut base case proved.
+All runs exact, ks_probe.py, flags noCG noPJ noUnb.
+Columns (world W0 = lands + Tb at every row of Z; guard vf selects a cut w (high, != top), an atom c of Z below w and a
+high y <= w with F(c,y) ^ w <= c — a Tb_w violation):
+  VF   (+ phi(top) <= w) SAT = no mu-fixed atom below w
+  VFm  (phi(top) <= w dropped) SAT = no mu-fixed atom below w
+  VFc  (+ phi(top) <= w) SAT = c itself is not mu-fixed
+
+corpus                         VF     VFm    VFc
+planted 8 7 11 8 3 (width)     0/5    5/5    5/5
+lpath 10 4 5 6 6 (H10)         0/6    6/6    5/6
+direct337 hits.json (H12)      0/3    3/3    3/3
+direct337 hits2.json (H12)     0/2    2/2    2/2
+direct337 s281.json (H12)      0/1    1/1    1/1
+direct337 push.json (H12/H13)  0/8    8/8    8/8
+
+VERDICT: VF is UNTESTABLE HERE. Every mu-fixed atom q satisfies q = phi(lam(q)) <= phi(top) <= w, so VF's conclusion is
+CertAtom's, which holds on every corpus model; VFm fails only because the cut is no longer above phi(top). The apparent
+power is borrowed. VFc refutes "a violator is itself mu-fixed" (bank s339_violator_notfixed_width_h8).
+Samples (viol.py, anat.py over 54/230 stored W0 models): every fixed atom lies below phi(top) (230/230, a theorem).

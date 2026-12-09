@@ -1,0 +1,11 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['VF', 'VFm', 'VFc'] corpus ['lpath', '10', '4', '5', '6', '6'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  VF: guards ['vf', 'vfn', 'vfp', 'w0']
+  VFm: guards ['vf', 'vfn', 'w0']
+  VFc: guards ['vf', 'vfc', 'vfp', 'w0']
+  #0 n=35 H=10 enc 2s VF:unsat(8s) VFm:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) VFc:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #1 n=40 H=10 enc 2s VF:unsat(32s) VFm:SAT(0s N1 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) VFc:SAT(0s N5 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #2 n=32 H=10 enc 1s VF:unsat(1s) VFm:SAT(0s N1 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) VFc:unsat(1s)
+  #3 n=43 H=10 enc 3s VF:unsat(54s) VFm:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) VFc:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=38 H=10 enc 5s VF:unsat(22s) VFm:SAT(1s N4 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) VFc:SAT(0s N1 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #5 n=51 H=10 enc 6s VF:unsat(93s) VFm:SAT(0s N3 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) VFc:SAT(0s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+TOTAL ['VF', 'VFm', 'VFc'] ['lpath', '10', '4', '5', '6', '6'] None {'VF': {'UNSAT': 6}, 'VFm': {'SAT': 6}, 'VFc': {'SAT': 5, 'UNSAT': 1}}

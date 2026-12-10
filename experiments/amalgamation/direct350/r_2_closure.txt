@@ -1,0 +1,10 @@
+k 2 cols ['NPC0', 'NPC'] corpus ['closure', '6', '12', '9', '8']  part None
+  #0 n=18 H=6 NPC0:SAT NPC:SAT 0s
+  #1 n=25 H=5 NPC0:SAT NPC:SAT 1s
+  #2 n=24 H=5 NPC0:SAT NPC:SAT 0s
+  #3 n=24 H=6 NPC0:SAT NPC:SAT 1s
+  #4 n=29 H=5 NPC0:SAT NPC:SAT 1s
+  #5 n=24 H=5 NPC0:SAT NPC:SAT 1s
+  #6 n=28 H=6 NPC0:SAT NPC:SAT 1s
+  #7 n=24 H=6 NPC0:SAT NPC:SAT 0s
+TOTAL {('NPC0', 'SAT'): 8, ('NPC', 'SAT'): 8}

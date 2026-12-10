@@ -1,0 +1,15 @@
+§34.3z³⁵⁰ direct round: the no-cut world. Worker encoding pc6.py (= direct349/pc5.py, one-hot base) + columns
+(SAT = W(k) ∧ DiagFree(k) model, no on-time q ∈ R_k rises (a q ≥ q) or dips, and for every w ≠ ⊤ with h(w) ≥ k+2):
+  NPC0  some x ∈ R_k ∩ ↓w has F(x, w) ≰ w (no cut; cut WITHOUT §348's restricted non-tightness)
+  NPC   NPC0 or some on-time x ∈ R_k ∩ ↓w has a lower cover r with F(r, ⊤) ≰ w (no Φ-cut)
+  NPCa  NPC + no on-time q is descent-good (smoke only: UNSAT 2/2, i.e. ResGood, uninformative)
+All aux literals only imply their conjuncts; the replay re-checks no rise, no dip, no (Φ-)cut by brute force.
+python3 pc6.py k NPC0,NPC CORPUS
+r_2_closure.txt  k=2  8 lattices  NPC0 SAT 8 | NPC SAT 8
+r_2_tall84.txt   k=2  8 lattices  NPC0 SAT 8 | NPC SAT 8
+r_3_tall94.txt   k=3  8 lattices  NPC0 SAT 7, unsat 1 (#0) | NPC same
+"Rise ∨ Dip ∨ Cut" REFUTED on 23/24 lattices (banked s350_noRiseDipCut_k2_h6, |L| 18, H 6). No mutant needed for a
+refutation; NPC0 ⊆ NPC (NPC has more models) consistent.
+why350.py (anatomy of the 23+23 SAT models): Φ* = ⨆_{R_{k−1}} F(r, ⊤) = ⊤ in 13/23; over all candidate w the lowest
+violating stage is R_0 (⊥ itself) at 41 w, R_1 at 75, R_2 at 36, R_3 at 6; w blocked only by rows of R_k \ R_{k−1}: 30
+(11 with all such violators good, 19 with a bad one).

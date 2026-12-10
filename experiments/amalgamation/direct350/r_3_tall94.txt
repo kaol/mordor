@@ -1,0 +1,10 @@
+k 3 cols ['NPC0', 'NPC'] corpus ['tall', '9', '4', '1', '8']  part None
+  #0 n=22 H=9 NPC0:unsat NPC:unsat 0s
+  #1 n=32 H=9 NPC0:SAT NPC:SAT 10s
+  #2 n=29 H=9 NPC0:SAT NPC:SAT 6s
+  #3 n=34 H=9 NPC0:SAT NPC:SAT 10s
+  #4 n=33 H=9 NPC0:SAT NPC:SAT 6s
+  #5 n=22 H=9 NPC0:SAT NPC:SAT 1s
+  #6 n=33 H=9 NPC0:SAT NPC:SAT 3s
+  #7 n=44 H=9 NPC0:SAT NPC:SAT 15s
+TOTAL {('NPC0', 'unsat'): 1, ('NPC', 'unsat'): 1, ('NPC0', 'SAT'): 7, ('NPC', 'SAT'): 7}

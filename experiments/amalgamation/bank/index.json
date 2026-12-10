@@ -1174,5 +1174,12 @@
   "source": "direct349/pc5.py CT1 on tall 8 4 1 8 #4 (re-checked by direct349/anat349.py and a separate brute-force descent check)",
   "statement": "CutTransfer (brief run 39 programme B): w a level-k cut (w != top, h w >= k+2, F(x,w) <= w for all x in R_k below w) with the restricted world of F meet w (g in R^w_k, R^w_{k+1} tight, w not in R^w_{k+1}, R^w_k not tight, DiagFree^w), g on time (h g = k) with its F-meet-w descent from w meeting g => g good in F. Here g = 9, w = 23: F(g,top) = 19 not <= w (TopAbs fails); F-descent 28,19,14,4 misses g, a(g) = 4. The only F_w-good on-time element at w = 23 (and 27) is 9, so \"some restricted-good element transfers\" also fails here.",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s350_noRiseDipCut_k2_h6.json",
+  "section": "\u00a7350",
+  "source": "direct350/pc6.py NPC0 on closure 6 12 9 8 (re-checked by brute force in the banking script)",
+  "statement": "Rise \u2228 Dip \u2228 Cut (cut WITHOUT the restricted non-tightness of \u00a7348): W(k)+DiagFree(k) => some on-time q in R_k rises or dips, or some w != top with h w >= k+2 has F(x,w) <= w for every x in R_k below w. Refuted: no on-time q rises or dips and every such w has a violating row (here also the \u03a6-cut variant fails).",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
  }
 ]

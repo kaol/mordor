@@ -129,7 +129,7 @@ replayed by `check` below (plain Python on the full table F, from the definition
   python3 uc_probe.py replay FILE.json COL                  replay stored models (key 'sets', 'F') for column COL"""
 import sys, itertools, json, time, collections, os
 HERE = '/home/user/mordor/experiments/amalgamation'; sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'separation'))
-from pysat.solvers import Cadical153
+from pysat.solvers import Cadical153, Solver
 from planted_lat import lattices
 import tight_probe as tp
 ss = tp.ss
@@ -460,8 +460,14 @@ def check(L, F, drop=frozenset()):
     for x_ in Z:
         if x_ != bot and lam(x_) is not None: _Lam = L.join[_Lam][lam(x_)]
     _lamc = _Lam in _ecw or (h[_Lam] > 2 and _Lam != top and le[phi[top]][_Lam])
-    col.update(LJ=_ecbase and _lamc and not _ecut(_Lam, True), LJm=_ecbase and _lamc and not _ecut(_Lam, False),
-               LJt=_ecbase and bool(_ecw) and not _lamc)
+    col.update(LJ=_ecbase and _lamc and not _ecut(_Lam, True), LJb=_ecbase and _lamc and not _ecut(_Lam, True), LJm=_ecbase and _lamc and not _ecut(_Lam, False),
+               LJt=_ecbase and bool(_ecw) and not _lamc,
+               PT=_ecbase and bool(_ecw) and not _lamc and not (phi[top] in _ecw and _ecut(phi[top], True)),
+               PTm=_ecbase and bool(_ecw) and not _lamc and not (phi[top] in _ecw and _ecut(phi[top], False)))
+    _rel = {c_: ([m_ for m_ in Z if h[m_] == 2 and le[c_][m_]] or [c_]) for c_ in Z if h[c_] == 1}
+    _lcb = W0all and all(dp(m_) for m_ in Z if h[m_] == 2)
+    _clw = [w_ for w_ in hi if w_ != top and le[phi[top]][w_] and all(lam(r_) is not None and le[lam(r_)][w_] for c_, rs_ in _rel.items() if le[c_][w_] for r_ in rs_)]
+    col.update(LC=_lcb and any(not _ecut(w_, True) for w_ in _clw), LCb=_lcb and any(not _ecut(w_, True) for w_ in _clw), LCm=_lcb and any(not _ecut(w_, False) for w_ in _clw))
     col.update(EC4=_ecbase and bool(_ecw) and not any(_ecut(w_, True) for w_ in _ecw),
                EC4b=_ecbase and bool(_ecw) and not any(_ecut(w_, True) for w_ in _ecw),
                EC4m=_ecbase and bool(_ecw) and not any(_ecut(w_, False) for w_ in _ecw))
@@ -485,8 +491,8 @@ def check(L, F, drop=frozenset()):
                 Cm=max((sum(le[c][m] for c in cols) for m in PJ), default=0))
     return col, info
 
-COLS_ALL = ('LJ', 'LJm', 'LJt', 'EC4', 'EC4b', 'EC4m', 'VF', 'VFm', 'VFc', 'GLSf', 'GLS', 'GLSx', 'GLSN', 'RFS', 'LQn', 'LQA', 'LQN', 'RFN', 'RFA', 'RFL', 'RFq', 'RF2', 'RF2n', 'LKS', 'LKE', 'UFX', 'UFXm', 'KE2', 'PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0', 'TCX', 'TCXm', 'SKUs', 'SKUw', 'TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw', 'SKUq', 'TCF2', 'TCJ2', 'VPK', 'SKU2', 'SKUL2', 'SKC2', 'SSL0', 'SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
-GUARDS = dict(LJ={'w0', 'nsl', 'H', 'ec3', 'ecn', 'lj'}, LJm={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ljT'}, LJt={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ljt'}, EC4={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ec4', 'ecT'}, EC4b={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ec4'}, EC4m={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ecT'}, VF={'w0', 'vf', 'vfp', 'vfn'}, VFm={'w0', 'vf', 'vfn'}, VFc={'w0', 'vf', 'vfp', 'vfc'}, GLSf={'w0L', 'w0A', 'gls', 'glu', 'glf'}, GLS={'w0L', 'w0A', 'gls', 'glu'}, GLSx={'w0L', 'w0A', 'gls'}, GLSN={'w0L', 'w0A', 'nsl', 'gls', 'glu'}, RFS={'w0L', 'w0A', 'rfw', 'rtb', 'rf2', 'rfs'}, LQn={'w0L', 'w0A', 'rfw', 'lq'}, LQA={'w0L', 'w0A', 'rfw', 'rtb', 'lq'}, LQN={'w0L', 'w0A', 'nsl', 'rfw', 'rtb', 'lq'}, RFN={'w0L', 'w0A', 'nsl', 'rfw', 'rtb', 'rf2'}, RFA={'w0L', 'w0A', 'rfw', 'rtb', 'rf2'}, RFL={'w0L', 'rfw', 'rtb', 'rf2'}, RFq={'w0L', 'rfw', 'rtb', 'rf2', 'rtq'}, RF2={'w0', 'rfw', 'rtb', 'rf2'}, RF2n={'w0', 'rfw', 'rf2'}, LKS={'w0', 'rfw', 'rtb', 'lks'}, LKE={'w0', 'rfw', 'rtb', 'lke'}, UFX={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufx'}, UFXm={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufm'}, KE2={'w0', 'stw', 'stf', 'wsc', 'ke2'}, PKE={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pke'}, PCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pcm'}, PCf={'w0', 'stw', 'stf', 'pcm'}, PKM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pkm'}, SCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'scm'}, SCf={'w0', 'stw', 'stf', 'scm'},
+COLS_ALL = ('LC', 'LCb', 'LCm', 'PT', 'PTm', 'LJ', 'LJb', 'LJm', 'LJt', 'EC4', 'EC4b', 'EC4m', 'VF', 'VFm', 'VFc', 'GLSf', 'GLS', 'GLSx', 'GLSN', 'RFS', 'LQn', 'LQA', 'LQN', 'RFN', 'RFA', 'RFL', 'RFq', 'RF2', 'RF2n', 'LKS', 'LKE', 'UFX', 'UFXm', 'KE2', 'PKE', 'PCM', 'PCf', 'PKM', 'SCM', 'SCf', 'AASN', 'NLSN', 'ADNN', 'NLSA', 'ADNA', 'NLSf', 'AAS', 'AAm', 'AASl', 'AASA', 'NLS', 'NLSm', 'ADN', 'ADM', 'NAC', 'BWv', 'BW1', 'BW2', 'BW', 'BWa', 'STW', 'STWf', 'STWv', 'STWm', 'BWj', 'BWlv', 'BWl', 'BWlA', 'BWlB', 'BWlB0', 'BWlS', 'BWlS0', 'TCX', 'TCXm', 'SKUs', 'SKUw', 'TCV', 'TCB', 'TCB0', 'TCBn', 'TCBs', 'TCBw', 'SKUq', 'TCF2', 'TCJ2', 'VPK', 'SKU2', 'SKUL2', 'SKC2', 'SSL0', 'SSL', 'FR', 'KE', 'KEm', 'FH', 'FHp', 'KS', 'KAS', 'KJS', 'SL', 'STX', 'VW', 'HW', 'HWc', 'V0', 'M1', 'M2', 'UC', 'PS', 'JD', 'PH', 'PC', 'UH', 'UHH', 'UHL', 'UHB', 'UHO', 'UP', 'SB0', 'SC', 'SC1', 'FB0', 'FC', 'SA', 'UBS', 'UBN', 'UBSS', 'USL', 'SP', 'SP2', 'SP3', 'SP4', 'SP5', 'DD', 'DJ', 'DPL', 'JK', 'J2', 'JA', 'DDK', 'DDL', 'DJL')
+GUARDS = dict(LC={'w0', 'nsl', 'lc', 'lcT'}, LCb={'w0', 'nsl', 'lc'}, LCm={'w0', 'nsl', 'lcT'}, PT={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ljt', 'pt', 'ptT'}, PTm={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ljt', 'ptT'}, LJ={'w0', 'nsl', 'H', 'ec3', 'ecn', 'lj', 'ljT'}, LJb={'w0', 'nsl', 'H', 'ec3', 'ecn', 'lj'}, LJm={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ljT'}, LJt={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ljt'}, EC4={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ec4', 'ecT'}, EC4b={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ec4'}, EC4m={'w0', 'nsl', 'H', 'ec3', 'ecn', 'ecc', 'ecT'}, VF={'w0', 'vf', 'vfp', 'vfn'}, VFm={'w0', 'vf', 'vfn'}, VFc={'w0', 'vf', 'vfp', 'vfc'}, GLSf={'w0L', 'w0A', 'gls', 'glu', 'glf'}, GLS={'w0L', 'w0A', 'gls', 'glu'}, GLSx={'w0L', 'w0A', 'gls'}, GLSN={'w0L', 'w0A', 'nsl', 'gls', 'glu'}, RFS={'w0L', 'w0A', 'rfw', 'rtb', 'rf2', 'rfs'}, LQn={'w0L', 'w0A', 'rfw', 'lq'}, LQA={'w0L', 'w0A', 'rfw', 'rtb', 'lq'}, LQN={'w0L', 'w0A', 'nsl', 'rfw', 'rtb', 'lq'}, RFN={'w0L', 'w0A', 'nsl', 'rfw', 'rtb', 'rf2'}, RFA={'w0L', 'w0A', 'rfw', 'rtb', 'rf2'}, RFL={'w0L', 'rfw', 'rtb', 'rf2'}, RFq={'w0L', 'rfw', 'rtb', 'rf2', 'rtq'}, RF2={'w0', 'rfw', 'rtb', 'rf2'}, RF2n={'w0', 'rfw', 'rf2'}, LKS={'w0', 'rfw', 'rtb', 'lks'}, LKE={'w0', 'rfw', 'rtb', 'lke'}, UFX={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufx'}, UFXm={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'ufm'}, KE2={'w0', 'stw', 'stf', 'wsc', 'ke2'}, PKE={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pke'}, PCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pcm'}, PCf={'w0', 'stw', 'stf', 'pcm'}, PKM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'pkm'}, SCM={'w0', 'stw', 'stf', 'rt', 'scn', 'scf', 'scm'}, SCf={'w0', 'stw', 'stf', 'scm'},
               AAS={'w0', 'stw', 'stf', 'rt', 'aas', 'scn'}, AAm={'w0', 'stw', 'stf', 'rt', 'aas'}, AASl={'w0L', 'stw', 'stf', 'rt', 'aas', 'scn'}, AASA={'w0L', 'w0A', 'stw', 'stf', 'rt', 'aas', 'scn'},
               NLS={'w0', 'stw', 'stf', 'rt', 'nls', 'scn'}, NLSm={'w0', 'stw', 'stf', 'rt', 'nls'}, NLSf={'w0', 'stw', 'rt', 'nls'}, AASN={'w0L', 'w0A', 'nsl', 'stw', 'stf', 'rt', 'aas', 'scn'}, NLSN={'w0L', 'w0A', 'nsl', 'stw', 'stf', 'rt', 'nls'}, ADNN={'w0L', 'w0A', 'nsl', 'stw', 'stf', 'adn'}, NLSA={'w0L', 'w0A', 'stw', 'stf', 'rt', 'nls'}, ADNA={'w0L', 'w0A', 'stw', 'stf', 'adn'}, ADN={'w0', 'stw', 'stf', 'adn'}, ADM={'w0', 'stw', 'stf', 'adm'}, NAC={'w0', 'nac'},
               TCX={'sk', 'skU', 'skL', 'tcb', 'skX'}, TCXm={'sk', 'skU', 'skL', 'tcb'}, SKUs={'X', 'sk', 'skU', 'skL'}, SKUw={'nS', 'sS', 'sk', 'skU', 'skL'}, TCV={'X', 'nS', 'sS'}, TCB={'X', 'nS', 'sS', 'sk', 'skU', 'skL', 'tcb'}, TCB0={'X', 'nS', 'sS', 'sk', 'skU', 'tcb'},
@@ -499,7 +505,7 @@ for _c in list(GUARDS):
 
 def encode(L, need, nge=None, drop=frozenset()):
     n, le, h, bot, top = L.n, L.le, L.rank, L.bot, L.top
-    S = Cadical153(); V = {}
+    S = Solver(name=os.environ['KS_SOLVER']) if os.environ.get('KS_SOLVER') else Cadical153(); V = {}   # KS_SOLVER=<pysat name> picks the solver
     def v(*k):
         if k not in V: V[k] = len(V) + 1
         return V[k]
@@ -507,7 +513,7 @@ def encode(L, need, nge=None, drop=frozenset()):
     low = [x for x in range(n) if h[x] <= 2]; hi = [y for y in range(n) if h[y] > 2]; h3 = [y for y in range(n) if h[y] == 3]
     atoms = [x for x in range(n) if h[x] == 1]; two = [x for x in range(n) if h[x] == 2]
     g = {k: v('guard', k) for k in 'HLUCPJXQRSBOYGIKMNVWZAFEDT'}; g['Ttt'] = v('guard', 'Ttt'); g['jJ'] = v('guard', 'jJ'); g['pP'] = v('guard', 'pP')
-    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS', 'nd', 'kE', 'sk', 'skU', 'skL', 'skC', 'tcf', 'tcj', 'tcb', 'skQ', 'skX', 'bwv', 'bw1', 'bw2', 'bw', 'bwa', 'stw', 'stf', 'stc', 'stm', 'bwj', 'w0L', 'w0A', 'w0B', 'bwS', 'rt', 'aas', 'scn', 'nls', 'adn', 'adm', 'nac', 'nsl', 'scf', 'scm', 'pcm', 'pkm', 'pke', 'wsc', 'ke2', 'ufx', 'ufm', 'rfw', 'rf2', 'lks', 'lke', 'rtb', 'rtq', 'lq', 'rfs', 'gls', 'glu', 'glf', 'vf', 'vfp', 'vfn', 'vfc', 'ec3', 'ecn', 'ecc', 'ec4', 'ecT', 'lj', 'ljT', 'ljt'): g[k_] = v('guard', k_)
+    for k_ in ('jK', 'j2', 'jA', 'jL', 'jK2', 'jKa', 'jKj', 'sS', 'stx', 'w0', 'cgA', 'NF', 'fh', 'fhp', 'nS', 'nK', 'yK', 'fr', 'nSS', 'nd', 'kE', 'sk', 'skU', 'skL', 'skC', 'tcf', 'tcj', 'tcb', 'skQ', 'skX', 'bwv', 'bw1', 'bw2', 'bw', 'bwa', 'stw', 'stf', 'stc', 'stm', 'bwj', 'w0L', 'w0A', 'w0B', 'bwS', 'rt', 'aas', 'scn', 'nls', 'adn', 'adm', 'nac', 'nsl', 'scf', 'scm', 'pcm', 'pkm', 'pke', 'wsc', 'ke2', 'ufx', 'ufm', 'rfw', 'rf2', 'lks', 'lke', 'rtb', 'rtq', 'lq', 'rfs', 'gls', 'glu', 'glf', 'vf', 'vfp', 'vfn', 'vfc', 'ec3', 'ecn', 'ecc', 'ec4', 'ecT', 'lj', 'ljT', 'ljt', 'pt', 'ptT', 'lc', 'lcT'): g[k_] = v('guard', k_)
     T = v('true'); add([T])
     def b(x, y, u):
         if h[x] > 2: return T
@@ -1294,7 +1300,7 @@ def encode(L, need, nge=None, drop=frozenset()):
         for m in two:
             add([v('bJ', m)] + [v('ub', e_) for e_ in range(n) if not le[m][e_]])
             dp(m, [-g['J'], -v('bJ', m), -pj[m]])
-    if need & {'ec3', 'ecn', 'ecc', 'ec4', 'ecT', 'lj', 'ljT', 'ljt'}:              # §340 EnvCut (RN4), worker encoding: exact descent values + last index above y
+    if need & {'ec3', 'ecn', 'ecc', 'ec4', 'ecT', 'lj', 'ljT', 'ljt', 'pt', 'ptT', 'lc', 'lcT'}:              # §340 EnvCut (RN4), worker encoding: exact descent values + last index above y
         for c, c2 in itertools.combinations(atoms, 2): add([-g['ec3']] + [col[e_] for e_ in atoms if e_ not in (c, c2)])   # >= 3 colours
         nns = []
         for p_ in range(n):                                     # N >= 2: phi(phi(top)) != bot
@@ -1329,17 +1335,17 @@ def encode(L, need, nge=None, drop=frozenset()):
             return _hl[c_]
         def nrow(r_, y, u, env):                                # u not <= (row value) at row r
             return nev(r_, y, u) if env else -b(r_, y, u)
-        VS = {}
+        VS = {}; VSc = {}
         for gk, env in (('ec4', True), ('ecT', False)):
-            if gk not in need and {'ec4': 'lj', 'ecT': 'ljT'}[gk] not in need: continue
+            if gk not in need and {'ec4': 'lj', 'ecT': 'ljT'}[gk] not in need and {'ec4': 'pt', 'ecT': 'ptT'}[gk] not in need and {'ec4': 'lc', 'ecT': 'lcT'}[gk] not in need: continue
             for w_ in hiW:
-                vs = VS[gk, w_] = []
+                vs = VS[gk, w_] = []; vsc = VSc[gk, w_] = []
                 for c_ in atoms:
                     if not le[c_][w_]: continue
                     ms = [m_ for m_ in two if le[c_][m_]]
                     for y in hi:
                         if not le[y][w_]: continue
-                        t_ = v('ecV', gk, w_, c_, y); vs.append(t_); add([-t_, Z(c_)])
+                        t_ = v('ecV', gk, w_, c_, y); vs.append(t_); vsc.append((c_, t_)); add([-t_, Z(c_)])
                         for u in range(n):
                             if u == bot or not le[u][w_] or le[u][c_] or h[u] > 2: continue
                             alts = []
@@ -1349,7 +1355,29 @@ def encode(L, need, nge=None, drop=frozenset()):
                             add([-t_] + alts)
                 for p_ in range(n):
                     if le[p_][w_]: add([-g[gk], -eqv(bot, top, p_)] + vs)
-        if need & {'lj', 'ljT', 'ljt'}:                         # Lambda = phi(top) v join of lambda(x), x in Z \ {bot}; ljs(z) -> z = Lambda
+        for gk, ek in (('lc', 'ec4'), ('lcT', 'ecT')):           # §341 LC1: a landing-closed candidate cut that is not an atom cut
+            if gk not in need: continue
+            sels = []
+            for w_ in hiW:
+                q_ = v('lcw', gk, w_); sels.append(q_); add([-q_] + VS[ek, w_])
+                if gk == 'lc':                                  # implied (EnvLand.lean): at a landing-closed cut only atoms under >= 2 lines of Z violate
+                    for c_, t_ in VSc[ek, w_]:
+                        ms = [m_ for m_ in two if le[c_][m_]]
+                        prs = []
+                        for m_, m2_ in itertools.combinations(ms, 2):
+                            r_ = v('lc2', c_, m_, m2_); prs.append(r_); add([-r_, Z(m_)]); add([-r_, Z(m2_)])
+                        add([-q_, -t_] + prs)
+                for p_ in range(n):
+                    if not le[p_][w_]: add([-q_, -eqv(bot, top, p_)])
+                for c_ in atoms:
+                    if not le[c_][w_]: continue
+                    for p_ in low:
+                        if le[p_][w_]: continue
+                        for m_ in two:
+                            if le[c_][m_]: add([-q_, -Z(c_), -Z(m_), -lam(m_, p_)])
+                        add([-q_, -Z(c_), hasL(c_), -lam(c_, p_)])
+            add([-g[gk]] + sels)
+        if need & {'lj', 'ljT', 'ljt', 'pt', 'ptT'}:                         # Lambda = phi(top) v join of lambda(x), x in Z \ {bot}; ljs(z) -> z = Lambda
             ljs = {z: v('ljs', z) for z in range(n)}
             def ub_fail(z):                                     # literals: some generator not <= z
                 out = [eqv(bot, top, p_) for p_ in range(n) if not le[p_][z]]
@@ -1373,6 +1401,9 @@ def encode(L, need, nge=None, drop=frozenset()):
                 add([-g[gk]] + [ljs[w_] for w_ in hiW])
                 for w_ in hiW: add([-g[gk], -ljs[w_]] + VS[ek, w_])
             add([-g['ljt']] + [ljs[z] for z in range(n) if z not in hiW])
+            for gk, ek in (('pt', 'ec4'), ('ptT', 'ecT')):      # phi(top) not an atom cut (when it is a candidate cut)
+                if gk not in need: continue
+                for p_ in hiW: add([-g[gk], -eqv(bot, top, p_)] + VS[ek, p_])
     if nge is not None: add([D(bot, nge, a) for a in atoms] if nge <= NJ else [-T])   # N >= nge: t_nge != bot
     def readF(model):
         Ms = set(l for l in model if l > 0)

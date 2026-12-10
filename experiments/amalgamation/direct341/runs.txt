@@ -1,0 +1,11 @@
+§34.3z³⁴¹ direct round (cwd experiments/amalgamation/direct341, PYTHONPATH=..:../../separation).
+python3 ../ks_probe.py LJm,LJt file hits.json hits2.json s281.json push.json noCG noNF part {0,1} 2   > r_ljm_{0,1}.txt
+python3 ../ks_probe.py PTm,PT file ljt4.json noCG noNF part 0 2         > (terminal; dumps ks_PT*_ljt4*.json)   ljt4.json = lattices #2 #5 #6 #7
+python3 ../ks_probe.py LJ ... part {0,1,2} 3                            > r_lj_*_stopped.txt (stopped: superseded by LC)
+python3 ../ks_probe.py LCm,LC planted 8 7 11 8 3 maxn 40 noCG noNF noPJ noUnb   > r_lc_w.txt
+python3 ../ks_probe.py LCm,LC file ... noCG noNF noPJ noUnb part i 3     > r_lc_h12_*_stopped*.txt (too slow, stopped)
+KS_SOLVER=g4 python3 lcsplit.py file hits.json hits2.json s281.json push.json part {0,1,2} 3 lim 120   > r_lcs_{0,1,2}.txt
+python3 ks35lc.py LCCm,LCC planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb   > r_lcc_w.txt      (second encoding)
+python3 ks35lc.py LCCm,LCC file hits.json hits2.json s281.json push.json noCG noPJ noUnb > r_lcc_h12.txt
+Samples only: lstar.py, ljt_anat.py, pool_cuts.py, lc.py, lmeet.py, ml.py, resid.py, rescue.py (pool = brief run 35's
+pool_w0.json, rebuilt by brief340/probes/pool.py).

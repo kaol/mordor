@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['LCm', 'LC'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG', 'noNF', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  LCm: guards ['NF', 'lcT', 'nsl', 'w0']
+  LC: guards ['NF', 'lc', 'lcT', 'nsl', 'w0']
+  #1 n=32 H=8 enc 1s LCm:SAT(1s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LC:unsat(377s)
+  #2 n=28 H=8 enc 0s LCm:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LC:unsat(100s)
+  #3 n=33 H=8 enc 1s LCm:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LC:unsat(564s)
+  #4 n=36 H=8 enc 1s LCm:SAT(1s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LC:unsat(712s)
+  #7 n=36 H=8 enc 1s LCm:SAT(3s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LC:unsat(1020s)
+TOTAL ['LCm', 'LC'] ['planted', '8', '7', '11', '8', '3'] None {'LCm': {'SAT': 5}, 'LC': {'UNSAT': 5}}

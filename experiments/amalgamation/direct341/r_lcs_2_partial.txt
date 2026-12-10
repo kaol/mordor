@@ -1,0 +1,2 @@
+lcsplit ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] (2, 3) per-cut limit 120.0 s | SAT = w is a landing-closed candidate cut, not an envN atom cut
+  #2 n=44 H=12 cuts 29 UNSAT 18 SAT [] TO [25, 31, 32, 35, 36, 37, 38, 39, 40, 41, 42] (1911s)

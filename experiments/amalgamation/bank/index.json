@@ -957,5 +957,19 @@
   "source": "brief run 35 cex/RN5_h12_l5.json (exact run 2, lattice #5); worker replay EC4m True, EC4 False",
   "statement": "RN5 fails as in s340_rn5_lineenv_h12_l3; envN has an atom cut at every candidate cut (46, 50, 52, 53, 55, 56, 57). |L| 59, H12, width 11, N 3, branch b; mu-fixed atoms [4]",
   "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (brief ks35 RTC/RN5; worker ks_probe EC4m noCG noNF)"
+ },
+ {
+  "file": "s341_phitop_notcut_h12.json",
+  "section": "\u00a7341",
+  "source": "worker direct341/ks_PT_file_ljt4.json_noCG_noNF_p0.json (exact, H12 hits[2])",
+  "statement": "Neither Lambda nor phi(top) is a canonical envN cut: Lambda = phi(top) v join of landings is top, phi(top) = 32 is a candidate cut but not an atom cut of envN (violator c = 4, y = 15); cut 35 is an envN atom cut. Refutes \"Lambda, else phi(top)\"",
+  "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (worker ks_probe noCG noNF)"
+ },
+ {
+  "file": "s341_noclosedcut_h12.json",
+  "section": "\u00a7341",
+  "source": "worker direct341/ks_LJt_file_hits.json_hits2.json_s281.json_push.json_noCG_noNF_p0.json (exact, H12 hits[2])",
+  "statement": "LC2 fails: in the RN4 world no candidate cut is landing-closed (the least landing-closed element above phi(top) is top; Lambda = top), although envN atom cuts exist",
+  "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (worker ks_probe noCG noNF)"
  }
 ]

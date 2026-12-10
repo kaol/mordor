@@ -1,0 +1,6 @@
+ks35 (ks_probe34 + brief run 35 patches: RN5 RN4 RTCn RTC RDAc; RN5 SAT = W0+NSL non-base model with a candidate cut and NO candidate cut that is an atom cut of N5 = T o nrm (RN4: of N4, line-free atoms enveloped too; RTCn: of F^T); RTC SAT = W0 non-base model with a candidate cut and NO candidate cut that is an atom cut of F^T; RDAc SAT = same with F in place of F^T) ['LCCm', 'LCC'] corpus ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] part None maxn None N>=None drop ['noCG', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  LCCm: guards ['lccT', 'nsl', 'w0']
+  LCC: guards ['lcc', 'nsl', 'w0']
+  #0 n=47 H=12 enc 2s LCCm:SAT(3s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LCC:unsat(1176s)
+  #1 n=46 H=12 enc 2s LCCm:SAT(5s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LCC:unsat(1230s)
+  #2 n=44 H=12 enc 1s LCCm:SAT(3s N1 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LCC:unsat(773s)

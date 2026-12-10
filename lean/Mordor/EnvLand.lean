@@ -66,4 +66,22 @@ theorem envNv_noViol_oneLine {H : ℕ} (hn : NoChain α (H + 1)) {c m w y : α} 
   exact land_not_le_row hmin htop hTb
     (((le_inf ((iter_le_envE hn hy hi).trans hv) hiw).trans hle).trans hm.2.2)
 
+/-- §34.3z³⁴¹: an atom under lines of `Z` is not an envN violator at `w` once some `b ≤ w`, `b ≰ c`, lies below a low
+element of every such line's descent (e.g. below all their landings). -/
+theorem envNv_noViol_common {H : ℕ} (hn : NoChain α (H + 1)) {c w y b : α}
+    (hc0 : F ⊥ c = ⊥) (hc2 : height H c ≤ 2) (hcb : c ≠ ⊥) (hne : (upLines F H c).Nonempty)
+    (hb : ∀ m ∈ upLines F H c, ∃ i, height H ((F m)^[i] (⊤ : α)) ≤ 2 ∧ b ≤ (F m)^[i] (⊤ : α))
+    (hbw : b ≤ w) (hbc : ¬ b ≤ c) (hy : 2 < height H y) : ¬ envNv F H c y ⊓ w ≤ c := by
+  intro hle
+  have hv : b ≤ envNv F H c y := by
+    unfold envNv; rw [if_pos ⟨hc0, hc2⟩, if_neg hcb, if_pos hne]
+    exact le_iInf₂ fun m hm => by
+      obtain ⟨i, hi, hbi⟩ := hb m hm; exact hbi.trans (iter_le_envE hn hy hi)
+  exact hbc ((le_inf hv hbw).trans hle)
+
+/-- §34.3z³⁴¹: the envelope hull lies above `φ(y)` at every column. So an
+envN violator `(c, y)` at `w` (with `φ(y) ≠ ⊥`) has `envN(c, y) ⊓ w = c` exactly. -/
+theorem phi_le_envNv {H : ℕ} (c y : α) : F ⊥ y ≤ envNv F H c y :=
+  ((F.mono bot_le) y).trans (le_envNv (F := F) (H := H) c y)
+
 end Mordor.OrbitHeight

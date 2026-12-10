@@ -1,0 +1,11 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['LJm', 'LJt'] corpus ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] part (1, 2) maxn None N>=None drop ['noCG', 'noNF'] | per lattice: exists F | SAT = the column has a model:
+  LJm: guards ['H', 'NF', 'ec3', 'ecn', 'ljT', 'nsl', 'w0']
+  LJt: guards ['H', 'NF', 'ec3', 'ecc', 'ecn', 'ljt', 'nsl', 'w0']
+  #1 n=46 H=12 enc 2s LJm:SAT(22s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:unsat(4s)
+  #3 n=48 H=12 enc 3s LJm:SAT(26s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:unsat(171s)
+  #5 n=59 H=12 enc 3s LJm:SAT(84s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:SAT(21s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #7 n=50 H=12 enc 2s LJm:SAT(32s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:SAT(3s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #9 n=52 H=12 enc 3s LJm:SAT(37s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:unsat(4s)
+  #11 n=42 H=13 enc 1s LJm:unsat(0s) LJt:unsat(0s)
+  #13 n=42 H=13 enc 1s LJm:SAT(6s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:unsat(3s)
+TOTAL ['LJm', 'LJt'] ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] (1, 2) {'LJm': {'SAT': 6, 'UNSAT': 1}, 'LJt': {'UNSAT': 5, 'SAT': 2}}

@@ -1,0 +1,10 @@
+k 3 cols ['vac', 'PC', 'PF', 'CKox', 'CF', 'CFm'] corpus ['tall', '9', '4', '1', '8']  part None
+  #0 n=22 H=9 vac:SAT PC:unsat PF:SAT CKox:unsat CF:unsat CFm:SAT 6s
+  #1 n=32 H=9 vac:SAT PC:unsat PF:SAT CKox:unsat CF:unsat CFm:SAT 98s
+  #2 n=29 H=9 vac:SAT PC:unsat PF:SAT CKox:unsat CF:unsat CFm:SAT 21s
+  #3 n=34 H=9 vac:SAT PC:unsat PF:SAT CKox:unsat CF:unsat CFm:SAT 53s
+  #4 n=33 H=9 vac:SAT PC:unsat PF:SAT CKox:unsat CF:unsat CFm:SAT 68s
+  #5 n=22 H=9 vac:SAT PC:unsat PF:SAT CKox:unsat CF:unsat CFm:SAT 3s
+  #6 n=33 H=9 vac:SAT PC:unsat PF:SAT CKox:unsat CF:unsat CFm:SAT 67s
+  #7 n=44 H=9 vac:SAT PC:unsat PF:SAT CKox:unsat CF:unsat CFm:SAT 605s
+TOTAL {('vac', 'SAT'): 8, ('PC', 'unsat'): 8, ('PF', 'SAT'): 8, ('CKox', 'unsat'): 8, ('CF', 'unsat'): 8, ('CFm', 'SAT'): 8}

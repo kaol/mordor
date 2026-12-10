@@ -1,0 +1,347 @@
+"""Brief run 38 (rg4.py = direct345/rg3.py + Φ columns). Φ_q(y) = ⨆_{r ⋖ q} F(r, y), the join of the rows of the
+lower covers of q (no row named).  New columns (each SAT = a model of W(k) [+DiagFree unless nodf] in which ...):
+  PC   no q ∈ R_k with h q = k rises (q < a q) and none is Φ-fixed (Φ_q(λ_k q) = q)   SAT refutes PhiCert(k)
+  PF   MUTANT (nearest refuted relative, refuted by stored models): no q ∈ R_k, h q = k, is Φ-fixed
+       (rise alternative dropped)                                                   SAT refutes PhiFix(k)
+  CF   some q ∈ R_k, h q = k, has F(q, λ_k q) = q but Φ_q(λ_k q) ≠ q               SAT refutes CellFix(k)
+       (CellFix: a non-rising good on-time element is Φ-fixed; with it PhiCert ⟺ ResGood)
+  NR   vacuity: W(k) with no q ∈ R_k, h q = k, rising (the world of PC's contradiction form)
+  SB   some good q ∈ R_k, h q = k (q ≤ F(q, λ_k q)), has λ_k q ∈ R_k               SAT refutes StayBad(k)
+       (StayBad: a certificate's landing exits; with it CK ⟹ CKx and, by certK_up, CKo ⟹ CKmox)
+Origin: §34.3z³⁴⁵ (direct round; copy of verdict344/rg2.py + BaseRow columns). Origin: §34.3z³⁴⁴: independent encoding of ResGood(k) and CertAtomK(k).
+Written from the Lean statements (DiagBackGood.lean), not from the brief's resgood.py.
+ORDER encoding (not one-hot): P(x,y,u) ⟺ u ≤ F(x,y); each P(x,y,·) a principal ideal (down-closed, join-closed);
+monotone in x and y.  a(x): Q(x,u) ⟺ u ≤ a(x) ⟺ ∃ y ≥ u post-fixed (y ≤ F(x,y)).  b(y): N(y,u) ⟺ b(y) ≤ u ⟺
+∃ x ≤ u pre-fixed (F(x,y) ≤ x).  R_0 = {⊥}; R_{k+1}(w) ⟺ R_k(w) ∨ ∃x (R_k(x) ∧ Q(x,w)) ∨ ∃ y ≥ w, ∃ v (R_k(v) ∧ N(y,v)).
+Descents of candidate rows order-encoded: D(g,0,·) = everything; D(g,i+1,u) ⟺ ∃ v (E(g,i,v) ∧ P(g,v,u)), E = exact value.
+World W(k): ⊤ ∉ R_{k+1}; R_{k+1} tight (h ≤ k+1); R_k non-tight; DiagFree(k) unless 'nodf'.
+Columns (each SAT = a model of W(k) in which ...):
+  vac  W(k) alone (hypothesis models)
+  RG   no g ∈ R_k, g ≠ ⊤, h(g) ≥ k is good (g ≤ a g or descent meets g)   SAT refutes ResGood(k)
+  RGo  mutant: as RG, but R_{k+1} only needs h ≤ k+2 (tightness offset)    SAT = offset world has no good element
+  CK   no (q ∈ R_k, h q = k; r ∈ R_{k-1}, r ≤ q; λ_k(q)) with F(r, λ_k q) = q   SAT refutes CertAtomK(k)
+  CKb  mutant: CK with r = ⊥ only
+  CKm  CK with r maximal in R_{k-1} ∩ ↓q                            SAT refutes "some maximal row certifies"
+  CKo  CK with h(r) = k - 1                                         SAT refutes "an on-time row certifies"
+  CKx  CK with λ_k q ∉ R_k                                          SAT refutes "an exiting landing certifies"
+  CKl  no q ∈ R_k, h q = k, with q = b(λ_k q)  (no row r)           SAT refutes "q is the least fixed point of F(·, λ_k q)"
+  CKmox CK with r maximal, on time and λ_k q ∉ R_k at once
+  CKA  no q (h q = k, in R_k, landing at height ≤ k+1) such that some on-time r ≤ q is in R_{k-1} and EVERY on-time
+       r ≤ q in R_{k-1} has F(r, λ_k q) = q                         SAT refutes "all on-time rows below q certify"
+  DGC  some on-time r ∈ R_{k-1} whose row descent from ⊤ meets r certifies NO q (q ∈ R_k, h q = k, r < q,
+       F(r, λ_k q) = q)                                              SAT refutes DGC ("descent-good rows certify")
+  DGCp mutant: DGC with "descent-good" weakened to "pre-diagonal" (F(r, r) ≤ r)
+  EDG  no on-time r ∈ R_{k-1} is descent-good                       SAT refutes EDG (existence)
+  CKlr CKl with additionally F(r, λ_k q) = q for some r ∈ R_{k-1}, r ≤ q   SAT refutes CKl ∧ CK jointly
+Every model is replayed by brute force (Kleene iteration for a and b, stage sets by definition).
+  python3 rg2.py k COLS CORPUS... [nodf] [part i n]"""
+import sys, itertools, json, collections, time
+sys.path.insert(0, '/home/user/mordor/experiments/amalgamation'); sys.path.insert(0, '/home/user/mordor/experiments/separation')
+from pysat.solvers import Cadical153
+from tight_probe import lattices
+argv = sys.argv[1:]; k = int(argv[0]); COLS = argv[1].split(','); rest = argv[2:]
+NODF = 'nodf' in rest; BR = [a for a in rest if a in ('r1T', 'r1n')]; rest = [a for a in rest if a not in ('nodf', 'r1T', 'r1n')]
+part = None
+if 'part' in rest:
+    j = rest.index('part'); part = (int(rest[j + 1]), int(rest[j + 2])); rest = rest[:j] + rest[j + 3:]
+print('k', k, 'cols', COLS, 'corpus', rest, 'nodf' if NODF else '', BR, 'part', part, flush=True)
+
+def replay(L, F):
+    n = L.n; le = L.le; h = L.rank; top = L.top
+    for x in range(n):
+        for y in range(n):
+            for x2 in range(n):
+                if le[x][x2]: assert le[F[x][y]][F[x2][y]] and le[F[y][x]][F[y][x2]]
+    def a(x):
+        v = top
+        while F[x][v] != v: v = F[x][v]
+        return v
+    def b(y):
+        v = 0
+        while F[v][y] != v: v = F[v][y]
+        return v
+    A = [a(x) for x in range(n)]; B = [b(y) for y in range(n)]
+    R = [{0}]
+    for _ in range(k + 1):
+        D = R[-1]; gen = set(D) | {A[x] for x in D} | {y for y in range(n) if B[y] in D}
+        R.append({w for w in range(n) if any(le[w][g] for g in gen)})
+    def desc(g):
+        out = [top]
+        for _ in range(L.height + 1): out.append(F[g][out[-1]])
+        return out
+    good = lambda g: le[g][A[g]] or g in desc(g)
+    return A, B, R, desc, good
+
+def run(L):
+    n = L.n; le = L.le; h = L.rank; top = L.top; H = L.height; jn = L.join
+    if H <= k + 1: return None
+    pool = {}; S = Cadical153(); add = S.add_clause
+    def v(*key):
+        if key not in pool: pool[key] = len(pool) + 1
+        return pool[key]
+    def iff_or(t, lits):
+        add([-t] + lits)
+        for l in lits: add([t, -l])
+    def iff_and(t, lits):
+        for l in lits: add([-t, l])
+        add([t] + [-l for l in lits])
+    P = lambda x, y, u: v('P', x, y, u)
+    for x in range(n):
+        for y in range(n):
+            add([P(x, y, 0)])
+            for u in range(n):
+                for w in L.covers_dn[u]: add([-P(x, y, u), P(x, y, w)])
+            for u, w in itertools.combinations(range(n), 2):
+                if not le[u][w] and not le[w][u]: add([-P(x, y, u), -P(x, y, w), P(x, y, jn[u][w])])
+            for x2 in L.covers_up[x]:
+                for u in range(n): add([-P(x, y, u), P(x2, y, u)])
+            for y2 in L.covers_up[y]:
+                for u in range(n): add([-P(x, y, u), P(x, y2, u)])
+    post = lambda x, y: P(x, y, y)
+    Q = lambda x, u: v('Q', x, u)
+    for x in range(n):
+        for u in range(n): iff_or(Q(x, u), [post(x, y) for y in range(n) if le[u][y]])
+    pre = lambda x, y: v('pre', x, y)
+    for x in range(n):
+        for y in range(n): iff_and(pre(x, y), [-P(x, y, u) for u in range(n) if not le[u][x]])
+    N = lambda y, u: v('N', y, u)
+    for y in range(n):
+        for u in range(n): iff_or(N(y, u), [pre(x, y) for x in range(n) if le[x][u]])
+    R = lambda i, w: v('R', i, w)
+    for w in range(n): add([R(0, w)] if w == 0 else [-R(0, w)])
+    for i in range(k + 1):
+        for y in range(n):
+            lits = []
+            for u in range(n):
+                t = v('bR', i, y, u); iff_and(t, [R(i, u), N(y, u)]); lits.append(t)
+            iff_or(v('bin', i, y), lits)
+        for w in range(n):
+            lits = [R(i, w)]
+            for x in range(n):
+                t = v('aR', i, x, w); iff_and(t, [R(i, x), Q(x, w)]); lits.append(t)
+            lits += [v('bin', i, y) for y in range(n) if le[w][y]]
+            iff_or(R(i + 1, w), lits)
+    def desc(g):
+        if ('desc', g) in pool: return
+        pool[('desc', g)] = 0
+        for i in range(H + 1):
+            for u in range(n):
+                if i == 0: add([v('D', g, 0, u)])
+                iff_and(v('E', g, i, u), [v('D', g, i, u)] + [-v('D', g, i, w) for w in L.covers_up[u]])
+            for u in range(n):
+                lits = []
+                for val in range(n):
+                    t = v('DP', g, i, val, u); iff_and(t, [v('E', g, i, val), P(g, val, u)]); lits.append(t)
+                iff_or(v('D', g, i + 1, u), lits)
+    stT = v('stT')
+    def Bv(r, z, c):   # F(r, z) ≤ c
+        t = v('B', r, z, c)
+        if ('Bd', r, z, c) not in pool:
+            pool[('Bd', r, z, c)] = 0
+            iff_and(t, [-P(r, z, u) for u in range(n) if not le[u][c]])
+        return t
+    def fixv(q, z):    # Φ_q(z) = q  ⟺  ∀ r ⋖ q: F(r,z) ≤ q  ∧  ∀ j ⋖ q ∃ r ⋖ q: F(r,z) ≰ j
+        t = v('fix', q, z)
+        if ('fixd', q, z) not in pool:
+            pool[('fixd', q, z)] = 0
+            lc = L.covers_dn[q]; parts = [Bv(r, z, q) for r in lc]
+            for j in lc:
+                o = v('fixo', q, z, j); iff_or(o, [-Bv(r, z, j) for r in lc]); parts.append(o)
+            iff_and(t, parts)
+        return t
+    def world():
+        add([-R(k + 1, top)])
+        for z in range(n):
+            if h[z] > k + 2: add([-R(k + 1, z)])
+            elif h[z] == k + 2: add([-stT, -R(k + 1, z)])
+        add([R(k, z) for z in range(n) if h[z] > k])
+        if 'r1T' in BR:
+            for z in range(n):
+                if h[z] > 1: add([-R(1, z)])
+        if 'r1n' in BR: add([R(1, z) for z in range(n) if h[z] > 1])
+        if not NODF:
+            for i in range(1, k):
+                for r in range(n):
+                    if h[r] >= i: add([-R(i, r), -P(r, r, r)])
+    sels = {}
+    world()
+    for col in COLS:
+        s = v('sel', col); sels[col] = s
+        if col in ('RGo', 'vac'): continue
+        if col == 'RG':
+            for g in range(n):
+                if g == top or h[g] < k: continue
+                desc(g)
+                add([-s, -R(k, g), -Q(g, g)])
+                for i in range(H + 1): add([-s, -R(k, g), -v('E', g, i, g)])
+        elif col in ('DGC', 'DGCp'):
+            ch = [r for r in range(n) if h[r] == k - 1]
+            X = lambda r: v('X', col, r)
+            add([-s] + [X(r) for r in ch])
+            for r in ch:
+                add([-X(r), R(k - 1, r)])
+                if col == 'DGC':
+                    desc(r); add([-X(r)] + [v('E', r, i, r) for i in range(H + 1)])
+
+                if col == 'DGCp':
+                    for u in range(n):
+                        if not le[u][r]: add([-X(r), -P(r, r, u)])
+                for q in range(n):
+                    if h[q] != k or not le[r][q]: continue
+                    desc(q)
+                    if ('lowd', q) not in pool:
+                        pool[('lowd', q)] = 0
+                        for i in range(H + 1): iff_or(v('low', q, i), [v('E', q, i, z) for z in range(n) if h[z] <= k + 1])
+                    for i in range(H + 1):
+                        for z in range(n):
+                            if h[z] > k + 1: continue
+                            cl = [-X(r), -R(k, q), -v('E', q, i, z), -P(r, z, q)] + [P(r, z, w) for w in L.covers_up[q]]
+                            if i > 0: cl.append(v('low', q, i - 1))
+                            add(cl)
+        elif col == 'EDG':
+            for r in range(n):
+                if h[r] != k - 1: continue
+                desc(r)
+                for i in range(H + 1): add([-s, -R(k - 1, r), -v('E', r, i, r)])
+        elif col == 'NR':     # vacuity of PhiCert's contradiction world: W(k) with no on-time riser in R_k
+            for q in range(n):
+                if h[q] != k: continue
+                for u in L.covers_up[q]: add([-s, -R(k, q), -Q(q, u)])
+        elif col in ('PC', 'PF', 'CF', 'SB'):
+            for q in range(n):
+                if h[q] != k: continue
+                desc(q)
+                low = lambda i, q=q: v('low', q, i)
+                if ('lowd', q) not in pool:
+                    pool[('lowd', q)] = 0
+                    for i in range(H + 1): iff_or(low(i), [v('E', q, i, z) for z in range(n) if h[z] <= k + 1])
+                if col == 'PC':   # no rise: q ∈ R_k ⟹ ¬(u ≤ a q) for every upper cover u of q
+                    for u in L.covers_up[q]: add([-s, -R(k, q), -Q(q, u)])
+                for i in range(H + 1):
+                    for z in range(n):
+                        if h[z] > k + 1: continue
+                        first = [-v('E', q, i, z)] + ([low(i - 1)] if i > 0 else [])
+                        if col in ('PC', 'PF'):
+                            add([-s, -R(k, q)] + first + [-fixv(q, z)])
+                        else:
+                            X = v('X', col, q, i, z); sels.setdefault(('Xs', col), []).append(X)
+                            add([-X, R(k, q)]); add([-X, v('E', q, i, z)])
+                            if i > 0: add([-X, -low(i - 1)])
+                            if col == 'CF':   # F(q, z) = q exactly and not Φ-fixed
+                                add([-X, P(q, z, q)])
+                                for w in L.covers_up[q]: add([-X, -P(q, z, w)])
+                                add([-X, -fixv(q, z)])
+                            else:             # SB: q ≤ F(q, z) and z ∈ R_k
+                                add([-X, P(q, z, q)]); add([-X, R(k, z)])
+            if col in ('CF', 'SB'): add([-s] + sels.get(('Xs', col), []))
+        elif col in ('CK', 'CKb', 'CKm', 'CKo', 'CKx', 'CKl', 'CKlr', 'CKmox', 'CKA'):
+            for q in range(n):
+                if h[q] != k: continue
+                desc(q)
+                low = lambda i: v('low', q, i)
+                if ('low', q, 0) not in pool or ('lowd', q) not in pool:
+                    pool[('lowd', q)] = 0
+                    for i in range(H + 1): iff_or(low(i), [v('E', q, i, z) for z in range(n) if h[z] <= k + 1])
+                for i in range(H + 1):
+                    for z in range(n):
+                        if h[z] > k + 1: continue
+                        base = [-s, -R(k, q), -v('E', q, i, z)] + ([low(i - 1)] if i > 0 else [])
+                        bq = [-N(z, q)] + [N(z, w) for w in L.covers_dn[q]]     # clause part: ¬(b z = q)
+                        if col == 'CKl': add(base + bq); continue
+                        if col == 'CKA':
+                            on = [r for r in range(n) if le[r][q] and h[r] == k - 1]
+                            if not on: continue
+                            e = v('eA', q)
+                            for r in on: add([e, -R(k - 1, r)])
+                            cl = base + [-e]
+                            for r in on:
+                                t = v('tA', q, i, z, r); add([-t, R(k - 1, r)]); add([-t, -P(r, z, q)] + [P(r, z, w) for w in L.covers_up[q]])
+                                cl.append(t)
+                            add(cl); continue
+                        for r in range(n):
+                            if not le[r][q] or (col == 'CKb' and r != 0) or (col in ('CKo', 'CKmox') and h[r] != k - 1): continue
+                            cl = base + [-R(k - 1, r), -P(r, z, q)] + [P(r, z, w) for w in L.covers_up[q]]
+                            if col in ('CKm', 'CKmox'): cl += [R(k - 1, r2) for r2 in range(n) if r2 != r and le[r][r2] and le[r2][q]]
+                            if col in ('CKx', 'CKmox'): cl += [R(k, z)]
+                            if col == 'CKlr': cl += bq
+                            add(cl)
+    res = {}
+    for col in COLS:
+        cs = {'RGo': 'RG', 'vac': None}.get(col, col)
+        asm = ([sels[cs]] if cs else []) + [-sels[c] for c in sels if isinstance(c, str) and c != cs] + ([] if col == 'RGo' else [stT])
+        t0 = time.time(); sat = S.solve(assumptions=asm)
+        res[col] = (sat, round(time.time() - t0, 1))
+        if sat:
+            m = set(l for l in S.get_model() if l > 0)
+            F = [[max((u for u in range(n) if P(x, y, u) in m), key=lambda u: h[u]) for y in range(n)] for x in range(n)]
+            for x in range(n):
+                for y in range(n): assert all((P(x, y, u) in m) == le[u][F[x][y]] for u in range(n)), 'not principal'
+            A, B, Rs, dsc, good = replay(L, F)
+            for i in range(k + 2):
+                assert Rs[i] == {w for w in range(n) if R(i, w) in m}, ('stage mismatch', i)
+            assert top not in Rs[k + 1] and all(h[z] <= k + 1 + (col == 'RGo') for z in Rs[k + 1]) and any(h[z] > k for z in Rs[k])
+            if 'r1T' in BR: assert all(h[z] <= 1 for z in Rs[1])
+            if 'r1n' in BR: assert any(h[z] > 1 for z in Rs[1])
+            if not NODF: assert not any(h[r] >= i and le[r][F[r][r]] for i in range(1, k) for r in Rs[i])
+            if col in ('RG', 'RGo'): assert not any(good(g) for g in Rs[k] if g != top and h[g] >= k)
+            if col in ('CK', 'CKb', 'CKm', 'CKo', 'CKx', 'CKl', 'CKlr', 'CKmox', 'CKA'):
+                for q in Rs[k]:
+                    if h[q] != k: continue
+                    d = dsc(q); i = next((i for i, z in enumerate(d) if h[z] <= k + 1), None)
+                    if i is None: continue
+                    lam = d[i]
+                    def okr(r):
+                        if col == 'CKb' and r != 0: return False
+                        if col in ('CKo', 'CKmox') and h[r] != k - 1: return False
+                        if col in ('CKm', 'CKmox') and any(r2 != r and le[r][r2] and le[r2][q] for r2 in Rs[k - 1]): return False
+                        if col in ('CKx', 'CKmox') and lam in Rs[k]: return False
+                        if col == 'CKlr' and B[lam] != q: return False
+                        return True
+                    if col == 'CKl': assert B[lam] != q
+                    elif col == 'CKA':
+                        on = [r for r in Rs[k - 1] if le[r][q] and h[r] == k - 1]
+                        assert not (on and all(F[r][lam] == q for r in on))
+                    else: assert not any(F[r][lam] == q for r in Rs[k - 1] if le[r][q] and okr(r))
+            if col in ('DGC', 'DGCp', 'EDG'):
+                def lamk(q):
+                    d = dsc(q); return next((z for z in d if h[z] <= k + 1), None)
+                def certifies(r):
+                    return any(h[q] == k and le[r][q] and lamk(q) is not None and F[r][lamk(q)] == q for q in Rs[k])
+                on = [r for r in Rs[k - 1] if h[r] == k - 1]
+                if col == 'EDG': assert not any(r in dsc(r) for r in on)
+                elif col == 'DGC': assert any(r in dsc(r) and not certifies(r) for r in on)
+                else: assert any(le[F[r][r]][r] and not certifies(r) for r in on)
+            if col in ('PC', 'PF', 'CF', 'SB', 'NR'):
+                def lamk(q):
+                    d = dsc(q); return next((z for z in d if h[z] <= k + 1), None)
+                def Phi(q, y):
+                    out = 0
+                    for r in L.covers_dn[q]: out = jn[out][F[r][y]]
+                    return out
+                onq = [q for q in Rs[k] if h[q] == k]
+                fixq = [q for q in onq if Phi(q, lamk(q)) == q]
+                rise = [q for q in onq if le[q][A[q]] and A[q] != q]
+                if col == 'PC': assert not fixq and not rise
+                if col == 'NR': assert not rise
+                if col == 'PF': assert not fixq
+                if col == 'CF': assert any(F[q][lamk(q)] == q and Phi(q, lamk(q)) != q for q in onq)
+                if col == 'SB': assert any(le[q][F[q][lamk(q)]] and lamk(q) in Rs[k] for q in onq)
+            res[col] += (dict(sets=L.S, F=F, k=k),)
+    S.delete()
+    return res, ()
+
+T = collections.Counter(); models = []
+for idx, L in enumerate(lattices(rest)):
+    if part and idx % part[1] != part[0]: continue
+    t0 = time.time(); r = run(L)
+    if r is None: print(f'  #{idx} n={L.n} H={L.height} skip', flush=True); continue
+    res, _ = r
+    line = ' '.join(f"{c}:{'SAT' if x[0] else 'unsat'}({x[1]}s)" for c, x in res.items())
+    print(f'  #{idx} n={L.n} H={L.height} {line}', flush=True)
+    for c, x in res.items():
+        T[c, 'SAT' if x[0] else 'unsat'] += 1
+        if x[0]: models.append(dict(col=c, idx=idx, **x[2]))
+print('TOTAL', dict(T), flush=True)
+if models:
+    tag = '_'.join(['rg4', COLS[1] if len(COLS) > 1 else COLS[0], str(k)] + rest[:5] + (['nodf'] if NODF else []) + BR + ([f'p{part[0]}'] if part else []))
+    json.dump(models, open(f'{tag}.json', 'w'))

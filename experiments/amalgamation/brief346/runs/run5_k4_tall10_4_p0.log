@@ -1,0 +1,4 @@
+k 4 cols ['vac', 'NR', 'PC', 'PF', 'CF', 'SB'] corpus ['tall', '10', '4', '1', '8']  [] part (0, 4)
+  #0 n=33 H=10 vac:SAT(0.7s) NR:SAT(0.0s) PC:unsat(6.6s) PF:SAT(0.1s) CF:unsat(8.7s) SB:unsat(2.6s)
+  #4 n=38 H=10 vac:SAT(1.6s) NR:SAT(0.0s) PC:unsat(30.1s) PF:SAT(0.0s) CF:unsat(12.5s) SB:unsat(7.3s)
+TOTAL {('vac', 'SAT'): 2, ('NR', 'SAT'): 2, ('PC', 'unsat'): 2, ('PF', 'SAT'): 2, ('CF', 'unsat'): 2, ('SB', 'unsat'): 2}

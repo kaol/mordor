@@ -1,0 +1,4 @@
+k 2 cols ['vac', 'NR', 'PC', 'PF', 'CF', 'SB'] corpus ['closure', '6', '12', '9', '8']  [] part (1, 4)
+  #1 n=25 H=5 vac:SAT(0.1s) NR:SAT(0.0s) PC:unsat(2.7s) PF:SAT(0.0s) CF:unsat(2.5s) SB:unsat(0.5s)
+  #5 n=24 H=5 vac:SAT(0.1s) NR:SAT(0.0s) PC:unsat(1.2s) PF:SAT(0.0s) CF:unsat(0.6s) SB:unsat(1.6s)
+TOTAL {('vac', 'SAT'): 2, ('NR', 'SAT'): 2, ('PC', 'unsat'): 2, ('PF', 'SAT'): 2, ('CF', 'unsat'): 2, ('SB', 'unsat'): 2}

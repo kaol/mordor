@@ -1055,5 +1055,68 @@
   "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
   "statement": "PreDiagCollapse (i): descent-good p \u2208 R_1 (k = 2), G = F \u2294 p on [p, top]: a_G(p) = p, R^G_1 \u2286 R_2, but R^G_2 not \u2286 R_3",
   "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
+ },
+ {
+  "file": "s346_goodbelowtoplanding_h8.json",
+  "section": "\u00a7346",
+  "source": "brief run 38 brief346/cex/b38_GoodBelowTopLanding.json (pool:rg2_2_tall_8_4_1_8.json:vac; 46/263 models of this source set; re-checked by verdict346/verify346.py)",
+  "statement": "W(k)+DiagFree(k) => some good g in R_k with g != top, h g >= k, and some t in R_k with h t = k+1 have g <= lam_k t",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s346_phicertb_h8.json",
+  "section": "\u00a7346",
+  "source": "brief run 38 brief346/cex/b38_PhiCertB.json (pool:rg2_2_tall_8_4_1_8_r1n.json:CKb; 32/263 models of this source set; re-checked by verdict346/verify346.py)",
+  "statement": "W(k)+DiagFree(k) => some q in R_k, h q = k, with all lower covers of q in R_{k-1} (full base), and q < a q or Phi_q(lam_k q) = q",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s346_phicertbr_h8.json",
+  "section": "\u00a7346",
+  "source": "brief run 38 brief346/cex/b38_PhiCertBr.json (pool:rg2_2_tall_8_4_1_8_r1T.json:CKb; 17/263 models of this source set; re-checked by verdict346/verify346.py)",
+  "statement": "W(k)+DiagFree(k) => some on-time q in R_k rises, or is Phi-fixed with all lower covers in R_{k-1} (full base)",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s346_phifix_h6.json",
+  "section": "\u00a7346",
+  "source": "brief run 38 brief346/cex/b38_PhiFix.json (exact:rg4_NR_2_closure_6_12_9_8_p0.json:PF#0; 39/39 models of this source set; re-checked by verdict346/verify346.py)",
+  "statement": "W(k)+DiagFree(k) => some q in R_k, h q = k, with Phi_q(lam_k q) = q, Phi_q(y) = join of F(r,y) over lower covers r of q [calibrated MUTANT of PhiCert: rise alternative dropped]",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s346_roundv1all_transfer_h6.json",
+  "section": "\u00a7346",
+  "source": "brief run 38 brief346/cex/b38_RoundV1all_transfer.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 253/263 models of this source set; re-checked by verdict346/verify346.py)",
+  "statement": "W(k)+DiagFree(k) => every G-good element of R^G_k (G = F v rho_all, rho_all = join of all r in R_{k-1} below x) is F-good, in R_k, on time",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s346_roundv1on_world_h6.json",
+  "section": "\u00a7346",
+  "source": "brief run 38 brief346/cex/b38_RoundV1on_world.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 244/263 models of this source set; re-checked by verdict346/verify346.py)",
+  "statement": "W(k)+DiagFree(k) => G(x,y) = F(x,y) v rho(x), rho(x) = join of on-time r in R_{k-1} below x, has top not in R^G_{k+1} and R^G_{k+1} tight",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s346_roundv2on_world_h6.json",
+  "section": "\u00a7346",
+  "source": "brief run 38 brief346/cex/b38_RoundV2on_world.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 244/263 models of this source set; re-checked by verdict346/verify346.py)",
+  "statement": "W(k)+DiagFree(k) => G(x,y) = F(x,y) v (rho(x) meet y), rho as in RoundV1on, has top not in R^G_{k+1} and R^G_{k+1} tight",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s346_topcovergood_h6.json",
+  "section": "\u00a7346",
+  "source": "brief run 38 brief346/cex/b38_TopCoverGood.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 202/263 models of this source set; re-checked by verdict346/verify346.py)",
+  "statement": "W(k)+DiagFree(k) => some t in R_k with h t = k+1 has a good lower cover",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s346_violk_direct_h6.json",
+  "section": "\u00a7346",
+  "source": "brief run 38 brief346/cex/b38_ViolK_direct.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 91/263 models of this source set; re-checked by verdict346/verify346.py)",
+  "statement": "W(k)+DiagFree(k) => some on-time q in R_k rises, or has all lower covers in R_{k-1} and a direct violator on L: some y with h y >= k+2 and (meet over rows x in R_k above q of E_x(y)) meet Phi_q(top) <= q, E_x(y) = sInf succSet F x y (the hypothesis of envViol_goodK with R and w taken extremal)",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
  }
 ]

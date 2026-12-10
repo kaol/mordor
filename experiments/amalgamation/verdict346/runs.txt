@@ -1,0 +1,19 @@
+§34.3z³⁴⁶ — verdict on brief run 38 (brief346/). Worker encoding pc2.py: brief run 37's one-hot base (amalg_sat.Enc),
+Φ_q by an explicit one-hot join chain over the lower covers; landing via descent indices; every SAT model replayed by
+brute force (direct345/ivl.stagesOf). Quantifiers in pc2.py's docstring. World W(k) ∧ DiagFree(k).
+  PC   SAT refutes PhiCert          PF   mutant PhiFix (rise alternative dropped)
+  CKox SAT refutes CKox (second encoding of §345's CKmox, ⟺ CKox by certK_up)
+  CF   SAT refutes CellFix          CFm  mutant: some on-time riser is not Φ-fixed
+
+python3 pc2.py k vac,PC,PF,CKox,CF,CFm CORPUS
+r_2_closure_6_12_9_8.txt         k=2 |L| 18–29 H 5–6   vac 8/8 | PC 0 | PF 8 | CKox 0 | CF 0 | CFm 8
+r_2_tall_8_4_1_8.txt             k=2 |L| 19–33 H 8     vac 8/8 | PC 0 | PF 8 | CKox 0 | CF 0 | CFm 8
+r_3_tall_9_4_1_8.txt             k=3 |L| 22–44 H 9     vac 8/8 | PC 0 | PF 8 | CKox 0 | CF 0 | CFm 8
+r_2_tall_10_4_1_8_partial.txt    k=2 #0–#3 |L| 33–45 H 10   vac 4/4 | PC 0 | PF 4 | CKox 0 | CF 0 | CFm 4  (killed by a worker restart)
+r_2_tall_8_6_1_8_partial.txt     k=2 #0–#5 |L| 22–42 H 8    vac 6/6 | PC 0 | PF 5 | CKox 0 | CF 0 | CFm 6  (killed; #3 PF unsat: PC silent there)
+r_4_tall_10_4_1_8_partial.txt    k=4 #0–#2 |L| 33–45 H 10   vac 3/3 | PC 0 | PF 3 | CKox 0 | CF 0 | CFm 3  (killed)
+pc2_*.json: SAT models (vac, PF, CFm).
+
+Brief run 38's nine counterexamples re-checked by verify346.py (own brute force via direct345/verify345.ctx) and banked
+as s346_*. GoodBelowTopLanding needs g ∈ R_k, g ≠ ⊤, h(g) ≥ k (the brief's code; its stated text omitted it).
+Lean: PhiBase.lean installed unchanged except for the #print axioms lines; build 1474 jobs; axioms standard.

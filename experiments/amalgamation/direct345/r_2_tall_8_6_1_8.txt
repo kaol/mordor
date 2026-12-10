@@ -1,0 +1,10 @@
+k 2 cols ['vac', 'CK', 'CKm', 'CKo', 'CKx', 'CKmox', 'CKA', 'CKl'] corpus ['tall', '8', '6', '1', '8']  [] part None
+  #0 n=31 H=8 vac:SAT(0.2s) CK:unsat(4.1s) CKm:unsat(3.7s) CKo:unsat(0.6s) CKx:unsat(0.7s) CKmox:unsat(0.7s) CKA:SAT(0.0s) CKl:SAT(0.0s)
+  #1 n=39 H=8 vac:SAT(1.6s) CK:unsat(43.6s) CKm:unsat(21.0s) CKo:unsat(17.1s) CKx:unsat(11.3s) CKmox:unsat(11.5s) CKA:SAT(0.1s) CKl:SAT(0.0s)
+  #2 n=32 H=8 vac:SAT(0.1s) CK:unsat(8.2s) CKm:unsat(3.3s) CKo:unsat(2.6s) CKx:unsat(1.3s) CKmox:unsat(1.5s) CKA:SAT(0.0s) CKl:SAT(0.0s)
+  #3 n=22 H=8 vac:SAT(0.0s) CK:unsat(0.2s) CKm:unsat(0.1s) CKo:unsat(0.1s) CKx:unsat(0.1s) CKmox:unsat(0.1s) CKA:unsat(0.1s) CKl:SAT(0.0s)
+  #4 n=42 H=8 vac:SAT(2.3s) CK:unsat(63.5s) CKm:unsat(37.2s) CKo:unsat(33.5s) CKx:unsat(27.5s) CKmox:unsat(30.7s) CKA:SAT(0.1s) CKl:SAT(0.0s)
+  #5 n=34 H=8 vac:SAT(0.5s) CK:unsat(11.8s) CKm:unsat(4.7s) CKo:unsat(4.5s) CKx:unsat(5.7s) CKmox:unsat(2.8s) CKA:SAT(0.0s) CKl:SAT(0.0s)
+  #6 n=35 H=8 vac:SAT(0.5s) CK:unsat(23.5s) CKm:unsat(5.9s) CKo:unsat(6.0s) CKx:unsat(8.0s) CKmox:unsat(4.3s) CKA:SAT(0.1s) CKl:SAT(0.0s)
+  #7 n=42 H=8 vac:SAT(0.9s) CK:unsat(73.5s) CKm:unsat(49.0s) CKo:unsat(35.8s) CKx:unsat(30.3s) CKmox:unsat(32.8s) CKA:SAT(0.0s) CKl:SAT(0.0s)
+TOTAL {('vac', 'SAT'): 8, ('CK', 'unsat'): 8, ('CKm', 'unsat'): 8, ('CKo', 'unsat'): 8, ('CKx', 'unsat'): 8, ('CKmox', 'unsat'): 8, ('CKA', 'SAT'): 7, ('CKl', 'SAT'): 8, ('CKA', 'unsat'): 1}

@@ -1,0 +1,10 @@
+k 3 cols ['vac', 'DGC', 'DGCp', 'EDG'] corpus ['tall', '9', '4', '1', '8']  [] part None
+  #0 n=22 H=9 vac:SAT(0.1s) DGC:unsat(0.8s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #1 n=32 H=9 vac:SAT(1.5s) DGC:SAT(11.0s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #2 n=29 H=9 vac:SAT(0.1s) DGC:SAT(1.0s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #3 n=34 H=9 vac:SAT(0.9s) DGC:SAT(15.4s) DGCp:SAT(0.0s) EDG:SAT(0.2s)
+  #4 n=33 H=9 vac:SAT(0.5s) DGC:SAT(9.7s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #5 n=22 H=9 vac:SAT(0.0s) DGC:SAT(0.4s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #6 n=33 H=9 vac:SAT(0.6s) DGC:unsat(23.3s) DGCp:SAT(0.0s) EDG:SAT(0.1s)
+  #7 n=44 H=9 vac:SAT(3.3s) DGC:SAT(67.7s) DGCp:SAT(0.1s) EDG:SAT(0.1s)
+TOTAL {('vac', 'SAT'): 8, ('DGC', 'unsat'): 2, ('DGCp', 'SAT'): 8, ('EDG', 'SAT'): 8, ('DGC', 'SAT'): 6}

@@ -1,0 +1,10 @@
+k 2 cols ['vac', 'DGC', 'DGCp', 'EDG'] corpus ['closure', '6', '12', '9', '8']  [] part None
+  #0 n=18 H=6 vac:SAT(0.0s) DGC:unsat(0.2s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #1 n=25 H=5 vac:SAT(0.1s) DGC:SAT(0.1s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #2 n=24 H=5 vac:SAT(0.0s) DGC:SAT(0.0s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #3 n=24 H=6 vac:SAT(0.0s) DGC:SAT(0.3s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #4 n=29 H=5 vac:SAT(0.2s) DGC:SAT(2.0s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #5 n=24 H=5 vac:SAT(0.1s) DGC:SAT(0.9s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #6 n=28 H=6 vac:SAT(0.2s) DGC:SAT(0.3s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+  #7 n=24 H=6 vac:SAT(0.1s) DGC:SAT(0.2s) DGCp:SAT(0.0s) EDG:SAT(0.0s)
+TOTAL {('vac', 'SAT'): 8, ('DGC', 'unsat'): 1, ('DGCp', 'SAT'): 8, ('EDG', 'SAT'): 8, ('DGC', 'SAT'): 7}

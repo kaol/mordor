@@ -1020,5 +1020,40 @@
   "source": "brief run 37 brief344/cex/b37_diagtopk_tall8_h8.json (exact; re-checked by verdict344/verify344.py)",
   "statement": "DiagTopK: level-2 residue (top not in R_3, R_3 tight, R_2 non-tight, DiagFree(2)) with no diagonal r <= F r r in R_2, r != top, h(r) >= 2 (|L| 19, H 8)",
   "world": "level-2 residue"
+ },
+ {
+  "file": "s345_dgc_h8.json",
+  "section": "\u00a7345",
+  "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
+  "statement": "DGC: in the level-k residue (k = 2) some on-time row r \u2208 R_{k-1} whose descent from top meets r certifies no q (F(r, \u03bb_k q) = q)",
+  "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
+ },
+ {
+  "file": "s345_edg_h6.json",
+  "section": "\u00a7345",
+  "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
+  "statement": "EDG: in the level-k residue (k = 2) no on-time r \u2208 R_{k-1} is descent-good",
+  "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
+ },
+ {
+  "file": "s345_cka_h8.json",
+  "section": "\u00a7345",
+  "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
+  "statement": "CKA: in the level-k residue (k = 2) no certified q has every on-time r \u2264 q in R_{k-1} certifying it",
+  "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
+ },
+ {
+  "file": "s345_ckl_h8.json",
+  "section": "\u00a7345",
+  "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
+  "statement": "CKl: in the level-k residue (k = 2) no q \u2208 R_k of height k equals b(\u03bb_k q)",
+  "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
+ },
+ {
+  "file": "s345_prediag_r2_h8.json",
+  "section": "\u00a7345",
+  "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
+  "statement": "PreDiagCollapse (i): descent-good p \u2208 R_1 (k = 2), G = F \u2294 p on [p, top]: a_G(p) = p, R^G_1 \u2286 R_2, but R^G_2 not \u2286 R_3",
+  "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
  }
 ]

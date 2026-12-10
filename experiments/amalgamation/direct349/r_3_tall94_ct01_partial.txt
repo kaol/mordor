@@ -1,0 +1,2 @@
+k 3 cols ['vac', 'CT0t', 'CT0', 'CT0m', 'CT1'] corpus ['tall', '9', '4', '1', '8']  part None
+  #0 n=22 H=9 vac:SAT CT0t:unsat CT0wit=(9, 15) CT0:SAT CT0mwit=(9, 15) CT0m:SAT CT1wit=(9, 15) CT1:SAT 6s

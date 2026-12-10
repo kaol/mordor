@@ -1,0 +1,8 @@
+k 3 cols ['CT1', 'CT0c', 'CT2c'] corpus ['tall', '9', '4', '1', '8']  part None
+  #0 n=22 H=9 CT1wit=(9, 15) CT1:SAT CT0c:unsat CT2c:unsat 7s
+  #1 n=32 H=9 CT1wit=(13, 24) CT1:SAT CT0c:unsat CT2c:unsat 89s
+  #2 n=29 H=9 CT1wit=(15, 23) CT1:SAT CT0c:unsat CT2c:unsat 26s
+  #3 n=34 H=9 CT1wit=(17, 27) CT1:SAT CT0c:unsat CT2c:unsat 49s
+  #4 n=33 H=9 CT1wit=(12, 24) CT1:SAT CT0c:unsat CT2c:unsat 48s
+  #5 n=22 H=9 CT1wit=(8, 17) CT1:SAT CT0c:unsat CT2c:unsat 5s
+  #6 n=33 H=9 CT1wit=(16, 26) CT1:SAT CT0c:unsat CT2c:unsat 58s

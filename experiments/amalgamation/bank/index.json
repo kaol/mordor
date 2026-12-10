@@ -1167,5 +1167,12 @@
   "source": "brief run 39 brief348/cex/b39_ncpm_k3_h9_n22.json (re-checked by verdict348/verify348.py)",
   "statement": "NoCutPhiCertB [calibrated MUTANT of brief run 39's lead NoCutPhiCert]: in the no-rise, no-dip, no-cut world some on-time q with full base is Phi-fixed",
   "world": "level-k residue W(k) + DiagFree(k), k = 3"
+ },
+ {
+  "file": "s349_cuttransfer_k2_h8.json",
+  "section": "\u00a7349",
+  "source": "direct349/pc5.py CT1 on tall 8 4 1 8 #4 (re-checked by direct349/anat349.py and a separate brute-force descent check)",
+  "statement": "CutTransfer (brief run 39 programme B): w a level-k cut (w != top, h w >= k+2, F(x,w) <= w for all x in R_k below w) with the restricted world of F meet w (g in R^w_k, R^w_{k+1} tight, w not in R^w_{k+1}, R^w_k not tight, DiagFree^w), g on time (h g = k) with its F-meet-w descent from w meeting g => g good in F. Here g = 9, w = 23: F(g,top) = 19 not <= w (TopAbs fails); F-descent 28,19,14,4 misses g, a(g) = 4. The only F_w-good on-time element at w = 23 (and 27) is 9, so \"some restricted-good element transfers\" also fails here.",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
  }
 ]

@@ -1,0 +1,24 @@
+§34.3z³⁴⁹ direct round: CutTransfer. Worker encoding pc5.py (= verdict348/pc4.py one-hot base + columns below).
+SAT of every CT column = a W(k) ∧ DiagFree(k) model with an on-time g ∈ R_k (h g = k, g ≠ ⊤) NOT good (a(g) ≱ g,
+row g's descent from ⊤ never equals g) and some w ≠ ⊤, g ≤ w, with (F g)^i w = g for some i, and
+  CT0  h(w) ≥ k+2, F(g,w) ≤ w             CT0t CT0 + F(g,⊤) ≤ w (TopAbs)      CT0m h(w) ≥ k+2 only (mutant)
+  CT1  CT0 + full cut F(x,w) ≤ w on R_k∩↓w CT2 CT1 + F(r,⊤) ≤ w ∀ r ∈ R_{k−1}  CT2c CT1 + Φ_g(⊤) ≤ w
+  CT0c CT0 + Φ_g(⊤) ≤ w
+Every SAT model replayed by brute force (witness (g, w) printed).
+
+Round 1 (python3 pc5.py k vac,CT0t,CT0,CT0m,CT1 CORPUS; stopped once the pattern was clear, logs *_ct01_partial):
+  closure 6 12 9 8 k=2 #0–#5, tall 8 4 1 8 k=2 #0–#3, tall 9 4 1 8 k=3 #0: CT0t unsat 11/11; CT0, CT0m, CT1 SAT 11/11.
+  smoke_ct_tall84_p0.json (part 0 4, #0 #4): CT1 SAT; anat349.py: on #4 (g 9, w 23 and 27) the FULL restricted world
+  holds (cut, g ∈ R^w_k, R^w_{k+1} tight, w ∉ R^w_{k+1}, R^w_k not tight, DiagFree^w) and TopAbs fails:
+  CutTransfer REFUTED (banked s349_cuttransfer_k2_h8; independent descent check: F-descent 28,19,14,4, a(9) = 4;
+  F_w-descent 23,13,9). some349.py (samples): at w = 23, 27 the only restricted-good on-time element is 9, so no
+  restricted-good element transfers ("SomeTransfer" fails there too).
+Round 2 (python3 pc5.py k CT1,CT0c,CT2c CORPUS):
+  r_c_2_closure.txt      k=2 8 lattices   CT1 SAT 8 | CT0c unsat 8 | CT2c unsat 8
+  r_c_2_tall84.txt       k=2 8 lattices   CT1 SAT 8 | CT0c unsat 8 | CT2c unsat 8
+  r_c_3_tall94_partial   k=3 #0–#5        CT1 SAT 6 | CT0c unsat 6 | CT2c unsat 6
+  r_c_2_tall104_partial  k=2 #0 (H10)     CT1 SAT 1 | CT0c unsat 1 | CT2c unsat 1
+  Runs stopped after the Lean proof (good_of_phiTransfer proves CT0c given LateCover, unconditional for k ≤ 4).
+  CT2 (all R_{k−1} rows) unsat on the smoke lattices.
+phicut349.py (samples only, 227 stored W(k) models): Φ* = ⨆_{R_{k−1}} F(r,⊤) is ⊤ in 69; a Φ*-cut with the restricted
+world exists in 78; hcut violators at candidate cuts: on-time and not good 13, on-time good 29.

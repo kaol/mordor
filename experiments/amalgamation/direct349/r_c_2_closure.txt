@@ -1,0 +1,10 @@
+k 2 cols ['CT1', 'CT0c', 'CT2c'] corpus ['closure', '6', '12', '9', '8']  part None
+  #0 n=18 H=6 CT1wit=(4, 14) CT1:SAT CT0c:unsat CT2c:unsat 3s
+  #1 n=25 H=5 CT1wit=(13, 20) CT1:SAT CT0c:unsat CT2c:unsat 11s
+  #2 n=24 H=5 CT1wit=(6, 20) CT1:SAT CT0c:unsat CT2c:unsat 11s
+  #3 n=24 H=6 CT1wit=(7, 18) CT1:SAT CT0c:unsat CT2c:unsat 16s
+  #4 n=29 H=5 CT1wit=(16, 25) CT1:SAT CT0c:unsat CT2c:unsat 27s
+  #5 n=24 H=5 CT1wit=(14, 21) CT1:SAT CT0c:unsat CT2c:unsat 7s
+  #6 n=28 H=6 CT1wit=(7, 23) CT1:SAT CT0c:unsat CT2c:unsat 24s
+  #7 n=24 H=6 CT1wit=(12, 20) CT1:SAT CT0c:unsat CT2c:unsat 9s
+TOTAL {('CT1', 'SAT'): 8, ('CT0c', 'unsat'): 8, ('CT2c', 'unsat'): 8}

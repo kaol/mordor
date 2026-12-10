@@ -1,0 +1,7 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['NDm', 'ND', 'LLD', 'RSm', 'RS'] corpus ['planted', '8', '7', '11', '8', '3'] part (3, 4) maxn 40 N>=None drop ['noCG', 'noNF', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  NDm: guards ['NF', 'ndT', 'w0']
+  ND: guards ['NF', 'nd', 'w0']
+  LLD: guards ['NF', 'lld', 'w0']
+  RSm: guards ['NF', 'rsT', 'w0']
+  RS: guards ['NF', 'rs', 'w0']
+  #3 n=33 H=8 enc 1s NDm:SAT(1s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) ND:unsat(240s) LLD:unsat(23s) RSm:SAT(0s N2 hd1 |C(m)|0 viol[] in{'hh': [], 'bl': [], 'bnd': []}) RS:unsat(134s)

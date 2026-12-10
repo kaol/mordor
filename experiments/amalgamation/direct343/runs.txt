@@ -1,0 +1,13 @@
+§34.3z³⁴³ direct round (cwd experiments/amalgamation/direct343, PYTHONPATH=..:../../separation). NoFix NOT imposed (noNF).
+ks_probe.py columns (worker encoding, §340 envN violator literals at a candidate cut):
+  ND  SAT = an envN violator (c, y) under lines of Z none of whose landings dips (lambda(m) meet w <= c)   [LineDip0 fails]
+  NDm the same for an F^T violator under >= 2 lines of Z                                                  [mutant]
+  LLD SAT = an envN violator (c, y) and a line m of Z above c whose dipping landing is a line of Z above c
+  LLDm the same for F^T violators;  LL0 = LLD without the violator;  LL1 = LL0 without the dip (mutant of LL0)
+  RS  SAT = an envN violator under lines of Z all of whose dipping landings are lines of Z above c [LineDip fails]
+  RSm the same for F^T violators under >= 2 lines                                                         [mutant]
+python3 ../ks_probe.py NDm,ND,LLD,RSm,RS planted 8 7 11 8 3 maxn 40 noCG noNF noPJ noUnb part P 4 > r_ld_w_P.txt
+  (#1 #2 #3 #4 finished; #7 stopped once EnvViolFix was proved in Lean: r_ld_w_3_stopped.txt)
+python3 ../ks_probe.py LL0,LLDm planted 8 7 11 8 3 maxn 40 noCG noNF noPJ noUnb part 2 8   (#2: LL0 unsat, LLDm unsat)
+python3 ../ks_probe.py LL1 planted 8 7 11 8 3 maxn 40 noCG noNF noPJ noUnb part 2 8        (#2: LL1 SAT)
+python3 ../bank.py replay CertAtom GoodAtom1     (61 W0 + n1 bank models pass; consistent with certAtom_all)

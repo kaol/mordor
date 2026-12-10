@@ -108,10 +108,17 @@ theorem land_atom_below {H : ℕ}
     rw [Function.iterate_succ_apply'] at hl
     exact hTb _ (hmin i (by omega)) (hl ▸ (F.mono hcx) _)
 
-/-- The restricted trap at a line `m ≤ w` of `Z`, from Tb_w at the atoms of `Z` below `w`. -/
+/-- §34.3z³⁴⁰ (brief run 35, correction 5): Tb_w at the atoms below `m` gives the weaker hypothesis `hTbL` (no high
+`y ≤ w` sends the restricted row of `m` to an atom below `m`), which is all `trap_restrictLine` and `lineCert` use. -/
+theorem tbL_of_tbA {H : ℕ} {m w : α}
+    (hTbA : ∀ c, height H c = 1 → c ≤ m → ∀ y, 2 < height H y → y ≤ w → ¬ F c y ⊓ w ≤ c) :
+    ∀ y, 2 < height H y → y ≤ w → height H (F m y ⊓ w) = 1 → ¬ F m y ⊓ w ≤ m :=
+  fun y hy hyw h1 hle => hTbA _ h1 hle y hy hyw (inf_le_inf_right w ((F.mono hle) y))
+
+/-- The restricted trap at a line `m ≤ w` of `Z`, from `hTbL` (implied by Tb_w at the atoms below `m`). -/
 theorem trap_restrictLine {H : ℕ} (hn : NoChain α (H + 1)) (hZT : ∀ z, F ⊥ z = ⊥ → height H z ≤ 2)
     {m w r : α} {k : ℕ} (hφw : F ⊥ ⊤ ≤ w) (hm2 : height H m = 2)
-    (hTbA : ∀ c, height H c = 1 → c ≤ m → ∀ y, 2 < height H y → y ≤ w → ¬ F c y ⊓ w ≤ c)
+    (hTbL : ∀ y, 2 < height H y → y ≤ w → height H (F m y ⊓ w) = 1 → ¬ F m y ⊓ w ≤ m)
     (hk : (restrictRow F m w)^[k] w = m) (hmr : m ≤ r) (hrw : r ≤ w)
     (hrr : restrictRow F m w r ≤ r) (hnm : ¬ m ≤ restrictRow F m w r) : r = m := by
   set g := restrictRow F m w
@@ -149,7 +156,8 @@ theorem trap_restrictLine {H : ℕ} (hn : NoChain α (H + 1)) (hZT : ∀ z, F �
           have := height_strictMono hn (lt_of_le_of_ne hcm (fun e => by rw [e] at hc; exact hne hc)); omega
         have hle : F (F ⊥ y) y ⊓ w ≤ F ⊥ y :=
           (inf_le_inf_right _ ((F.mono hcm) y)).trans hc.le
-        exact hTbA _ hc1 hcm y hhi hyw hle
+        have hgc : g y = F m y ⊓ w := rfl
+        exact hTbL y hhi hyw (by rw [← hgc, hc]; exact hc1) (by rw [← hgc, hc]; exact hcm)
       exact (eq_of_le_of_height_ge hn hmy (by omega)).symm
   have := key k le_rfl
   rw [Nat.sub_self, Function.iterate_zero, id, inf_eq_left.2 hrw] at this
@@ -164,7 +172,7 @@ theorem lineCert {H : ℕ} (hn : NoChain α (H + 1)) (hZT : ∀ z, F ⊥ z = ⊥
     (hNSL : ∀ z, F ⊥ z = ⊥ → height H z = 2 →
       ¬ ∃ j, (F z)^[j] (⊤ : α) = z ∧ ∀ i < j, 2 < height H ((F z)^[i] (⊤ : α)))
     {m w : α} {k i : ℕ} (hφw : F ⊥ ⊤ ≤ w) (hm2 : height H m = 2) (hmZ : F ⊥ m = ⊥) (hmw : m ≤ w)
-    (hTbA : ∀ c, height H c = 1 → c ≤ m → ∀ y, 2 < height H y → y ≤ w → ¬ F c y ⊓ w ≤ c)
+    (hTbL : ∀ y, 2 < height H y → y ≤ w → height H (F m y ⊓ w) = 1 → ¬ F m y ⊓ w ≤ m)
     (hk : (restrictRow F m w)^[k] w = m)
     (hi : height H ((F m)^[i] (⊤ : α)) ≤ 2) (hmin : ∀ j < i, 2 < height H ((F m)^[j] (⊤ : α))) :
     F ⊥ ((F m)^[i] (⊤ : α)) ≠ ⊥ ∧ F ⊥ ((F m)^[i] (⊤ : α)) ≤ m := by
@@ -199,7 +207,7 @@ theorem lineCert {H : ℕ} (hn : NoChain α (H + 1)) (hZT : ∀ z, F ⊥ z = ⊥
         · left
           by_contra hnp
           have hnp' : ¬ m ≤ g (u ⊓ w) := fun h' => hnp (h'.trans hGr)
-          exact hrp (trap_restrictLine hn hZT hφw hm2 hTbA hk h inf_le_right (hGr.trans hrr) hnp')
+          exact hrp (trap_restrictLine hn hZT hφw hm2 hTbL hk h inf_le_right (hGr.trans hrr) hnp')
       · exact Or.inr ⟨lt_of_le_of_lt hrr h1, hne⟩
   have hli := inv i le_rfl
   have hdi := hdec i
@@ -245,7 +253,7 @@ theorem certAtom_of_restrictLine {H : ℕ} (hn : NoChain α (H + 1)) (hk2 : ∀ 
     (hNSL : ∀ z, F ⊥ z = ⊥ → height H z = 2 →
       ¬ ∃ j, (F z)^[j] (⊤ : α) = z ∧ ∀ i < j, 2 < height H ((F z)^[i] (⊤ : α)))
     {m w : α} {k : ℕ} (hφw : F ⊥ ⊤ ≤ w) (hm2 : height H m = 2) (hmZ : F ⊥ m = ⊥) (hmw : m ≤ w)
-    (hTbA : ∀ c, height H c = 1 → c ≤ m → ∀ y, 2 < height H y → y ≤ w → ¬ F c y ⊓ w ≤ c)
+    (hTbL : ∀ y, 2 < height H y → y ≤ w → height H (F m y ⊓ w) = 1 → ¬ F m y ⊓ w ≤ m)
     (hk : (restrictRow F m w)^[k] w = m) :
     ∃ q ∈ Rk F 1, height H q = 1 ∧ ∃ k, height H ((F q)^[k] (⊤ : α)) ≤ 2 ∧
       (∀ j < k, 2 < height H ((F q)^[j] (⊤ : α))) ∧ F ⊥ ((F q)^[k] (⊤ : α)) = q := by
@@ -256,7 +264,7 @@ theorem certAtom_of_restrictLine {H : ℕ} (hn : NoChain α (H + 1)) (hk2 : ∀ 
   have hi : height H ((F m)^[Nat.find hex] (⊤ : α)) ≤ 2 := Nat.find_spec hex
   have hmin : ∀ j < Nat.find hex, 2 < height H ((F m)^[j] (⊤ : α)) := fun j hj => by
     have := Nat.find_min hex hj; omega
-  obtain ⟨hne, hle⟩ := lineCert hn hZT hTa hTbZ hNSL hφw hm2 hmZ hmw hTbA hk hi hmin
+  obtain ⟨hne, hle⟩ := lineCert hn hZT hTa hTbZ hNSL hφw hm2 hmZ hmw hTbL hk hi hmin
   exact certAtom_of_cert1Row hn hk2 ha htop hmZ hi hmin hne hle
 
 end Mordor.OrbitHeight

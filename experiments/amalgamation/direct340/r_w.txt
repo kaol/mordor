@@ -1,0 +1,9 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['EC4m', 'EC4'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG', 'noNF'] | per lattice: exists F | SAT = the column has a model:
+  EC4m: guards ['H', 'NF', 'ec3', 'ecT', 'ecc', 'ecn', 'nsl', 'w0']
+  EC4: guards ['H', 'NF', 'ec3', 'ec4', 'ecc', 'ecn', 'nsl', 'w0']
+  #1 n=32 H=8 enc 1s EC4m:unsat(1s) EC4:unsat(143s)
+  #2 n=28 H=8 enc 1s EC4m:SAT(0s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) EC4:unsat(43s)
+  #3 n=33 H=8 enc 1s EC4m:unsat(1s) EC4:unsat(382s)
+  #4 n=36 H=8 enc 2s EC4m:unsat(2s) EC4:unsat(271s)
+  #7 n=36 H=8 enc 1s EC4m:unsat(5s) EC4:unsat(755s)
+TOTAL ['EC4m', 'EC4'] ['planted', '8', '7', '11', '8', '3'] None {'EC4m': {'UNSAT': 4, 'SAT': 1}, 'EC4': {'UNSAT': 5}}

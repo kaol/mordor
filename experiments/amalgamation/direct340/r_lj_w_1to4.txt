@@ -1,0 +1,8 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['LJm', 'LJt', 'LJ'] corpus ['planted', '8', '7', '11', '8', '3'] part None maxn 40 N>=None drop ['noCG', 'noNF'] | per lattice: exists F | SAT = the column has a model:
+  LJm: guards ['H', 'NF', 'ec3', 'ecn', 'ljT', 'nsl', 'w0']
+  LJt: guards ['H', 'NF', 'ec3', 'ecc', 'ecn', 'ljt', 'nsl', 'w0']
+  LJ: guards ['H', 'NF', 'ec3', 'ecn', 'lj', 'nsl', 'w0']
+  #1 n=32 H=8 enc 1s LJm:SAT(4s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:unsat(8s) LJ:unsat(165s)
+  #2 n=28 H=8 enc 1s LJm:SAT(3s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:unsat(2s) LJ:unsat(64s)
+  #3 n=33 H=8 enc 1s LJm:SAT(1s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:unsat(7s) LJ:unsat(461s)
+  #4 n=36 H=8 enc 1s LJm:SAT(7s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) LJt:unsat(0s) LJ:unsat(335s)

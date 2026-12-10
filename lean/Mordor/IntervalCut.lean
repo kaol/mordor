@@ -221,8 +221,8 @@ theorem certAtom_of_atomCut {H : ℕ} (hn : NoChain α (H + 1)) (ha : a F ⊥ = 
     have hk : (restrictRow F m w)^[i] w = m := by
       rw [← restrictF_iter]; exact congrArg Subtype.val hmi
     exact certAtom_of_restrictLine hn hk2 ha htop hland (fun c _ hc => hTbZ c hc) hNSL hφw hm2 hmZ m.2
-      (fun c hc1 hcm y hy hyw => hTbw c (le_bot_iff.1 (((F ⊥).mono hcm).trans hmZ.le)) hc1 (hcm.trans m.2)
-        y hy hyw) hk
+      (tbL_of_tbA fun c hc1 hcm y hy hyw => hTbw c (le_bot_iff.1 (((F ⊥).mono hcm).trans hmZ.le)) hc1
+        (hcm.trans m.2) y hy hyw) hk
 
 /-- **ReduceΦ_A** for one map: in W0 (CertAtom's hypotheses) with no μ-fixed atom, there is an atom cut `w < ⊤`. -/
 def ReduceA {β : Type u} [CompleteLattice β] (G : β →o β →o β) (H : ℕ) : Prop :=

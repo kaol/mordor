@@ -1,0 +1,10 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['EC4m'] corpus ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] part (1, 2) maxn None N>=None drop ['noCG', 'noNF'] | per lattice: exists F | SAT = the column has a model:
+  EC4m: guards ['H', 'NF', 'ec3', 'ecT', 'ecc', 'ecn', 'nsl', 'w0']
+  #1 n=46 H=12 enc 2s EC4m:unsat(8s)
+  #3 n=48 H=12 enc 2s EC4m:SAT(22s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #5 n=59 H=12 enc 3s EC4m:SAT(18s N3 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #7 n=50 H=12 enc 3s EC4m:SAT(15s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #9 n=52 H=12 enc 3s EC4m:unsat(12s)
+  #11 n=42 H=13 enc 1s EC4m:unsat(0s)
+  #13 n=42 H=13 enc 1s EC4m:unsat(0s)
+TOTAL ['EC4m'] ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] (1, 2) {'EC4m': {'UNSAT': 4, 'SAT': 3}}

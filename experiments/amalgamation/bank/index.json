@@ -936,5 +936,26 @@
   "source": "worker direct339/ks_VFc_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
   "statement": "A Tb_w violator need not be mu-fixed: cut w = 29 (phi(top) = 16 <= w), atom c = 5 of Z, high y = 15 <= w with F(c,y) meet w <= c, and c is not mu-fixed (mu(c) = 1); the fixed atoms are [1]",
   "world": "W0 without NoFix and CG (ks_probe VFc noCG noPJ noUnb)"
+ },
+ {
+  "file": "s340_rtc_ft_planted_h8.json",
+  "section": "\u00a7340",
+  "source": "brief run 35 cex/RTC_planted8_l2.json (exact run 3: planted 8 7 11 8 3 maxn 40 noCG, lattice #2); worker replay EC4m True, EC4 False",
+  "statement": "RTC (atom cut of the top normal form F^T) fails: W0 + NSL, non-base, a candidate cut exists (cuts 19, 22, 26; phi(top) = 19), and no candidate cut is an atom cut of F^T (atoms of Z with a line of Z above take the meet of those line rows). Hence also refutes RDA/ReduceAc relaxation at H8 (|L| 28, width 8, N 2, branch b). envN has atom cuts here. mu-fixed atoms [4]",
+  "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (brief ks35 RTC/RN5; worker ks_probe EC4m noCG noNF)"
+ },
+ {
+  "file": "s340_rn5_lineenv_h12_l3.json",
+  "section": "\u00a7340",
+  "source": "brief run 35 cex/RN5_h12_l3.json (exact run 2: file hits hits2 s281 push noCG, lattice #3); worker replay EC4m True, EC4 False",
+  "statement": "RN5 (atom cut of T o nrm: line rows enveloped, line-free atom rows unchanged) fails: W0 + NSL, non-base, candidate cuts 37, 40, 45, 46, none an atom cut of N5; envN (line-free atoms enveloped too) has atom cuts 45, 46. |L| 48, H12, width 11, N 2, branch a; mu-fixed atoms [1]",
+  "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (brief ks35 RTC/RN5; worker ks_probe EC4m noCG noNF)"
+ },
+ {
+  "file": "s340_rn5_lineenv_h12_l5.json",
+  "section": "\u00a7340",
+  "source": "brief run 35 cex/RN5_h12_l5.json (exact run 2, lattice #5); worker replay EC4m True, EC4 False",
+  "statement": "RN5 fails as in s340_rn5_lineenv_h12_l3; envN has an atom cut at every candidate cut (46, 50, 52, 53, 55, 56, 57). |L| 59, H12, width 11, N 3, branch b; mu-fixed atoms [4]",
+  "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (brief ks35 RTC/RN5; worker ks_probe EC4m noCG noNF)"
  }
 ]

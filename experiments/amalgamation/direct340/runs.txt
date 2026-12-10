@@ -1,0 +1,16 @@
+§34.3z³⁴⁰ verdict round on brief run 35 (cwd experiments/amalgamation/direct340, PYTHONPATH=..:../../separation).
+Worker encoding of RN4 = column EC4 (exact descent values e(x,j,z) and "last index J with y <= u_J" variables; envelope
+u_{J+1}); mutant EC4m = atom cut of F^T; EC4b = EC4 without the implied guard ecT. Λ-cut columns LJ / LJm / LJt.
+World flags: noCG noNF (W0 + NSL + PJ + unbounded, NoFix dropped), guards H (bad pair), ec3 (>= 3 colours),
+ecn (N >= 2), ecc (a candidate cut).
+
+python3 ../ks_probe.py EC4m,EC4 planted 8 7 11 8 3 maxn 40 noCG noNF            > r_w.txt
+python3 ../ks_probe.py EC4m file hits.json hits2.json s281.json push.json noCG noNF part {0,1} 2   > r_h12m_{0,1}.txt
+python3 ../ks_probe.py EC4 file hyp4.json noCG noNF part {0..3} 4               > r_ec4_{0..3}.txt
+   hyp4.json = lattices #2, #3, #5, #7 of the 14-lattice H12/H13 corpus (the EC4m-SAT ones; EC4 SAT => EC4m SAT).
+   r_ec4_2 (s281 lattice, |L| 59) was still unresolved after more than 40 min when a worker restart killed it
+   (r_ec4_2_killed.txt): silent.
+   r_h12_{0,1}.txt: first attempt (EC4m,EC4 on all 14), abandoned unfinished.
+python3 ../ks_probe.py LJm,LJt,LJ planted 8 7 11 8 3 maxn 40 noCG noNF          > r_lj_w_1to4.txt (killed after #4), r_lj_w7.txt (part 7 8)
+python3 ../ks_probe.py LJm,LJt,LJ file hits.json hits2.json s281.json push.json noCG noNF part {0,1,2} 3 > r_lj_h12_{0,1,2}.txt
+Replays (definitional, worker checker check() with drop noCG): rp.py EC4,EC4m <brief dumps>; lamenv.py, landjoin.py (samples only).

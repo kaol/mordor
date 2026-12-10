@@ -1,0 +1,4 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['EC4'] corpus ['file', 'hyp4.json'] part (1, 4) maxn None N>=None drop ['noCG', 'noNF'] | per lattice: exists F | SAT = the column has a model:
+  EC4: guards ['H', 'NF', 'ec3', 'ec4', 'ecT', 'ecc', 'ecn', 'nsl', 'w0']
+  #1 n=48 H=12 enc 5s EC4:unsat(1773s)
+TOTAL ['EC4'] ['file', 'hyp4.json'] (1, 4) {'EC4': {'UNSAT': 1}}

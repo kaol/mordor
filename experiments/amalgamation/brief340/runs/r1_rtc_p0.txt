@@ -1,0 +1,11 @@
+ks35 (ks_probe34 + brief run 35 patch: RTC RDAc; RTC SAT = W0 non-base model with a candidate cut and NO candidate cut that is an atom cut of F^T; RDAc SAT = same with F in place of F^T) ['RTC', 'RDAc'] corpus ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] part (0, 2) maxn None N>=None drop ['noCG'] | per lattice: exists F | SAT = the column has a model:
+  RTC: guards ['H', 'rd3', 'rdT', 'rdc', 'rdn', 'w0']
+  RDAc: guards ['H', 'rd3', 'rdA', 'rdc', 'rdn', 'w0']
+  #0 n=47 H=12 enc 2s RTC:unsat(4s) RDAc:unsat(0s)
+  #2 n=44 H=12 enc 1s RTC:SAT(13s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) RDAc:SAT(0s N2 hd2 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []})
+  #4 n=40 H=12 enc 1s RTC:unsat(3s) RDAc:unsat(0s)
+  #6 n=49 H=12 enc 3s RTC:unsat(30s) RDAc:unsat(2s)
+  #8 n=51 H=12 enc 3s RTC:unsat(13s) RDAc:unsat(0s)
+  #10 n=41 H=13 enc 1s RTC:unsat(1s) RDAc:unsat(0s)
+  #12 n=42 H=13 enc 1s RTC:unsat(3s) RDAc:unsat(0s)
+TOTAL ['RTC', 'RDAc'] ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] (0, 2) {'RTC': {'UNSAT': 6, 'SAT': 1}, 'RDAc': {'UNSAT': 6, 'SAT': 1}}

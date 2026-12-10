@@ -1,0 +1,8 @@
+== ks_RN5_file_hits.json_hits2.json_s281.json_push.json_noCG_p5_r2.json #0 lattice 5 |L| 59 H 12 width 11 N 3 branch b w0 True |Z| 8 atoms(Z) [1, 2, 3, 4, 5] lines(Z) [12, 13] phi(top) 46 fixed [4]
+   cuts [46, 50, 52, 53, 55, 56, 57]
+   AC: good []  first violators [(46, [(3, 19)]), (50, [(3, 19)]), (52, [(1, 20)]), (53, [(3, 19)])]
+   V1: good []  first violators [(46, [(3, 19)]), (50, [(3, 19)]), (52, [(1, 20)]), (53, [(3, 19)])]
+   V2: good []  first violators [(46, [(3, 19)]), (50, [(3, 19)]), (52, [(1, 20)]), (53, [(3, 19)])]
+   V3: good [46, 50, 52, 53, 55, 56, 57]  first violators []
+   V4: good [46, 50, 52, 53, 55, 56, 57]  first violators []
+   V5: good []  first violators [(46, [(3, 19)]), (50, [(3, 19)]), (52, [(1, 20)]), (53, [(3, 19)])]

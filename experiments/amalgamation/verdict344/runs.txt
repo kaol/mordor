@@ -1,0 +1,25 @@
+§34.3z³⁴⁴ — verdict on brief run 37 (brief344/). Worker encoding rg2.py (order-encoded F; a, b via post-/pre-fixed
+points in order form; R_k by definition; every SAT model replayed by brute force with Kleene iteration).
+Quantifiers printed in rg2.py's docstring. World W(k): ⊤ ∉ R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k).
+  vac  W(k) alone                                   (hypothesis models)
+  RG   no good g ∈ R_k, g ≠ ⊤, h(g) ≥ k             SAT refutes ResGood(k)
+  RGo  mutant: RG with R_{k+1} allowed height k + 2
+  CK   no CertAtomK certificate                     SAT refutes CertAtomK(k)
+  CKb  mutant: certificate row r = ⊥ only (level-1 CertAtom transferred literally)
+
+python3 rg2.py k vac,RG,RGo,CK,CKb CORPUS [nodf] [r1T|r1n]      (each corpus 8 lattices; widths exact, brief344/probes/width.py)
+r_k2_closure_6_12_9_8.txt     k=2 |L| 18–29 H 5–6           vac 8/8 RG 0 RGo 8 CK 0 CKb 8
+r_k2_tall_8_4_1_8.txt         k=2 |L| 19–33 H 8 width 4–8   vac 8/8 RG 0 RGo 8 CK 0 CKb 8
+r_k2_tall_8_4_1_8_r1T.txt     same, branch R_1 tight        vac 8/8 RG 0 RGo 8 CK 0 CKb 8
+r_k2_tall_8_4_1_8_r1n.txt     same, branch R_1 non-tight    vac 8/8 RG 0 RGo 8 CK 0 CKb 8
+r_k2_tall_8_4_1_8_nodf.txt    same, DiagFree dropped        vac 8/8 RG 0 RGo 8 CK 0 CKb 8
+r_k2_tall_8_6_1_8.txt         k=2 |L| 22–42 H 8 width 6–11  vac 8/8 RG 0 RGo 8 CK 0 CKb 8
+r_k2_tall_10_4_1_8.txt        k=2 |L| 28–45 H 10 width 6–10 vac 8/8 RG 0 RGo 8 CK 0 CKb 8
+r_k3_tall_9_4_1_8.txt         k=3 |L| 22–44 H 9 width 5–11  vac 8/8 RG 0 RGo 8 CK 0 CKb 8  (#7 |L| 44 solved, 209 s)
+r_k3_tall_9_6_1_8.txt         k=3 |L| 30–49 H 9 width 8–13  vac 8/8 RG 0 RGo 8 CK 0 CKb 8  (#3 |L| 49: 430 s)
+r_k4_tall_10_4_1_8.txt        k=4 |L| 28–45 H 10 width 6–10 vac 8/8 RG 0 RGo 8 CK 0 CKb 8
+rg2_*.json: the SAT models (vac, RGo, CKb columns), with sets, F, k.
+
+Counterexamples of brief run 37 re-checked by verify344.py (own brute force) and banked:
+  s344_backgood12_closure6_h6 (BackGood(1,2)), s344_backgood22_tall9_h9 (BackGood(2,2)), s344_diagtopk_tall8_h8 (DiagTopK).
+Lean: DiagBackGood.lean installed unchanged except for the #print axioms lines; build 1473 jobs; axioms standard.

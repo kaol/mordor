@@ -1,0 +1,14 @@
+level k = 2 flags [] corpus ['closure', '6', '12', '9', '8'] part (3, 4)
+  column vac : SAT = world has a model
+  column RG : SAT = REFUTES ResGood(k): no good g in R_k with h>=k
+  column RGa : SAT = refutes mutant: no a-good g in R_k with h>=k
+  column BG : SAT = refutes BackGood(k-1,2) on residue
+  column BGa : SAT = refutes mutant: no a-good g in R_{k-1} with h>=k-1
+  #3 |L|=24 H=6 rank-width=6 vac:S RG:U RGa:S BG:S BGa:S  8s
+  #7 |L|=24 H=6 rank-width=7 vac:S RG:U RGa:S BG:U BGa:S  10s
+TOTAL {'vac': {'SAT': 2}, 'RG': {'UNSAT': 2}, 'RGa': {'SAT': 2}, 'BG': {'SAT': 1, 'UNSAT': 1}, 'BGa': {'SAT': 2}}
+vac stage patterns R_1..R_{k+1} (samples): {'nnT': 2}
+kinds of good g in R_k, h>=k, on vac models (samples; a=a-good d=descent D=diagonal): {'d-ontime': 1, 'adD-ontime': 1}
+  stored resgood_k2_RGa_min24.json
+  stored resgood_k2_BG_min24.json
+  stored resgood_k2_BGa_min24.json

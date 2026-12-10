@@ -1,0 +1,16 @@
+level k = 2 flags [] corpus ['tall', '8', '4', '1', '8'] part (3, 4)
+  column vac : SAT = world has a model
+  column RG : SAT = REFUTES ResGood(k): no good g in R_k with h>=k
+  column RGa : SAT = refutes mutant: no a-good g in R_k with h>=k
+  column BG : SAT = refutes BackGood(k-1,2) on residue
+  column DT : SAT = refutes DiagTopK: no diagonal g in R_k with h>=k
+  column C2 : SAT = refutes CertAtomK: no q in R_k (h=k), r in R_{k-1}, r<=q, F(r, land_k(q)) = q
+  column C2b : SAT = refutes mutant CertAtomK-bot: no q in R_k (h=k) with F(bot, land_k(q)) = q
+  #3 |L|=26 H=8 rank-width=6 vac:S RG:U RGa:S BG:U DT:S C2:U C2b:S  25s
+  #7 |L|=29 H=8 rank-width=6 vac:S RG:U RGa:S BG:U DT:S C2:U C2b:S  48s
+TOTAL {'vac': {'SAT': 2}, 'RG': {'UNSAT': 2}, 'RGa': {'SAT': 2}, 'BG': {'UNSAT': 2}, 'DT': {'SAT': 2}, 'C2': {'UNSAT': 2}, 'C2b': {'SAT': 2}}
+vac stage patterns R_1..R_{k+1} (samples): {'nnT': 1, 'TnT': 1}
+kinds of good g in R_k, h>=k, on vac models (samples; a=a-good d=descent D=diagonal): {'d-ontime': 1, 'adD-ontime': 1}
+  stored resgood_k2_RGa_min26.json
+  stored resgood_k2_DT_min26.json
+  stored resgood_k2_C2b_min26.json

@@ -999,5 +999,26 @@
   "source": "brief run 36 brief342/cex/evt_mutant_width_h8.json (exact; re-checked by verdict342/verify342.py)",
   "statement": "EVT (EnvViolFix with F^T in place of envN): at candidate cut 24, atom 3 of Z under >= 2 lines of Z is an F^T violator and not mu-fixed",
   "world": "W0 + n1, NoFix dropped"
+ },
+ {
+  "file": "s344_backgood12_closure6_h6.json",
+  "section": "\u00a7344",
+  "source": "brief run 37 brief344/cex/b37_backgood12_closure6_h6.json (exact; re-checked by verdict344/verify344.py)",
+  "statement": "BackGood(1,2): top not in R_3, R_3 tight, no good g in R_1 with g != top, h(g) >= 1 (stage pattern TnnTn; |L| 18, H 6, width 5)",
+  "world": "no tightness hypotheses beyond R_3; inside the level-2 residue"
+ },
+ {
+  "file": "s344_backgood22_tall9_h9.json",
+  "section": "\u00a7344",
+  "source": "brief run 37 brief344/cex/b37_backgood22_tall9_h9.json (exact; re-checked by verdict344/verify344.py)",
+  "statement": "BackGood(2,2): top not in R_4, R_4 tight, no good g in R_2 with g != top, h(g) >= 2 (pattern TnnnT; |L| 29, H 9)",
+  "world": "monotone F only"
+ },
+ {
+  "file": "s344_diagtopk_tall8_h8.json",
+  "section": "\u00a7344",
+  "source": "brief run 37 brief344/cex/b37_diagtopk_tall8_h8.json (exact; re-checked by verdict344/verify344.py)",
+  "statement": "DiagTopK: level-2 residue (top not in R_3, R_3 tight, R_2 non-tight, DiagFree(2)) with no diagonal r <= F r r in R_2, r != top, h(r) >= 2 (|L| 19, H 8)",
+  "world": "level-2 residue"
  }
 ]

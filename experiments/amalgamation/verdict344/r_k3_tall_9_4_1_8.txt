@@ -1,0 +1,10 @@
+k 3 cols ['vac', 'RG', 'RGo', 'CK', 'CKb'] corpus ['tall', '9', '4', '1', '8']  part None
+  #0 n=22 H=9 vac:SAT(0.2s) RG:unsat(0.2s) RGo:SAT(0.2s) CK:unsat(0.1s) CKb:SAT(0.0s)
+  #1 n=32 H=9 vac:SAT(1.0s) RG:unsat(13.1s) RGo:SAT(0.1s) CK:unsat(3.1s) CKb:SAT(0.0s)
+  #2 n=29 H=9 vac:SAT(0.5s) RG:unsat(3.3s) RGo:SAT(0.1s) CK:unsat(4.9s) CKb:SAT(0.0s)
+  #3 n=34 H=9 vac:SAT(1.4s) RG:unsat(14.1s) RGo:SAT(0.1s) CK:unsat(3.5s) CKb:SAT(0.5s)
+  #4 n=33 H=9 vac:SAT(0.2s) RG:unsat(17.1s) RGo:SAT(0.3s) CK:unsat(7.8s) CKb:SAT(0.0s)
+  #5 n=22 H=9 vac:SAT(0.0s) RG:unsat(0.2s) RGo:SAT(0.0s) CK:unsat(0.1s) CKb:SAT(0.0s)
+  #6 n=33 H=9 vac:SAT(1.2s) RG:unsat(11.8s) RGo:SAT(0.5s) CK:unsat(2.5s) CKb:SAT(0.0s)
+  #7 n=44 H=9 vac:SAT(5.0s) RG:unsat(209.2s) RGo:SAT(0.7s) CK:unsat(85.2s) CKb:SAT(0.1s)
+TOTAL {('vac', 'SAT'): 8, ('RG', 'unsat'): 8, ('RGo', 'SAT'): 8, ('CK', 'unsat'): 8, ('CKb', 'SAT'): 8}

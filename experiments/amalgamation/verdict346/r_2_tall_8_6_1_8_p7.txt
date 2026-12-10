@@ -1,0 +1,3 @@
+k 2 cols ['PC', 'PF', 'CKox', 'CF', 'CFm'] corpus ['tall', '8', '6', '1', '8']  part (7, 8)
+  #7 n=42 H=8 PC:unsat PF:SAT CKox:unsat CF:unsat CFm:SAT 623s
+TOTAL {('PC', 'unsat'): 1, ('PF', 'SAT'): 1, ('CKox', 'unsat'): 1, ('CF', 'unsat'): 1, ('CFm', 'SAT'): 1}

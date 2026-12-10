@@ -1,0 +1,10 @@
+k 2 cols ['vac', 'LL', 'LLm', 'FB', 'FB2', 'PCf'] corpus ['tall', '8', '4', '1', '8']  part None
+  #0 n=23 H=8 vac:SAT LL:unsat LLm:SAT FB:SAT FB2:SAT PCf:SAT 4s
+  #1 n=19 H=8 vac:SAT LL:unsat LLm:SAT FB:SAT FB2:SAT PCf:SAT 2s
+  #2 n=19 H=8 vac:SAT LL:unsat LLm:SAT FB:SAT FB2:SAT PCf:SAT 2s
+  #3 n=26 H=8 vac:SAT LL:unsat LLm:SAT FB:SAT FB2:SAT PCf:SAT 9s
+  #4 n=29 H=8 vac:SAT LL:unsat LLm:SAT FB:SAT FB2:SAT PCf:SAT 35s
+  #5 n=33 H=8 vac:SAT LL:unsat LLm:SAT FB:SAT FB2:SAT PCf:SAT 48s
+  #6 n=26 H=8 vac:SAT LL:unsat LLm:SAT FB:SAT FB2:SAT PCf:SAT 8s
+  #7 n=29 H=8 vac:SAT LL:unsat LLm:SAT FB:SAT FB2:SAT PCf:SAT 13s
+TOTAL {('vac', 'SAT'): 8, ('LL', 'unsat'): 8, ('LLm', 'SAT'): 8, ('FB', 'SAT'): 8, ('FB2', 'SAT'): 8, ('PCf', 'SAT'): 8}

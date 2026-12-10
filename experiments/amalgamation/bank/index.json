@@ -1118,5 +1118,12 @@
   "source": "brief run 38 brief346/cex/b38_ViolK_direct.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 91/263 models of this source set; re-checked by verdict346/verify346.py)",
   "statement": "W(k)+DiagFree(k) => some on-time q in R_k rises, or has all lower covers in R_{k-1} and a direct violator on L: some y with h y >= k+2 and (meet over rows x in R_k above q of E_x(y)) meet Phi_q(top) <= q, E_x(y) = sInf succSet F x y (the hypothesis of envViol_goodK with R and w taken extremal)",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s347_fullbase_absent_h6.json",
+  "section": "\u00a7347",
+  "source": "direct347/pc3_vac_LL_2_closure_6_12_9_8.json model 2 (corpus idx 0; one of 32 FB models on 32 lattices; re-checked by direct347/verify347.py)",
+  "statement": "FullBaseExists: W(k)+DiagFree(k) => some on-time q in R_k (h q = k, q != top) has all lower covers in R_{k-1} (full base); refuted, so envViol_goodK's full-base hypothesis cannot be met by choosing q",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
  }
 ]

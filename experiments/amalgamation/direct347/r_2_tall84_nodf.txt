@@ -1,0 +1,10 @@
+k 2 cols ['vac', 'LL', 'LLm'] corpus ['tall', '8', '4', '1', '8'] nodf part None
+  #0 n=23 H=8 vac:SAT LL:unsat LLm:SAT 5s
+  #1 n=19 H=8 vac:SAT LL:unsat LLm:SAT 2s
+  #2 n=19 H=8 vac:SAT LL:unsat LLm:SAT 2s
+  #3 n=26 H=8 vac:SAT LL:unsat LLm:SAT 7s
+  #4 n=29 H=8 vac:SAT LL:unsat LLm:SAT 23s
+  #5 n=33 H=8 vac:SAT LL:unsat LLm:SAT 34s
+  #6 n=26 H=8 vac:SAT LL:unsat LLm:SAT 6s
+  #7 n=29 H=8 vac:SAT LL:unsat LLm:SAT 10s
+TOTAL {('vac', 'SAT'): 8, ('LL', 'unsat'): 8, ('LLm', 'SAT'): 8}

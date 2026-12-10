@@ -1,0 +1,10 @@
+k 2 cols ['vac', 'LL', 'LLm'] corpus ['tall', '10', '4', '1', '8']  [] part None
+  #0 n=33 H=10 vac:SAT(0.2s) LL:unsat(14.9s) LLm:SAT(0.2s)
+  #1 n=45 H=10 vac:SAT(1.1s) LL:unsat(141.6s) LLm:SAT(0.4s)
+  #2 n=34 H=10 vac:SAT(0.5s) LL:unsat(10.0s) LLm:SAT(0.3s)
+  #3 n=38 H=10 vac:SAT(0.5s) LL:unsat(31.8s) LLm:SAT(6.3s)
+  #4 n=38 H=10 vac:SAT(0.7s) LL:unsat(37.1s) LLm:SAT(0.2s)
+  #5 n=33 H=10 vac:SAT(0.3s) LL:unsat(49.9s) LLm:SAT(0.0s)
+  #6 n=28 H=10 vac:SAT(0.1s) LL:unsat(2.5s) LLm:SAT(0.1s)
+  #7 n=38 H=10 vac:SAT(0.2s) LL:unsat(51.1s) LLm:SAT(0.1s)
+TOTAL {('vac', 'SAT'): 8, ('LL', 'unsat'): 8, ('LLm', 'SAT'): 8}

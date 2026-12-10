@@ -1,0 +1,36 @@
+§34.3z³⁴⁷ — direct round on O1 (the full base of envViol_goodK). Quantifiers in each script's docstring.
+pc3.py: verdict346/pc2.py (one-hot base, Φ by join chain) + columns LL, LLm, LLL, LLLm, LLF, LLFm, FB, FB2, PCf and
+flags loc / loc2 / loc3 (world replaced by local tightness facts) with env ablations LOCSET, NOQL, ANYD, NOLATE, NOQR, KL.
+rg5.py: direct345/rg3.py (ORDER encoding, P(x,y,u) ⟺ u ≤ F(x,y)) + LL, LLm: second encoding of LateCover.
+pd.py: PD (pre-diagonal r ∉ R_{h r}), PDm, PDu with no world (any monotone F).
+Every SAT model is replayed by brute force (pc3/pd: direct345/ivl.stagesOf; rg5: its own replay).
+
+LateCover (LL; mutant LLm drops λ ⊓ Φ_q(⊤) ≤ q). World W(k) ∧ DiagFree(k).
+  pc3 r_2_closure.txt       k=2 |L| 18–29 H 5–6   vac 8 | LL 0 | LLm 8 | FB 8 | FB2 8 | PCf 8
+  pc3 r_2_tall84.txt        k=2 |L| 19–33 H 8     vac 8 | LL 0 | LLm 8 | FB 8 | FB2 8 | PCf 8
+  pc3 r_2_tall86.txt        k=2 |L| 22–42 H 8     vac 8 | LL 0 | LLm 8 | FB 7 | FB2 8 | PCf 7  (#3: FB, PCf unsat)
+  pc3 r_3_tall94.txt        k=3 |L| 22–44 H 9     vac 8 | LL 0 | LLm 8 | FB 8 | FB2 8 | PCf 8
+  pc3 r_2_*_nodf.txt        k=2 closure, tall 8 4 without DiagFree: LL 0/16, LLm 16/16
+  rg5 r5_2_closure.txt      k=2 closure           vac 8 | LL 0 | LLm 8
+  rg5 r5_2_tall84.txt       k=2 tall 8 4          vac 8 | LL 0 | LLm 8
+  rg5 r5_2_tall86.txt       k=2 tall 8 6 (all 8)  vac 8 | LL 0 | LLm 8
+  rg5 r5_3_tall94.txt       k=3 tall 9 4          vac 8 | LL 0 | LLm 8
+  rg5 r5_2_tall104.txt      k=2 tall 10 4 |L| 28–45 H 10   vac 8 | LL 0 | LLm 8
+  rg5 r5_4_tall104.txt      k=4 tall 10 4         vac 8 | LL 0 | LLm 8
+  rg5 r5_3_tall96.txt       k=3 tall 9 6 |L| 30–49 H 9     vac 8 | LL 0 | LLm 8
+FB   (FullBaseExists) refuted on 31/32 lattices (banked s347_fullbase_absent_h6; verify347.py re-checks all 32 models).
+PCf  = PhiCertB of §346 (already banked s346_phicertb_h8): re-confirmed 31/32.
+
+Ablations (exact over tall 8 4, samples-only as evidence about proofs; they located the mechanism):
+  loc  (TK + a-height only at q and its lower covers): LL SAT 2/2 — the world is used.
+  loc2 (the same at every x ≤ q): LL SAT 8/8; the models have full base and λ ∈ R_k (tightness at λ is what the
+       full-base branch uses).  loc3 (at every x ∈ R_k ∩ ↓λ): LL 0/8, LLm 8/8.
+  LLL (configuration + a late cover r with F(r, λ) ≤ r): UNSAT 8/8 in loc2, in loc, and with no local facts at all
+       (LOCSET=none), also with λ any element of q's descent above q (ANYD) and without q ∈ R_k (NOQR); SAT once the
+       lateness r ∉ R_{h r} is dropped (NOLATE) or q < λ is dropped (NOQL). At k = 3 lateness w.r.t. R_1 (KL=1) is SAT.
+  ⟹ the late cell is excluded by a world-free fact: F(r, r) ≤ F(r, λ) ≤ r, so r is diagonal pre-fixed, and
+     pre-diagonal elements lie in R_{h r} (pd.py PD: 0/2 on tall 8 4 #0 #4 with PDm SAT 2/2; this is DiagGood, a known
+     consequence of OHAt below h r: diagGood_of_ohBelow). Proved in Lean (LateCover.lean, lateCover_of_ohBelow).
+
+Pushes owed from §346 (verdict346/pc2.py) restarted this round: tall 8 6 #6 #7, tall 10 4 #4 #5 (k = 2); see
+verdict346/r_2_tall_*_p*.txt (partial if the turn ended first).

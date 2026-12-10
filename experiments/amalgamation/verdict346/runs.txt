@@ -17,3 +17,10 @@ pc2_*.json: SAT models (vac, PF, CFm).
 Brief run 38's nine counterexamples re-checked by verify346.py (own brute force via direct345/verify345.ctx) and banked
 as s346_*. GoodBelowTopLanding needs g ∈ R_k, g ≠ ⊤, h(g) ≥ k (the brief's code; its stated text omitted it).
 Lean: PhiBase.lean installed unchanged except for the #print axioms lines; build 1474 jobs; axioms standard.
+
+§34.3z³⁴⁷ pushes (owed from §346, same command with part i 8):
+r_2_tall_8_6_1_8_p6.txt          k=2 #6 |L| 35 H 8   PC 0 | PF 1 | CKox 0 | CF 0 | CFm 1
+r_2_tall_8_6_1_8_p7.txt          k=2 #7 |L| 42 H 8   PC 0 | PF 1 | CKox 0 | CF 0 | CFm 1
+r_2_tall_10_4_1_8_p4.txt         k=2 #4 |L| 38 H 10  PC 0 | PF 1 | CKox 0 | CF 0 | CFm 1
+r_2_tall_10_4_1_8_p5.txt         k=2 #5 |L| 33 H 10  PC 0 | PF 0 | CKox 0 | CF 0 | CFm 1  (PF unsat: PC silent there)
+tall 8 6 (k = 2) is now complete (#0–#7). Still owed: tall 10 4 #6–#7 (k = 2), k = 4 #3–#7.

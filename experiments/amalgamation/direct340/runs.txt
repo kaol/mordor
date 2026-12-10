@@ -14,3 +14,4 @@ python3 ../ks_probe.py EC4 file hyp4.json noCG noNF part {0..3} 4               
 python3 ../ks_probe.py LJm,LJt,LJ planted 8 7 11 8 3 maxn 40 noCG noNF          > r_lj_w_1to4.txt (killed after #4), r_lj_w7.txt (part 7 8)
 python3 ../ks_probe.py LJm,LJt,LJ file hits.json hits2.json s281.json push.json noCG noNF part {0,1,2} 3 > r_lj_h12_{0,1,2}.txt
 Replays (definitional, worker checker check() with drop noCG): rp.py EC4,EC4m <brief dumps>; lamenv.py, landjoin.py (samples only).
+   r_lj_h12_{0,1,2}_unfinished.txt: no lattice finished in about 45 min; stopped at the end of the §340 turn (pending).

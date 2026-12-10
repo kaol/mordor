@@ -1,0 +1,10 @@
+k 2 cols ['vac', 'NDIPw', 'NDIPm'] corpus ['closure', '6', '12', '9', '8']  part None
+  #0 n=18 H=6 vac:SAT NDIPw:SAT NDIPm:unsat 1s
+  #1 n=25 H=5 vac:SAT NDIPw:SAT NDIPm:unsat 10s
+  #2 n=24 H=5 vac:SAT NDIPw:SAT NDIPm:unsat 7s
+  #3 n=24 H=6 vac:SAT NDIPw:SAT NDIPm:unsat 6s
+  #4 n=29 H=5 vac:SAT NDIPw:SAT NDIPm:unsat 17s
+  #5 n=24 H=5 vac:SAT NDIPw:SAT NDIPm:unsat 7s
+  #6 n=28 H=6 vac:SAT NDIPw:SAT NDIPm:unsat 26s
+  #7 n=24 H=6 vac:SAT NDIPw:SAT NDIPm:unsat 7s
+TOTAL {('vac', 'SAT'): 8, ('NDIPw', 'SAT'): 8, ('NDIPm', 'unsat'): 8}

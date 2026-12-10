@@ -1125,5 +1125,47 @@
   "source": "direct347/pc3_vac_LL_2_closure_6_12_9_8.json model 2 (corpus idx 0; one of 32 FB models on 32 lattices; re-checked by direct347/verify347.py)",
   "statement": "FullBaseExists: W(k)+DiagFree(k) => some on-time q in R_k (h q = k, q != top) has all lower covers in R_{k-1} (full base); refuted, so envViol_goodK's full-base hypothesis cannot be met by choosing q",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s348_selfdip_k2_h8.json",
+  "section": "\u00a7348",
+  "source": "brief run 39 brief348/cex/b39_ndip_k2_h8_n19.json (re-checked by verdict348/verify348.py)",
+  "statement": "SelfDip: W(k)+DiagFree(k) => some on-time q in R_k rises or DIPS (first landing lam with lam meet Phi_q(top) <= q); equivalently (envViol_config, violator_of_dip) some on-time q carries a level-k violator on L (any R, w >= Phi_q(top), high y)",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s348_selfdip_k3_h9.json",
+  "section": "\u00a7348",
+  "source": "brief run 39 brief348/cex/b39_ndip_k3_h9_n22.json (re-checked by verdict348/verify348.py)",
+  "statement": "SelfDip: W(k)+DiagFree(k) => some on-time q in R_k rises or DIPS (first landing lam with lam meet Phi_q(top) <= q); equivalently (envViol_config, violator_of_dip) some on-time q carries a level-k violator on L (any R, w >= Phi_q(top), high y)",
+  "world": "level-k residue W(k) + DiagFree(k), k = 3"
+ },
+ {
+  "file": "s348_diporcut_k2_h8.json",
+  "section": "\u00a7348",
+  "source": "brief run 39 brief348/cex/b39_ncw_k2_h8_n19.json (re-checked by verdict348/verify348.py)",
+  "statement": "Dip or Cut: W(k)+DiagFree(k) => some on-time q rises or dips, or some cut w (w != top, h w >= k+2, F(x,w) <= w for all x in R_k below w, R_k of F meet w not tight)",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s348_diporcut_k3_h9.json",
+  "section": "\u00a7348",
+  "source": "brief run 39 brief348/cex/b39_ncw_k3_h9_n22.json (re-checked by verdict348/verify348.py)",
+  "statement": "Dip or Cut: W(k)+DiagFree(k) => some on-time q rises or dips, or some cut w (w != top, h w >= k+2, F(x,w) <= w for all x in R_k below w, R_k of F meet w not tight)",
+  "world": "level-k residue W(k) + DiagFree(k), k = 3"
+ },
+ {
+  "file": "s348_nocutphicertb_k2_h8.json",
+  "section": "\u00a7348",
+  "source": "brief run 39 brief348/cex/b39_ncpm_k2_h8_n19.json (re-checked by verdict348/verify348.py)",
+  "statement": "NoCutPhiCertB [calibrated MUTANT of brief run 39's lead NoCutPhiCert]: in the no-rise, no-dip, no-cut world some on-time q with full base is Phi-fixed",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s348_nocutphicertb_k3_h9.json",
+  "section": "\u00a7348",
+  "source": "brief run 39 brief348/cex/b39_ncpm_k3_h9_n22.json (re-checked by verdict348/verify348.py)",
+  "statement": "NoCutPhiCertB [calibrated MUTANT of brief run 39's lead NoCutPhiCert]: in the no-rise, no-dip, no-cut world some on-time q with full base is Phi-fixed",
+  "world": "level-k residue W(k) + DiagFree(k), k = 3"
  }
 ]

@@ -1,0 +1,10 @@
+k 2 cols ['vac', 'NDIPw', 'NDIPm'] corpus ['tall', '10', '4', '1', '8']  part None
+  #0 n=33 H=10 vac:SAT NDIPw:SAT NDIPm:unsat 21s
+  #1 n=45 H=10 vac:SAT NDIPw:SAT NDIPm:unsat 162s
+  #2 n=34 H=10 vac:SAT NDIPw:SAT NDIPm:unsat 21s
+  #3 n=38 H=10 vac:SAT NDIPw:SAT NDIPm:unsat 38s
+  #4 n=38 H=10 vac:SAT NDIPw:SAT NDIPm:unsat 51s
+  #5 n=33 H=10 vac:SAT NDIPw:SAT NDIPm:unsat 17s
+  #6 n=28 H=10 vac:SAT NDIPw:SAT NDIPm:unsat 8s
+  #7 n=38 H=10 vac:SAT NDIPw:SAT NDIPm:unsat 63s
+TOTAL {('vac', 'SAT'): 8, ('NDIPw', 'SAT'): 8, ('NDIPm', 'unsat'): 8}

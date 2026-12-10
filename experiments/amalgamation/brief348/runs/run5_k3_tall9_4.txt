@@ -1,0 +1,10 @@
+k 3 cols ['vac', 'NDIP', 'NCW', 'NCP', 'NCPm'] corpus ['tall', '9', '4', '1', '8']  [] part None
+  #0 n=22 H=9 vac:SAT(0.0s) NDIP:SAT(0.0s) NCW:unsat(0.4s) NCP:unsat(0.2s) NCPm:unsat(0.0s)
+  #1 n=32 H=9 vac:SAT(0.4s) NDIP:SAT(0.0s) NCW:SAT(0.0s) NCP:unsat(9.6s) NCPm:SAT(0.0s)
+  #2 n=29 H=9 vac:SAT(0.1s) NDIP:SAT(0.0s) NCW:SAT(0.1s) NCP:unsat(2.8s) NCPm:SAT(0.0s)
+  #3 n=34 H=9 vac:SAT(0.4s) NDIP:SAT(0.1s) NCW:SAT(0.0s) NCP:unsat(15.2s) NCPm:SAT(0.0s)
+  #4 n=33 H=9 vac:SAT(0.2s) NDIP:SAT(0.0s) NCW:SAT(0.0s) NCP:unsat(11.1s) NCPm:SAT(0.0s)
+  #5 n=22 H=9 vac:SAT(0.0s) NDIP:SAT(0.0s) NCW:SAT(0.0s) NCP:unsat(0.1s) NCPm:SAT(0.0s)
+  #6 n=33 H=9 vac:SAT(0.4s) NDIP:SAT(0.0s) NCW:SAT(0.0s) NCP:unsat(11.4s) NCPm:SAT(0.3s)
+  #7 n=44 H=9 vac:SAT(0.4s) NDIP:SAT(0.0s) NCW:SAT(0.0s) NCP:unsat(124.1s) NCPm:SAT(0.1s)
+TOTAL {('vac', 'SAT'): 8, ('NDIP', 'SAT'): 8, ('NCW', 'unsat'): 1, ('NCP', 'unsat'): 8, ('NCPm', 'unsat'): 1, ('NCW', 'SAT'): 7, ('NCPm', 'SAT'): 7}

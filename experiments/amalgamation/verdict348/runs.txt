@@ -1,0 +1,20 @@
+§34.3z³⁴⁸ — verdict on brief run 39 (brief348/). Worker encoding pc4.py = direct347/pc3.py (one-hot base amalg_sat.Enc,
+Φ_q by a one-hot join chain; NOT the brief's order-encoded rg6.py) + columns:
+  NDIPw  SAT = W(k) ∧ DiagFree(k) model with no on-time q rising or dipping       SAT refutes SelfDip
+         replay: brute force + own extremal violator search (R = all rows of R_k above q, w = Φ_q(⊤), every
+         column y with h y ≥ k+2): no on-time q carries a level-k violator on L
+  NDIPm  NDIPw + no on-time q Φ-fixed (= ¬PhiCert inside the no-dip world)         SAT refutes PhiCert there
+
+python3 pc4.py k vac,NDIPw,NDIPm CORPUS
+r_2_closure_6_12_9_8.txt   k=2 |L| 18–29 H 5–6   vac 8 | NDIPw SAT 8 | NDIPm 0
+r_2_tall_8_4_1_8.txt       k=2 |L| 19–33 H 8     vac 8 | NDIPw SAT 8 | NDIPm 0
+r_2_tall_10_4_1_8.txt      k=2 |L| 28–45 H 10    vac 8 | NDIPw SAT 8 | NDIPm 0
+r_3_tall_9_4_1_8.txt       k=3 |L| 22–44 H 9     vac 8 | NDIPw SAT 8 | NDIPm 0
+SelfDip refuted on 32/32 lattices in the worker encoding (brief: 40/40 in rg6.py). Violator on L: none, brute force.
+
+verify348.py: own brute-force re-check of the six brief cex (SelfDip, Dip∨Cut with own cut + restricted-stage search,
+NoCutPhiCertB, and the lead NoCutPhiCert, which none of them refutes). Banked as s348_* (bank 167).
+Lean: brief348/Brief39.lean installed as lean/Mordor/LevelKCut.lean (+ worker diagFree_restrict); build 1476 jobs;
+axioms standard (aGood_restrict, a_restrict_le: propext, Quot.sound).
+The lead NoCutPhiCert (brief rg6.py NCP: 0 failures on 39 hypothesis lattices, mutant NCPm 36) has no second encoding:
+its conclusion is PhiCert's, which holds on every lattice (NDIPm here, PC in §346), so a second run would only restate it.

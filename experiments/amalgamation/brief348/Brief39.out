@@ -1,0 +1,5 @@
+'Mordor.OrbitHeight.good_of_dip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.good_of_dip_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.Rk_restrict_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.restrict_top_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.aGood_restrict' depends on axioms: [propext, Quot.sound]

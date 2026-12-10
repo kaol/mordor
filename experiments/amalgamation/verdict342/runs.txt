@@ -1,0 +1,10 @@
+§34.3z³⁴² verdict on brief run 36 (cwd experiments/amalgamation/verdict342, PYTHONPATH=..:../../separation).
+Worker encoding of EnvViolFix: ks_probe.py columns EF (SAT = some envN violator at a candidate cut whose atom is not
+mu-fixed) and EFm (mutant: F^T violator, atom under >= 2 lines of Z, not mu-fixed); noNF so NoFix is NOT imposed.
+python3 ../ks_probe.py EFm,EF planted 8 7 11 8 3 maxn 40 noCG noNF noPJ noUnb part 0 2   > r_ef_w_0.txt   (#2, #4)
+python3 ../ks_probe.py EFm,EF planted 8 7 11 8 3 maxn 40 noCG noNF noPJ noUnb part 1 2   > r_ef_w_1_stopped_at7.txt (#1, #3; stopped in #7)
+python3 ../ks_probe.py EFm,EF planted 8 7 11 8 3 maxn 40 noCG noNF noPJ noUnb part 7 8   > r_ef_w7.txt    (#7)
+python3 ../ks_probe.py EFm,EF file hits.json hits2.json s281.json push.json noCG noNF noPJ noUnb part L 14 > r_ef_h12_L.txt
+    L = 11, 12, 13 finished; L = 2, 4 killed by timeout 3000 (r_ef_h12_{2,4}_timeout.txt)
+python3 verify342.py ../brief342/cex/*.json      definitional re-check of the brief's four counterexamples
+Brief run 36's own runs: ../brief342/runs/runs.txt.

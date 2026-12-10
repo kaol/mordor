@@ -1,0 +1,5 @@
+evfsplit ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] lattice #11 drop ['noCG', 'noPJ', 'noUnb'] cutlim 60.0s collim 60.0s budget 560.0s | EVv SAT = W0 + envN violator under >= 2 lines (hypothesis); EVT SAT = F^T violator under >= 2 lines not mu-fixed (mutant); EVF2(w) SAT = envN violator at w, >= 2 lines, residual, not mu-fixed (EnvViolFix fails)
+  #11 n=42 H=13 width=10 enc 1s
+    EVv: SAT (0s)
+    EVT: SAT (0s)
+    EVF2 per cut: 32 cuts, UNSAT 32, SAT [], timed out [], not reached [] -> UNSAT (74s)

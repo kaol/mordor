@@ -971,5 +971,33 @@
   "source": "worker direct341/ks_LJt_file_hits.json_hits2.json_s281.json_push.json_noCG_noNF_p0.json (exact, H12 hits[2])",
   "statement": "LC2 fails: in the RN4 world no candidate cut is landing-closed (the least landing-closed element above phi(top) is top; Lambda = top), although envN atom cuts exist",
   "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (worker ks_probe noCG noNF)"
+ },
+ {
+  "file": "s342_rn4_nonbase_h4.json",
+  "section": "\u00a7342",
+  "source": "brief run 36 brief342/cex/rn4_nonbase_needed.json (exact; re-checked by verdict342/verify342.py)",
+  "statement": "RN4 without its non-base hypothesis: W0 + n1 (N = 1), candidate cut 8, no candidate cut is an envN atom cut; the only envN violator (1, 8) is the mu-fixed atom 1",
+  "world": "W0 + n1, N = 1 (base world)"
+ },
+ {
+  "file": "s342_allmax_h6.json",
+  "section": "\u00a7342",
+  "source": "brief run 36 brief342/cex/allmax_refuted.json (exact; re-checked by verdict342/verify342.py)",
+  "statement": "AllMax (mutant of MaxCut): in the RN4 world a maximal candidate cut (18) has an envN violator (its atom 1 is mu-fixed); the other maximal cut 12 is clean",
+  "world": "W0 + n1, NoFix dropped, N = 2, colours 1 3 4"
+ },
+ {
+  "file": "s342_landmeet_h5.json",
+  "section": "\u00a7342",
+  "source": "brief run 36 brief342/cex/landmeet_refuted.json (exact; re-checked by verdict342/verify342.py)",
+  "statement": "LandMeet: the landings 9, 1 of the lines 8, 9 of Z above atom 5 meet at bot (so below 5 at every candidate cut), yet 5 is not mu-fixed; landings do not replace envelopes in EnvViolFix2",
+  "world": "W0 + n1, NoFix dropped"
+ },
+ {
+  "file": "s342_evt_ft_h8.json",
+  "section": "\u00a7342",
+  "source": "brief run 36 brief342/cex/evt_mutant_width_h8.json (exact; re-checked by verdict342/verify342.py)",
+  "statement": "EVT (EnvViolFix with F^T in place of envN): at candidate cut 24, atom 3 of Z under >= 2 lines of Z is an F^T violator and not mu-fixed",
+  "world": "W0 + n1, NoFix dropped"
  }
 ]

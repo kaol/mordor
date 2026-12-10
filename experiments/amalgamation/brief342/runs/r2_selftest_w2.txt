@@ -1,0 +1,5 @@
+evfsplit ['planted', '8', '7', '11', '8', '3'] lattice #2 drop ['noCG', 'noPJ', 'noUnb'] cutlim 60.0s collim 60.0s budget 280.0s | EVv SAT = W0 + envN violator under >= 2 lines (hypothesis); EVT SAT = F^T violator under >= 2 lines not mu-fixed (mutant); EVF2(w) SAT = envN violator at w, >= 2 lines, residual, not mu-fixed (EnvViolFix fails)
+  #2 n=28 H=8 width=8 enc 0s
+    EVv: SAT (0s)
+    EVT: SAT (0s)
+    EVF2 per cut: 12 cuts, UNSAT 12, SAT [], timed out [], not reached [] -> UNSAT (10s)

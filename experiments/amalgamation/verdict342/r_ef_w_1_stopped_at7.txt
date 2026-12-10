@@ -1,0 +1,5 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['EFm', 'EF'] corpus ['planted', '8', '7', '11', '8', '3'] part (1, 2) maxn 40 N>=None drop ['noCG', 'noNF', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  EFm: guards ['NF', 'efT', 'w0']
+  EF: guards ['NF', 'ef', 'w0']
+  #1 n=32 H=8 enc 1s EFm:SAT(1s N5 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) EF:unsat(277s)
+  #3 n=33 H=8 enc 1s EFm:SAT(1s N2 hd1 |C(m)|2 viol[] in{'hh': [], 'bl': [], 'bnd': []}) EF:unsat(516s)

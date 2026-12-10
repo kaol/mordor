@@ -1,0 +1,41 @@
+Brief run 36: exact-run ledger (budget 5). Everything runs from runs/ (or runs/r5/), never inside the checkout.
+Environment for every run: PYTHONPATH=/home/user/mordor/experiments/amalgamation:/home/user/mordor/experiments/separation
+Every invocation is wrapped in `timeout 590`.
+
+ABORTED (not counted; stopped before the cap, no result, nothing returned):
+  First attempt at Run 2: evf36.py EVv,EVT,EVF ... file hits.json hits2.json s281.json push.json, in 14 parts (cadical).
+  Output came only per lattice, after all columns. No lattice finished in about 7 min, so I killed it with pkill and
+  restructured it as evfsplit.py (per-lattice, per-cut, with time limits).
+  Not counted: no output was used.
+
+Self-test (not counted; driver check on one lattice already covered by Run 1):
+  KS_SOLVER=g4 python3 ../probes/evfsplit.py planted 8 7 11 8 3 maxn 40 only 2 cutlim 60 collim 60 budget 560 noCG noPJ noUnb
+    -> r2_selftest_w2.txt: EVv SAT, EVT SAT, EVF2 12 cuts all UNSAT
+
+RUN 1 (lead, EVF + EVR; width corpus H8):
+  timeout 590 python3 ../probes/evf36.py EVv,EVR,EVF,EVT,EVM planted 8 7 11 8 3 maxn 40 noCG noPJ noUnb part P 2   (P = 0, 1)
+  -> r1_w_p0.txt, r1_w_p1.txt; SAT dumps ks_EV*_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40_p*.json
+
+RUN 2 (lead, EVF2 per cut; H12/H13 corpus, 14 lattices):
+  seq 0 13 | xargs -P 4 -I{} sh -c 'KS_SOLVER=g4 timeout 590 python3 ../probes/evfsplit.py file hits.json hits2.json s281.json push.json only {} cutlim 60 collim 60 budget 560 noCG noPJ noUnb > r2_h12_l{}.txt'
+  -> r2_h12_l0..13.txt, r2_h12_status.txt; EVv/EVT dumps moved to r2_dumps/ and merged into r2_dumps_all.json
+  (4 jobs in parallel on 4 cores. The frontier's "at most 2 jobs" is not followed here; see frontier correction 7.)
+
+RUN 3 (lead, EVF2 per cut; width corpus WITHOUT maxn: lattices #0, #5, #6, |L| 49/43/59, widths 13/14/14):
+  printf "0\n5\n6\n" | xargs -P 2 -I{} sh -c 'KS_SOLVER=g4 timeout 590 python3 ../probes/evfsplit.py planted 8 7 11 8 3 only {} cutlim 60 collim 60 budget 560 noCG noPJ noUnb > r3_w14_l{}.txt'
+  -> r3_w14_l{0,5,6}.txt, r3_status.txt; EVv/EVT dumps moved to r3_dumps/ and merged into r3_dumps_all.json
+
+RUN 4 (P2 MaxCut; width corpus H8, RN4 world):
+  timeout 590 python3 ../probes/evf36.py AMX,MXC planted 8 7 11 8 3 maxn 40 noCG part P 2   (P = 0, 1)
+  -> r4_mxc_p0.txt, r4_mxc_p1.txt, r4_status.txt; SAT dumps ks_AMX_planted_8_7_11_8_3_noCG_maxn40_p1.json
+
+RUN 5 (lead, re-solve of Run 2's timed-out / unreached cuts with longer per-cut limits; H12 corpus):
+  (cwd runs/r5)  KS_SOLVER=g4 timeout 590 python3 ../../probes/evfsplit.py file ../hits.json ../hits2.json ../s281.json ../push.json only K cuts LIST cutlim S collim 20 budget 570 noCG noPJ noUnb
+  K/LIST/S: 3 / 41,43,44,45,46 / 108;  7 / 44,46,47,48 / 135;  0 / 44,45 / 270 (collim 10, budget 575);  12 / 39 / 540 (collim 10, budget 575)
+  results: #3 0/5 (timed out); #7 cut 48 UNSAT; #0 cut 45 UNSAT, 44 timed out; #12 cut 39 UNSAT (closes #12)
+  -> r5_h12_l{K}.txt, r5_status.txt
+
+Replays (samples only, not counted):
+  replay36.py bank_all.json noCG noPJ noUnb (144 bank models); replay36.py pool_w0.json noCG noPJ noUnb;
+  replay36.py cex_all.json; replay_env.py r1_dumps_all.json, r2_dumps_all.json, r3_dumps_all.json, r5_dumps_all.json (independent envlib definitions);
+  replay36.py + envlib on ks_AMX_*.json; explore1-6.py on pool_w0.json.

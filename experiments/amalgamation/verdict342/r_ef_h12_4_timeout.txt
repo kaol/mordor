@@ -1,0 +1,3 @@
+ks_probe (uc_probe @ ec35dbc + brief run 28 patch) ['EFm', 'EF'] corpus ['file', 'hits.json', 'hits2.json', 's281.json', 'push.json'] part (4, 14) maxn None N>=None drop ['noCG', 'noNF', 'noPJ', 'noUnb'] | per lattice: exists F | SAT = the column has a model:
+  EFm: guards ['NF', 'efT', 'w0']
+  EF: guards ['NF', 'ef', 'w0']

@@ -1,0 +1,4 @@
+k 2 cols ['vac', 'NCC', 'NCCm', 'SK', 'SKm'] corpus ['tall', '8', '4', '1', '8']  part (1, 4)
+  #1 n=19 H=8 vac:SAT NCC:unsat NCCmS=[4, 5] NCCm:SAT SK:unsat SKmX=2sinks=[4, 5] SKm:SAT 3s
+  #5 n=33 H=8 vac:SAT NCC:unsat NCCmS=[8, 12] NCCm:SAT SK:unsat SKmX=2sinks=[7, 10] SKm:SAT 257s
+TOTAL {('vac', 'SAT'): 2, ('NCC', 'unsat'): 2, ('NCCm', 'SAT'): 2, ('SK', 'unsat'): 2, ('SKm', 'SAT'): 2}

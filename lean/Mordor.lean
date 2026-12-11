@@ -187,3 +187,4 @@ import Mordor.LateCover
 import Mordor.LevelKCut
 import Mordor.LevelKTransfer
 import Mordor.CellExit
+import Mordor.ExitUp

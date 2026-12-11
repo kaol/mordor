@@ -1,0 +1,23 @@
+brief run 41 — exact runs (budget 5, all on the lead), tester probes/pc8.py, cwd runs/tmp (scratch), timeout 590 per job.
+Columns: vac (world W(k) ∧ DiagFree(k) alone) | NCC (SAT refutes NoClosedCycle_k) | NCCm (mutant, distinct rows instead of
+distinct landings) | SK (SAT refutes SinkCert_k: no sink good, X empty included) | SKm (mutant: SAT = some sink not good).
+Every SAT model replayed by brute force inside pc8 (ivl.stagesOf; X, edges, greatest closed S, sinks, goodness recomputed).
+
+run  k  corpus              instances done            n      H     vac  NCC        NCCm     SK         SKm
+r1   2  tall 8 4 1 8        8/8 (#0–#7)               19–33  8     8    unsat 8    SAT 8    unsat 8    SAT 8
+r2   2  closure 6 12 9 8    8/8 (#0–#7)               18–29  5–6   8    unsat 8    SAT 8    unsat 8    SAT 8
+     (smoke test before r2 = closure #0 alone, same result; counted inside r2)
+r3   3  tall 9 4 1 8        7/8 (#0–#6; #7 timed out) 22–34  9     7    unsat 7    SAT 5    unsat 7    SAT 7
+                                                                             (unsat #0,#6)
+r4   2  tall 10 4 1 8       2/8 (#0,#2; rest timed out) 33–34 10   2    unsat 2    SAT 2    unsat 2    SAT 2
+r5   2  tall 8 6 1 8        5/8 (#0,#1,#2,#3,#5)      22–39  8     5    unsat 5    SAT 5    unsat 5    SAT 5
+
+ROOM (probes/room41.py, order only; room41.txt): TRIANGLES = distinct x,y,z of height k with pairwise joins of height
+k+1, pairwise distinct (smallest anatomy of a closed cycle; 2-cycles are impossible by heights, exitUp_no_twoCycle).
+Instances run that contain a triangle: r2 closure #1–#7 (7), r1 tall84 #2,#4,#5 (3), r5 tall86 #2,#5 (2), r3 tall94 #1 (1),
+r4 tall104: none (#0,#2 have 0 triangles; #4,#5,#7 have triangles but were not reached).
+=> NCC has room on 12 k=2 instances and 1 k=3 instance; no room at H=10. Squares (closed cycles of length 4) not counted.
+
+Bank replay (work/bankreplay.py, no search): 26 banked models in W(k) ∧ DiagFree(k): NCC holds 26, SinkCert holds 26;
+NCCm fails 12, EverySinkGood fails 10.
+Banked (cex/): s41_everysinkgood_k2.json (n18 H6), s41_everysinkgood_k3.json (n22 H9), s41_noclosedcycle_rows_k2.json (n18 H6).

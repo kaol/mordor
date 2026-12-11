@@ -1,0 +1,17 @@
+§34.3z³⁵³ verdict on brief run 41 (brief353/). Second encoding verdict353/ex2.py: ORDER encoding (rg6 base), written from
+brief.md's statements; every SAT model replayed by brute force. SAT meanings in the ex2.py docstring.
+Columns: NCC (C1: a directed cycle in the exit-up digraph), NCCm (mutant: shared landings allowed), NCCa (mutant: exit
+dropped), NCCr (mutant: any height-k row, R_k and exit dropped), NCCt (mutant: R_{k+1} tight only to k+2), SK (C2: no
+sink good), SKm (mutant EverySinkGood), SKs (mutant: no SOURCE good).
+corpus                 k  done  NCC   NCCm  NCCa  NCCr  NCCt  SK    SKm   SKs
+closure 6 12 9 8       2  8/8   0/8   8/8   0/8   0/8   0/8   0/8   8/8   8/8      r_closure.txt (+ NCCr/NCCt run)
+tall 8 4 1 8           2  8/8   0/8   8/8   0/8   -     -     0/8   8/8   8/8      r_t84_*.txt
+tall 9 4 1 8           3  8/8   0/8   6/8   -     0/8   -     0/8   8/8   4/8      r_t94_*.txt (#7, 44 elements, done)
+tall 8 6 1 8           2  5/8   0/5   5/5   -     0/5   -     0/5   5/5   5/5      r_t86_*.txt (#4 #6 #7 timed out)
+tall 10 4 1 8          2  4/8   0/4   -     -     0/4   -     0/4   -     4/4      r_t104_*.txt (#0 #1 #4 #5)
+(entries = lattices where the column is SAT = candidate / mutant fails)
+Room for C1 (NCCr with the world DROPPED, flag noworld): polygons exist on closure 7/8 and tall94 (k = 3) #1 #7.
+Ablation (NCCr, closure k = 2): UNSAT with ONLY R_{k+1} tight (flags noTop noNT nodf) 8/8 and with ONLY R_k tight
+(tightk) 8/8; SAT with only F(bot, y) != bot at high y (onlyZT) 7/8 and with only R_1 tight (tight1) 7/8.
+tall94 k = 3 with only R_{k+1} tight: UNSAT 8/8 (room: noworld SAT on #1 #7).
+verify353.py: brute-force re-check of the brief's three counterexamples (all confirmed); banked as s353_*.

@@ -1,0 +1,45 @@
+== k corpus: 2 closure 6 12 9 8
+  #0 n=18 H=6 width@k=4 width@k+1=4 triangles=0
+  #1 n=25 H=5 width@k=8 width@k+1=6 triangles=2
+  #2 n=24 H=5 width@k=7 width@k+1=6 triangles=4
+  #3 n=24 H=6 width@k=6 width@k+1=6 triangles=1
+  #4 n=29 H=5 width@k=11 width@k+1=7 triangles=4
+  #5 n=24 H=5 width@k=8 width@k+1=5 triangles=1
+  #6 n=28 H=6 width@k=8 width@k+1=7 triangles=2
+  #7 n=24 H=6 width@k=7 width@k+1=6 triangles=2
+== k corpus: 2 tall 8 4 1 8
+  #0 n=23 H=8 width@k=4 width@k+1=5 triangles=0
+  #1 n=19 H=8 width@k=4 width@k+1=3 triangles=0
+  #2 n=19 H=8 width@k=4 width@k+1=4 triangles=1
+  #3 n=26 H=8 width@k=6 width@k+1=5 triangles=0
+  #4 n=29 H=8 width@k=7 width@k+1=7 triangles=1
+  #5 n=33 H=8 width@k=7 width@k+1=7 triangles=1
+  #6 n=26 H=8 width@k=7 width@k+1=5 triangles=0
+  #7 n=29 H=8 width@k=6 width@k+1=6 triangles=0
+== k corpus: 3 tall 9 4 1 8
+  #0 n=22 H=9 width@k=3 width@k+1=3 triangles=0
+  #1 n=32 H=9 width@k=7 width@k+1=5 triangles=1
+  #2 n=29 H=9 width@k=5 width@k+1=5 triangles=0
+  #3 n=34 H=9 width@k=6 width@k+1=4 triangles=0
+  #4 n=33 H=9 width@k=6 width@k+1=6 triangles=0
+  #5 n=22 H=9 width@k=3 width@k+1=5 triangles=0
+  #6 n=33 H=9 width@k=6 width@k+1=5 triangles=0
+  #7 n=44 H=9 width@k=9 width@k+1=8 triangles=1
+== k corpus: 2 tall 10 4 1 8
+  #0 n=33 H=10 width@k=6 width@k+1=5 triangles=0
+  #1 n=45 H=10 width@k=8 width@k+1=8 triangles=0
+  #2 n=34 H=10 width@k=7 width@k+1=6 triangles=0
+  #3 n=38 H=10 width@k=7 width@k+1=5 triangles=0
+  #4 n=38 H=10 width@k=7 width@k+1=7 triangles=1
+  #5 n=33 H=10 width@k=4 width@k+1=7 triangles=2
+  #6 n=28 H=10 width@k=5 width@k+1=4 triangles=0
+  #7 n=38 H=10 width@k=7 width@k+1=7 triangles=1
+== k corpus: 2 tall 8 6 1 8
+  #0 n=31 H=8 width@k=8 width@k+1=6 triangles=0
+  #1 n=39 H=8 width@k=10 width@k+1=9 triangles=0
+  #2 n=32 H=8 width@k=6 width@k+1=8 triangles=2
+  #3 n=22 H=8 width@k=5 width@k+1=5 triangles=0
+  #4 n=42 H=8 width@k=10 width@k+1=9 triangles=3
+  #5 n=34 H=8 width@k=9 width@k+1=8 triangles=1
+  #6 n=35 H=8 width@k=9 width@k+1=7 triangles=1
+  #7 n=42 H=8 width@k=10 width@k+1=10 triangles=1

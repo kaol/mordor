@@ -1202,5 +1202,33 @@
   "source": "direct352/cex352.py over stored models (smallest witness; re-checked by brute force, verify345.ctx)",
   "statement": "MaxLandingGood: in W(k)+DiagFree(k), every maximal element of {lambda_q : q on-time in R_k} is the first landing of some good on-time row. Refuted: landings {4:5, 5:10, 6:5, 7:8}, maximal landings {8, 10}; the only good row is 5 (landing 10); 8 = lambda_7 lies in R_k and carries no good row.",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s353_everysinkgood_k2.json",
+  "section": "§353",
+  "source": "brief353 probes/pc8.py SKm (re-checked by brute force, verdict353/verify353.py)",
+  "statement": "EverySinkGood: in W(k)+DiagFree(k), every sink of the exit-up digraph (X = on-time q in R_k with q < lambda_q not in R_k; edge c -> e iff e <= lambda_c and lambda_e != lambda_c) is good. Refuted: X = {5, 7}, both landing at 10, both sinks; only 5 is good.",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s353_everysinkgood_k3.json",
+  "section": "§353",
+  "source": "brief353 probes/pc8.py SKm (re-checked by brute force, verdict353/verify353.py)",
+  "statement": "EverySinkGood at k = 3. Refuted: X = {10, 11} with landings 14, 13, both sinks; only 10 is good.",
+  "world": "level-k residue W(k) + DiagFree(k), k = 3"
+ },
+ {
+  "file": "s353_ncc_sharedlanding_k2.json",
+  "section": "§353",
+  "source": "brief353 probes/pc8.py NCCm (re-checked by brute force, verdict353/verify353.py)",
+  "statement": "NoClosedCycle with edges e <= lambda_c only (the condition lambda_e != lambda_c dropped; brief run 41 mutant NCCm). Refuted trivially: rows 4 and 6 share the landing 9, a 2-cycle. With the condition kept, no cycle (exitUp_no_twoCycle).",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s353_polygon_tight1_k2.json",
+  "section": "§353",
+  "source": "verdict353/ex2.py NCCr with only R_1 tight (flag tight1), closure 6 12 9 8 (re-checked by brute force, ivl.stagesOf)",
+  "statement": "NoClosedCycle for all height-k rows with only R_{k-1} tight: R_1 tight (h <= 1), F(bot, y) != bot at every y of height >= k+2, all rows in R_2, top not in R_2, but R_2 NOT tight (height 4) and top in R_3. A 5-row cycle of first landings exists: rows 5, 6, 8, 9, 10 with landings 13, 12, 14, 13, 14 (edges e <= lambda_c, lambda_e != lambda_c). So C1 needs the tightness of R_{k+1} (ex2 ablations: C1 holds with ONLY R_{k+1} tight, or ONLY R_k tight).",
+  "world": "relaxation: only R_1 tight, k = 2 (not the residue world)"
  }
 ]

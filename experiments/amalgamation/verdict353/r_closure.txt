@@ -1,0 +1,10 @@
+k 2 cols ['vac', 'NCC', 'NCCm', 'NCCa', 'SK', 'SKm', 'SKs'] corpus ['closure', '6', '12', '9', '8']  [] part None
+  #0 n=18 H=6 w=4 vac:SAT NCC:unsat NCCm:SAT(X=[4, 6] sinks=[4, 6] good=[4]) NCCa:unsat SK:unsat SKm:SAT(X=[5, 7] sinks=[5, 7] good=[7]) SKs:SAT(X=[4, 5, 7] sinks=[5, 7] good=[5]) 1s
+  #1 n=25 H=5 w=8 vac:SAT NCC:unsat NCCm:SAT(X=[13, 14] sinks=[13, 14] good=[14]) NCCa:unsat SK:unsat SKm:SAT(X=[9, 13] sinks=[9, 13] good=[13]) SKs:SAT(X=[9, 12, 13] sinks=[9, 13] good=[13]) 7s
+  #2 n=24 H=5 w=7 vac:SAT NCC:unsat NCCm:SAT(X=[5, 8] sinks=[5, 8] good=[5]) NCCa:unsat SK:unsat SKm:SAT(X=[5, 6, 7, 11] sinks=[6, 11] good=[6]) SKs:SAT(X=[5, 6, 7, 11] sinks=[6, 11] good=[6]) 6s
+  #3 n=24 H=6 w=6 vac:SAT NCC:unsat NCCm:SAT(X=[7, 10] sinks=[7, 10] good=[10]) NCCa:unsat SK:unsat SKm:SAT(X=[7, 10] sinks=[7, 10] good=[10]) SKs:SAT(X=[7, 10] sinks=[10] good=[10]) 6s
+  #4 n=29 H=5 w=11 vac:SAT NCC:unsat NCCm:SAT(X=[12, 13, 15, 17] sinks=[12, 15, 17] good=[17]) NCCa:unsat SK:unsat SKm:SAT(X=[12, 16, 17] sinks=[12, 17] good=[17]) SKs:SAT(X=[12, 16, 17] sinks=[12, 17] good=[17]) 17s
+  #5 n=24 H=5 w=8 vac:SAT NCC:unsat NCCm:SAT(X=[8, 11] sinks=[8, 11] good=[11]) NCCa:unsat SK:unsat SKm:SAT(X=[7, 9] sinks=[7, 9] good=[7]) SKs:SAT(X=[8, 9] sinks=[8] good=[8]) 4s
+  #6 n=28 H=6 w=8 vac:SAT NCC:unsat NCCm:SAT(X=[7, 11, 12, 13] sinks=[7, 11, 12, 13] good=[11]) NCCa:unsat SK:unsat SKm:SAT(X=[8, 10, 11] sinks=[8, 11] good=[10, 11]) SKs:SAT(X=[6, 8, 9, 11] sinks=[8, 11] good=[11]) 24s
+  #7 n=24 H=6 w=7 vac:SAT NCC:unsat NCCm:SAT(X=[6, 7, 9, 10, 11] sinks=[7, 10, 11] good=[9, 11]) NCCa:unsat SK:unsat SKm:SAT(X=[10, 12] sinks=[10, 12] good=[12]) SKs:SAT(X=[10, 12] sinks=[12] good=[12]) 5s
+TOTAL {('vac', 'SAT'): 8, ('NCC', 'unsat'): 8, ('NCCm', 'SAT'): 8, ('NCCa', 'unsat'): 8, ('SK', 'unsat'): 8, ('SKm', 'SAT'): 8, ('SKs', 'SAT'): 8}

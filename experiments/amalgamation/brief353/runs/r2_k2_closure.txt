@@ -1,0 +1,10 @@
+k 2 cols ['vac', 'NCC', 'NCCm', 'SK', 'SKm'] corpus ['closure', '6', '12', '9', '8']  part None
+  #0 n=18 H=6 vac:SAT NCC:unsat NCCmS=[4, 6] NCCm:SAT SK:unsat SKmX=2sinks=[5, 7] SKm:SAT 3s
+  #1 n=25 H=5 vac:SAT NCC:unsat NCCmS=[8, 14] NCCm:SAT SK:unsat SKmX=2sinks=[12, 13] SKm:SAT 16s
+  #2 n=24 H=5 vac:SAT NCC:unsat NCCmS=[5, 7] NCCm:SAT SK:unsat SKmX=2sinks=[7, 10] SKm:SAT 21s
+  #3 n=24 H=6 vac:SAT NCC:unsat NCCmS=[7, 10] NCCm:SAT SK:unsat SKmX=2sinks=[5, 7] SKm:SAT 19s
+  #4 n=29 H=5 vac:SAT NCC:unsat NCCmS=[13, 16] NCCm:SAT SK:unsat SKmX=3sinks=[7, 9, 11] SKm:SAT 30s
+  #5 n=24 H=5 vac:SAT NCC:unsat NCCmS=[7, 9] NCCm:SAT SK:unsat SKmX=3sinks=[8, 10, 11] SKm:SAT 9s
+  #6 n=28 H=6 vac:SAT NCC:unsat NCCmS=[9, 10, 11] NCCm:SAT SK:unsat SKmX=2sinks=[7, 10] SKm:SAT 71s
+  #7 n=24 H=6 vac:SAT NCC:unsat NCCmS=[6, 7] NCCm:SAT SK:unsat SKmX=2sinks=[7, 10] SKm:SAT 11s
+TOTAL {('vac', 'SAT'): 8, ('NCC', 'unsat'): 8, ('NCCm', 'SAT'): 8, ('SK', 'unsat'): 8, ('SKm', 'SAT'): 8}

@@ -1,0 +1,4 @@
+k 2 cols ['vac', 'NCC', 'NCCr', 'SK', 'SKs'] corpus ['tall', '10', '4', '1', '8']  [] part (0, 4)
+  #0 n=33 H=10 w=6 vac:SAT NCC:unsat NCCr:unsat SK:unsat SKs:SAT(X=[7, 9] sinks=[9] good=[9]) 42s
+  #4 n=38 H=10 w=7 vac:SAT NCC:unsat NCCr:unsat SK:unsat SKs:SAT(X=[6, 7] sinks=[7] good=[7]) 200s
+TOTAL {('vac', 'SAT'): 2, ('NCC', 'unsat'): 2, ('NCCr', 'unsat'): 2, ('SK', 'unsat'): 2, ('SKs', 'SAT'): 2}

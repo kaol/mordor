@@ -1,0 +1,10 @@
+k 2 cols ['MCc4', 'MCc5', 'MCc6', 'MCc7', 'MCh4', 'MCh5', 'MCh6', 'MCn4', 'MCn5', 'MCn6'] corpus ['tall', '8', '4', '1', '8']  [] part None
+  #0 n=23 H=8 w=5 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 1s
+  #1 n=19 H=8 w=4 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 0s
+  #2 n=19 H=8 w=4 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 1s
+  #3 n=26 H=8 w=6 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 1s
+  #4 n=29 H=8 w=7 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 17s
+  #5 n=33 H=8 w=7 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 25s
+  #6 n=26 H=8 w=7 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 4s
+  #7 n=29 H=8 w=6 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 1s
+TOTAL {('MCc4', 'unsat'): 8, ('MCc5', 'unsat'): 8, ('MCc6', 'unsat'): 8, ('MCc7', 'unsat'): 8, ('MCh4', 'unsat'): 8, ('MCh5', 'unsat'): 8, ('MCh6', 'unsat'): 8, ('MCn4', 'unsat'): 8, ('MCn5', 'unsat'): 8, ('MCn6', 'unsat'): 8}

@@ -1,0 +1,6 @@
+k 2 cols ['GS', 'SKm'] corpus ['tall', '8', '4', '1', '8']  part (1, 2)
+  #1 n=19 H=8 GSX=2sinks=[6] GS:SAT SKmX=2sinks=[4, 6] SKm:SAT 1s
+  #3 n=26 H=8 GSX=2sinks=[9] GS:SAT SKmX=3sinks=[5, 9] SKm:SAT 2s
+  #5 n=33 H=8 GSX=2sinks=[9] GS:SAT SKmX=3sinks=[9, 12] SKm:SAT 10s
+  #7 n=29 H=8 GSX=3sinks=[12] GS:SAT SKmX=2sinks=[7, 12] SKm:SAT 7s
+TOTAL {('GS', 'SAT'): 4, ('SKm', 'SAT'): 4}

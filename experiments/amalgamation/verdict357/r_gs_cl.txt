@@ -1,0 +1,10 @@
+k 2 cols ['GS', 'SKm'] corpus ['closure', '6', '12', '9', '8']  part None
+  #0 n=18 H=6 GSX=3sinks=[4, 6] GS:SAT SKmX=3sinks=[4, 6] SKm:SAT 0s
+  #1 n=25 H=5 GSX=2sinks=[12] GS:SAT SKmX=3sinks=[8, 12] SKm:SAT 1s
+  #2 n=24 H=5 GSX=3sinks=[8, 9] GS:SAT SKmX=3sinks=[8, 9] SKm:SAT 2s
+  #3 n=24 H=6 GSX=2sinks=[9] GS:SAT SKmX=3sinks=[8, 9] SKm:SAT 0s
+  #4 n=29 H=5 GSX=4sinks=[15, 17] GS:SAT SKmX=4sinks=[15, 17] SKm:SAT 6s
+  #5 n=24 H=5 GSX=2sinks=[10] GS:SAT SKmX=2sinks=[11, 13] SKm:SAT 2s
+  #6 n=28 H=6 GSX=3sinks=[11] GS:SAT SKmX=2sinks=[7, 10] SKm:SAT 5s
+  #7 n=24 H=6 GSX=3sinks=[6, 7] GS:SAT SKmX=3sinks=[6, 7] SKm:SAT 1s
+TOTAL {('GS', 'SAT'): 8, ('SKm', 'SAT'): 8}

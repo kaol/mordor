@@ -216,3 +216,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁵⁴: `direct354/` (runs.txt; `ex3.py` = ex2.py + ablation flags HTj / TKj / AHj replacing the world by one tightness consequence).
 - §34.3z³⁵⁵: `direct355/` (runs.txt; `ex4.py` = ex3.py + columns SKr, SKf (sink anatomy), NCCn (cycle without a common lower cover), NCCc (CycCover failure, rank-function encoding)).
 - §34.3z³⁵⁶: `direct356/` (runs.txt; `cc2.py` = second, self-contained encoding of CycCover: one-hot F with down-set shadow, strict-order acyclicity certificates).
+- §34.3z³⁵⁷: `brief357/` (brief run 42: brief.md, Brief42.lean, probes sc.py / sc2.py / gs.py, cex, run logs) and `verdict357/` (runs.txt; `ex5.py` = ex4.py + MCc/MCh/MCn chordless-cycle columns; `pc9.py` = pc8.py + GS).

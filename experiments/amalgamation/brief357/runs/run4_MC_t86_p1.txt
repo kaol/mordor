@@ -1,0 +1,4 @@
+k 2 cols ['MC', 'MCp', 'MCm'] world none corpus ['tall', '8', '6', '1', '8'] part (1, 2) | SAT of SCC refutes SimpleCycleCover; SAT of MC/MC4 refutes MeetCycle; SCCm/MCm = closed-set mutants
+  #1 n=39 H=8 w=10 MC:unsat MCp:unsat MCm:unsat 325s
+  #3 n=22 H=8 w=5 MC:unsat MCp:unsat MCm:unsat 14s
+  #5 n=34 H=8 w=9 MC:unsat MCp:unsat MCm:SAT(rows=[7, 11, 13, 14] cyc=None) 184s

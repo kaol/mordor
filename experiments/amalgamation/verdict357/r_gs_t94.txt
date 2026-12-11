@@ -1,0 +1,10 @@
+k 3 cols ['GS', 'SKm'] corpus ['tall', '9', '4', '1', '8']  part None
+  #0 n=22 H=9 GS:unsat SKmX=2sinks=[10, 11] SKm:SAT 3s
+  #1 n=32 H=9 GSX=2sinks=[14] GS:SAT SKmX=3sinks=[12, 14] SKm:SAT 25s
+  #2 n=29 H=9 GSX=2sinks=[13] GS:SAT SKmX=3sinks=[13, 15] SKm:SAT 11s
+  #3 n=34 H=9 GS:unsat SKmX=3sinks=[16, 18, 19] SKm:SAT 22s
+  #4 n=33 H=9 GS:unsat SKmX=3sinks=[12, 14, 15] SKm:SAT 51s
+  #5 n=22 H=9 GSX=2sinks=[8] GS:SAT SKmX=2sinks=[8, 9] SKm:SAT 1s
+  #6 n=33 H=9 GS:unsat SKmX=2sinks=[13, 17] SKm:SAT 10s
+  #7 n=44 H=9 GSX=2sinks=[17] GS:SAT SKmX=2sinks=[21, 23] SKm:SAT 149s
+TOTAL {('GS', 'unsat'): 4, ('SKm', 'SAT'): 8, ('GS', 'SAT'): 4}

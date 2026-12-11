@@ -1,0 +1,10 @@
+k 2 cols ['MCc4', 'MCc5', 'MCc6', 'MCc7', 'MCh4', 'MCh5', 'MCh6', 'MCn4', 'MCn5', 'MCn6'] corpus ['closure', '6', '12', '9', '8']  [] part None
+  #0 n=18 H=6 w=4 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 0s
+  #1 n=25 H=5 w=8 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:SAT(cycle=[12, 13, 14, 11] lam=[17, 19, 22, 16] meet=6 h=1) MCn5:unsat MCn6:unsat 3s
+  #2 n=24 H=5 w=7 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:SAT(cycle=[9, 7, 6, 8] lam=[15, 12, 14, 13] meet=0 h=0) MCn5:unsat MCn6:unsat 3s
+  #3 n=24 H=6 w=6 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:SAT(cycle=[10, 9, 8, 6] lam=[16, 13, 12, 14] meet=4 h=1) MCn5:SAT(cycle=[9, 8, 6, 7, 10] lam=[13, 12, 11, 15, 16] meet=4 h=1) MCn6:unsat 3s
+  #4 n=29 H=5 w=11 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:SAT(cycle=[17, 12, 10, 16] lam=[23, 20, 21, 24] meet=0 h=0) MCn5:unsat MCn6:unsat 9s
+  #5 n=24 H=5 w=8 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 1s
+  #6 n=28 H=6 w=8 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:SAT(cycle=[9, 8, 12, 11] lam=[14, 19, 20, 17] meet=3 h=1) MCn5:unsat MCn6:unsat 8s
+  #7 n=24 H=6 w=7 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 1s
+TOTAL {('MCc4', 'unsat'): 8, ('MCc5', 'unsat'): 8, ('MCc6', 'unsat'): 8, ('MCc7', 'unsat'): 8, ('MCh4', 'unsat'): 8, ('MCh5', 'unsat'): 8, ('MCh6', 'unsat'): 8, ('MCn4', 'unsat'): 3, ('MCn5', 'unsat'): 7, ('MCn6', 'unsat'): 8, ('MCn4', 'SAT'): 5, ('MCn5', 'SAT'): 1}

@@ -1,0 +1,21 @@
+§34.3z³⁵⁷ verdict on brief run 42. Worker encodings, independent of the brief's sc.py / sc2.py (which were built on cc2.py).
+
+ex5.py = direct355/ex4.py (ORDER encoding) + columns MCcM / MChM / MCnM, M = cycle length; fixed-length one-hot positions,
+meet via Below/IsMeet on true covers; flag noworld; HT only at the meet (MCc, MCh). Every SAT model replayed by brute force
+(rows, cycle edges, chordlessness, meet, HT at meet).
+  MCc = chordless cycle, HT at meet (SAT refutes the brief's lead); MCh = chords allowed (the refuted MC);
+  MCn = chordless cycle, no HT (hypothesis models).
+  closure 6 12 9 8   MCc4–7 unsat 8/8 | MCh4–6 unsat 8/8 | MCn4 SAT 5/8 (meets 6, ⊥, 4, ⊥, 3), MCn5 SAT 1/8
+  tall 8 4 1 8       MCc4–7 unsat 8/8 | MCh unsat 8/8   | MCn unsat 8/8 (silent)
+  tall 8 6 1 8 (all 8 finished)  MCc4–7 unsat 8/8 | MCh5 SAT 2/8 (#2 = the brief's cex, #4 new: 5-cycle, meet ⊥)
+                     | MCn4 SAT #4 (meet 3), MCn5 SAT #7 (meet 2), MCn6 SAT #7 (meet ⊥)
+-> MCc holds with power in TWO encodings at k = 2 (lengths ≤ 7 here, ≤ 10 in the brief): HT at the meet is exactly what
+   excludes chordless cycles whose meet is ⊥ (closure #2, #4, tall86 #7), and chords are needed for MC's failures.
+
+pc9.py = brief353/probes/pc8.py (ONE-HOT, full world W(k) ∧ DiagFree(k)) + column GS (SAT = a good member of X with an
+out-edge); mutant SKm (some sink not good).
+  closure k=2        GS SAT 8/8 | SKm SAT 8/8
+  tall 8 4 k=2       GS SAT 8/8 | SKm SAT 8/8
+  tall 9 4 k=3       GS SAT 4/8 | SKm SAT 8/8
+-> GoodIsSink REFUTED (replays passed; smallest banked s357_goodissink_k2, 18 elements, re-checked with verify345.ctx).
+   The brief's 53 stored samples had 0 violations: samples misled again.

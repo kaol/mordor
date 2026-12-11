@@ -1,0 +1,8 @@
+k 2 cols ['SCC'] world none corpus ['file', '/home/user/mordor/experiments/amalgamation/bank/s355_cyccover_noworld_k2.json'] part None | SAT of SCC refutes SimpleCycleCover; SAT of MC/MC4 refutes MeetCycle; SCCm/MCm = closed-set mutants
+  #0 n=24 H=5 w=7 SCC:SAT(rows=[5, 6, 7, 8, 9, 11] cyc=[8, 6, 7, 9]) 5s
+TOTAL {('SCC', 'SAT'): 1}
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/3b6fdd2c-c95c-5c07-b47c-6ae28c687a4c/scratchpad/amr_run81/brief/runs/../probes/sc.py", line 241, in <module>
+    if models: json.dump(models, open('sc_' + '_'.join(COLS) + f'_{k}_{WORLD}_' + '_'.join(rest[:5]) + (f'_p{part[0]}' if part else '') + '.json', 'w'))
+                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'sc_SCC_2_none_file_/home/user/mordor/experiments/amalgamation/bank/s355_cyccover_noworld_k2.json.json'

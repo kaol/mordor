@@ -1244,5 +1244,26 @@
   "source": "direct355/ex4.py NCCc with flag noworld, closure 6 12 9 8 idx 2 (re-checked by brute force)",
   "statement": "CycCover with no world hypothesis: the height-2 rows with q < lambda_q carry a directed 4-cycle 5->9->10->6->5 (landings 13, 15, 14, 12), but for every atom s the edge relation on rows above s is acyclic, so no cycle has a common lower element of height k-1. CycCover holds exactly under HT_{k-2} (ex4 NCCc unsat on 24 lattices, k = 2 and 3).",
   "world": "relaxation: no world hypothesis, k = 2 (not the residue world)"
+ },
+ {
+  "file": "s357_meetcycle_k2_h8_w8.json",
+  "section": "§357",
+  "source": "brief run 42 (brief357/cex/b42_meetcycle_k2_h8_w8.json; re-checked by brute force in the verdict, every simple cycle and successor-closed set enumerated)",
+  "statement": "MeetCycle, simple-cycle form (brief run 42 first lead): no simple cycle of height-k rows q < lambda_q with HT at its meet. Here a 5-cycle 5->7->10->8->9->5 (k = 2, 32 elements, H 8, width 8) has meet bot and HT at bot; the chord 7->9 closes the triangle 5->7->9, covered by atom 2 where HT fails. Also refutes the successor/predecessor-closed set form (MCp) and SimpleCycleCover under HT at bot. Not a counterexample to the chordless form MCc.",
+  "world": "relaxation: no world, HT at the meet only, k = 2"
+ },
+ {
+  "file": "s357_meetcycle_closedset_k2_h8.json",
+  "section": "§357",
+  "source": "brief run 42 (brief357/cex/b42_meetcycle_closedset_k2_h8.json; re-checked by brute force in the verdict, every simple cycle and successor-closed set enumerated)",
+  "statement": "MeetCycle, closed-set form (MCm): no nonempty successor-closed S of height-k rows with HT at the meet of S. Here S = {4, 5, 6, 7} (k = 2, 19 elements, H 8): the triangle 5->7->6->5 is covered by atom 3 where HT fails, and the tail row 4 -> 7 lowers the meet to bot, where HT holds.",
+  "world": "relaxation: no world, HT at the meet only, k = 2"
+ },
+ {
+  "file": "s357_goodissink_k2.json",
+  "section": "§357",
+  "source": "verdict357/pc9.py column GS, closure 6 12 9 8 idx 0 (re-checked by brute force, direct345/verify345.ctx: world and DiagFree)",
+  "statement": "GoodIsSink (brief run 42 programme B): every good member of X (on-time q in R_k with q < lambda_q outside R_k) is a sink of the exit-up digraph. Here X = {4, 5, 6}, landings 9, 8, 9, all three good, and 5 -> 4 is an edge (4 <= 8, lambda_4 = 9 != 8). Refuted exactly on 8/8 closure, 8/8 tall84 (k = 2), 4/8 tall94 (k = 3); the brief had 0 violations in 53 stored samples.",
+  "world": "W(k) and DiagFree(k), k = 2 (residue world)"
  }
 ]

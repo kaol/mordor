@@ -190,3 +190,4 @@ import Mordor.CellExit
 import Mordor.ExitUp
 import Mordor.TightPoly
 import Mordor.TightCycle
+import Mordor.MeetCycle

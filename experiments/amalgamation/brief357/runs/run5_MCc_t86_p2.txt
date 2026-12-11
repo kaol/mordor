@@ -1,0 +1,4 @@
+k 2 cols ['MCc', 'MC'] world none corpus ['tall', '8', '6', '1', '8'] part (2, 4) | SAT of MCc refutes ChordlessMeetCycle; SAT of MC = chorded cycle with HT at meet (refuted relative); MCm = closed-set mutant
+  #2 n=32 H=8 w=8 MCc:unsat MC:SAT(rows=[5, 7, 8, 9, 10] cyc=[5, 7, 10, 8, 9]) 148s
+  #6 n=35 H=8 w=9 MCc:unsat MC:unsat 167s
+TOTAL {('MCc', 'unsat'): 2, ('MC', 'SAT'): 1, ('MC', 'unsat'): 1}

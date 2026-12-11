@@ -1,0 +1,6 @@
+k 2 cols ['MCc4', 'MCc5', 'MCc6', 'MCc7', 'MCh4', 'MCh5', 'MCh6', 'MCn4', 'MCn5', 'MCn6'] corpus ['tall', '8', '6', '1', '8']  [] part (1, 2)
+  #1 n=39 H=8 w=10 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 32s
+  #3 n=22 H=8 w=5 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 3s
+  #5 n=34 H=8 w=9 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:unsat MCn6:unsat 19s
+  #7 n=42 H=8 w=10 MCc4:unsat MCc5:unsat MCc6:unsat MCc7:unsat MCh4:unsat MCh5:unsat MCh6:unsat MCn4:unsat MCn5:SAT(cycle=[12, 16, 9, 7, 11] lam=[26, 25, 17, 18, 20] meet=2 h=1) MCn6:SAT(cycle=[9, 14, 15, 13, 10, 7] lam=[22, 23, 24, 19, 18, 17] meet=0 h=0) 211s
+TOTAL {('MCc4', 'unsat'): 4, ('MCc5', 'unsat'): 4, ('MCc6', 'unsat'): 4, ('MCc7', 'unsat'): 4, ('MCh4', 'unsat'): 4, ('MCh5', 'unsat'): 4, ('MCh6', 'unsat'): 4, ('MCn4', 'unsat'): 4, ('MCn5', 'unsat'): 3, ('MCn6', 'unsat'): 3, ('MCn5', 'SAT'): 1, ('MCn6', 'SAT'): 1}

@@ -62,4 +62,39 @@ theorem noCycleK_world_of_mcc [Finite α] {H k : ℕ} (hM : MCcK H k F)
     False :=
   noCycleK_world_of_meetCycle (meetCycle_of_mcc hM) hk1 idx S hSR hSne hlow hk hself hsucc hpred
 
+/-- **Local chordless MeetCycle** (§34.3z³⁵⁹, conjectural): `MCcK` with HT at the meet replaced by HT at every element
+below some row of the set. This is what the world supplies through `tbK` (`R_k` is a down-set), and it is strictly
+weaker than `MCcK`, which is refuted at k = 2 (`s359_mcc_*`). -/
+def LMCcK (H k : ℕ) (F : α →o α →o α) : Prop :=
+  ∀ (idx : α → ℕ) (C : Set α), C.Nonempty →
+    (∀ c ∈ C, height H ((F c)^[idx c] (⊤ : α)) ≤ k + 1) →
+    (∀ c ∈ C, height H c = k) → (∀ c ∈ C, c ≤ (F c)^[idx c] (⊤ : α)) →
+    SuccClosedK F idx C →
+    (∀ C' ⊆ C, C'.Nonempty → SuccClosedK F idx C' → C' = C) →
+    (∀ t, (∃ c ∈ C, t ≤ c) → ∀ B, k + 1 < height H B → ¬ F t B ≤ t) → False
+
+/-- `MCcK` implies its local form. -/
+theorem lmcc_of_mcc {H k : ℕ} (hM : MCcK H k F) : LMCcK H k F :=
+  fun idx C hne hlow hk hself hsc hmin hHT =>
+    hM idx C hne hlow hk hself hsc hmin (hHT _ (hne.elim fun c hc => ⟨c, hc, sInf_le hc⟩))
+
+/-- **C1 in the world from local MCc** (finite lattice): least-cardinality succ-closed subset, HT below its rows
+from `tbK`. -/
+theorem noCycleK_world_of_lmcc [Finite α] {H k : ℕ} (hM : LMCcK H k F)
+    (hk1 : ∀ z ∈ Rk F (k + 1), height H z ≤ k + 1)
+    (idx : α → ℕ) (S : Set α) (hSR : S ⊆ Rk F k) (hSne : S.Nonempty)
+    (hlow : ∀ c ∈ S, height H ((F c)^[idx c] (⊤ : α)) ≤ k + 1)
+    (hk : ∀ c ∈ S, height H c = k) (hself : ∀ c ∈ S, c ≤ (F c)^[idx c] (⊤ : α))
+    (hsucc : SuccClosedK F idx S) : False := by
+  classical
+  have hex : ∃ n, ∃ C ⊆ S, C.Nonempty ∧ SuccClosedK F idx C ∧ C.ncard = n := ⟨_, S, le_rfl, hSne, hsucc, rfl⟩
+  obtain ⟨C, hCS, hCne, hCsc, hCn⟩ := Nat.find_spec hex
+  refine hM idx C hCne (fun c hc => hlow c (hCS hc)) (fun c hc => hk c (hCS hc)) (fun c hc => hself c (hCS hc))
+    hCsc ?_ ?_
+  · intro C' hC' hC'ne hC'sc
+    have hmin := Nat.find_min' hex ⟨C', hC'.trans hCS, hC'ne, hC'sc, rfl⟩
+    exact Set.eq_of_subset_of_ncard_le hC' (by omega) (Set.toFinite C)
+  · rintro t ⟨c, hc, htc⟩ B hB
+    exact tbK hk1 (Rk_down k htc (hSR (hCS hc))) hB
+
 end Mordor.OrbitHeight

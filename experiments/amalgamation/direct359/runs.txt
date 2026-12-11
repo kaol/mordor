@@ -1,0 +1,27 @@
+§34.3z³⁵⁹ direct round on BlockedLine / MCc, k = 2 unless stated. Every SAT model replayed by brute force.
+
+1. absmcc.py: single-map abstraction AbsMCc of a fixed chordless configuration (points c_i of height k, lines
+   c_i ⊔ c_{i+1} of height k+1 with no other point on them, s = meet): SAT = a monotone φ making every line closed and
+   prefixed with HT at s. Mutant ABSm drops HT. Level-1 sanity (k = 1, closure 6 12 9 8): AbsMCc 0 SAT, ABSm SAT.
+     closure 6 12 9 8   AbsMCc unsat 8/8 | ABSm SAT 7/8
+     tall 8 4 1 8       AbsMCc unsat 8/8 | ABSm SAT 3/8
+     tall 8 6 1 8       AbsMCc unsat 8/8 | ABSm SAT 5/8
+     tall 9 6 1 8 (k=3) AbsMCc unsat 8/8 | ABSm SAT 3/8
+   These corpora hold almost only triangles or meets of height k-1. On the open case (length >= 4, meet bot):
+     closure 6 12 9 40: 5 configurations, tall 8 4 1 24: 6, closure 7 14 10 20: 260 -> AbsMCc SAT. AbsMCc refuted.
+2. abs2.py: two-argument abstraction on those open configurations (cap 23 tried). AbsMCc2 (lines closed for F(x,·),
+   x <= c_i; F(c_i, λ_i) <= λ_i; HT at s) and AbsMCc3 (+ λ_i is row c_i's first landing): SAT 23/23 each.
+   Independent replay of every AbsMCc3 model as an MCc instance (exit-up digraph, chordless, meet bot, HT at bot): all
+   23 genuine. -> MCc REFUTED (no world).
+3. verdict357/ex5.py (order encoding, full search), closure 6 12 9 40, MCc4/5/6, 4 parts:
+     noworld (HT at the meet only)   SAT on #10 (MCc5) and #12 (MCc5, MCc6); unsat 38/40
+     HT1 (HT at every x, h x <= 1)   unsat 40/40
+   -> second encoding of the refutation; HT at height <= k-1 kills it (power on 2/40).
+4. abs3.py: AbsMCc3 with HT on LH1 = {t : h t <= k-1, t <= some row} or LH2 = ↓rows (what tbK gives in the world):
+     closure 6 12 9 40: open 5,  AbsMCc3 SAT 5,  LH1 unsat 5,  LH2 unsat 5
+     tall 8 4 1 24:     open 6,  AbsMCc3 SAT 6,  LH1 unsat 6,  LH2 unsat 6
+     closure 7 14 10 20 (4 parts; parts 0, 2, 3 cut at the time cap): open 28, AbsMCc3 SAT 28, LH1/LH2 unsat 28
+   -> the local form LMCc holds with power per configuration (one encoding); every refuting model has an HT violator
+      at an element of height <= k-1 below some row (checked on all 23).
+Banked s359_mcc_k2_h6 (closure 6 12 9 40 #10: chordless 5-cycle 7->8->11->12->10, lines 14,19,17,16,18, meet bot,
+HT at bot; HT fails at atom 5 below a row).

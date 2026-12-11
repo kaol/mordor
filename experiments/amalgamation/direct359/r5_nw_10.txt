@@ -1,0 +1,3 @@
+k 2 cols ['MCc5', 'MCc6'] corpus ['closure', '6', '12', '9', '40']  [] part (10, 40)
+  #10 n=26 H=6 w=8 MCc5:SAT(cycle=[11, 8, 7, 10, 12] lam=[19, 14, 18, 16, 17] meet=0 h=0) MCc6:unsat 4s
+TOTAL {('MCc5', 'SAT'): 1, ('MCc6', 'unsat'): 1}

@@ -1,0 +1,114 @@
+"""§34.3z³⁵⁹: abs3.py (from abs2.py) adds HT sets beyond the meet:
+  LH1  AbsMCc3 + HT at every element of height <= k-1 below some cycle row
+  LH2  AbsMCc3 + HT at every element below some cycle row (rows included) = what tbK gives in the world
+SAT = a first-landing chordless cycle survives that HT set. AbsMCc3 (meet only) is the mutant.
+abs2.py — the TWO-ARGUMENT abstraction of chordless MeetCycle (AbsMCc2), run on the configurations where
+the single-map abstraction AbsMCc (absmcc.py) fails. F : L × L → L monotone in both arguments (one-hot with down-set
+shadow, monotone on true covers of each argument). For a chordless cycle c_0..c_{m-1} with lines λ_i = c_i ⊔ c_{i+1}
+(owner row c_i) and s = ⨅ c_i:
+  AbsMCc2  λ_i closed for F(x, ·) for EVERY x ≤ c_i (land_capture_row), F(c_i, λ_i) ≤ λ_i, HT at s.  SAT refutes it.
+  AbsMCc3  AbsMCc2 + λ_i is the FIRST landing of row c_i: the descent ⊤, F(c_i, ⊤), ... reaches λ_i and every earlier
+           element has height > k+1 (the real exit-up structure, as in ex5's MCc but on a fixed configuration).
+Every SAT model replayed by brute force."""
+import sys, json, time, collections
+sys.path.insert(0, '/home/user/mordor/experiments/amalgamation'); sys.path.insert(0, '/home/user/mordor/experiments/separation')
+from pysat.solvers import Cadical153
+from tight_probe import lattices
+
+def solve2(L, k, cyc, lines, s, first, HTset=None):
+    n = L.n; le = L.le; h = L.rank; jn = L.join; top = L.top; m = len(cyc)
+    ids = {}; S = Cadical153(); add = S.add_clause
+    def v(*key):
+        if key not in ids: ids[key] = len(ids) + 1
+        return ids[key]
+    f = lambda x, y, w: v('f', x, y, w); U = lambda x, y, u: v('U', x, y, u)
+    for x in range(n):
+        for y in range(n):
+            add([f(x, y, w) for w in range(n)])
+            for w in range(n):
+                for w2 in range(w + 1, n): add([-f(x, y, w), -f(x, y, w2)])
+            for u in range(n):
+                ls = [f(x, y, w) for w in range(n) if le[u][w]]
+                add([-U(x, y, u)] + ls); [add([U(x, y, u), -l]) for l in ls]
+    for x in range(n):
+        for y in range(n):
+            for u in range(n):
+                for x2 in L.covers_up[x]: add([-U(x, y, u), U(x2, y, u)])
+                for y2 in L.covers_up[y]: add([-U(x, y, u), U(x, y2, u)])
+    for i in range(m):
+        c, lam = cyc[i], lines[i]
+        for w in range(n):
+            if not le[w][lam]: add([-f(c, lam, w)])
+        for x in range(n):
+            if not le[x][c]: continue
+            for A in range(n):
+                if le[A][lam]: continue
+                for w in range(n):
+                    if le[A][jn[w][lam]]: add([-f(x, A, w)])
+    for t in (HTset if HTset is not None else [s]):
+        for B in range(n):
+            if h[B] >= k + 2:
+                for w in range(n):
+                    if le[w][t]: add([-f(t, B, w)])
+    if first:
+        NI = L.height + 1
+        for i in range(m):
+            c, lam = cyc[i], lines[i]
+            d = lambda t, u: v('d', i, t, u)
+            add([d(0, top)])
+            for t in range(NI):
+                for u in range(n):
+                    for w in range(n): add([-d(t, u), -f(c, u, w), d(t + 1, w)])
+                    if h[u] <= k + 1 and u != lam: add([-d(t, u)])
+            add([d(t, lam) for t in range(1, NI + 1)])
+    if not S.solve(): return None
+    mm = set(l for l in S.get_model() if l > 0)
+    return [[next(w for w in range(n) if ids[('f', x, y, w)] in mm) for y in range(n)] for x in range(n)]
+
+def replay2(L, k, F, cyc, lines, s, first, HTset=None):
+    n = L.n; le = L.le; h = L.rank; jn = L.join; top = L.top
+    for x in range(n):
+        for x2 in range(n):
+            if le[x][x2]:
+                for y in range(n): assert le[F[x][y]][F[x2][y]] and le[F[y][x]][F[y][x2]], 'monotone'
+    for c, lam in zip(cyc, lines):
+        assert le[F[c][lam]][lam]
+        for x in range(n):
+            if le[x][c]:
+                for A in range(n):
+                    if le[A][jn[F[x][A]][lam]]: assert le[A][lam], 'closed'
+        if first:
+            u = top; seen = []
+            while h[u] > k + 1 and u not in seen: seen.append(u); u = F[c][u]
+            assert u == lam, 'first landing'
+    for t in (HTset if HTset is not None else [s]): assert all(not le[F[t][B]][t] for B in range(n) if h[B] >= k + 2), 'HT'
+
+if __name__ == '__main__':
+    exec(open('absmcc.py').read().split("T = collections.Counter()")[0].split("def solve(")[0].split("print('k', k")[0].replace("argv = sys.argv[1:]", "argv = ['2', 'AbsMCc', '6', 'x']"))
+    k = 2; MAXM = 6
+    exec("def cycles(L):" + open('absmcc.py').read().split("def cycles(L):")[1].split("def solve(")[0])
+    from absmcc_solve import solve
+    T = collections.Counter(); out = []
+    CORP = {'c6': ['closure', '6', '12', '9', '40'], 't8': ['tall', '8', '4', '1', '24'], 'c7': ['closure', '7', '14', '10', '20']}
+    args = CORP[sys.argv[1]]; part = int(sys.argv[2]), int(sys.argv[3]); t0 = time.time()
+    print('k 2 | SAT = a first-landing chordless cycle (m>=4, meet bot) with F monotone, lines closed, HT on the set', flush=True)
+    for idx, L in enumerate(lattices(args)):
+        if idx % part[1] != part[0] or L.height < 4: continue
+        for cyc in cycles(L):
+            m = len(cyc); s = cyc[0]
+            for q in cyc: s = L.meet[s][q]
+            if m < 4 or L.rank[s] > 0: continue
+            lines = [L.join[cyc[i]][cyc[(i + 1) % m]] for i in range(m)]
+            if solve(L, lines, s, True) is None: continue
+            T['open'] += 1
+            below = [t for t in range(L.n) if any(L.le[t][q] for q in cyc)]
+            for col, HS in (('AbsMCc3', None), ('LH1', [t for t in below if L.rank[t] <= k - 1]), ('LH2', below)):
+                F = solve2(L, k, cyc, lines, s, True, HS)
+                if F is None: T[col, 'unsat'] += 1
+                else:
+                    replay2(L, k, F, cyc, lines, s, True, HS); T[col, 'SAT'] += 1
+                    if col != 'AbsMCc3': out.append(dict(col=col, args=args, idx=idx, sets=L.S, F=F, cycle=cyc, lines=lines, s=s, k=k))
+                if col == 'AbsMCc3' and F is None: break
+        print('  #', idx, dict(T), f'{time.time() - t0:.0f}s', flush=True)
+        if time.time() - t0 > float(sys.argv[4]): print('TIMECAP'); break
+    print('TOTAL', dict(T)); json.dump(out, open(f'abs3_{sys.argv[1]}_p{part[0]}.json', 'w'))

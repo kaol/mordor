@@ -1,0 +1,10 @@
+k 3 cols ['AbsMCc', 'ABSm'] maxm 6 corpus ['tall', '9', '6', '1', '8'] part None | SAT of AbsMCc refutes AbsMCc
+  #0 n=35 H=9 cycles=0 AbsMCc:0/0 ABSm:0/0 0s
+  #1 n=39 H=9 cycles=0 AbsMCc:0/0 ABSm:0/0 0s
+  #2 n=32 H=9 cycles=0 AbsMCc:0/0 ABSm:0/0 0s
+  #3 n=49 H=9 cycles=0 AbsMCc:0/0 ABSm:0/0 0s
+  #4 n=42 H=9 cycles=1 AbsMCc:0/1 ABSm:1/1 e.g.([9, 11, 13], 2) 0s
+  #5 n=41 H=9 cycles=2 AbsMCc:0/2 ABSm:2/2 e.g.([13, 14, 18], 2) 0s
+  #6 n=30 H=9 cycles=0 AbsMCc:0/0 ABSm:0/0 0s
+  #7 n=35 H=9 cycles=1 AbsMCc:0/1 ABSm:1/1 e.g.([11, 12, 13], 2) 0s
+TOTAL {('AbsMCc', 'unsat'): 8, ('ABSm', 'unsat'): 5, ('ABSm', 'SAT'): 3}

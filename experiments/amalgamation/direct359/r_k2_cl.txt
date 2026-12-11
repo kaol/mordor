@@ -1,0 +1,10 @@
+k 2 cols ['AbsMCc', 'ABSm'] maxm 6 corpus ['closure', '6', '12', '9', '8'] part None | SAT of AbsMCc refutes AbsMCc
+  #0 n=18 H=6 cycles=0 AbsMCc:0/0 ABSm:0/0 0s
+  #1 n=25 H=5 cycles=3 AbsMCc:0/3 ABSm:3/3 e.g.([11, 12, 13, 14], 1) 0s
+  #2 n=24 H=5 cycles=7 AbsMCc:0/7 ABSm:7/7 e.g.([5, 6, 8], 1) 0s
+  #3 n=24 H=6 cycles=3 AbsMCc:0/3 ABSm:3/3 e.g.([6, 7, 10], 1) 0s
+  #4 n=29 H=5 cycles=7 AbsMCc:0/7 ABSm:7/7 e.g.([10, 12, 15], 1) 0s
+  #5 n=24 H=5 cycles=1 AbsMCc:0/1 ABSm:1/1 e.g.([7, 8, 10], 1) 0s
+  #6 n=28 H=6 cycles=3 AbsMCc:0/3 ABSm:3/3 e.g.([8, 9, 11], 1) 0s
+  #7 n=24 H=6 cycles=2 AbsMCc:0/2 ABSm:2/2 e.g.([6, 7, 11], 1) 0s
+TOTAL {('AbsMCc', 'unsat'): 8, ('ABSm', 'unsat'): 1, ('ABSm', 'SAT'): 7}

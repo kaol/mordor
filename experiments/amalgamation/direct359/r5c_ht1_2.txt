@@ -1,0 +1,12 @@
+k 2 cols ['MCc4', 'MCc5', 'MCc6'] corpus ['closure', '6', '12', '9', '40']  [] part (2, 4)
+  #2 n=24 H=5 w=7 MCc4:unsat MCc5:unsat MCc6:unsat 7s
+  #6 n=28 H=6 w=8 MCc4:unsat MCc5:unsat MCc6:unsat 12s
+  #10 n=26 H=6 w=8 MCc4:unsat MCc5:unsat MCc6:unsat 15s
+  #14 n=22 H=5 w=7 MCc4:unsat MCc5:unsat MCc6:unsat 2s
+  #18 n=22 H=6 w=6 MCc4:unsat MCc5:unsat MCc6:unsat 1s
+  #22 n=22 H=5 w=8 MCc4:unsat MCc5:unsat MCc6:unsat 1s
+  #26 n=21 H=5 w=8 MCc4:unsat MCc5:unsat MCc6:unsat 1s
+  #30 n=26 H=5 w=9 MCc4:unsat MCc5:unsat MCc6:unsat 11s
+  #34 n=21 H=4 w=8 MCc4:unsat MCc5:unsat MCc6:unsat 1s
+  #38 n=19 H=6 w=5 MCc4:unsat MCc5:unsat MCc6:unsat 0s
+TOTAL {('MCc4', 'unsat'): 10, ('MCc5', 'unsat'): 10, ('MCc6', 'unsat'): 10}

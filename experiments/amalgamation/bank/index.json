@@ -1272,5 +1272,12 @@
   "source": "verdict357/ex5.py column MCh5 with flag noworld, tall 9 6 1 8 idx 5, k = 3 (re-checked by brute force: every simple cycle enumerated)",
   "statement": "MeetCycle, simple-cycle form, at k = 3: the 5-cycle 13->18->19->16->14->13 of height-3 rows (41 elements, H 9, width 9) has meet 3 (height 1 = k-2) with HT at 3; the chord 18->14 closes the triangle 13->18->14, whose meet 7 (height 2 = k-1) has HT failing. Same anatomy as s357_meetcycle_k2_h8_w8. The chordless form MCc holds on this lattice (lengths 4, 5).",
   "world": "relaxation: no world, HT at the meet only, k = 3"
+ },
+ {
+  "file": "s359_mcc_k2_h6.json",
+  "section": "§359",
+  "source": "direct359/abs2.py column AbsMCc3 on closure 6 12 9 40 idx 10, k = 2; same lattice SAT for verdict357/ex5.py MCc5 noworld (second encoding); re-checked by brute force (exit-up digraph built, chordlessness checked over all pairs)",
+  "statement": "MCc (chordless MeetCycle, HT at the meet only) at k = 2: a chordless 5-cycle of height-2 exit-up rows (26 elements, H 6, width 8) whose meet is bot with HT at bot. HT fails at an atom below a cycle row, so the local form LMCcK (HT at every element below a row, what tbK supplies) is not refuted.",
+  "world": "relaxation: no world, HT at the meet only, k = 2"
  }
 ]

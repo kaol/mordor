@@ -1,0 +1,26 @@
+§34.3z³⁵⁵ direct round. Tester: ex4.py (= direct354/ex3.py + columns SKr, SKf, NCCn, NCCc; every SAT model replayed by
+brute force: monotonicity-free replay of descents, landings, edges, cycles). Exact SAT runs, one encoding (ex4).
+
+SinkCell anatomy (world W(k) ∧ DiagFree(k)):
+  SKr  (SAT = X ≠ ∅ and no sink of X rises)           r_closure.txt 8/8 SAT, r_t84.txt 8/8 SAT, r_t94_0/1.txt 8/8 SAT
+  SKf  (SAT = X ≠ ∅ and no sink of X is fed)          same 24 lattices: SAT on all
+  -> SinkCell must stay the disjunction riser ∨ fed.
+
+Cycles without a common lower cover (NCCr base: any height-k row q with q < λ_q):
+  NCCn (SAT = a successor-closed S with no element of height k-1 below every point), flags HT0 (k=2) / HT1 (k=3):
+    r_n_closure_HT0.txt  NCCn SAT 7/8 (NCCr SAT 7/8)
+    r_n_t84_HT0.txt      NCCn SAT 3/8 (NCCr SAT 3/8)
+    r_n_t94_HT1_0/1.txt  NCCn SAT 1/8 (NCCr SAT 2/8)
+    -> the residual case of TightCycle.noCycleK_cover has models once HT at height k-1 is dropped.
+  NCCc (SAT = a cycle exists but for EVERY s of height k-1 the edge relation above s is acyclic; rank-function encoding):
+    r_c_closure_HT0.txt  NCCc unsat 8/8   (mutant NCCr SAT 7/8)
+    r_c_t84_HT0.txt      NCCc unsat 8/8   (NCCr SAT 3/8)
+    r_c_t94_HT1.txt      NCCc unsat 8/8   (NCCr SAT 2/8)
+    -> CycCover holds with power under HT_{k-2} on 24 lattices (12 with cycles).
+    no world (flag noworld): r_c_closure_now.txt NCCc SAT 2/8 (#2, #4), r_c_t84_now.txt unsat 8/8, r_c_t94_now.txt unsat 8/8
+    -> CycCover needs HT_{k-2}; banked s355_cyccover_noworld_k2 (closure #2, 24 elements).
+  (an earlier noworld run crashed on a replay bug: rows without a landing got λ = ⊤; fixed, logs overwritten.)
+
+Samples only (dumps of NCCn models, 11 models): in 10 of 11 the first simple cycle found has a common lower cover,
+and that cover is exactly the HT_{k-1} violator. Girth-5 polygon model (direct354 closure HT0 idx 3) banked as
+s355_polygon_girth5_k2: all five rows cover their meet 4, the only HT_{k-1} violator.

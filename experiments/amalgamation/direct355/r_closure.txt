@@ -1,0 +1,10 @@
+k 2 cols ['SKr', 'SKf'] corpus ['closure', '6', '12', '9', '8']  [] part None
+  #0 n=18 H=6 w=4 SKr:SAT(X=[6] sinks=[6] good=[6]) SKf:SAT(X=[4] sinks=[4] good=[4]) 0s
+  #1 n=25 H=5 w=8 SKr:SAT(X=[10, 12] sinks=[10, 12] good=[12]) SKf:SAT(X=[12] sinks=[12] good=[12]) 0s
+  #2 n=24 H=5 w=7 SKr:SAT(X=[5, 6, 9] sinks=[5, 9] good=[5]) SKf:SAT(X=[5, 6, 9] sinks=[5, 9] good=[5]) 0s
+  #3 n=24 H=6 w=6 SKr:SAT(X=[5, 9] sinks=[9] good=[9]) SKf:SAT(X=[5, 9] sinks=[9] good=[9]) 0s
+  #4 n=29 H=5 w=11 SKr:SAT(X=[7, 9] sinks=[7, 9] good=[9]) SKf:SAT(X=[7, 9] sinks=[7, 9] good=[9]) 1s
+  #5 n=24 H=5 w=8 SKr:SAT(X=[7, 8] sinks=[7, 8] good=[8]) SKf:SAT(X=[8, 9] sinks=[8, 9] good=[9]) 0s
+  #6 n=28 H=6 w=8 SKr:SAT(X=[8] sinks=[8] good=[8]) SKf:SAT(X=[8, 9] sinks=[8, 9] good=[9]) 1s
+  #7 n=24 H=6 w=7 SKr:SAT(X=[6, 9] sinks=[6, 9] good=[9]) SKf:SAT(X=[6, 9] sinks=[6, 9] good=[9]) 0s
+TOTAL {('SKr', 'SAT'): 8, ('SKf', 'SAT'): 8}

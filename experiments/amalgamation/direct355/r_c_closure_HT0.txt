@@ -1,0 +1,10 @@
+k 2 cols ['NCCc', 'NCCr'] corpus ['closure', '6', '12', '9', '8']  [] part None
+  #0 n=18 H=6 w=4 NCCc:unsat NCCr:unsat 0s
+  #1 n=25 H=5 w=8 NCCc:unsat NCCr:SAT(X=[] sinks=[] good=[9, 10, 13]) 1s
+  #2 n=24 H=5 w=7 NCCc:unsat NCCr:SAT(X=[] sinks=[] good=[11]) 2s
+  #3 n=24 H=6 w=6 NCCc:unsat NCCr:SAT(X=[] sinks=[] good=[7, 8, 9]) 1s
+  #4 n=29 H=5 w=11 NCCc:unsat NCCr:SAT(X=[] sinks=[] good=[9, 10, 12, 16, 17]) 5s
+  #5 n=24 H=5 w=8 NCCc:unsat NCCr:SAT(X=[] sinks=[] good=[8, 13]) 1s
+  #6 n=28 H=6 w=8 NCCc:unsat NCCr:SAT(X=[] sinks=[] good=[6, 9, 10, 11, 12]) 6s
+  #7 n=24 H=6 w=7 NCCc:unsat NCCr:SAT(X=[] sinks=[] good=[8, 11]) 1s
+TOTAL {('NCCc', 'unsat'): 8, ('NCCr', 'unsat'): 1, ('NCCr', 'SAT'): 7}

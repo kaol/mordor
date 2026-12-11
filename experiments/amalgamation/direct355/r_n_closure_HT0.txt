@@ -1,0 +1,10 @@
+k 2 cols ['NCCn', 'NCCr'] corpus ['closure', '6', '12', '9', '8']  [] part None
+  #0 n=18 H=6 w=4 NCCn:unsat NCCr:unsat 0s
+  #1 n=25 H=5 w=8 NCCn:SAT(X=[] sinks=[] good=[7, 9, 11]) NCCr:SAT(X=[] sinks=[] good=[7, 9, 11]) 0s
+  #2 n=24 H=5 w=7 NCCn:SAT(X=[] sinks=[] good=[5, 6, 10, 11]) NCCr:SAT(X=[] sinks=[] good=[5, 6, 10, 11]) 0s
+  #3 n=24 H=6 w=6 NCCn:SAT(X=[] sinks=[] good=[10]) NCCr:SAT(X=[] sinks=[] good=[10]) 1s
+  #4 n=29 H=5 w=11 NCCn:SAT(X=[] sinks=[] good=[7, 8, 9, 10, 11, 12, 14, 15, 16]) NCCr:SAT(X=[] sinks=[] good=[7, 8, 9, 10, 11, 12, 14, 15, 16]) 1s
+  #5 n=24 H=5 w=8 NCCn:SAT(X=[] sinks=[] good=[7, 9, 11, 12]) NCCr:SAT(X=[] sinks=[] good=[7, 9, 11, 12]) 1s
+  #6 n=28 H=6 w=8 NCCn:SAT(X=[] sinks=[] good=[7, 8]) NCCr:SAT(X=[] sinks=[] good=[7, 8]) 1s
+  #7 n=24 H=6 w=7 NCCn:SAT(X=[] sinks=[] good=[6, 7, 8, 9, 10]) NCCr:SAT(X=[] sinks=[] good=[6, 7, 8, 9, 10]) 1s
+TOTAL {('NCCn', 'unsat'): 1, ('NCCr', 'unsat'): 1, ('NCCn', 'SAT'): 7, ('NCCr', 'SAT'): 7}

@@ -1,0 +1,6 @@
+k 3 cols ['SKr', 'SKf'] corpus ['tall', '9', '4', '1', '8']  [] part (1, 2)
+  #1 n=32 H=9 w=7 SKr:SAT(X=[10, 15] sinks=[10, 15] good=[15]) SKf:SAT(X=[14, 15] sinks=[14, 15] good=[15]) 1s
+  #3 n=34 H=9 w=8 SKr:SAT(X=[16, 17] sinks=[16, 17] good=[17]) SKf:SAT(X=[16, 17] sinks=[16, 17] good=[17]) 2s
+  #5 n=22 H=9 w=5 SKr:SAT(X=[8] sinks=[8] good=[8]) SKf:SAT(X=[8] sinks=[8] good=[8]) 0s
+  #7 n=44 H=9 w=9 SKr:SAT(X=[19, 21] sinks=[19, 21] good=[19]) SKf:SAT(X=[19] sinks=[19] good=[19]) 3s
+TOTAL {('SKr', 'SAT'): 4, ('SKf', 'SAT'): 4}

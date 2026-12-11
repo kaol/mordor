@@ -1,0 +1,6 @@
+k 3 cols ['NCCn', 'NCCr'] corpus ['tall', '9', '4', '1', '8']  [] part (0, 2)
+  #0 n=22 H=9 w=4 NCCn:unsat NCCr:unsat 0s
+  #2 n=29 H=9 w=5 NCCn:unsat NCCr:unsat 4s
+  #4 n=33 H=9 w=7 NCCn:unsat NCCr:unsat 2s
+  #6 n=33 H=9 w=6 NCCn:unsat NCCr:unsat 1s
+TOTAL {('NCCn', 'unsat'): 4, ('NCCr', 'unsat'): 4}

@@ -1,0 +1,10 @@
+k 3 cols ['NCCc', 'NCCr'] corpus ['tall', '9', '4', '1', '8']  [] part None
+  #0 n=22 H=9 w=4 NCCc:unsat NCCr:unsat 0s
+  #1 n=32 H=9 w=7 NCCc:unsat NCCr:SAT(X=[] sinks=[] good=[10, 12, 13, 15]) 8s
+  #2 n=29 H=9 w=5 NCCc:unsat NCCr:unsat 5s
+  #3 n=34 H=9 w=8 NCCc:unsat NCCr:unsat 2s
+  #4 n=33 H=9 w=7 NCCc:unsat NCCr:unsat 2s
+  #5 n=22 H=9 w=5 NCCc:unsat NCCr:unsat 0s
+  #6 n=33 H=9 w=6 NCCc:unsat NCCr:unsat 2s
+  #7 n=44 H=9 w=9 NCCc:unsat NCCr:SAT(X=[] sinks=[] good=[15, 16]) 26s
+TOTAL {('NCCc', 'unsat'): 8, ('NCCr', 'unsat'): 6, ('NCCr', 'SAT'): 2}

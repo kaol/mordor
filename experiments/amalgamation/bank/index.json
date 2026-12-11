@@ -1230,5 +1230,19 @@
   "source": "verdict353/ex2.py NCCr with only R_1 tight (flag tight1), closure 6 12 9 8 (re-checked by brute force, ivl.stagesOf)",
   "statement": "NoClosedCycle for all height-k rows with only R_{k-1} tight: R_1 tight (h <= 1), F(bot, y) != bot at every y of height >= k+2, all rows in R_2, top not in R_2, but R_2 NOT tight (height 4) and top in R_3. A 5-row cycle of first landings exists: rows 5, 6, 8, 9, 10 with landings 13, 12, 14, 13, 14 (edges e <= lambda_c, lambda_e != lambda_c). So C1 needs the tightness of R_{k+1} (ex2 ablations: C1 holds with ONLY R_{k+1} tight, or ONLY R_k tight).",
   "world": "relaxation: only R_1 tight, k = 2 (not the residue world)"
+ },
+ {
+  "file": "s355_polygon_girth5_k2.json",
+  "section": "§355",
+  "source": "direct354/ex3.py NCCr with flag HT0, closure 6 12 9 8 idx 3 (re-checked by brute force)",
+  "statement": "C1 (NoClosedCycle) for m >= 4 with HT only at height k-2 (k = 2: F(bot, y) != bot at high y): a triangle-free directed 5-cycle 6->7->10->9->8->6 of height-2 rows, landings 11, 15, 16, 13, 12; every row covers their meet 4, and HT_{k-1} fails only at 4 (F(4, y) = 4 for high y). TightCycle.noCycleK_cover excludes it once HT holds at 4.",
+  "world": "relaxation: HT_{k-2} only, k = 2 (not the residue world)"
+ },
+ {
+  "file": "s355_cyccover_noworld_k2.json",
+  "section": "§355",
+  "source": "direct355/ex4.py NCCc with flag noworld, closure 6 12 9 8 idx 2 (re-checked by brute force)",
+  "statement": "CycCover with no world hypothesis: the height-2 rows with q < lambda_q carry a directed 4-cycle 5->9->10->6->5 (landings 13, 15, 14, 12), but for every atom s the edge relation on rows above s is acyclic, so no cycle has a common lower element of height k-1. CycCover holds exactly under HT_{k-2} (ex4 NCCc unsat on 24 lattices, k = 2 and 3).",
+  "world": "relaxation: no world hypothesis, k = 2 (not the residue world)"
  }
 ]

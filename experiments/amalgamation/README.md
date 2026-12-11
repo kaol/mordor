@@ -211,3 +211,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁴⁹: `direct349/` (runs.txt; `pc5.py`, one-hot CutTransfer columns CT0/CT0t/CT0m/CT1/CT2/CT2c/CT0c with brute-force replay; `anat349.py` restricted-world anatomy of CT witnesses; `some349.py`, `phicut349.py` samples over stored models).
 - §34.3z³⁵⁰: `direct350/` (runs.txt; `pc6.py`, one-hot columns NPC0/NPC/NPCa for the no-rise, no-dip, no-cut world with brute-force replay; `why350.py`, which stages block each candidate cut).
 - §34.3z³⁵¹: `brief351/` (brief run 40: brief.md, CellExit40.lean, probes, runs, cex, work) and `verdict351/` (runs.txt; `pc7.py`, one-hot columns CXw/CL/CLn/CLc; `verify351.py`, own re-check of CollapseExists and ZTExists on the banked models).
+- §34.3z³⁵²: `direct352/` (runs.txt; `anat352.py`, `late352.py` samples of the cell-carrying rows; `cex352.py`, smallest stored witnesses refuting ExitLandingGood and MaxLandingGood, banked as `s352_*`).

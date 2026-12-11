@@ -1,0 +1,11 @@
+§34.3z³⁵² direct round on CellProduction (samples + brute-force-checked counterexamples; no SAT runs).
+anat352.py   samples only: anatomy of good (cell-carrying) on-time rows over 934 stored W(k)+DiagFree models.
+             "some good has a maximal landing" 934/934 and "every good has a maximal landing" 934/934 are
+             HEIGHT-FORCED (good q has h(lambda_q) = k+1 by landExit_of_ownCell; every landing has height <= k+1).
+             "cell rows == good rows" 934/934 (proved: isGood_iff_exitCell + landExit_of_ownCell).
+late352.py   samples only: late elements x in R_k (h x > k) as producers: every variant fails on most models;
+             late elements come from b only in 786/934; "some good q: b(lambda_q) in R_{k-1}" 0/934.
+cex352.py    smallest stored witnesses (n = 18, k = 2), brute-force replay via direct345/verify345.ctx:
+             ExL  every exiting landing is a good row's landing          REFUTED -> bank/s352_exitlanding_k2.json
+             EML  every maximal on-time landing is a good row's landing  REFUTED -> bank/s352_maxlanding_k2.json
+             samples: every on-time landing lies in R_{k+1}: 855 true / 79 false.

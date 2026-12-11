@@ -2,1191 +2,1205 @@
  {
   "file": "s277_exitbelow_h7.json",
   "statement": "ExitBelow (tightness-free: exit atom below every high t_j)",
-  "section": "\u00a7277",
+  "section": "§277",
   "world": "relaxed: a(bot)=bot only",
   "source": "bd_probe_QT2_min27.json"
  },
  {
   "file": "s277_predbelow_h6.json",
   "statement": "PredBelow (landing predecessor below t_m when t_(m+1) high)",
-  "section": "\u00a7277",
+  "section": "§277",
   "world": "relaxed: a(bot)=bot only",
   "source": "bd_probe_U0_min21.json"
  },
  {
   "file": "s277_landbelow_h6.json",
   "statement": "LandBelow (landing below t_m when t_(m+1) high)",
-  "section": "\u00a7277",
+  "section": "§277",
   "world": "relaxed: a(bot)=bot only",
   "source": "bd_probe_P_min21.json"
  },
  {
   "file": "s277_breakdom_qr_h6.json",
   "statement": "BreakDom half q <= r without tightness",
-  "section": "\u00a7277",
+  "section": "§277",
   "world": "relaxed: a(bot)=bot only",
   "source": "bd_probe_QR_min21.json"
  },
  {
   "file": "s277_instepup_h6.json",
   "statement": "InStepUp (Tb only)",
-  "section": "\u00a7277",
+  "section": "§277",
   "world": "relaxed: Tb, no R_2 tightness",
   "source": "muorbit_tcase_Tb_not2_min17.json"
  },
  {
   "file": "s277_breakdom_zt_h6.json",
   "statement": "BreakDom with ZT only",
-  "section": "\u00a7277",
+  "section": "§277",
   "world": "relaxed: ZT, no R_2 tightness",
   "source": "muorbit_tcase_ZT_not2_min21.json"
  },
  {
   "file": "s278_breakcert_h8.json",
   "statement": "BreakCert (BreakDom half fails)",
-  "section": "\u00a7278",
+  "section": "§278",
   "world": "W0+n1",
   "source": "cx278_breakcert_h8_n33.json"
  },
  {
   "file": "s278_orbitdom_h8.json",
   "statement": "OrbitDom (L2 fails), JoinCert",
-  "section": "\u00a7278",
+  "section": "§278",
   "world": "W0+n1",
   "source": "cx278_orbitdom_h8_n33.json"
  },
  {
   "file": "s278_orbitdom_joincert_breakexit_h8.json",
   "statement": "OrbitDom, JoinCert, BreakExit",
-  "section": "\u00a7278",
+  "section": "§278",
   "world": "W0+n1",
   "source": "cx278_orbitdom_joincert_muorbit_h8_n33.json"
  },
  {
   "file": "s279_orbit3_h8.json",
   "statement": "Orbit3",
-  "section": "\u00a7279",
+  "section": "§279",
   "world": "W0+n1",
   "source": "cx279_orbit3_h8_n33.json"
  },
  {
   "file": "s279_orbit3_h10.json",
   "statement": "Orbit3",
-  "section": "\u00a7279",
+  "section": "§279",
   "world": "W0+n1",
   "source": "cx279_orbit3_h10_n31.json"
  },
  {
   "file": "s279_exactdrop_h8.json",
   "statement": "ExactDrop",
-  "section": "\u00a7279",
+  "section": "§279",
   "world": "W0+n1",
   "source": "cx279_exactdrop_h8_n19.json"
  },
  {
   "file": "s279_dropprop_h5.json",
   "statement": "DropProp",
-  "section": "\u00a7279",
+  "section": "§279",
   "world": "W0+n1",
   "source": "cx279_dropprop_n16.json"
  },
  {
   "file": "s279_dropprop2_h5.json",
   "statement": "DropProp' (y not fixed)",
-  "section": "\u00a7279",
+  "section": "§279",
   "world": "W0+n1",
   "source": "cx279_dropprop2_n16.json"
  },
  {
   "file": "s280_orbit3_six_models.json",
   "statement": "Orbit3 (six models, N = 3)",
-  "section": "\u00a7280",
+  "section": "§280",
   "world": "W0+n1",
   "source": "cx280_orbit3_models.json"
  },
  {
   "file": "s281_botorbit_cycle_h12.json",
   "statement": "BotOrbit, StrictDep, Orbit4 (the bot-orbit cycles)",
-  "section": "\u00a7281",
+  "section": "§281",
   "world": "W0+n1",
   "source": "cx281_botorbit_cycle_h12_n59.json"
  },
  {
   "file": "s282_goodfix_h12.json",
   "statement": "GoodFix",
-  "section": "\u00a7282",
+  "section": "§282",
   "world": "W0+n1",
   "source": "m2_tall_12_4_1_8_GoodFix_exit-a_min32.json"
  },
  {
   "file": "s282_onegood_h12.json",
   "statement": "OneGood",
-  "section": "\u00a7282",
+  "section": "§282",
   "world": "W0+n1",
   "source": "m2_tall_12_4_1_8_OneGood_exit-a_min32.json"
  },
  {
   "file": "s282_maxidx2_h12.json",
   "statement": "MaxIdx2",
-  "section": "\u00a7282",
+  "section": "§282",
   "world": "W0+n1",
   "source": "m2_tall_12_4_1_8_MaxIdx2_exit-a_min27.json"
  },
  {
   "file": "s282_topabsorb_h10.json",
   "statement": "TopAbsorb",
-  "section": "\u00a7282",
+  "section": "§282",
   "world": "W0+n1",
   "source": "m_tall_10_4_2_20_TopAbsorb_exit-a_min27.json"
  },
  {
   "file": "s276_breakfix.json",
   "statement": "BreakFix",
-  "section": "\u00a7276",
+  "section": "§276",
   "world": "W0+n1",
   "source": "breakfix_Bin_cand_min21.json"
  },
  {
   "file": "s276_breaktrap.json",
   "statement": "BreakTrap",
-  "section": "\u00a7276",
+  "section": "§276",
   "world": "W0+n1",
   "source": "breaktrap_Bin_cand_min21.json"
  },
  {
   "file": "s276_maxexitfix.json",
   "statement": "MaxExitFix",
-  "section": "\u00a7276",
+  "section": "§276",
   "world": "W0+n1",
   "source": "maxexitfix_Aex_cand_min14.json"
  },
  {
   "file": "s276_maxidx.json",
   "statement": "MaxIdx (A)",
-  "section": "\u00a7276",
+  "section": "§276",
   "world": "W0+n1",
   "source": "m_lead_MaxIdx_exit-a_min15.json"
  },
  {
   "file": "s276_atomorb.json",
   "statement": "AtomOrb",
-  "section": "\u00a7276",
+  "section": "§276",
   "world": "W0+n1",
   "source": "m_p2_AtomOrb_g_min31.json"
  },
  {
   "file": "s276_latecert.json",
   "statement": "LateCert",
-  "section": "\u00a7276",
+  "section": "§276",
   "world": "W0+n1",
   "source": "latecert_cand_exit-a_closure_6_12_1_40_min15.json"
  },
  {
   "file": "s276_linkfix.json",
   "statement": "LinkFix",
-  "section": "\u00a7276",
+  "section": "§276",
   "world": "W0+n1",
   "source": "linkfix_cand_exit-a_closure_6_12_1_40_min16.json"
  },
  {
   "file": "s285_goodtofix_h10.json",
   "statement": "GoodToFix (every good atom is mu-fixed or exits to a mu-fixed atom)",
-  "section": "\u00a7285",
+  "section": "§285",
   "world": "W0+n1",
   "source": "run-15 brief m15_main_tall_10_4_2_8_a_GoodToFix_min34.json"
  },
  {
   "file": "s285_desctb12_h10.json",
   "statement": "TopExit in the DescTb12 relaxation (Tb at atom and height-2 rows in descent form only)",
-  "section": "\u00a7285",
+  "section": "§285",
   "world": "relaxed: Tb in descent form at atoms and height-2 rows",
   "source": "run-15 brief m15_main_tall_10_4_2_8_a_desc12_TopExit_min22.json"
  },
  {
   "file": "s286_atmost1fix_noTbatoms_h5.json",
   "statement": "AtMost1Fix (exit-fixed) without Tb at the atom rows: two exit-fixed atoms; Tb fails on the row of d",
-  "section": "\u00a7286",
+  "section": "§286",
   "world": "relaxed: Tb dropped at atom rows (Ta1)",
   "source": "orbit_probe.py twofix Ta1 xfix closure 5 11 4 30"
  },
  {
   "file": "s287_compcl_3chain.json",
   "statement": "CompCL (b below the companion of a implies m = n): fails on the 3-chain; t_a is the constant top",
-  "section": "\u00a7287",
+  "section": "§287",
   "world": "thin model, no level-1 world (CL setting)",
   "source": "companion_probe.py comp sweep 4 8"
  },
  {
   "file": "s287_compcl_dual_3chain.json",
-  "statement": "dual CompCL (some monotone g <= a with b\u2218g <= g\u2218b implies m = n)",
-  "section": "\u00a7287",
+  "statement": "dual CompCL (some monotone g <= a with b∘g <= g∘b implies m = n)",
+  "section": "§287",
   "world": "thin model, no level-1 world (CL setting)",
   "source": "companion_probe.py compd sweep 4 8"
  },
  {
   "file": "s287_companion_weaker_than_semi_3chain.json",
   "statement": "b below the companion of a implies semi-commutation",
-  "section": "\u00a7287",
+  "section": "§287",
   "world": "thin model, no level-1 world (CL setting)",
   "source": "companion_probe.py gap sweep 4 8"
  },
  {
   "file": "s287_companion_dual_weaker_3chain.json",
   "statement": "dual companion hypothesis implies semi-commutation",
-  "section": "\u00a7287",
+  "section": "§287",
   "world": "thin model, no level-1 world (CL setting)",
   "source": "companion_probe.py gapd sweep 4 8"
  },
  {
   "file": "s288_fixbelowd_h8.json",
   "statement": "FixBelowD (case a: every mu-fixed atom lies below d); the fixed atom lies below lambda(d) instead",
-  "section": "\u00a7288",
+  "section": "§288",
   "world": "W0+n1",
   "source": "orbit_probe.py fixnotd tall 8 4 1 12 Ba"
  },
  {
   "file": "s288_fixbelowd_h10.json",
   "statement": "FixBelowD (case a)",
-  "section": "\u00a7288",
+  "section": "§288",
   "world": "W0+n1",
   "source": "orbit_probe.py fixnotd tall 10 4 2 20 Ba"
  },
  {
   "file": "s288_landbelowd_h5.json",
   "statement": "LandBelowD (case a: the landing of a fixed atom lies below t_(N-1))",
-  "section": "\u00a7288",
+  "section": "§288",
   "world": "W0+n1",
   "source": "orbit_probe.py landnotd closure 5 11 4 30 Ba xfix"
  },
  {
   "file": "s289_ownzcell_h4.json",
   "statement": "OwnZCell (W0-flat: no mu-fixed atom implies some atom has an own cell at a height-2 element of Z on its descent); calibrated mutant of GoodTop",
-  "section": "\u00a7289",
+  "section": "§289",
   "world": "W0flat+NoFix (Tb dropped at height-2 rows)",
   "source": "run-16 briefer lead2_probe.py mutZ noTb2; rechecked from the definitions"
  },
  {
   "file": "s289_ownzcell_h5.json",
   "statement": "OwnZCell; atoms 3, 4 land at d = 7 and swap",
-  "section": "\u00a7289",
+  "section": "§289",
   "world": "W0flat+NoFix (Tb dropped at height-2 rows)",
   "source": "run-16 briefer lead_probe.py lead noTb2 closure 5 11 4 3"
  },
  {
   "file": "s290_dwitness_h5.json",
   "statement": "DWitness (W0-flat, branch a, NoFix: d lands on itself); here only 8 in M2 self-lands",
-  "section": "\u00a7290",
+  "section": "§290",
   "world": "W0flat+NoFix (Tb dropped at height-2 rows)",
   "source": "orbit_probe.py nofix 0 Ta2 closure 5 11 4 30 (DUMP)"
  },
  {
   "file": "s291_lfpminall.json",
   "statement": "LfpMinAll (W0-flat NoFix: every minimal high descent column y has b(y) in Z)",
-  "section": "\u00a7291",
+  "section": "§291",
   "world": "W0flat+NoFix (Tb dropped at height-2 rows)",
   "source": "run-17 briefer, cex/direct290_nf_t8.json_4.json"
  },
  {
   "file": "s291_lfpland.json",
   "statement": "LfpLand (W0-flat NoFix: b(y) is a witness with y on its descent)",
-  "section": "\u00a7291",
+  "section": "§291",
   "world": "W0flat+NoFix (Tb dropped at height-2 rows)",
   "source": "run-17 briefer, cex/direct290_nf_cl.json_18.json"
  },
  {
   "file": "s292_row1_h8.json",
   "statement": "CertAtom in world Row1 (Tb at atom rows only at single descent elements of rows of Z above the atom)",
-  "section": "\u00a7292",
+  "section": "§292",
   "world": "relaxed: Tb at atom rows restricted (sub-world of W0-squared)",
   "source": "orbit_probe.py nofix 0 Row1 tall 8 4 1 12"
  },
  {
   "file": "s292_lastlast_h8.json",
-  "statement": "CertAtom in world LastLast (Row1 + meets r_q \u2227 r_x, x in M2 above q)",
-  "section": "\u00a7292",
+  "statement": "CertAtom in world LastLast (Row1 + meets r_q ∧ r_x, x in M2 above q)",
+  "section": "§292",
   "world": "relaxed: Tb at atom rows restricted (sub-world of W0-squared)",
   "source": "orbit_probe.py nofix 0 LastLast tall 8 4 1 12"
  },
  {
   "file": "s292_lastmeet_h8.json",
-  "statement": "CertAtom in world LastMeet (Row1 + meets r_q \u2227 v, v on the descent of x in M2 above q)",
-  "section": "\u00a7292",
+  "statement": "CertAtom in world LastMeet (Row1 + meets r_q ∧ v, v on the descent of x in M2 above q)",
+  "section": "§292",
   "world": "relaxed: Tb at atom rows restricted (sub-world of W0-squared)",
   "source": "orbit_probe.py nofix 0 LastMeet tall 8 4 1 12"
  },
  {
   "file": "s292_lasteither_h10.json",
-  "statement": "CertAtom in world LastEither (Row1 + meets u \u2227 v with u = r_q or v = r_x)",
-  "section": "\u00a7292",
+  "statement": "CertAtom in world LastEither (Row1 + meets u ∧ v with u = r_q or v = r_x)",
+  "section": "§292",
   "world": "relaxed: Tb at atom rows restricted (sub-world of W0-squared)",
   "source": "orbit_probe.py nofix 0 LastEither tall 10 4 2 20"
  },
  {
   "file": "s295_toplands_h5.json",
   "statement": "TopLand_S (the joint colour row g_S, S = {bot} + colour atoms + height-2 rows above two of them, lands)",
-  "section": "\u00a7295",
+  "section": "§295",
   "world": "W0+n1",
   "source": "run-19 briefer topland_probe.py Ba Nge2 closure 5 11 4 30"
  },
  {
   "file": "s299_cgall_noTb_h5.json",
   "statement": "CGall without Tb (landing + ColourGain at every Z-row + NoFix + unbounded colours, Tb only at bot): has a NoFix model",
-  "section": "\u00a7299",
+  "section": "§299",
   "world": "relaxed: no Tb at Z-rows other than bot",
   "source": "cgall_probe.py all closure 6 12 1 40"
  },
  {
   "file": "s302_pairlocal_h5.json",
   "statement": "PairLocal (lambda(c0) = m = c0 v c1 pair-join, c0 <= lambda(c1) => lambda(m) = m), in world W = PairSelf without D_p; here m carries three colours",
-  "section": "\u00a7302",
+  "section": "§302",
   "world": "relaxed W (pairselfM)",
   "source": "cgall_probe.py plocal closure 6 12 1 40"
  },
  {
   "file": "s303_nsl_h6.json",
   "statement": "NSL in world W (every non-self atom t != c0 of C'(m) with c0 <= lambda(t) has t <= lambda(t)); lambda(t) = c0, lambda(m) a self-landing pair-join",
-  "section": "\u00a7303",
+  "section": "§303",
   "world": "relaxed W (pairselfM)",
   "source": "run-23 briefer plu_probe.py ns"
  },
  {
   "file": "s308_pairselfloc_h8.json",
   "statement": "PairSelfLoc: W with lambda(m) not <= m only at colour-row landings m in Z and at pair-joins above a colour-row atom landing has no model; violator a self-landing pair-join that is neither",
-  "section": "\u00a7308",
+  "section": "§308",
   "world": "relaxed W (hint_probe.py world)",
   "source": "worker hint_probe.py world planted 8 5 5 15 3"
  },
  {
   "file": "s308_locunion_h8.json",
   "statement": "located D_p union: W with lambda(m) not <= m at colour-row landings in Z, at pair-joins above a colour-row atom landing, and at transversal pair-joins (colours meeting every colour-row landing) has no model",
-  "section": "\u00a7308",
+  "section": "§308",
   "world": "relaxed W (hint_probe.py world)",
   "source": "worker hint_probe.py world planted 8 5 5 15 3"
  },
  {
   "file": "s309_breakland_h6.json",
   "statement": "BreakLand: W + hint fails + D_p at the landing of every break corner of every hint-failing staircase has no model",
-  "section": "\u00a7309",
+  "section": "§309",
   "world": "relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check)",
   "source": "brief run 25 briefer, brief309/cex/breakland_min.json"
  },
  {
   "file": "s309_percornerdp_h5.json",
   "statement": "per-pair CornerDp: in W, D_p at every pair-join corner of one hint-failing pair's staircase gives that pair a shared colour",
-  "section": "\u00a7309",
+  "section": "§309",
   "world": "relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check)",
   "source": "brief run 25 briefer, brief309/cex/percornerdp_min.json"
  },
  {
   "file": "s309_joindp_h8.json",
   "statement": "JoinDp: W + D_p at every pair-join below the join of all colour-row landings has no model",
-  "section": "\u00a7309",
+  "section": "§309",
   "world": "relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check)",
   "source": "brief run 25 briefer, brief309/cex/joindp_h8_min.json"
  },
  {
   "file": "s309_hint_wplus_h6.json",
   "statement": "hint in W+ (W0 and NoFix minus Tb/ColourGain at pair-join rows)",
-  "section": "\u00a7309",
+  "section": "§309",
   "world": "relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check)",
   "source": "brief run 25 briefer, brief309/cex/hint_wplus_h6_min.json"
  },
  {
   "file": "s309_hint_wplus_h8.json",
   "statement": "hint in W+ (W0 and NoFix minus Tb/ColourGain at pair-join rows), H 8",
-  "section": "\u00a7309",
+  "section": "§309",
   "world": "relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check)",
   "source": "brief run 25 briefer, brief309/cex/hint_wplus_h8_min.json"
  },
  {
   "file": "s309_dpl_wplus_h6.json",
   "statement": "DpL gives hint in W+",
-  "section": "\u00a7309",
+  "section": "§309",
   "world": "relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check)",
   "source": "brief run 25 briefer, brief309/cex/dpl_wplus_h6_min.json"
  },
  {
   "file": "s309_dpup_wplus_h6.json",
   "statement": "DpUp gives hint in W+",
-  "section": "\u00a7309",
+  "section": "§309",
   "world": "relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check)",
   "source": "brief run 25 briefer, brief309/cex/dpup_wplus_h6_min.json"
  },
  {
   "file": "s309_pairselfloc_wplus_h8.json",
   "statement": "PairSelfLoc (DpL + DpUp) has no model in W+",
-  "section": "\u00a7309",
+  "section": "§309",
   "world": "relaxed W / W+ (brief309 brief_probe.py; replayed by uc_probe.check)",
   "source": "brief run 25 briefer, brief309/cex/pairselfloc_wplus_h8_min.json"
  },
  {
   "file": "s311_twocycle_join_h8.json",
   "statement": "TwoCycle at the join: atoms c != d in Z with lambda(c) = d, lambda(d) = c, Tb at rows c, d, ColourGain at row c v d is impossible",
-  "section": "\u00a7311",
+  "section": "§311",
   "world": "minimal (cyc_probe.py: a(bot) = bot, ZT, Tb at c, d, ColourGain at c v d)",
   "source": "worker direct311/cyc_planted_8_5_5_15_3_CGz_Tb.json"
  },
  {
   "file": "s311_cyc3_perpair_h8.json",
   "statement": "per-pair frontier closure for a 3-cycle c1 -> c2 -> c3 -> c1 of atom landings: W + D_p at the frontier pair-joins of (c1, c2) has no model",
-  "section": "\u00a7311",
+  "section": "§311",
   "world": "relaxed W (uc_probe.py UP cyc3)",
   "source": "worker direct311/uc_UP_planted_8_5_5_15_3_cyc3.json"
  },
  {
   "file": "s312_nstep_h6.json",
   "statement": "NStep: in W, D_p on the frontiers of the bad pairs inside N(P) = {c,c'} u K(c) u K(c') for a bad pair P inside a sink closes the sink",
-  "section": "\u00a7312",
+  "section": "§312",
   "world": "relaxed W (brief312 sink_probe.py; replayed by direct312/cexcheck312.py)",
   "source": "brief run 26 briefer, brief312/cex/cex_nstep_h6.json"
  },
  {
   "file": "s312_nstep_h8.json",
   "statement": "NStep (as above), H 8",
-  "section": "\u00a7312",
+  "section": "§312",
   "world": "relaxed W (brief312 sink_probe.py; replayed by direct312/cexcheck312.py)",
   "source": "brief run 26 briefer, brief312/cex/cex_nstep_h8.json"
  },
  {
   "file": "s312_maxsumall_h8.json",
   "statement": "MaxSumAll: in a sink, a bad pair maximizing the sum of landing heights is dirty (a descent order on bad pairs)",
-  "section": "\u00a7312",
+  "section": "§312",
   "world": "relaxed W (brief312 sink_probe.py; replayed by direct312/cexcheck312.py)",
   "source": "brief run 26 briefer, brief312/cex/cex_maxsumall_h8.json"
  },
  {
   "file": "s312_sinkclose_width_h8.json",
-  "statement": "SinkClose (brief run 26 lead): in W, a sink of the colour digraph containing a bad pair has a self-landing frontier pair-join of a bad pair inside it; also refutes FC and the \u00a7311 2-cycle per-pair closure (sink {4,7} is a clean 2-cycle)",
-  "section": "\u00a7312",
+  "statement": "SinkClose (brief run 26 lead): in W, a sink of the colour digraph containing a bad pair has a self-landing frontier pair-join of a bad pair inside it; also refutes FC and the §311 2-cycle per-pair closure (sink {4,7} is a clean 2-cycle)",
+  "section": "§312",
   "world": "relaxed W (uc_probe.py; replayed by brief312 sink_probe.check and direct312/cexcheck312.py)",
   "source": "worker uc_probe.py planted 8 7 11 8 3 maxn 40"
  },
  {
   "file": "s312_sinkall_width_h8.json",
   "statement": "SinkAll: in W, D_p on the frontiers of the bad pairs inside every sink and at the landings of the colours of every bad-pair-free sink excludes a sink with a bad pair (defect at a self-colour landing on a tail of K)",
-  "section": "\u00a7312",
+  "section": "§312",
   "world": "relaxed W (uc_probe.py; replayed by brief312 sink_probe.check and direct312/cexcheck312.py)",
   "source": "worker uc_probe.py planted 8 7 11 8 3 maxn 40"
  },
  {
   "file": "s315_perpair_selfclose_h6.json",
   "statement": "per-pair SelfClose: a bad pair with a self-colour member (c <= lambda(c)) closes under D_p at both its landings and its interior frontier pair-joins",
-  "section": "\u00a7315",
+  "section": "§315",
   "world": "relaxed W with a bad self-colour (uc_probe.py selfBad)",
   "source": "worker direct315/uc_SP2_planted_6_5_3_30_3_selfBad.json"
  },
  {
   "file": "s315_sp3_h6.json",
   "statement": "SP3: interior frontier of one self-containing bad pair + landings of all bad self-colours",
-  "section": "\u00a7315",
+  "section": "§315",
   "world": "relaxed W with a bad self-colour (uc_probe.py selfBad)",
   "source": "worker direct315/uc_SP3_planted_6_5_3_30_3_selfBad.json"
  },
  {
   "file": "s315_localstar_h8.json",
   "statement": "SP5 (local star): interior frontier of all bad pairs containing one bad self-colour c0 + the self-colour landings of that star only",
-  "section": "\u00a7315",
+  "section": "§315",
   "world": "relaxed W with a bad self-colour (uc_probe.py selfBad)",
   "source": "worker direct315/uc_SP5_planted_8_5_5_15_3_selfBad.json"
  },
  {
   "file": "s316_pin2_join_h6.json",
   "statement": "Pin2: in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows), a 2-cycle of colour rows at atoms (lambda(c)=d, lambda(d)=c) forces m* = c v d. Fails (smallest of 4 exact H6 models): the join of the 2-",
-  "section": "\u00a7316",
+  "section": "§316",
   "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
   "source": "brief run 27 briefer, brief316/cex/b27_pin2_join_h6.json"
  },
  {
   "file": "s316_pin2f_width_h8.json",
   "statement": "Pin2F: in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows), a 2-cycle (c,d) of atom landings forces m* onto the frontier of (c,d). Fails: the 2-cycle sink {4,7} has a clean frontier; the defect is",
-  "section": "\u00a7316",
+  "section": "§316",
   "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
   "source": "brief run 27 briefer, brief316/cex/b27_pin2f_width_h8.json"
  },
  {
   "file": "s316_pinsink_width_h8.json",
   "statement": "PinSink (and PinSink restricted to ClosedHint failing): in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows), for every sink S of K containing a bad pair, m* lies on the frontier of a bad pair insi",
-  "section": "\u00a7316",
+  "section": "§316",
   "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
   "source": "brief run 27 briefer, brief316/cex/b27_pinsink_width_h8.json"
  },
  {
   "file": "s316_joinpin_bank_h6.json",
   "statement": "JoinPin: in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows) with ClosedHint failing, m* is the join of a bad pair. Fails (stored model): m* = 7 = lambda(1), 1 a NON-bad self-colour inside the uni",
-  "section": "\u00a7316",
+  "section": "§316",
   "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
   "source": "brief run 27 briefer, brief316/cex/b27_joinpin_bank_h6.json"
  },
  {
   "file": "s316_badselfatdefect_bank_h6.json",
   "statement": "BadSelfAtDefect (bad self-colours exist only at the defect): in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows), every bad self-colour c with lambda(c) in Z has lambda(c) = m*. Fails (stored mode",
-  "section": "\u00a7316",
+  "section": "§316",
   "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
   "source": "brief run 27 briefer, brief316/cex/b27_badselfatdefect_bank_h6.json"
  },
  {
   "file": "s316_perpair_pinned_bank_h6.json",
   "statement": "UP1 (per-pair closure in the one-defect world): m* lies on the frontier of EVERY bad pair. Fails (bank replay): one defect (5), off the frontier of some bad pair.",
-  "section": "\u00a7316",
+  "section": "§316",
   "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
   "source": "brief run 27 briefer, brief316/cex/b27_perpair_pinned_bank_h6.json"
  },
  {
   "file": "s316_pinhint_bank_h8.json",
   "statement": "PinHint / PinClosedHint: ClosedHint (a fortiori hint) survives one defect, i.e. holds in one-defect world W0^(1): W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) + NoFix, except Tb (and ColourGain) may fail at ONE pair-join row m*; plus W's extras (colours unbounded, some pair-join, ColourGain at colour rows). Fails (bank replay): exactly one Tb-defective row (8), ev",
-  "section": "\u00a7316",
+  "section": "§316",
   "world": "one-defect world W0^(1) (brief run 27; checked by direct316/pincheck316.py)",
   "source": "brief run 27 briefer, brief316/cex/b27_pinhint_bank_h8.json"
  },
  {
   "file": "s317_kedgejoin_k4.json",
   "statement": "BadJoin restricted to K-edge bad pairs (c2 <= lambda(c)): in W+ with no PLS-configured colour, D_p at the joins of K-edge bad pairs excludes a bad pair",
-  "section": "\u00a7317",
+  "section": "§317",
   "world": "W+ (uc_probe.py noPLS)",
   "source": "worker direct317/uc_JK_planted_8_4_7_10_4_noPLS.json"
  },
  {
   "file": "s317_ddk_k4.json",
   "statement": "DDK: DD with its join half restricted to K-edge bad pairs",
-  "section": "\u00a7317",
+  "section": "§317",
   "world": "W+ (uc_probe.py)",
   "source": "worker direct317/uc_DDK_planted_8_4_7_10_4.json"
  },
  {
   "file": "s317_ddl_h6.json",
   "statement": "DDL: DD with its join half restricted to bad-pair joins that are some colour's landing",
-  "section": "\u00a7317",
+  "section": "§317",
   "world": "W+ (uc_probe.py)",
   "source": "worker direct317/uc_DDL_planted_6_5_3_30_3.json"
  },
  {
   "file": "s318_allbad_kedge.json",
   "statement": "'Every bad pair is a K-edge': in W+ (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb and ColourGain at every row of Z except the pair-joins; colours unbounded, some pair-join, pair-join rows land) with NoFix and a bad pair with no star configuration, every bad pair (c, c') has c' <= lambda(c) or c <= lambda(c'). Fails (exact run, mutant of KEdge).",
-  "section": "\u00a7318",
+  "section": "§318",
   "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
   "source": "brief run 28 briefer, brief318/cex/b28_allbad_kedge.json"
  },
  {
   "file": "s318_ddk_k5.json",
   "statement": "DDK (K-edge joins + PLS landings): in W+ (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb and ColourGain at every row of Z except the pair-joins; colours unbounded, some pair-join, pair-join rows land) with NoFix and a bad pair, D_p fails at a K-edge bad-pair join or a PLS landing. Fails at k 5 as at k 4 (the violator is a star landing).",
-  "section": "\u00a7318",
+  "section": "§318",
   "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
   "source": "brief run 28 briefer, brief318/cex/b28_ddk_k5.json"
  },
  {
   "file": "s318_fixhint_k4.json",
   "statement": "FixHint: in W0 (+ W extras: colours unbounded, some pair-join, ColourGain at colour rows; NoFix dropped), every bad pair (c, c') has a mu-fixed atom below lambda(c) or lambda(c'). Fails: bad pair (2,5) with lambda(2) = 1, lambda(5) = 3 (atom landings); the only fixed atom 6 (lambda(6) = 18 not in Z) is reached from 2 along K (2 -> 1 -> 6), not below either landing. Repair: FixReach (K-closure), pr",
-  "section": "\u00a7318",
+  "section": "§318",
   "world": "W0 + n1 (NoFix dropped)",
   "source": "brief run 28 briefer, brief318/cex/b28_fixhint_k4.json"
  },
  {
   "file": "s318_kas.json",
   "statement": "KAS: in W+ (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb and ColourGain at every row of Z except the pair-joins; colours unbounded, some pair-join, pair-join rows land) with NoFix and a bad pair, D_p fails at the join (h 2, in Z) of a bad pair one of whose colours lands at the other, or at a star landing. Fails (exact run, mutant of KS).",
-  "section": "\u00a7318",
+  "section": "§318",
   "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
   "source": "brief run 28 briefer, brief318/cex/b28_kas.json"
  },
  {
   "file": "s318_kjs_h6.json",
   "statement": "KJS: in W+ with NoFix and a bad pair, D_p fails at the join (h 2, in Z) of a bad pair one of whose colours lands at the other colour or at the join, or at a star landing. Fails (stored model, bank replay): the only D_p violator 14 = 4 v 5 is the join of the K-edge bad pair (4,5) with lambda(4) = 11 (h 2, in Z, != join).",
-  "section": "\u00a7318",
+  "section": "§318",
   "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
   "source": "brief run 28 briefer, brief318/cex/b28_kjs_h6.json"
  },
  {
   "file": "s318_reachfix_w0_s281.json",
   "statement": "ReachFix / SinkFix (pure W0): in W0 + n1 every colour reaches a mu-fixed atom in the colour digraph K (equivalently, by fixFree_closed_bad, FixReach: every bad pair has a fixed atom in the K-closure of the pair). Fails: colours 2, 4, 5; 4 is the only fixed atom (lambda(4) = 14 not in Z, phi(14) = 4) and K(4) = {4}; {2, 5} is a 2-cycle of atom landings (lambda(2) = 5, lambda(5) = 2), a fixed-atom-f",
-  "section": "\u00a7318",
+  "section": "§318",
   "world": "W0 + n1 (NoFix dropped)",
   "source": "brief run 28 briefer, brief318/cex/b28_reachfix_w0_s281.json"
  },
  {
   "file": "s318_starlanding_alone.json",
   "statement": "SL: in W+ (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb and ColourGain at every row of Z except the pair-joins; colours unbounded, some pair-join, pair-join rows land) with NoFix and a bad pair, D_p fails at some star landing (star: S(m) = atoms landing at m nonempty, every high-column phi-atom of m outside S(m) lands above a member of S(m)). Fails (exact run, mutant of KS).",
-  "section": "\u00a7318",
+  "section": "§318",
   "world": "W+ with NoFix (brief318 ks_probe; replayed by uhb_probe.replay wplus)",
   "source": "brief run 28 briefer, brief318/cex/b28_starlanding_alone.json"
  },
  {
   "file": "s318_w0cg_hint_h6.json",
   "statement": "Programme C (W0+CG => hint): in W0 (a(bot)=bot, ZT, n1, h(top)>=3, every row of Z lands, Tb at every row of Z) with ColourGain at every row of Z and W extras (colours unbounded, some pair-join), NoFix dropped, hint holds. Fails: a bad pair exists (the model has one mu-fixed atom).",
-  "section": "\u00a7318",
+  "section": "§318",
   "world": "W0 + n1 (NoFix dropped)",
   "source": "brief run 28 briefer, brief318/cex/b28_w0cg_hint_h6.json"
  },
  {
   "file": "s319_k123_nostar_h6.json",
   "statement": "KClose without exit-type K-edges: in W+ with NoFix and no star configuration, D_p at the joins of K-edge bad pairs whose edge source c (c2 <= lambda(c)) has lambda(c) in Z excludes a bad pair",
-  "section": "\u00a7319",
+  "section": "§319",
   "world": "W+ with NoFix and NoStar (uhb_probe.py wplus noStar)",
   "source": "worker direct319/uhb_K123_planted_6_5_3_30_3.json"
  },
  {
   "file": "s322_p2_n27.json",
   "statement": "\"No 2-edge witness walk\" (base world: a(bot)=bot, ZT, n1, colours, colour rows land + ColourGain, PJ rows land; no Tb, no unboundedness) -- the nearest refuted relative used as mutant for Walk2 (no 3-edge walk)",
-  "section": "\u00a7322",
+  "section": "§322",
   "world": "minimal Tb-free world (brief322 walk_probe; replayed by direct322/cexcheck322.py)",
   "source": "brief run 29 briefer, brief322/cex/b29_p2_n27.json"
  },
  {
   "file": "s322_ssl0m_n16.json",
   "statement": "SSL0 without NoFix: base world + no K-edge bad pair + some self-colour lands in Z, and no self-colour Z-landing is a star (a mu-fixed atom present)",
-  "section": "\u00a7322",
+  "section": "§322",
   "world": "minimal Tb-free world (brief322 walk_probe; replayed by direct322/cexcheck322.py)",
   "source": "brief run 29 briefer, brief322/cex/b29_ssl0m_n16.json"
  },
  {
   "file": "s322_swm_n17.json",
   "statement": "SelfWit without no-K-edge-bad-pair: some self-colour landing m in Z is not a star and no witness at m is a self-colour (base world)",
-  "section": "\u00a7322",
+  "section": "§322",
   "world": "minimal Tb-free world (brief322 walk_probe; replayed by direct322/cexcheck322.py)",
   "source": "brief run 29 briefer, brief322/cex/b29_swm_n17.json"
  },
  {
   "file": "s323_walk3_h11.json",
   "statement": "Walk2: in the base world (a(bot)=bot, ZT, n1, some pair-join, colour rows land with ColourGain, pair-join rows land; no Tb, no unboundedness) the self-colour witness digraph has no path of 3 edges through distinct nodes",
-  "section": "\u00a7323",
+  "section": "§323",
   "world": "base world of walk_probe.py (noTb noUnb)",
   "source": "worker direct323/walk_P3_lpath_11_3_8_5_6_noTb_noUnb_maxn40.json"
  },
  {
   "file": "s324_cpoly_noZT.json",
   "statement": "noClosedCycle without ZT (a cycle of phi-closed lines exists once ZT is dropped): ZT is used",
-  "section": "\u00a7324",
+  "section": "§324",
   "world": "relaxed (brief324 rotpoly_probe; checked by direct324/cexcheck324.py)",
   "source": "brief run 30 briefer, brief324/cex/b30_cpoly_noZT.json"
  },
  {
   "file": "s324_rotm_open.json",
   "statement": "an open rotating path of k-1 lines in Z whose end atoms are collinear (closing line not a landing of its vertex): the cycle needs the last rotation",
-  "section": "\u00a7324",
+  "section": "§324",
   "world": "relaxed (brief324 rotpoly_probe; checked by direct324/cexcheck324.py)",
   "source": "brief run 30 briefer, brief324/cex/b30_rotm_open.json"
  },
  {
   "file": "s325_kclose_perpair_h6.json",
   "statement": "per-pair KClose: in W+ with NoFix and no star configuration, a K-edge bad pair (c2 <= lambda(c)) with D_p at its own join c v c2 is impossible",
-  "section": "\u00a7325",
+  "section": "§325",
   "world": "W+ with NoFix and NoStar (uhb_probe.py wplus noStar)",
   "source": "worker direct325/uhb_KP_planted_6_5_3_30_3_wplus_noStar.json"
  },
  {
   "file": "s325_kclose_selfsrc_h6.json",
   "statement": "KClose restricted to K-edges whose source is a self-colour (D_p at those joins only)",
-  "section": "\u00a7325",
+  "section": "§325",
   "world": "W+ with NoFix and NoStar (uhb_probe.py wplus noStar)",
   "source": "worker direct325/uhb_KJs_planted_6_5_3_30_3_wplus_noStar.json"
  },
  {
   "file": "s326_kfl_h6.json",
   "statement": "KFL: in W0 (NoFix dropped) every K-edge bad pair has a mu-fixed frontier link",
-  "section": "\u00a7326",
+  "section": "§326",
   "world": "W0 without NoFix or ColourGain (kfl_probe w0)",
   "source": "brief run 31, brief326/cex/b31_kfl_h6.json"
  },
  {
   "file": "s326_kflc_h6.json",
   "statement": "KFLc / KFF: KFL with ColourGain at the colour rows",
-  "section": "\u00a7326",
+  "section": "§326",
   "world": "W0 + ColourGain at colour rows, NoFix dropped (kfl_probe w0 cg)",
   "source": "brief run 31, brief326/cex/b31_kflc_h6.json"
  },
  {
   "file": "s326_kup_h6.json",
   "statement": "KUP: some K-edge bad pair has D_p failing on its own frontier (per-pair K-frontier closure)",
-  "section": "\u00a7326",
+  "section": "§326",
   "world": "W+ with NoFix, NoStar, ColourGain and Tb at colour rows (ks_probe VPK world / kfl_probe V0P world)",
   "source": "brief run 31, brief326/cex/b31_kup_h6.json"
  },
  {
   "file": "s326_skc_h6.json",
   "statement": "SKC (SinkKClose, join form): every nonempty forward-closed colour set has a K-edge bad pair whose join (h 2, in Z) fails D_p",
-  "section": "\u00a7326",
+  "section": "§326",
   "world": "W+ with NoFix, NoStar, ColourGain and Tb at colour rows (ks_probe VPK world / kfl_probe V0P world)",
   "source": "brief run 31, brief326/cex/b31_skc_h6.json"
  },
  {
   "file": "s326_sku_width_h8.json",
   "statement": "SKU (SinkKUHB): every nonempty forward-closed colour set has a K-edge bad pair with a frontier PJ failing D_p (sink = 2-cycle {4,7}; violator lambda(17) = 8 = lambda(8))",
-  "section": "\u00a7326",
+  "section": "§326",
   "world": "W+ with NoFix, NoStar, ColourGain and Tb at colour rows (ks_probe VPK world / kfl_probe V0P world)",
   "source": "brief run 31, brief326/cex/b31_sku_width_h8.json"
  },
  {
   "file": "s326_sku_lpath_h10.json",
   "statement": "SKU at H 10: sink = 2-cycle {3,4}; frontier PJs 11, 12 land at 9 with lambda(9) = 9 (SKUL holds)",
-  "section": "\u00a7326",
+  "section": "§326",
   "world": "W+ with NoFix, NoStar, ColourGain and Tb at colour rows (ks_probe VPK world / kfl_probe V0P world)",
   "source": "worker direct326/ks_SKU2_lpath_10_4_5_6_6_maxn40.json (ks_probe down-set)"
  },
  {
   "file": "s327_tcb_noNF_h8.json",
   "statement": "2-cycle base of SKUL with NoFix dropped: a 2-cycle whose frontier PJs and their PJ landings all satisfy D_p",
-  "section": "\u00a7327",
+  "section": "§327",
   "world": "W+ and NoStar, NoFix dropped (ks_probe TCBn cyc2)",
   "source": "worker direct327/ks_TCBn_planted_8_7_11_8_3_cyc2_maxn40.json"
  },
  {
   "file": "s327_tcb_noTb_h8.json",
   "statement": "2-cycle base of SKUL in W without Tb at the colour rows",
-  "section": "\u00a7327",
+  "section": "§327",
   "world": "W with NoFix and NoStar, Tb at colour rows dropped (ks_probe TCBw cyc2 noTb)",
   "source": "worker direct327/ks_TCBw_planted_8_7_11_8_3_cyc2_noTb_maxn40.json"
  },
  {
   "file": "s327_tcb_tbbad_h8.json",
   "statement": "2-cycle base of SKUL with Tb only at colours of bad pairs (needs Tb at a colour outside every bad pair)",
-  "section": "\u00a7327",
+  "section": "§327",
   "world": "W with NoFix, NoStar; Tb only at bad colours; no CG at colours, no unboundedness (ks_probe TCBw cyc2 TbBad noCG noUnb)",
   "source": "worker direct327/ks_TCBw_planted_8_7_11_8_3_TbBad_cyc2_noCG_noUnb_maxn40.json"
  },
  {
   "file": "s327_skul_noStar_h6.json",
   "statement": "SKUL with NoStar dropped",
-  "section": "\u00a7327",
+  "section": "§327",
   "world": "W+ with NoFix, NoStar dropped (ks_probe SKUs)",
   "source": "worker direct327/ks_SKUs_planted_6_5_3_30_3.json"
  },
  {
   "file": "s327_skul_noCG_h6.json",
   "statement": "SKUL in W without ColourGain at the colour rows",
-  "section": "\u00a7327",
+  "section": "§327",
   "world": "W with NoFix and NoStar, CG at colour rows dropped (ks_probe SKUw noCG)",
   "source": "worker direct327/ks_SKUw_planted_6_5_3_30_3_noCG.json"
  },
  {
   "file": "s328_tcx_noCG_h8.json",
   "statement": "TCX (2-cycle certificate form) without ColourGain at the colour rows: a 2-cycle whose frontier PJs satisfy D_p, have a clean landing step and are not Cert1 rows",
-  "section": "\u00a7328",
+  "section": "§328",
   "world": "W with Tb at colour rows, NoFix and ColourGain dropped (ks_probe TCX cyc2 noCG)",
   "source": "worker direct328/ks_TCX_planted_8_7_11_8_3_cyc2_noCG_maxn40.json"
  },
  {
   "file": "s328_tcx_noCG_s281lat.json",
   "statement": "TCX without ColourGain on the s281 lattice (H 12)",
-  "section": "\u00a7328",
+  "section": "§328",
   "world": "W with Tb at colour rows, NoFix and ColourGain dropped (ks_probe TCX cyc2 noCG)",
   "source": "worker direct328/ks_TCX_file_s281.json_cyc2_noCG.json"
  },
  {
   "file": "s329_tcj2_lpath_h10.json",
   "statement": "TCJ2 (TwoCycleFC's mutant): the join c v d of every 2-cycle of atom landings is a Cert1 row. Fails in regime R2 (join 25 of height 4; B = 2 is Cert1)",
-  "section": "\u00a7329",
+  "section": "§329",
   "world": "W0, NoFix and ColourGain dropped (ks_probe TCJ2 cyc2 noCG)",
   "source": "brief run 32 brief329/runs/r3_bc_lpath10.txt (lpath 10 4 5 6 6 #1, exact)"
  },
  {
   "file": "s329_bcertw_w_h8.json",
   "statement": "BCertW: BCert's alternatives in world W (lambda(B) <= B, or lambda(B) a PJ w with lambda(w) <= w, or B Cert1). Fails: B = 2 a colour atom landing at the cycle atom 3",
-  "section": "\u00a7329",
+  "section": "§329",
   "world": "W (Tb + CG at colour rows, colour and PJ rows land) with NoFix",
   "source": "brief run 32, stored model direct309/uc_JD_planted_8_4_7_10_4_p0.json"
  },
  {
   "file": "s329_bcertk_w0_h6.json",
   "statement": "BCertK: for every K-edge bad pair (c, c'), B = u_{i(c)-1} meet v_{i(c')-1} is a Cert1 row. Fails at (2, 4): B = 8 of height 2, lambda(B) = 14",
-  "section": "\u00a7329",
+  "section": "§329",
   "world": "W0, NoFix and ColourGain dropped",
   "source": "brief run 32, bank s326_kflc_h6.json"
  },
  {
   "file": "s329_stcm_width_h8.json",
   "statement": "STCm (mutant of SinkToCycle): every nonempty forward-closed colour set with no mu-fixed member is a union of 2-cycles. Fails: S = {4, 5, 7}, 5 -> 7 <-> 4 (STC holds)",
-  "section": "\u00a7329",
+  "section": "§329",
   "world": "W0, NoFix and ColourGain dropped (brief ks_probe STCm noCG)",
   "source": "brief run 32 brief329/runs/r4_stc_width.txt (planted 8 7 11 8 3 #1, exact)"
  },
  {
   "file": "s330_bcert_tbatoms_h6.json",
   "statement": "BCert with Tb only at the colour and atom rows of Z (every Z row lands): fails in R1, B = c v d self-lands",
-  "section": "\u00a7330",
+  "section": "§330",
   "world": "W0 with Tb dropped at the height-2 rows of Z; NoFix and ColourGain dropped (ks_probe BWlA noCG)",
   "source": "worker direct330/ks_BWlA_planted_6_5_3_30_3_noCG_h.json"
  },
  {
   "file": "s330_bcert_tbB_h6.json",
   "statement": "BCert with Tb at the atom rows of Z and at B only: fails, lambda(B) is a height-2 row of Z that self-lands",
-  "section": "\u00a7330",
+  "section": "§330",
   "world": "as BWlA plus Tb at B (ks_probe BWlB noCG)",
   "source": "worker direct330/ks_BWlB_planted_6_5_3_30_3_noCG_h.json"
  },
  {
   "file": "s330_bcertflat_width_h8.json",
   "statement": "BCert-flat: with Tb at atoms of Z and at B, B is Cert1 or lambda(B) is a self-landing height-2 row of Z. Fails: B = c a cycle atom, lambda(B) = d, and c v d self-lands",
-  "section": "\u00a7330",
+  "section": "§330",
   "world": "as BWlB (ks_probe BWlS noCG, width corpus)",
   "source": "worker direct330/ks_BWlS_planted_8_7_11_8_3_noCG_maxn40_p1_h.json"
  },
  {
   "file": "s332_lppcert_s281lat_h12.json",
-  "section": "\u00a7332",
+  "section": "§332",
   "source": "brief run 33 brief332/cex/b33_lppcert_s281lat_h12.json (exact LPC run on s281 lattice)",
   "statement": "LppCert / LppB / LppFix / JZR1 fail: 2-cycle (1, 2) non-mixed R2 with c v d = 6 in Z (height 2, lambda(6) = 11 in Z, lpp(6) = 6); B = 4 a third mu-fixed atom not below c v d (\"R2z\")",
   "world": "W0 without NoFix and CG (b33_probe LPC noCG noUnb noPJ)"
  },
  {
   "file": "s332_scfull_closed_h8.json",
-  "section": "\u00a7332",
+  "section": "§332",
   "source": "brief run 33 brief332/cex/b33_scfull_closed_h8.json (stored-model search)",
   "statement": "SC-full fails: fix-free closed S = {2, 4, 6} containing the 2-cycle {2, 4} (lambda(6) = 15); the meet of the last highs over S is 4, a cycle atom with lambda(4) = 2 in Z, not Cert1. SC_min holds on the sink {2, 4}",
   "world": "W0 without NoFix and CG"
  },
  {
   "file": "s332_aas_tbatoms_h8.json",
-  "section": "\u00a7332",
+  "section": "§332",
   "source": "worker direct332/ks_AASA_planted_8_7_11_8_3_noCG_noPJ_noTb_noUnb_maxn40.json",
   "statement": "AllAtomSink with Tb only at the atom rows of Z: fails, a fix-free sink member lands at a height-2 row m of Z that self-lands (lambda(m) = m)",
   "world": "Z rows land, Tb at atom rows of Z (ks_probe AASA noCG noPJ noUnb noTb, width corpus)"
  },
  {
   "file": "s332_nolineclosed_tbatoms_h8.json",
-  "section": "\u00a7332",
+  "section": "§332",
   "source": "worker direct332/ks_NLSA_planted_8_7_11_8_3_noCG_noPJ_noTb_noUnb_maxn40.json",
   "statement": "NoLineClosed with Tb only at the atom rows of Z: fails, a fix-free closed colour set all landing at a self-landing height-2 row of Z",
   "world": "as AASA (ks_probe NLSA)"
  },
  {
   "file": "s332_atomdown_tbatoms_h8.json",
-  "section": "\u00a7332",
+  "section": "§332",
   "source": "worker direct332/ks_ADNA_planted_8_7_11_8_3_noCG_noPJ_noTb_noUnb_maxn40.json",
   "statement": "AtomDown with Tb only at the atom rows of Z: fails, an atom lander c in a fix-free closed set has lambda(c) landing at a self-landing height-2 row of Z",
   "world": "as AASA (ks_probe ADNA)"
  },
  {
   "file": "s332_allatomsink_s281lat_h12.json",
-  "section": "\u00a7332",
+  "section": "§332",
   "source": "worker direct332/ks_AAS_file_s281.json_noCG_noPJ_noUnb.json (exact run on s281 lattice)",
   "statement": "AllAtomSink fails (and STC, ACyc): fix-free sink {1, 2, 5} with lambda(2) = 5 an atom of Z and lambda(1) = lambda(5) = 6 a line outside Z exiting to 2 <= 6; no 2-cycle of atom landings; mu-fixed atom 4 outside the sink is the meet of the last highs (SC_min holds)",
   "world": "W0 without NoFix and CG (ks_probe AAS noCG noPJ noUnb)"
  },
  {
   "file": "s332_atomdown_s281lat_h12.json",
-  "section": "\u00a7332",
+  "section": "§332",
   "source": "worker direct332/ks_ADN_file_s281.json_noCG_noPJ_noUnb.json (exact run on s281 lattice)",
   "statement": "AtomDown fails: fix-free sink {2, 5}, lambda(2) = 5 an atom, lambda(5) = 6 a line exiting to 2; SC_min holds (meet of last highs = mu-fixed atom 4)",
   "world": "W0 without NoFix and CG (ks_probe ADN noCG noPJ noUnb)"
  },
  {
   "file": "s333_scmin_s281lat_h12.json",
-  "section": "\u00a7333",
+  "section": "§333",
   "source": "worker direct333/ks_SCM_file_s281.json_noCG_noPJ_noUnb.json (exact run on s281 lattice)",
   "statement": "SC_min fails: fix-free sink {1, 2, 5} (lambda(1) = 2, lambda(2) = 5 atoms of Z; lambda(5) = 6 a line outside Z exiting to 2, K(5) = {1, 2}); the meet of the three last highs is bot, not Cert1. The pair meet U_2 ^ U_5 = 4 is the mu-fixed atom (Cert1); U_1 ^ U_2 = bot",
   "world": "W0 without NoFix and CG (ks_probe SCM noCG noPJ noUnb)"
  },
  {
   "file": "s334_bcert_kedge_tall12_h12.json",
-  "section": "\u00a7334",
+  "section": "§334",
   "source": "worker direct334/ks_PKM_file_hits.json_noCG_noPJ_noUnb.json (exact run on roomy corpus lattice tall 12 5 16 8 #2, n=44, width 11)",
   "statement": "KEdgeCert and BCert fail: fix-free sink is the 2-cycle {1, 4} (lambda(1) = 4, lambda(4) = 1, non-mixed R2) with U_1 = 20, U_4 = 15 and U_1 ^ U_4 = bot, so no K-edge meet of the sink is a Cert1 row and B = bot is not Cert1. CertAtom holds via the mu-fixed atom 3 of the other sink {2, 3} (lambda(3) = 6 outside Z, phi(6) = 3)",
   "world": "W0 without NoFix and CG (ks_probe PKM noCG noPJ noUnb)"
  },
  {
   "file": "s335_reflect_noTbw_h12.json",
-  "section": "\u00a7335",
+  "section": "§335",
   "source": "brief run 34 cex/rfxn_reflect_without_tbw_h12.json (exact, lattice hits2 #1)",
   "statement": "ReflectPhi without Tb_w fails: W0, high w < top with phi(top) <= w, an atom q of Z below w that is mu-fixed in the restriction F_w = F meet w but not mu-fixed in F (ks_probe RF2n / brief RFXn)",
   "world": "W0 without NoFix and CG (ks_probe noCG noPJ noUnb)"
  },
  {
   "file": "s335_reducephi_fullcut_h12.json",
-  "section": "\u00a7335",
+  "section": "§335",
   "source": "brief run 34 cex/rdx_fullcut_w0_h12.json (exact, lattice hits #2)",
   "statement": "ReducePhi full-cut relaxation fails: a non-base W0 model (unbounded colours, a PJ, >= 3 colours, hint failing, N >= 2) where every high w < top with phi(top) <= w has a row x of Z below w and a high y <= w with F(x,y) meet w <= x",
   "world": "W0 (brief ks_probe34 RDX, noCG)"
  },
  {
   "file": "s335_reducephi_atomcut_w0n_h12.json",
-  "section": "\u00a7335",
+  "section": "§335",
   "source": "brief run 34 cex/rda_atomcut_w0n_h12.json (exact, lattice hits #2)",
   "statement": "ReducePhi atom-cut relaxation fails in W0N: a non-base W0N model with no candidate cut satisfying Tb_w at the atom rows of Z below w",
   "world": "W0N (Z rows land, Tb at atom rows of Z, no self-landing line; brief RDA, noCG)"
  },
  {
   "file": "s335_reducephi_fixcut_h12.json",
-  "section": "\u00a7335",
+  "section": "§335",
   "source": "brief run 34 cex/fxa_fixcut_w0_h12.json (exact, s281 lattice)",
   "statement": "ReducePhi fixed-exception cut fails: a non-base model (in W0) with no candidate cut whose atom-row Tb_w violators are all mu-fixed atoms; violators are atoms whose mu-orbit ends at the fixed atom 2",
   "world": "W0 (brief FXA, noCG)"
  },
  {
   "file": "s335_leakstep_width_h8.json",
-  "section": "\u00a7335",
+  "section": "§335",
   "source": "worker verdict335/ks_LKS_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
   "statement": "LeakStep (and landing reflection) fails: cut w = 20 (phi(top) <= w), atom q = 2 with Tb_w; restricted descent 20 -> 17 = p with phi(17) = 2; row q passes u = 21 (height 3) with u meet w = p and p not <= F(q,u); row q lands at 8 != p, still with phi(8) = 2, so q stays mu-fixed (ReflectPhi holds, landing differs)",
   "world": "W0 without NoFix and CG (ks_probe noCG noPJ noUnb)"
  },
  {
   "file": "s336_reflect_w0A_width_h8.json",
-  "section": "\u00a7336",
+  "section": "§336",
   "source": "worker direct336/ks_RFA_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
   "statement": "ReflectPhi fails in W0A (Tb only at the atom rows of Z; no condition at lines): cut w = 13, atom q = 3 with Tb_w, restricted landing p = 8 with phi(8) = 3; row q lands at the line l = 11 of Z (l meet w = q) and l self-lands (lambda(11) = 11). W0N (no self-landing line of Z) restores ReflectPhi",
   "world": "W0A (Z rows land, Tb at atom rows of Z; ks_probe RFA noCG noPJ noUnb)"
  },
  {
   "file": "s337_lineself_w0A_width_h8.json",
-  "section": "\u00a7337",
+  "section": "§337",
   "source": "worker direct337/ks_GLS_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
   "statement": "General LineSelf fails in W0A: atom q = 3 of Z lands at the line l = 11 of Z (q <= l) but lambda(11) = 10 is not <= 11. Here l meet phi(top) = 5 is not <= q; with l meet phi(top) <= q (GLSf, the form used by reflectPhi_W0N via trap_line) the line self-lands (0/5 width)",
   "world": "W0A (Z rows land, Tb at atom rows of Z; ks_probe GLS noCG noPJ noUnb)"
  },
  {
   "file": "s339_violator_notfixed_width_h8.json",
-  "section": "\u00a7339",
+  "section": "§339",
   "source": "worker direct339/ks_VFc_planted_8_7_11_8_3_noCG_noPJ_noUnb_maxn40.json (exact, width corpus #1)",
   "statement": "A Tb_w violator need not be mu-fixed: cut w = 29 (phi(top) = 16 <= w), atom c = 5 of Z, high y = 15 <= w with F(c,y) meet w <= c, and c is not mu-fixed (mu(c) = 1); the fixed atoms are [1]",
   "world": "W0 without NoFix and CG (ks_probe VFc noCG noPJ noUnb)"
  },
  {
   "file": "s340_rtc_ft_planted_h8.json",
-  "section": "\u00a7340",
+  "section": "§340",
   "source": "brief run 35 cex/RTC_planted8_l2.json (exact run 3: planted 8 7 11 8 3 maxn 40 noCG, lattice #2); worker replay EC4m True, EC4 False",
   "statement": "RTC (atom cut of the top normal form F^T) fails: W0 + NSL, non-base, a candidate cut exists (cuts 19, 22, 26; phi(top) = 19), and no candidate cut is an atom cut of F^T (atoms of Z with a line of Z above take the meet of those line rows). Hence also refutes RDA/ReduceAc relaxation at H8 (|L| 28, width 8, N 2, branch b). envN has atom cuts here. mu-fixed atoms [4]",
   "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (brief ks35 RTC/RN5; worker ks_probe EC4m noCG noNF)"
  },
  {
   "file": "s340_rn5_lineenv_h12_l3.json",
-  "section": "\u00a7340",
+  "section": "§340",
   "source": "brief run 35 cex/RN5_h12_l3.json (exact run 2: file hits hits2 s281 push noCG, lattice #3); worker replay EC4m True, EC4 False",
   "statement": "RN5 (atom cut of T o nrm: line rows enveloped, line-free atom rows unchanged) fails: W0 + NSL, non-base, candidate cuts 37, 40, 45, 46, none an atom cut of N5; envN (line-free atoms enveloped too) has atom cuts 45, 46. |L| 48, H12, width 11, N 2, branch a; mu-fixed atoms [1]",
   "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (brief ks35 RTC/RN5; worker ks_probe EC4m noCG noNF)"
  },
  {
   "file": "s340_rn5_lineenv_h12_l5.json",
-  "section": "\u00a7340",
+  "section": "§340",
   "source": "brief run 35 cex/RN5_h12_l5.json (exact run 2, lattice #5); worker replay EC4m True, EC4 False",
   "statement": "RN5 fails as in s340_rn5_lineenv_h12_l3; envN has an atom cut at every candidate cut (46, 50, 52, 53, 55, 56, 57). |L| 59, H12, width 11, N 3, branch b; mu-fixed atoms [4]",
   "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (brief ks35 RTC/RN5; worker ks_probe EC4m noCG noNF)"
  },
  {
   "file": "s341_phitop_notcut_h12.json",
-  "section": "\u00a7341",
+  "section": "§341",
   "source": "worker direct341/ks_PT_file_ljt4.json_noCG_noNF_p0.json (exact, H12 hits[2])",
   "statement": "Neither Lambda nor phi(top) is a canonical envN cut: Lambda = phi(top) v join of landings is top, phi(top) = 32 is a candidate cut but not an atom cut of envN (violator c = 4, y = 15); cut 35 is an envN atom cut. Refutes \"Lambda, else phi(top)\"",
   "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (worker ks_probe noCG noNF)"
  },
  {
   "file": "s341_noclosedcut_h12.json",
-  "section": "\u00a7341",
+  "section": "§341",
   "source": "worker direct341/ks_LJt_file_hits.json_hits2.json_s281.json_push.json_noCG_noNF_p0.json (exact, H12 hits[2])",
   "statement": "LC2 fails: in the RN4 world no candidate cut is landing-closed (the least landing-closed element above phi(top) is top; Lambda = top), although envN atom cuts exist",
   "world": "W0 + NSL without NoFix and CG, non-base, a candidate cut (worker ks_probe noCG noNF)"
  },
  {
   "file": "s342_rn4_nonbase_h4.json",
-  "section": "\u00a7342",
+  "section": "§342",
   "source": "brief run 36 brief342/cex/rn4_nonbase_needed.json (exact; re-checked by verdict342/verify342.py)",
   "statement": "RN4 without its non-base hypothesis: W0 + n1 (N = 1), candidate cut 8, no candidate cut is an envN atom cut; the only envN violator (1, 8) is the mu-fixed atom 1",
   "world": "W0 + n1, N = 1 (base world)"
  },
  {
   "file": "s342_allmax_h6.json",
-  "section": "\u00a7342",
+  "section": "§342",
   "source": "brief run 36 brief342/cex/allmax_refuted.json (exact; re-checked by verdict342/verify342.py)",
   "statement": "AllMax (mutant of MaxCut): in the RN4 world a maximal candidate cut (18) has an envN violator (its atom 1 is mu-fixed); the other maximal cut 12 is clean",
   "world": "W0 + n1, NoFix dropped, N = 2, colours 1 3 4"
  },
  {
   "file": "s342_landmeet_h5.json",
-  "section": "\u00a7342",
+  "section": "§342",
   "source": "brief run 36 brief342/cex/landmeet_refuted.json (exact; re-checked by verdict342/verify342.py)",
   "statement": "LandMeet: the landings 9, 1 of the lines 8, 9 of Z above atom 5 meet at bot (so below 5 at every candidate cut), yet 5 is not mu-fixed; landings do not replace envelopes in EnvViolFix2",
   "world": "W0 + n1, NoFix dropped"
  },
  {
   "file": "s342_evt_ft_h8.json",
-  "section": "\u00a7342",
+  "section": "§342",
   "source": "brief run 36 brief342/cex/evt_mutant_width_h8.json (exact; re-checked by verdict342/verify342.py)",
   "statement": "EVT (EnvViolFix with F^T in place of envN): at candidate cut 24, atom 3 of Z under >= 2 lines of Z is an F^T violator and not mu-fixed",
   "world": "W0 + n1, NoFix dropped"
  },
  {
   "file": "s344_backgood12_closure6_h6.json",
-  "section": "\u00a7344",
+  "section": "§344",
   "source": "brief run 37 brief344/cex/b37_backgood12_closure6_h6.json (exact; re-checked by verdict344/verify344.py)",
   "statement": "BackGood(1,2): top not in R_3, R_3 tight, no good g in R_1 with g != top, h(g) >= 1 (stage pattern TnnTn; |L| 18, H 6, width 5)",
   "world": "no tightness hypotheses beyond R_3; inside the level-2 residue"
  },
  {
   "file": "s344_backgood22_tall9_h9.json",
-  "section": "\u00a7344",
+  "section": "§344",
   "source": "brief run 37 brief344/cex/b37_backgood22_tall9_h9.json (exact; re-checked by verdict344/verify344.py)",
   "statement": "BackGood(2,2): top not in R_4, R_4 tight, no good g in R_2 with g != top, h(g) >= 2 (pattern TnnnT; |L| 29, H 9)",
   "world": "monotone F only"
  },
  {
   "file": "s344_diagtopk_tall8_h8.json",
-  "section": "\u00a7344",
+  "section": "§344",
   "source": "brief run 37 brief344/cex/b37_diagtopk_tall8_h8.json (exact; re-checked by verdict344/verify344.py)",
   "statement": "DiagTopK: level-2 residue (top not in R_3, R_3 tight, R_2 non-tight, DiagFree(2)) with no diagonal r <= F r r in R_2, r != top, h(r) >= 2 (|L| 19, H 8)",
   "world": "level-2 residue"
  },
  {
   "file": "s345_dgc_h8.json",
-  "section": "\u00a7345",
+  "section": "§345",
   "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
-  "statement": "DGC: in the level-k residue (k = 2) some on-time row r \u2208 R_{k-1} whose descent from top meets r certifies no q (F(r, \u03bb_k q) = q)",
+  "statement": "DGC: in the level-k residue (k = 2) some on-time row r ∈ R_{k-1} whose descent from top meets r certifies no q (F(r, λ_k q) = q)",
   "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
  },
  {
   "file": "s345_edg_h6.json",
-  "section": "\u00a7345",
+  "section": "§345",
   "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
-  "statement": "EDG: in the level-k residue (k = 2) no on-time r \u2208 R_{k-1} is descent-good",
+  "statement": "EDG: in the level-k residue (k = 2) no on-time r ∈ R_{k-1} is descent-good",
   "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
  },
  {
   "file": "s345_cka_h8.json",
-  "section": "\u00a7345",
+  "section": "§345",
   "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
-  "statement": "CKA: in the level-k residue (k = 2) no certified q has every on-time r \u2264 q in R_{k-1} certifying it",
+  "statement": "CKA: in the level-k residue (k = 2) no certified q has every on-time r ≤ q in R_{k-1} certifying it",
   "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
  },
  {
   "file": "s345_ckl_h8.json",
-  "section": "\u00a7345",
+  "section": "§345",
   "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
-  "statement": "CKl: in the level-k residue (k = 2) no q \u2208 R_k of height k equals b(\u03bb_k q)",
+  "statement": "CKl: in the level-k residue (k = 2) no q ∈ R_k of height k equals b(λ_k q)",
   "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
  },
  {
   "file": "s345_prediag_r2_h8.json",
-  "section": "\u00a7345",
+  "section": "§345",
   "source": "direct345 rg3.py / pdc.py (exact SAT model or stored residue model; re-checked by direct345/verify345.py)",
-  "statement": "PreDiagCollapse (i): descent-good p \u2208 R_1 (k = 2), G = F \u2294 p on [p, top]: a_G(p) = p, R^G_1 \u2286 R_2, but R^G_2 not \u2286 R_3",
+  "statement": "PreDiagCollapse (i): descent-good p ∈ R_1 (k = 2), G = F ⊔ p on [p, top]: a_G(p) = p, R^G_1 ⊆ R_2, but R^G_2 not ⊆ R_3",
   "world": "level-k residue: top not in R_{k+1}, R_{k+1} tight, R_k non-tight, DiagFree(k)"
  },
  {
   "file": "s346_goodbelowtoplanding_h8.json",
-  "section": "\u00a7346",
+  "section": "§346",
   "source": "brief run 38 brief346/cex/b38_GoodBelowTopLanding.json (pool:rg2_2_tall_8_4_1_8.json:vac; 46/263 models of this source set; re-checked by verdict346/verify346.py)",
   "statement": "W(k)+DiagFree(k) => some good g in R_k with g != top, h g >= k, and some t in R_k with h t = k+1 have g <= lam_k t",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s346_phicertb_h8.json",
-  "section": "\u00a7346",
+  "section": "§346",
   "source": "brief run 38 brief346/cex/b38_PhiCertB.json (pool:rg2_2_tall_8_4_1_8_r1n.json:CKb; 32/263 models of this source set; re-checked by verdict346/verify346.py)",
   "statement": "W(k)+DiagFree(k) => some q in R_k, h q = k, with all lower covers of q in R_{k-1} (full base), and q < a q or Phi_q(lam_k q) = q",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s346_phicertbr_h8.json",
-  "section": "\u00a7346",
+  "section": "§346",
   "source": "brief run 38 brief346/cex/b38_PhiCertBr.json (pool:rg2_2_tall_8_4_1_8_r1T.json:CKb; 17/263 models of this source set; re-checked by verdict346/verify346.py)",
   "statement": "W(k)+DiagFree(k) => some on-time q in R_k rises, or is Phi-fixed with all lower covers in R_{k-1} (full base)",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s346_phifix_h6.json",
-  "section": "\u00a7346",
+  "section": "§346",
   "source": "brief run 38 brief346/cex/b38_PhiFix.json (exact:rg4_NR_2_closure_6_12_9_8_p0.json:PF#0; 39/39 models of this source set; re-checked by verdict346/verify346.py)",
-  "statement": "W(k)+DiagFree(k) => some q in R_k, h q = k, with Phi_q(lam_k q) = q, Phi_q(y) = join of F(r,y) over lower covers r of q [calibrated MUTANT of PhiCert: rise alternative dropped] ALSO refutes (\u00a7351, brief run 40, re-checked by verdict351/verify351.py) CollapseExists: some on-time q has CW(q), i.e. the collapse G on M_q = {\u22a5} \u222a \u2191q (G(\u22a5,y) = \u03c1\u03a6_q(y), G(x,y) = \u03c1F(x,y), \u03c1(v) = v if q \u2264 v else \u22a5) has \u22a4 \u2209 R^G_2 and R^G_2 tight; and its rounded / pair variants.",
+  "statement": "W(k)+DiagFree(k) => some q in R_k, h q = k, with Phi_q(lam_k q) = q, Phi_q(y) = join of F(r,y) over lower covers r of q [calibrated MUTANT of PhiCert: rise alternative dropped] ALSO refutes (§351, brief run 40, re-checked by verdict351/verify351.py) CollapseExists: some on-time q has CW(q), i.e. the collapse G on M_q = {⊥} ∪ ↑q (G(⊥,y) = ρΦ_q(y), G(x,y) = ρF(x,y), ρ(v) = v if q ≤ v else ⊥) has ⊤ ∉ R^G_2 and R^G_2 tight; and its rounded / pair variants.",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s346_roundv1all_transfer_h6.json",
-  "section": "\u00a7346",
+  "section": "§346",
   "source": "brief run 38 brief346/cex/b38_RoundV1all_transfer.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 253/263 models of this source set; re-checked by verdict346/verify346.py)",
   "statement": "W(k)+DiagFree(k) => every G-good element of R^G_k (G = F v rho_all, rho_all = join of all r in R_{k-1} below x) is F-good, in R_k, on time",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s346_roundv1on_world_h6.json",
-  "section": "\u00a7346",
+  "section": "§346",
   "source": "brief run 38 brief346/cex/b38_RoundV1on_world.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 244/263 models of this source set; re-checked by verdict346/verify346.py)",
   "statement": "W(k)+DiagFree(k) => G(x,y) = F(x,y) v rho(x), rho(x) = join of on-time r in R_{k-1} below x, has top not in R^G_{k+1} and R^G_{k+1} tight",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s346_roundv2on_world_h6.json",
-  "section": "\u00a7346",
+  "section": "§346",
   "source": "brief run 38 brief346/cex/b38_RoundV2on_world.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 244/263 models of this source set; re-checked by verdict346/verify346.py)",
   "statement": "W(k)+DiagFree(k) => G(x,y) = F(x,y) v (rho(x) meet y), rho as in RoundV1on, has top not in R^G_{k+1} and R^G_{k+1} tight",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s346_topcovergood_h6.json",
-  "section": "\u00a7346",
+  "section": "§346",
   "source": "brief run 38 brief346/cex/b38_TopCoverGood.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 202/263 models of this source set; re-checked by verdict346/verify346.py)",
   "statement": "W(k)+DiagFree(k) => some t in R_k with h t = k+1 has a good lower cover",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s346_violk_direct_h6.json",
-  "section": "\u00a7346",
+  "section": "§346",
   "source": "brief run 38 brief346/cex/b38_ViolK_direct.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 91/263 models of this source set; re-checked by verdict346/verify346.py)",
-  "statement": "W(k)+DiagFree(k) => some on-time q in R_k rises, or has all lower covers in R_{k-1} and a direct violator on L: some y with h y >= k+2 and (meet over rows x in R_k above q of E_x(y)) meet Phi_q(top) <= q, E_x(y) = sInf succSet F x y (the hypothesis of envViol_goodK with R and w taken extremal) ALSO refutes (\u00a7351, brief run 40, re-checked by verdict351/verify351.py) ZTExists: some on-time q has every y \u2265 q with \u03a6_q(y) \u2271 q of height \u2264 k+1.",
+  "statement": "W(k)+DiagFree(k) => some on-time q in R_k rises, or has all lower covers in R_{k-1} and a direct violator on L: some y with h y >= k+2 and (meet over rows x in R_k above q of E_x(y)) meet Phi_q(top) <= q, E_x(y) = sInf succSet F x y (the hypothesis of envViol_goodK with R and w taken extremal) ALSO refutes (§351, brief run 40, re-checked by verdict351/verify351.py) ZTExists: some on-time q has every y ≥ q with Φ_q(y) ≱ q of height ≤ k+1.",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s347_fullbase_absent_h6.json",
-  "section": "\u00a7347",
+  "section": "§347",
   "source": "direct347/pc3_vac_LL_2_closure_6_12_9_8.json model 2 (corpus idx 0; one of 32 FB models on 32 lattices; re-checked by direct347/verify347.py)",
   "statement": "FullBaseExists: W(k)+DiagFree(k) => some on-time q in R_k (h q = k, q != top) has all lower covers in R_{k-1} (full base); refuted, so envViol_goodK's full-base hypothesis cannot be met by choosing q",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s348_selfdip_k2_h8.json",
-  "section": "\u00a7348",
+  "section": "§348",
   "source": "brief run 39 brief348/cex/b39_ndip_k2_h8_n19.json (re-checked by verdict348/verify348.py)",
   "statement": "SelfDip: W(k)+DiagFree(k) => some on-time q in R_k rises or DIPS (first landing lam with lam meet Phi_q(top) <= q); equivalently (envViol_config, violator_of_dip) some on-time q carries a level-k violator on L (any R, w >= Phi_q(top), high y)",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s348_selfdip_k3_h9.json",
-  "section": "\u00a7348",
+  "section": "§348",
   "source": "brief run 39 brief348/cex/b39_ndip_k3_h9_n22.json (re-checked by verdict348/verify348.py)",
   "statement": "SelfDip: W(k)+DiagFree(k) => some on-time q in R_k rises or DIPS (first landing lam with lam meet Phi_q(top) <= q); equivalently (envViol_config, violator_of_dip) some on-time q carries a level-k violator on L (any R, w >= Phi_q(top), high y)",
   "world": "level-k residue W(k) + DiagFree(k), k = 3"
  },
  {
   "file": "s348_diporcut_k2_h8.json",
-  "section": "\u00a7348",
+  "section": "§348",
   "source": "brief run 39 brief348/cex/b39_ncw_k2_h8_n19.json (re-checked by verdict348/verify348.py)",
   "statement": "Dip or Cut: W(k)+DiagFree(k) => some on-time q rises or dips, or some cut w (w != top, h w >= k+2, F(x,w) <= w for all x in R_k below w, R_k of F meet w not tight)",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s348_diporcut_k3_h9.json",
-  "section": "\u00a7348",
+  "section": "§348",
   "source": "brief run 39 brief348/cex/b39_ncw_k3_h9_n22.json (re-checked by verdict348/verify348.py)",
   "statement": "Dip or Cut: W(k)+DiagFree(k) => some on-time q rises or dips, or some cut w (w != top, h w >= k+2, F(x,w) <= w for all x in R_k below w, R_k of F meet w not tight)",
   "world": "level-k residue W(k) + DiagFree(k), k = 3"
  },
  {
   "file": "s348_nocutphicertb_k2_h8.json",
-  "section": "\u00a7348",
+  "section": "§348",
   "source": "brief run 39 brief348/cex/b39_ncpm_k2_h8_n19.json (re-checked by verdict348/verify348.py)",
   "statement": "NoCutPhiCertB [calibrated MUTANT of brief run 39's lead NoCutPhiCert]: in the no-rise, no-dip, no-cut world some on-time q with full base is Phi-fixed",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s348_nocutphicertb_k3_h9.json",
-  "section": "\u00a7348",
+  "section": "§348",
   "source": "brief run 39 brief348/cex/b39_ncpm_k3_h9_n22.json (re-checked by verdict348/verify348.py)",
   "statement": "NoCutPhiCertB [calibrated MUTANT of brief run 39's lead NoCutPhiCert]: in the no-rise, no-dip, no-cut world some on-time q with full base is Phi-fixed",
   "world": "level-k residue W(k) + DiagFree(k), k = 3"
  },
  {
   "file": "s349_cuttransfer_k2_h8.json",
-  "section": "\u00a7349",
+  "section": "§349",
   "source": "direct349/pc5.py CT1 on tall 8 4 1 8 #4 (re-checked by direct349/anat349.py and a separate brute-force descent check)",
   "statement": "CutTransfer (brief run 39 programme B): w a level-k cut (w != top, h w >= k+2, F(x,w) <= w for all x in R_k below w) with the restricted world of F meet w (g in R^w_k, R^w_{k+1} tight, w not in R^w_{k+1}, R^w_k not tight, DiagFree^w), g on time (h g = k) with its F-meet-w descent from w meeting g => g good in F. Here g = 9, w = 23: F(g,top) = 19 not <= w (TopAbs fails); F-descent 28,19,14,4 misses g, a(g) = 4. The only F_w-good on-time element at w = 23 (and 27) is 9, so \"some restricted-good element transfers\" also fails here.",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s350_noRiseDipCut_k2_h6.json",
-  "section": "\u00a7350",
+  "section": "§350",
   "source": "direct350/pc6.py NPC0 on closure 6 12 9 8 (re-checked by brute force in the banking script)",
-  "statement": "Rise \u2228 Dip \u2228 Cut (cut WITHOUT the restricted non-tightness of \u00a7348): W(k)+DiagFree(k) => some on-time q in R_k rises or dips, or some w != top with h w >= k+2 has F(x,w) <= w for every x in R_k below w. Refuted: no on-time q rises or dips and every such w has a violating row (here also the \u03a6-cut variant fails).",
+  "statement": "Rise ∨ Dip ∨ Cut (cut WITHOUT the restricted non-tightness of §348): W(k)+DiagFree(k) => some on-time q in R_k rises or dips, or some w != top with h w >= k+2 has F(x,w) <= w for every x in R_k below w. Refuted: no on-time q rises or dips and every such w has a violating row (here also the Φ-cut variant fails).",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
   "file": "s351_commonlanding_k2.json",
-  "section": "\u00a7351",
+  "section": "§351",
   "source": "verdict351/pc7.py CLn on closure 6 12 9 8 (re-checked by brute force in the banking script, verify345.ctx)",
-  "statement": "CommonLanding(q) \u27f9 q good (converse of commonLanding_of_good): in W(k)+DiagFree(k), an on-time q in R_k such that some x in R_k lies strictly above q and every x in R_k above q lands first at lambda_q is good. Refuted: witnesses (q, lambda_q, rows above) = [(7, 8, [10])], none good.",
+  "statement": "CommonLanding(q) ⟹ q good (converse of commonLanding_of_good): in W(k)+DiagFree(k), an on-time q in R_k such that some x in R_k lies strictly above q and every x in R_k above q lands first at lambda_q is good. Refuted: witnesses (q, lambda_q, rows above) = [(7, 8, [10])], none good.",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s352_exitlanding_k2.json",
+  "section": "§352",
+  "source": "direct352/cex352.py over stored models (smallest witness; re-checked by brute force, verify345.ctx)",
+  "statement": "ExitLandingGood: in W(k)+DiagFree(k), every exiting first landing (lambda_q not in R_k) of an on-time row q in R_k is the first landing of some good on-time row. Refuted: on-time landings {4:11, 5:4, 6:9, 7:4}, exiting landings {9, 11}, both maximal; the only good row is 4 (landing 11), so the exiting maximal landing 9 of q = 6 carries no good row.",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s352_maxlanding_k2.json",
+  "section": "§352",
+  "source": "direct352/cex352.py over stored models (smallest witness; re-checked by brute force, verify345.ctx)",
+  "statement": "MaxLandingGood: in W(k)+DiagFree(k), every maximal element of {lambda_q : q on-time in R_k} is the first landing of some good on-time row. Refuted: landings {4:5, 5:10, 6:5, 7:8}, maximal landings {8, 10}; the only good row is 5 (landing 10); 8 = lambda_7 lies in R_k and carries no good row.",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  }
 ]

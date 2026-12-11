@@ -1,0 +1,10 @@
+§34.3z³⁵⁸ direct round. Tester: verdict357/ex5.py (order encoding; MCcM chordless cycle with HT at its meet, MChM chords
+allowed, MCnM chordless without HT; flag noworld; every SAT model replayed by brute force).
+
+k = 3 room probe, tall 9 6 1 8 (n 30–49, H 9, width 6–12), lengths 4 and 5, 4 parts:
+  MCc4, MCc5   unsat 8/8
+  MCh5         SAT 1/8 (#5: 5-cycle 16->14->13->18->19 with meet 3 of height 1 = k-2 and HT there; chord 18->14)
+  MCh4         unsat 8/8;  MCn4, MCn5 unsat 8/8 (no chordless 4- or 5-cycles at all here)
+-> MCc's nearest refuted relative MC fails at k = 3 on #5 while MCc holds: the first k = 3 lattice with power for the
+   chord distinction (one lattice, one encoding). Banked s358_meetcycle_k3_h9 (re-checked by enumerating all simple
+   cycles: the only cycles are the chorded 5-cycle and the triangle 13->18->14 with meet 7, h = k-1, HT failing).

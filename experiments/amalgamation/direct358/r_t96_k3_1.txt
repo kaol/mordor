@@ -1,0 +1,4 @@
+k 3 cols ['MCn4', 'MCn5', 'MCh4', 'MCh5', 'MCc4', 'MCc5'] corpus ['tall', '9', '6', '1', '8']  [] part (1, 4)
+  #1 n=39 H=9 w=9 MCn4:unsat MCn5:unsat MCh4:unsat MCh5:unsat MCc4:unsat MCc5:unsat 26s
+  #5 n=41 H=9 w=9 MCn4:unsat MCn5:unsat MCh4:unsat MCh5:SAT(cycle=[16, 14, 13, 18, 19] lam=[24, 20, 26, 27, 28] meet=3 h=1) MCc4:unsat MCc5:unsat 48s
+TOTAL {('MCn4', 'unsat'): 2, ('MCn5', 'unsat'): 2, ('MCh4', 'unsat'): 2, ('MCh5', 'unsat'): 1, ('MCc4', 'unsat'): 2, ('MCc5', 'unsat'): 2, ('MCh5', 'SAT'): 1}

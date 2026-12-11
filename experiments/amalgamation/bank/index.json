@@ -1265,5 +1265,12 @@
   "source": "verdict357/pc9.py column GS, closure 6 12 9 8 idx 0 (re-checked by brute force, direct345/verify345.ctx: world and DiagFree)",
   "statement": "GoodIsSink (brief run 42 programme B): every good member of X (on-time q in R_k with q < lambda_q outside R_k) is a sink of the exit-up digraph. Here X = {4, 5, 6}, landings 9, 8, 9, all three good, and 5 -> 4 is an edge (4 <= 8, lambda_4 = 9 != 8). Refuted exactly on 8/8 closure, 8/8 tall84 (k = 2), 4/8 tall94 (k = 3); the brief had 0 violations in 53 stored samples.",
   "world": "W(k) and DiagFree(k), k = 2 (residue world)"
+ },
+ {
+  "file": "s358_meetcycle_k3_h9.json",
+  "section": "§358",
+  "source": "verdict357/ex5.py column MCh5 with flag noworld, tall 9 6 1 8 idx 5, k = 3 (re-checked by brute force: every simple cycle enumerated)",
+  "statement": "MeetCycle, simple-cycle form, at k = 3: the 5-cycle 13->18->19->16->14->13 of height-3 rows (41 elements, H 9, width 9) has meet 3 (height 1 = k-2) with HT at 3; the chord 18->14 closes the triangle 13->18->14, whose meet 7 (height 2 = k-1) has HT failing. Same anatomy as s357_meetcycle_k2_h8_w8. The chordless form MCc holds on this lattice (lengths 4, 5).",
+  "world": "relaxation: no world, HT at the meet only, k = 3"
  }
 ]

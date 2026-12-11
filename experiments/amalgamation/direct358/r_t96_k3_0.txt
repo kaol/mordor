@@ -1,0 +1,4 @@
+k 3 cols ['MCn4', 'MCn5', 'MCh4', 'MCh5', 'MCc4', 'MCc5'] corpus ['tall', '9', '6', '1', '8']  [] part (0, 4)
+  #0 n=35 H=9 w=8 MCn4:unsat MCn5:unsat MCh4:unsat MCh5:unsat MCc4:unsat MCc5:unsat 5s
+  #4 n=42 H=9 w=10 MCn4:unsat MCn5:unsat MCh4:unsat MCh5:unsat MCc4:unsat MCc5:unsat 42s
+TOTAL {('MCn4', 'unsat'): 2, ('MCn5', 'unsat'): 2, ('MCh4', 'unsat'): 2, ('MCh5', 'unsat'): 2, ('MCc4', 'unsat'): 2, ('MCc5', 'unsat'): 2}

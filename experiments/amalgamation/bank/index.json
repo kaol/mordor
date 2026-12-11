@@ -1081,7 +1081,7 @@
   "file": "s346_phifix_h6.json",
   "section": "\u00a7346",
   "source": "brief run 38 brief346/cex/b38_PhiFix.json (exact:rg4_NR_2_closure_6_12_9_8_p0.json:PF#0; 39/39 models of this source set; re-checked by verdict346/verify346.py)",
-  "statement": "W(k)+DiagFree(k) => some q in R_k, h q = k, with Phi_q(lam_k q) = q, Phi_q(y) = join of F(r,y) over lower covers r of q [calibrated MUTANT of PhiCert: rise alternative dropped]",
+  "statement": "W(k)+DiagFree(k) => some q in R_k, h q = k, with Phi_q(lam_k q) = q, Phi_q(y) = join of F(r,y) over lower covers r of q [calibrated MUTANT of PhiCert: rise alternative dropped] ALSO refutes (\u00a7351, brief run 40, re-checked by verdict351/verify351.py) CollapseExists: some on-time q has CW(q), i.e. the collapse G on M_q = {\u22a5} \u222a \u2191q (G(\u22a5,y) = \u03c1\u03a6_q(y), G(x,y) = \u03c1F(x,y), \u03c1(v) = v if q \u2264 v else \u22a5) has \u22a4 \u2209 R^G_2 and R^G_2 tight; and its rounded / pair variants.",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
@@ -1116,7 +1116,7 @@
   "file": "s346_violk_direct_h6.json",
   "section": "\u00a7346",
   "source": "brief run 38 brief346/cex/b38_ViolK_direct.json (pool:rg2_2_closure_6_12_9_8_p0.json:CKb; 91/263 models of this source set; re-checked by verdict346/verify346.py)",
-  "statement": "W(k)+DiagFree(k) => some on-time q in R_k rises, or has all lower covers in R_{k-1} and a direct violator on L: some y with h y >= k+2 and (meet over rows x in R_k above q of E_x(y)) meet Phi_q(top) <= q, E_x(y) = sInf succSet F x y (the hypothesis of envViol_goodK with R and w taken extremal)",
+  "statement": "W(k)+DiagFree(k) => some on-time q in R_k rises, or has all lower covers in R_{k-1} and a direct violator on L: some y with h y >= k+2 and (meet over rows x in R_k above q of E_x(y)) meet Phi_q(top) <= q, E_x(y) = sInf succSet F x y (the hypothesis of envViol_goodK with R and w taken extremal) ALSO refutes (\u00a7351, brief run 40, re-checked by verdict351/verify351.py) ZTExists: some on-time q has every y \u2265 q with \u03a6_q(y) \u2271 q of height \u2264 k+1.",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  },
  {
@@ -1180,6 +1180,13 @@
   "section": "\u00a7350",
   "source": "direct350/pc6.py NPC0 on closure 6 12 9 8 (re-checked by brute force in the banking script)",
   "statement": "Rise \u2228 Dip \u2228 Cut (cut WITHOUT the restricted non-tightness of \u00a7348): W(k)+DiagFree(k) => some on-time q in R_k rises or dips, or some w != top with h w >= k+2 has F(x,w) <= w for every x in R_k below w. Refuted: no on-time q rises or dips and every such w has a violating row (here also the \u03a6-cut variant fails).",
+  "world": "level-k residue W(k) + DiagFree(k), k = 2"
+ },
+ {
+  "file": "s351_commonlanding_k2.json",
+  "section": "\u00a7351",
+  "source": "verdict351/pc7.py CLn on closure 6 12 9 8 (re-checked by brute force in the banking script, verify345.ctx)",
+  "statement": "CommonLanding(q) \u27f9 q good (converse of commonLanding_of_good): in W(k)+DiagFree(k), an on-time q in R_k such that some x in R_k lies strictly above q and every x in R_k above q lands first at lambda_q is good. Refuted: witnesses (q, lambda_q, rows above) = [(7, 8, [10])], none good.",
   "world": "level-k residue W(k) + DiagFree(k), k = 2"
  }
 ]

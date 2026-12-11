@@ -1,0 +1,3 @@
+k 2 cols ['CX', 'CXm', 'PG'] corpus ['tall', '8', '6', '1', '8']  part (7, 8)
+  #7 n=42 H=8 CX:unsat CXm:SAT PG:unsat 423s
+TOTAL {('CX', 'unsat'): 1, ('CXm', 'SAT'): 1, ('PG', 'unsat'): 1}

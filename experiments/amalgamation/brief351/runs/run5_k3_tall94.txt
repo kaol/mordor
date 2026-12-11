@@ -1,0 +1,8 @@
+k 3 cols ['CX', 'CXm', 'PG'] corpus ['tall', '9', '4', '1', '8']  part None
+  #0 n=22 H=9 CX:unsat CXm:SAT PG:unsat 6s
+  #1 n=32 H=9 CX:unsat CXm:SAT PG:unsat 147s
+  #2 n=29 H=9 CX:unsat CXm:SAT PG:unsat 37s
+  #3 n=34 H=9 CX:unsat CXm:SAT PG:unsat 54s
+  #4 n=33 H=9 CX:unsat CXm:SAT PG:unsat 73s
+  #5 n=22 H=9 CX:unsat CXm:SAT PG:unsat 3s
+  #6 n=33 H=9 CX:unsat CXm:SAT PG:unsat 58s

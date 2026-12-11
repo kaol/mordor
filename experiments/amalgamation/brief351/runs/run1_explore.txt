@@ -1,0 +1,54 @@
+loaded 973
+  progress 0
+  progress 200
+  progress 400
+  progress 600
+  progress 800
+   499    ... Φ-fixed
+   499    ... λ ∉ R_k
+  1921    CW fails and ⊤ ∈ R^G_1
+  1492    CW fails, ⊤ ∉ R^G_1
+  3306    CW fails: ⊤ ∈ R^G_2
+   107    CW fails: ⊤ ∉ R^G_2 but R^G_2 not tight
+  1492    W_q >= q
+  1921    W_q not >= q
+   450    exiting, not fixed: Φ_q(λ) h=1 in R_k=True
+    33    exiting, not fixed: Φ_q(λ) h=2 in R_k=False
+   122    exiting, not fixed: Φ_q(λ) h=2 in R_k=True
+   101    exiting, not fixed: Φ_q(λ) h=3 in R_k=False
+    12    exiting, not fixed: Φ_q(λ) h=3 in R_k=True
+    57    exiting, not fixed: Φ_q(λ) h=4 in R_k=False
+     6    exiting, not fixed: Φ_q(λ) h=5 in R_k=False
+   752    exiting, not fixed: Φ_q(λ) on-time in R_k
+   630  CW and PhiCert witness
+   630  CW ⟹ good: True
+   630  CW(q)
+   486  CW, a_G(⊥) = ⊥
+   144  CW, a_G(⊥) ≠ ⊥
+   674  CWB(q) (base rows of R_{k-1} below q)
+   630  PhiCert witness: CW
+   270  PhiCert witness: not CW
+   499  cell F(q,λ)=q
+   630  model has CW q
+   847  model has PhiCert witness
+   217  model has no CW q
+   585  models k=2
+   230  models k=3
+    32  models k=4
+   847  models
+  3413  not CW(q)
+  3369  not CWB(q)
+   900  q good
+  3143  q not good
+  4043  q
+  3456  Φ-descent gfp <= q
+   587  Φ-descent gfp not <= q
+   760  Φ-fixed q: W_q >= q
+   992  Φ-landing < λ_q
+  2696  Φ-landing = λ_q
+   355  Φ-landing other
+   965  Φ_q(λ_q) <q λ∈R_k
+   760  Φ_q(λ_q) =q λ∉R_k
+   101  Φ_q(λ_q) >q λ∉R_k
+   785  Φ_q(λ_q) incomp λ∈R_k
+  1432  Φ_q(λ_q) incomp λ∉R_k

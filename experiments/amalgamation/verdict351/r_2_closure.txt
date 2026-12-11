@@ -1,0 +1,10 @@
+k 2 cols ['CXw', 'CL', 'CLn', 'CLc'] corpus ['closure', '6', '12', '9', '8']  part None
+  #0 n=18 H=6 CXw:unsat CLwit=[6, 7] CL:SAT CLnwit=[7] CLn:SAT CLcwit=[6, 7] CLc:SAT 2s
+  #1 n=25 H=5 CXw:unsat CLwit=[7, 9, 11] CL:SAT CLnwit=[7, 9] CLn:SAT CLcwit=[7, 9, 11] CLc:SAT 6s
+  #2 n=24 H=5 CXw:unsat CLwit=[7, 8, 11] CL:SAT CLnwit=[8, 11] CLn:SAT CLcwit=[7, 8, 11] CLc:SAT 5s
+  #3 n=24 H=6 CXw:unsat CLwit=[5] CL:SAT CLnwit=[5] CLn:SAT CLcwit=[5] CLc:SAT 5s
+  #4 n=29 H=5 CXw:unsat CLwit=[7, 9, 13, 14] CL:SAT CLnwit=[13, 14] CLn:SAT CLcwit=[7, 9, 13, 14] CLc:SAT 12s
+  #5 n=24 H=5 CXw:unsat CLwit=[7, 8, 9, 12] CL:SAT CLnwit=[11] CLn:SAT CLcwit=[7, 8, 9, 11, 12] CLc:SAT 1s
+  #6 n=28 H=6 CXw:unsat CLwit=[10] CL:SAT CLnwit=[10] CLn:SAT CLcwit=[10] CLc:SAT 11s
+  #7 n=24 H=6 CXw:unsat CLwit=[7, 8, 9, 10, 11, 12] CL:SAT CLnwit=[7, 10, 11, 12] CLn:SAT CLcwit=[7, 8, 9, 10, 11, 12] CLc:SAT 4s
+TOTAL {('CXw', 'unsat'): 8, ('CL', 'SAT'): 8, ('CLn', 'SAT'): 8, ('CLc', 'SAT'): 8}

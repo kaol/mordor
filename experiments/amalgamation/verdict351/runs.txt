@@ -1,0 +1,20 @@
+§34.3z³⁵¹ verdict on brief run 40 (brief351/). Worker encoding pc7.py = direct350/pc6.py (one-hot base amalg_sat.Enc;
+NOT the brief's cx7.py) + columns:
+  CXw  SAT = W(k) ∧ DiagFree(k) model with an on-time q ∈ R_k whose first landing λ_q carries its own cell q ≤ F(q, λ_q)
+       and λ_q ∈ R_k                          expected UNSAT (landExit_of_ownCell, proved)
+  CL   SAT = an on-time q ∈ R_k NOT good (a q ≱ q, q not on its descent) with every x ∈ R_k above q landing first at λ_q
+                                              SAT refutes CommonLanding(q) ⟹ q good
+  CLn  CL + some x ∈ R_k strictly above q (non-degenerate)
+  CLc  mutant: common landing asked only of the covers of q in R_k
+Every SAT model replayed by brute force (witness lists printed).
+python3 pc7.py k CXw,CL,CLn,CLc CORPUS
+r_2_closure.txt          k=2  8 lattices    CXw unsat 8 | CL SAT 8 | CLn SAT 8 | CLc SAT 8
+r_2_tall84.txt           k=2  8 lattices    CXw unsat 8 | CL SAT 8 | CLn SAT 8 | CLc SAT 8
+r_2_tall86_partial.txt   k=2  #0–#1         CXw unsat 2 | CL, CLn, CLc SAT 2
+r_3_tall94_partial.txt   k=3  #0–#6         CXw unsat 7 | CL, CLn, CLc SAT 7
+CXw: 0 failures on 25 lattices (consistent with the proof; second encoding of the brief's run 5 CX).
+CommonLanding ⟹ good REFUTED on 25/25 (non-degenerate CLn included); banked s351_commonlanding_k2 (|L| 18, H 6:
+q = 7, λ = 8, row 10 above lands at 8, 7 not good).
+verify351.py (own stage code, own Φ): CollapseExists false on bank/s346_phifix_h6 (CW(q) false for all on-time
+q = 4, 5, 6, 7; G monotone checked on M_q); ZTExists false on bank/s346_violk_direct_h6. The brief's cex files are
+byte-for-byte the same models (sets and F compared).

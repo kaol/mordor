@@ -1,0 +1,10 @@
+k 2 cols ['CC'] corpus ['tall', '8', '6', '1', '8']  part None
+  #0 n=31 H=8 lam_in_Rk=[False] CC:SAT 5s
+  #1 n=39 H=8 lam_in_Rk=[False] CC:SAT 3s
+  #2 n=32 H=8 lam_in_Rk=[False] CC:SAT 1s
+  #3 n=22 H=8 lam_in_Rk=[False] CC:SAT 0s
+  #4 n=42 H=8 lam_in_Rk=[False] CC:SAT 4s
+  #5 n=34 H=8 lam_in_Rk=[False] CC:SAT 12s
+  #6 n=35 H=8 lam_in_Rk=[False] CC:SAT 3s
+  #7 n=42 H=8 lam_in_Rk=[False] CC:SAT 10s
+TOTAL {('CC', 'SAT'): 8}

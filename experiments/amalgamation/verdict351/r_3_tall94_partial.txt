@@ -1,0 +1,8 @@
+k 3 cols ['CXw', 'CL', 'CLn', 'CLc'] corpus ['tall', '9', '4', '1', '8']  part None
+  #0 n=22 H=9 CXw:unsat CLwit=[10, 11] CL:SAT CLnwit=[10] CLn:SAT CLcwit=[10, 11] CLc:SAT 4s
+  #1 n=32 H=9 CXw:unsat CLwit=[12, 16] CL:SAT CLnwit=[12] CLn:SAT CLcwit=[12, 16] CLc:SAT 41s
+  #2 n=29 H=9 CXw:unsat CLwit=[12, 14] CL:SAT CLnwit=[14] CLn:SAT CLcwit=[12, 14] CLc:SAT 19s
+  #3 n=34 H=9 CXw:unsat CLwit=[16, 20] CL:SAT CLnwit=[16] CLn:SAT CLcwit=[16, 20] CLc:SAT 23s
+  #4 n=33 H=9 CXw:unsat CLwit=[16, 17] CL:SAT CLnwit=[16] CLn:SAT CLcwit=[16, 17] CLc:SAT 36s
+  #5 n=22 H=9 CXw:unsat CLwit=[7] CL:SAT CLnwit=[7] CLn:SAT CLcwit=[7] CLc:SAT 4s
+  #6 n=33 H=9 CXw:unsat CLwit=[12, 13, 14, 15] CL:SAT CLnwit=[13] CLn:SAT CLcwit=[12, 13, 14, 15] CLc:SAT 23s

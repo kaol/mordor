@@ -1,0 +1,10 @@
+k 2 cols ['CX', 'CXm', 'PG'] corpus ['tall', '8', '4', '1', '8']  part None
+  #0 n=23 H=8 CX:unsat CXm:SAT PG:unsat 9s
+  #1 n=19 H=8 CX:unsat CXm:SAT PG:unsat 3s
+  #2 n=19 H=8 CX:unsat CXm:SAT PG:unsat 4s
+  #3 n=26 H=8 CX:unsat CXm:SAT PG:unsat 20s
+  #4 n=29 H=8 CX:unsat CXm:SAT PG:unsat 57s
+  #5 n=33 H=8 CX:unsat CXm:SAT PG:unsat 178s
+  #6 n=26 H=8 CX:unsat CXm:SAT PG:unsat 16s
+  #7 n=29 H=8 CX:unsat CXm:SAT PG:unsat 32s
+TOTAL {('CX', 'unsat'): 8, ('CXm', 'SAT'): 8, ('PG', 'unsat'): 8}

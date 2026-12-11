@@ -1,0 +1,1 @@
+k 3 cols ['CX', 'CXm', 'PG'] corpus ['tall', '9', '4', '1', '8']  part (7, 8)

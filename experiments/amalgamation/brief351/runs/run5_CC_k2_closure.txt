@@ -1,0 +1,10 @@
+k 2 cols ['CC'] corpus ['closure', '6', '12', '9', '8']  part None
+  #0 n=18 H=6 lam_in_Rk=[False] CC:SAT 0s
+  #1 n=25 H=5 lam_in_Rk=[False] CC:SAT 0s
+  #2 n=24 H=5 lam_in_Rk=[False] CC:SAT 1s
+  #3 n=24 H=6 lam_in_Rk=[False] CC:SAT 0s
+  #4 n=29 H=5 lam_in_Rk=[False] CC:SAT 1s
+  #5 n=24 H=5 lam_in_Rk=[False] CC:SAT 1s
+  #6 n=28 H=6 lam_in_Rk=[False] CC:SAT 1s
+  #7 n=24 H=6 lam_in_Rk=[False] CC:SAT 1s
+TOTAL {('CC', 'SAT'): 8}

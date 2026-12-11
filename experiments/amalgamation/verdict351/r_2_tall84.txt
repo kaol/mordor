@@ -1,0 +1,10 @@
+k 2 cols ['CXw', 'CL', 'CLn', 'CLc'] corpus ['tall', '8', '4', '1', '8']  part None
+  #0 n=23 H=8 CXw:unsat CLwit=[7, 8] CL:SAT CLnwit=[8] CLn:SAT CLcwit=[7, 8] CLc:SAT 8s
+  #1 n=19 H=8 CXw:unsat CLwit=[7] CL:SAT CLnwit=[5] CLn:SAT CLcwit=[5, 7] CLc:SAT 3s
+  #2 n=19 H=8 CXw:unsat CLwit=[4] CL:SAT CLnwit=[4] CLn:SAT CLcwit=[4] CLc:SAT 3s
+  #3 n=26 H=8 CXw:unsat CLwit=[7, 8, 10] CL:SAT CLnwit=[8] CLn:SAT CLcwit=[7, 8, 10] CLc:SAT 12s
+  #4 n=29 H=8 CXw:unsat CLwit=[4, 10] CL:SAT CLnwit=[10] CLn:SAT CLcwit=[4, 10] CLc:SAT 41s
+  #5 n=33 H=8 CXw:unsat CLwit=[7, 8] CL:SAT CLnwit=[7, 8] CLn:SAT CLcwit=[7, 8] CLc:SAT 59s
+  #6 n=26 H=8 CXw:unsat CLwit=[9, 10, 13] CL:SAT CLnwit=[9] CLn:SAT CLcwit=[9, 10, 13] CLc:SAT 11s
+  #7 n=29 H=8 CXw:unsat CLwit=[7, 8, 9, 10, 11] CL:SAT CLnwit=[7, 9, 11] CLn:SAT CLcwit=[7, 8, 9, 10, 11] CLc:SAT 20s
+TOTAL {('CXw', 'unsat'): 8, ('CL', 'SAT'): 8, ('CLn', 'SAT'): 8, ('CLc', 'SAT'): 8}

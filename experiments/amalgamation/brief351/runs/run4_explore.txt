@@ -1,0 +1,42 @@
+loaded 973
+  progress 0
+  progress 200
+  progress 400
+  progress 600
+  progress 800
+   144  AH:   JCell (some on-time q, F(q, p) = q): False
+   171  AH:   JCell (some on-time q, F(q, p) = q): True
+    37  AH:   JPhi (some on-time q, Φ_q(p) = q): False
+   278  AH:   JPhi (some on-time q, Φ_q(p) = q): True
+   278  AH:   JPhi witness is a PhiCert witness (paper: always): True
+   112  AH:   exit case: lower cover above J(p) on-time in R_k: True
+   315  AH:   landing p ∈ R_k: False
+   250  AH: J does not land (J(⊤) = ⊤: False)
+   282  AH: J does not land (J(⊤) = ⊤: True)
+   315  AH: J lands
+   122  ALL:   JCell (some on-time q, F(q, p) = q): False
+   140  ALL:   JCell (some on-time q, F(q, p) = q): True
+    31  ALL:   JPhi (some on-time q, Φ_q(p) = q): False
+   231  ALL:   JPhi (some on-time q, Φ_q(p) = q): True
+   231  ALL:   JPhi witness is a PhiCert witness (paper: always): True
+    89  ALL:   exit case: lower cover above J(p) on-time in R_k: True
+   262  ALL:   landing p ∈ R_k: False
+   261  ALL: J does not land (J(⊤) = ⊤: False)
+   324  ALL: J does not land (J(⊤) = ⊤: True)
+   262  ALL: J lands
+   601  MeetCert: False
+   246  MeetCert: True
+   163  ON:   JCell (some on-time q, F(q, p) = q): False
+   197  ON:   JCell (some on-time q, F(q, p) = q): True
+    40  ON:   JPhi (some on-time q, Φ_q(p) = q): False
+   320  ON:   JPhi (some on-time q, Φ_q(p) = q): True
+   320  ON:   JPhi witness is a PhiCert witness (paper: always): True
+   160  ON:   exit case: lower cover above J(p) on-time in R_k: True
+   360  ON:   landing p ∈ R_k: False
+   241  ON: J does not land (J(⊤) = ⊤: False)
+   246  ON: J does not land (J(⊤) = ⊤: True)
+   360  ON: J lands
+   847  models
+REPLAY cand_ncw.json {'n': 18, 'H': 6, 'k': 2, 'world': True, 'diagfree': True, 'ontime': 4, 'CollapseExists': False, 'RCollapseExists': False, 'PairCollapseExists': False}
+REPLAY cand_nrcw.json {'n': 18, 'H': 6, 'k': 2, 'world': True, 'diagfree': True, 'ontime': 4, 'CollapseExists': False, 'RCollapseExists': False, 'PairCollapseExists': False}
+REPLAY cand_npw.json {'n': 18, 'H': 6, 'k': 2, 'world': True, 'diagfree': True, 'ontime': 4, 'CollapseExists': False, 'RCollapseExists': False, 'PairCollapseExists': False}

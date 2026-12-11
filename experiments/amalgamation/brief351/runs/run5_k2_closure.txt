@@ -1,0 +1,10 @@
+k 2 cols ['CX', 'CXm', 'PG'] corpus ['closure', '6', '12', '9', '8']  part None
+  #0 n=18 H=6 CX:unsat CXm:SAT PG:unsat 2s
+  #1 n=25 H=5 CX:unsat CXm:SAT PG:unsat 11s
+  #2 n=24 H=5 CX:unsat CXm:SAT PG:unsat 10s
+  #3 n=24 H=6 CX:unsat CXm:SAT PG:unsat 12s
+  #4 n=29 H=5 CX:unsat CXm:SAT PG:unsat 35s
+  #5 n=24 H=5 CX:unsat CXm:SAT PG:unsat 5s
+  #6 n=28 H=6 CX:unsat CXm:SAT PG:unsat 42s
+  #7 n=24 H=6 CX:unsat CXm:SAT PG:unsat 11s
+TOTAL {('CX', 'unsat'): 8, ('CXm', 'SAT'): 8, ('PG', 'unsat'): 8}

@@ -1,0 +1,36 @@
+loaded 973
+  progress 0
+  progress 200
+  progress 400
+  progress 600
+  progress 800
+    33  PhiCert witness, not RCW: R^G_2 high elt
+   117  PhiCert witness, not RCW: Z_q high (R^G_1 has h_M>=3)
+   120  PhiCert witness, not RCW: ⊤ ∈ R^G_2
+   630  RCW and PhiCert witness: True
+   350  RCW not W01: R^G_1 tight
+   144  RCW not W01: a_G(⊥)≠⊥
+   630  RCW ⟹ good (paper lift): True
+  3413  RCW=False CW=False
+   630  RCW=True CW=True
+   136  W01 (certAtom_all applies) and PhiCert witness: True
+   111  ZT and PhiCert witness: False
+   738  ZT and PhiCert witness: True
+   849  ZT ⟹ λ_q >= q: True
+   111  ZT, no PhiCert, λ_q ∈ Z_q: True
+  3194  ZT=False
+   849  ZT=True
+   217  model has some cw: False
+   630  model has some cw: True
+   847  model has some pc: True
+   217  model has some rcw: False
+   630  model has some rcw: True
+   711  model has some w01: False
+   136  model has some w01: True
+   102  model has some zt: False
+   745  model has some zt: True
+   847  models
+  4043  q
+smallest model without nrcw |L| = 18 k = 2
+smallest model without ncw |L| = 18 k = 2
+smallest model without nzt |L| = 18 k = 2

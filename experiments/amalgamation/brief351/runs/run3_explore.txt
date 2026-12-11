@@ -1,0 +1,48 @@
+loaded 973
+  progress 0
+  progress 200
+  progress 400
+  progress 600
+  progress 800
+     9    no-pair model: side-condition pairs 10
+     7    no-pair model: side-condition pairs 11
+    12    no-pair model: side-condition pairs 12
+     6    no-pair model: side-condition pairs 13
+     7    no-pair model: side-condition pairs 14
+     4    no-pair model: side-condition pairs 15
+     5    no-pair model: side-condition pairs 16
+     2    no-pair model: side-condition pairs 17
+     3    no-pair model: side-condition pairs 18
+     7    no-pair model: side-condition pairs 19
+     1    no-pair model: side-condition pairs 2
+     4    no-pair model: side-condition pairs 20
+     1    no-pair model: side-condition pairs 21
+     2    no-pair model: side-condition pairs 22
+     3    no-pair model: side-condition pairs 23
+     1    no-pair model: side-condition pairs 25
+     1    no-pair model: side-condition pairs 27
+     1    no-pair model: side-condition pairs 28
+     1    no-pair model: side-condition pairs 29
+     4    no-pair model: side-condition pairs 3
+     2    no-pair model: side-condition pairs 30
+     1    no-pair model: side-condition pairs 34
+     8    no-pair model: side-condition pairs 4
+     1    no-pair model: side-condition pairs 45
+    10    no-pair model: side-condition pairs 5
+    11    no-pair model: side-condition pairs 6
+     5    no-pair model: side-condition pairs 7
+     9    no-pair model: side-condition pairs 8
+     7    no-pair model: side-condition pairs 9
+  2192  PW and PhiCert witness: True
+  1562  PW at w ≠ ⊤
+  2192  PW ⟹ good (paper lift): True
+   188  PhiCert witness without PW pair
+   217  model: CollapseExists(w=⊤)=False
+   630  model: CollapseExists(w=⊤)=True
+   135  model: PairCollapseExists=False
+   712  model: PairCollapseExists=True
+   847  models
+   712  q has a PW pair
+  3331  q has no PW pair
+    82  q: PW only below ⊤
+smallest model without npw |L| = 18 k = 2

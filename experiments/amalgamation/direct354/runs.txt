@@ -1,0 +1,19 @@
+§34.3z³⁵⁴ direct round on TightPoly_k. ex3.py = verdict353/ex2.py + ablation flags (docstring): HTj = for EVERY x with
+h x <= j and every y with h y >= k+2, F(x, y) not <= x (no stages); TKj / AHj = the same / h(a x) <= k+1 for x in R_j.
+Column NCCr: SAT = a directed cycle among ANY height-k rows q != top with q < lambda_q (edge e <= lambda_c,
+lambda_e != lambda_c), replayed by brute force.
+world replaced by     closure k=2       tall84 k=2     tall94 k=3
+TK2 (k=2)             UNSAT 8/8
+AH2                   SAT 6/8
+TK1                   UNSAT 8/8                         SAT 2/8 (k=3: TK1 = TK_{k-2})
+TK0                   SAT 7/8
+TK1 AH1               UNSAT 8/8
+HT1 (= HT_{k-1})      UNSAT 8/8         UNSAT 8/8
+HT0 (= HT_{k-2})      SAT 7/8           SAT 3/8
+HT2 (k=3: HT_{k-1})                                     UNSAT 8/8
+HT1 (k=3: HT_{k-2})                                     SAT 2/8
+TK2 (k=3)                                               UNSAT 8/8
+=> HTPoly_k: "no row of height <= k-1 has a lower cell at a column of height >= k+2" excludes every polygon of
+   first landings among height-k rows on all lattices run; height <= k-2 does not (room on 7/8, 3/8, 2/8).
+Lean: lean/Mordor/TightPoly.lean proves the triangle case (noTriangleK, noTriangleK_world); m >= 4 open.
+Logs: r_t84_HT*_*.txt (tall84); closure / tall94 ablations were printed to the terminal (TOTAL lines above).

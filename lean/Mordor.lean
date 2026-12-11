@@ -188,3 +188,4 @@ import Mordor.LevelKCut
 import Mordor.LevelKTransfer
 import Mordor.CellExit
 import Mordor.ExitUp
+import Mordor.TightPoly

@@ -27,13 +27,14 @@ universe u
 
 variable {α : Type u} [CompleteLattice α] {F : α →o α →o α}
 
-/-- **Hinge at level `k`.** -/
-theorem hingeK {H k : ℕ} (hn : NoChain α (H + 1)) {s L₀ L₁ b : α} (hs : height H s + 1 = k)
+/-- **General hinge** (any row `s` below the shared point `b`, no height condition on `s`): some `ψ` strictly
+above `s` and below `b` lies below `F s T ⊔ s`. With `h s = k − 1` this forces `ψ = b` (`hingeK`). -/
+theorem hingeK_gen {H k : ℕ} (hn : NoChain α (H + 1)) {s L₀ L₁ b : α}
     (hne : ∀ B, k + 1 < height H B → L₀ ≤ B → ¬ F s B ≤ s)
     (hc₀ : ∀ A, A ≤ F s A ⊔ L₀ → A ≤ L₀) (hc₁ : ∀ A, A ≤ F s A ⊔ L₁ → A ≤ L₁)
     (h₀ : height H L₀ = k + 1) (h₁ : height H L₁ ≤ k + 1) (hb : height H b = k) (hsb : s ≤ b)
     (hb₀ : b ≤ L₀) (hb₁ : b ≤ L₁) (h10 : ¬ L₁ ≤ L₀)
-    {T : α} (hT₀ : L₀ ≤ T) (hT₁ : L₁ ≤ T) (hTp : F s T ≤ T) : b ≤ F s T ⊔ s := by
+    {T : α} (hT₀ : L₀ ≤ T) (hT₁ : L₁ ≤ T) (hTp : F s T ≤ T) : ∃ ψ, s < ψ ∧ ψ ≤ b ∧ ψ ≤ F s T ⊔ s := by
   classical
   have h01 : ¬ L₀ ≤ L₁ := fun h => h10 (le_of_eq (eq_of_le_of_height_ge hn h (by omega)).symm)
   let S : Set α := {T | L₀ ≤ T ∧ L₁ ≤ T ∧ F s T ≤ T}
@@ -71,20 +72,28 @@ theorem hingeK {H k : ℕ} (hn : NoChain α (H + 1)) {s L₀ L₁ b : α} (hs : 
   -- `ψ = φ(w) ⊔ s`: strictly above `s`, below `L₀`
   set ψ := F s w ⊔ s with hψ
   have hsψ : s < ψ := lt_of_le_of_ne le_sup_right (fun e => hφws (le_sup_left.trans e.symm.le))
-  have hψk : k ≤ height H ψ := by have := height_strictMono hn hsψ; omega
   have hψL : ψ ≤ L₀ := sup_le hφw (hsb.trans hb₀)
   have hψU : ψ ≤ F s U ⊔ s := sup_le_sup_right hφwU s
   have hsL₁ : s ≤ L₁ := hsb.trans hb₁
-  have hψb : ψ = b := by
-    by_contra hne'
-    by_cases hk1 : height H ψ = k + 1
-    · have e : ψ = L₀ := eq_of_le_of_height_ge hn hψL (by omega)
-      exact step1 ((e ▸ hψU).trans (sup_le le_sup_left (hsL₁.trans le_sup_right)))
-    · have hψk' : height H ψ = k := by have := (height_strictMono hn).monotone hψL; omega
-      have e := line_eq_sup hn hψk' hb hne' hψL hb₀ h₀
-      exact step1 (e ▸ sup_le (hψU.trans (sup_le le_sup_left (hsL₁.trans le_sup_right)))
-        (hb₁.trans le_sup_right))
-  exact hψb ▸ (hψU.trans (sup_le_sup_right ((F s).mono hUT) s))
+  have hψb : ψ ≤ b := by
+    by_contra hnb
+    have hblt : b < ψ ⊔ b := lt_of_le_of_ne le_sup_right (fun e => hnb (e ▸ le_sup_left))
+    have hle : ψ ⊔ b ≤ L₀ := sup_le hψL hb₀
+    have e : ψ ⊔ b = L₀ := eq_of_le_of_height_ge hn hle (by have := height_strictMono hn hblt; omega)
+    exact step1 (e ▸ sup_le (hψU.trans (sup_le le_sup_left (hsL₁.trans le_sup_right))) (hb₁.trans le_sup_right))
+  exact ⟨ψ, hsψ, hψb, hψU.trans (sup_le_sup_right ((F s).mono hUT) s)⟩
+
+/-- **Hinge at level `k`.** -/
+theorem hingeK {H k : ℕ} (hn : NoChain α (H + 1)) {s L₀ L₁ b : α} (hs : height H s + 1 = k)
+    (hne : ∀ B, k + 1 < height H B → L₀ ≤ B → ¬ F s B ≤ s)
+    (hc₀ : ∀ A, A ≤ F s A ⊔ L₀ → A ≤ L₀) (hc₁ : ∀ A, A ≤ F s A ⊔ L₁ → A ≤ L₁)
+    (h₀ : height H L₀ = k + 1) (h₁ : height H L₁ ≤ k + 1) (hb : height H b = k) (hsb : s ≤ b)
+    (hb₀ : b ≤ L₀) (hb₁ : b ≤ L₁) (h10 : ¬ L₁ ≤ L₀)
+    {T : α} (hT₀ : L₀ ≤ T) (hT₁ : L₁ ≤ T) (hTp : F s T ≤ T) : b ≤ F s T ⊔ s := by
+  obtain ⟨ψ, hsψ, hψb, hψT⟩ := hingeK_gen hn hne hc₀ hc₁ h₀ h₁ hb hsb hb₀ hb₁ h10 hT₀ hT₁ hTp
+  have := height_strictMono hn hsψ
+  have e : ψ = b := eq_of_le_of_height_ge hn hψb (by omega)
+  exact e ▸ hψT
 
 /-- **No closed cycle at level `k`** (points above a common `s` of height `k − 1`). -/
 theorem noClosedCycleK {H k : ℕ} (hn : NoChain α (H + 1)) {s : α} (hs : height H s + 1 = k)

@@ -1,0 +1,7 @@
+k 2 cols ['CC', 'CY'] world HT0 corpus ['tall', '8', '6', '1', '8'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #0 n=31 H=8 CC:unsat CY:unsat 54s
+  #1 n=39 H=8 CC:unsat CY:unsat 185s
+  #2 n=32 H=8 CC:unsat CY:SAT(rows=[5, 6, 7, 9, 10]) 86s
+  #3 n=22 H=8 CC:unsat CY:unsat 7s
+  #4 n=42 H=8 CC:unsat CY:SAT(rows=[10, 11, 13, 14]) 331s
+  #5 n=34 H=8 CC:unsat CY:SAT(rows=[11, 13, 14]) 75s

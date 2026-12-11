@@ -1,0 +1,18 @@
+§34.3z³⁵⁶ direct round. Tester: cc2.py, a SECOND, self-contained encoding of CycCover (F one-hot with a down-set shadow,
+monotone on true covers L.covers_up; descents one-hot; first landing; acyclicity certified by a strict order B(s,a,b)
+per element s of height k-1, transitive and irreflexive, containing every edge above s; ex4 used rank functions).
+Every SAT model replayed by brute force (monotonicity, HT, landings, edges, cycle core, acyclicity above every s).
+First run crashed on the replay's monotonicity check: covers were taken as height+1 (wrong in non-graded lattices);
+fixed to L.covers_up before any result was recorded.
+
+CC = cycle exists AND acyclic above every s of height k-1 (SAT refutes CycCover); CY = mutant, a cycle exists.
+  world none, closure k=2       CC SAT 2/8 (#2, #4)  CY SAT 7/8     (agrees with ex4 NCCc noworld exactly)
+  HT0, closure k=2              CC unsat 8/8         CY SAT 7/8
+  HT0, tall 8 4 k=2             CC unsat 8/8         CY SAT 3/8
+  HT1, tall 9 4 k=3             CC unsat 7/8         CY SAT 1/7     (#7 not finished in the HT1 run)
+  HT0, tall 9 4 k=3 (ablation)  CC unsat 8/8         CY SAT 2/8 (#1, #7)
+  HT0, tall 8 6 k=2 (push)      CC unsat 6/6 done    CY SAT 3/6     (#6, #7 stopped at the time cap)
+  HT0, tall 10 4 k=2 (push)     CC unsat 4/4 done    CY SAT 0/4     (silent; #4-#7 stopped)
+-> CycCover holds with power in TWO encodings under HT_{k-2} (k=2) and under HT at ⊥ alone (k=3, 2 lattices with
+   cycles); fails with no world at k=2 (s355_cyccover_noworld_k2). ex4 at k=3 with no world was also unsat 8/8, so
+   at k=3 the corpora do not show which part of the world is used.

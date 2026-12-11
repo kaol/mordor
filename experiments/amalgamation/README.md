@@ -215,3 +215,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁵³: `brief353/` (brief run 41: brief.md, Brief41.lean, probes pc8.py/room41.py, runs, cex, work scans) and `verdict353/` (runs.txt; `ex2.py`, order-encoding second encoding of the exit-up digraph columns NCC/NCCm/NCCa/NCCr/NCCt/SK/SKm/SKs with world ablation flags noworld/noTop/noNT/onlyZT/tight1/tightk; `verify353.py`, brute-force re-check of the brief's counterexamples).
 - §34.3z³⁵⁴: `direct354/` (runs.txt; `ex3.py` = ex2.py + ablation flags HTj / TKj / AHj replacing the world by one tightness consequence).
 - §34.3z³⁵⁵: `direct355/` (runs.txt; `ex4.py` = ex3.py + columns SKr, SKf (sink anatomy), NCCn (cycle without a common lower cover), NCCc (CycCover failure, rank-function encoding)).
+- §34.3z³⁵⁶: `direct356/` (runs.txt; `cc2.py` = second, self-contained encoding of CycCover: one-hot F with down-set shadow, strict-order acyclicity certificates).

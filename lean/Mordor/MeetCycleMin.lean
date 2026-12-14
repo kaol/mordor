@@ -64,7 +64,8 @@ theorem noCycleK_world_of_mcc [Finite α] {H k : ℕ} (hM : MCcK H k F)
 
 /-- **Local chordless MeetCycle** (§34.3z³⁵⁹, conjectural): `MCcK` with HT at the meet replaced by HT at every element
 below some row of the set. This is what the world supplies through `tbK` (`R_k` is a down-set), and it is strictly
-weaker than `MCcK`, which is refuted at k = 2 (`s359_mcc_*`). -/
+weaker than `MCcK`, which is refuted at k = 2 (`s359_mcc_*`). `LMCcK` itself is refuted at k = 3 (depth 3,
+`s360_lmcc_k3_h6`, §34.3z³⁶⁰); at k = 2 it follows from `EdgeMCcK` (EdgeCycle.lean). -/
 def LMCcK (H k : ℕ) (F : α →o α →o α) : Prop :=
   ∀ (idx : α → ℕ) (C : Set α), C.Nonempty →
     (∀ c ∈ C, height H ((F c)^[idx c] (⊤ : α)) ≤ k + 1) →

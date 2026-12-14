@@ -183,7 +183,8 @@ not exist. No height condition on any meet. On finite `S` this follows from the 
 "no chordless simple cycle with HT at its meet" (a shortest cycle inside `S` is chordless, successor- and
 predecessor-closed, and has HT at its meet by heredity). The plain simple-cycle form (HT at the meet only, chords
 allowed) is REFUTED: cex/b42_meetcycle_k2_h8_w8.json (a 5-cycle with meet `⊥` and a chord closing a triangle covered
-by an atom where HT fails). That model does not refute this hereditary form. -/
+by an atom where HT fails). That model does not refute this hereditary form; the k = 3 model `s360_lmcc_k3_h6` (§34.3z³⁶⁰, HT at every
+element of height ≤ k) does. -/
 def MeetCycle (H k : ℕ) (F : α →o α →o α) : Prop :=
   ∀ (idx : α → ℕ) (S : Set α), S.Nonempty →
     (∀ c ∈ S, height H ((F c)^[idx c] (⊤ : α)) ≤ k + 1) →

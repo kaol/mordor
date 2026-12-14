@@ -192,3 +192,4 @@ import Mordor.TightPoly
 import Mordor.TightCycle
 import Mordor.MeetCycle
 import Mordor.MeetCycleMin
+import Mordor.EdgeCycle

@@ -1,0 +1,11 @@
+k 3 maxm 6 corpus ['tall', '10', '6', '1', '8'] part None cols ['M', 'Em', 'E', 'LH1']
+SAT in a column = a chordless first-landing cycle (m>=4, meet height <= k-2) with lines closed, F monotone, HT on that column's set: a COUNTEREXAMPLE to the column's statement. M = mutant (MCcK).
+ lattice #0 n=54 H=10 open=0 totals={} 0s
+ lattice #1 n=35 H=10 open=0 totals={} 0s
+ lattice #2 n=59 H=10 open=0 totals={} 0s
+ lattice #3 n=66 H=10 open=0 totals={} 0s
+ lattice #4 n=49 H=10 open=0 totals={} 0s
+ lattice #5 n=42 H=10 open=0 totals={} 0s
+ lattice #6 n=54 H=10 open=0 totals={} 0s
+ lattice #7 n=51 H=10 open=0 totals={} 0s
+TOTAL {}

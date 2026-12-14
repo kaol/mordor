@@ -219,3 +219,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁵⁷: `brief357/` (brief run 42: brief.md, Brief42.lean, probes sc.py / sc2.py / gs.py, cex, run logs) and `verdict357/` (runs.txt; `ex5.py` = ex4.py + MCc/MCh/MCn chordless-cycle columns; `pc9.py` = pc8.py + GS).
 - §34.3z³⁵⁸: `direct358/` (runs.txt; k = 3 room probe of MCc / MC / chordless cycles on tall 9 6 1 8 with verdict357/ex5.py).
 - §34.3z³⁵⁹: `direct359/` — AbsMCc and MCc refuted on open configurations (length ≥ 4, meet ⊥) in two encodings (abs2.py, ex5 noworld); local HT below the rows kills every refuting model (abs3.py, ex5 HT1). Banked s359_mcc_k2_h6.
+- §34.3z³⁶⁰: `brief360/` (brief run 43 archive: edge.py, replay_k3.py, anatomy) and `verdict360/` (verify360.py brute-force check of its counterexamples; em.py, second encoding of EdgeMCc). Banked s360_lmcc_k3_h6, s360_edgemcc_k3_h7, s360_edgeonly_k2_h6.

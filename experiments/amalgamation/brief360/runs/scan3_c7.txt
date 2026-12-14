@@ -1,0 +1,21 @@
+#0 n=45 H=6 cycles=3 open-shape=2 [(5, 1)] 0s
+#1 n=34 H=6 cycles=1 open-shape=0 [] 0s
+#2 n=45 H=6 cycles=7 open-shape=3 [(4, 1)] 0s
+#3 n=40 H=7 cycles=2 open-shape=0 [] 0s
+#4 n=30 H=5 too low
+#5 n=42 H=6 cycles=12 open-shape=8 [(4, 1), (5, 0), (5, 1), (6, 0)] 0s
+#6 n=31 H=6 cycles=0 open-shape=0 [] 0s
+#7 n=37 H=6 cycles=1 open-shape=0 [] 0s
+#8 n=55 H=7 cycles=8 open-shape=0 [] 0s
+#9 n=42 H=6 cycles=0 open-shape=0 [] 0s
+#10 n=44 H=5 too low
+#11 n=52 H=6 cycles=26 open-shape=16 [(4, 1), (5, 1), (6, 0)] 0s
+#12 n=33 H=7 cycles=1 open-shape=0 [] 0s
+#13 n=40 H=6 cycles=0 open-shape=0 [] 0s
+#14 n=28 H=7 cycles=0 open-shape=0 [] 0s
+#15 n=38 H=6 cycles=3 open-shape=0 [] 0s
+#16 n=43 H=6 cycles=3 open-shape=2 [(5, 1), (6, 0)] 0s
+#17 n=46 H=6 cycles=5 open-shape=1 [(5, 1)] 0s
+#18 n=63 H=7 cycles=96 open-shape=66 [(4, 1), (5, 1), (6, 0), (6, 1)] 0s
+#19 n=30 H=7 cycles=0 open-shape=0 [] 0s
+TOTAL open-shape 98

@@ -1,0 +1,30 @@
+k 3 maxm 6 corpus ['closure', '7', '14', '10', '20'] part (2, 4) cols ['M', 'Em', 'LH1']
+SAT in a column = a chordless first-landing cycle (m>=4, meet height <= k-2) with lines closed, F monotone, HT on that column's set: a COUNTEREXAMPLE to the column's statement. M = mutant (MCcK).
+ lattice #2 n=45 H=6 open=0 totals={'closed1': 3} 0s
+ lattice #6 n=31 H=6 open=0 totals={'closed1': 3} 0s
+ lattice #14 n=28 H=7 open=0 totals={'closed1': 3} 0s
+  #18 n=63 H=7 cyc=[24, 27, 29, 25, 31] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 27s
+  #18 n=63 H=7 cyc=[24, 27, 29, 34, 31] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 52s
+  #18 n=63 H=7 cyc=[24, 27, 34, 32, 38, 31] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 78s
+  #18 n=63 H=7 cyc=[24, 28, 25, 32, 38, 30] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 103s
+  #18 n=63 H=7 cyc=[24, 28, 29, 34, 30] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 129s
+  #18 n=63 H=7 cyc=[24, 28, 34, 32, 38, 30] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 154s
+  #18 n=63 H=7 cyc=[25, 28, 27, 34, 32] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 180s
+  #18 n=63 H=7 cyc=[25, 28, 34, 30, 38, 32] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 206s
+  #18 n=63 H=7 cyc=[25, 29, 27, 34, 31] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 232s
+  #18 n=63 H=7 cyc=[25, 29, 34, 30, 38, 31] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 259s
+  #18 n=63 H=7 cyc=[27, 28, 29, 32, 38, 30] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 287s
+  #18 n=63 H=7 cyc=[27, 28, 31, 32, 29] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 318s
+  #18 n=63 H=7 cyc=[27, 28, 31, 32, 38, 30] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 343s
+  #18 n=63 H=7 cyc=[27, 29, 28, 31, 30] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 369s
+  #18 n=63 H=7 cyc=[27, 29, 32, 31, 30] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 396s
+  #18 n=63 H=7 cyc=[28, 29, 32, 38, 30, 31] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 423s
+  #18 n=63 H=7 cyc=[28, 29, 32, 41, 40, 31] meet_h=0 edges_h=[2, 2, 2, 2, 2, 2] {'M': 'SAT', 'Em': 'SAT', 'LH1': 'unsat'} 451s
+  #18 n=63 H=7 cyc=[30, 31, 32, 41, 39] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 478s
+  #18 n=63 H=7 cyc=[30, 31, 40, 41, 32, 34] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 505s
+  #18 n=63 H=7 cyc=[30, 31, 40, 41, 39] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 530s
+  #18 n=63 H=7 cyc=[30, 34, 31, 33, 41, 38] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 556s
+  #18 n=63 H=7 cyc=[30, 34, 32, 33, 40, 38] meet_h=1 edges_h=[2, 2, 2, 2] {'M': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 584s
+ lattice #18 n=63 H=7 open=22 totals={'closed1': 47, 'open': 22, ('M', 'SAT'): 22, ('Em', 'unsat'): 21, ('LH1', 'unsat'): 22, ('Em', 'SAT'): 1} 585s
+TIMECAP
+TOTAL {'closed1': 47, 'open': 22, ('M', 'SAT'): 22, ('Em', 'unsat'): 21, ('LH1', 'unsat'): 22, ('Em', 'SAT'): 1}

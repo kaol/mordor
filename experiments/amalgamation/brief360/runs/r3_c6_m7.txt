@@ -1,0 +1,43 @@
+k 2 maxm 7 corpus ['closure', '6', '12', '9', '40'] part None cols ['M2', 'Em2', 'M', 'Em']
+SAT in a column = a chordless first-landing cycle (m>=4, meet height <= k-2) with lines closed, F monotone, HT on that column's set: a COUNTEREXAMPLE to the column's statement. M = mutant (MCcK).
+ lattice #0 n=18 H=6 open=0 totals={} 0s
+ lattice #1 n=25 H=5 open=0 totals={} 0s
+ lattice #2 n=24 H=5 open=0 totals={'closed1': 3} 0s
+ lattice #3 n=24 H=6 open=0 totals={'closed1': 3} 0s
+ lattice #4 n=29 H=5 open=0 totals={'closed1': 6} 0s
+ lattice #5 n=24 H=5 open=0 totals={'closed1': 6} 0s
+ lattice #6 n=28 H=6 open=0 totals={'closed1': 6} 0s
+ lattice #7 n=24 H=6 open=0 totals={'closed1': 6} 0s
+ lattice #9 n=19 H=5 open=0 totals={'closed1': 6} 0s
+  #10 n=26 H=6 cyc=[7, 8, 11, 12, 10] meet_h=0 edges_h=[1, 1, 1, 1] {'M2': 'SAT', 'Em2': 'unsat', 'M': 'SAT', 'Em': 'unsat'} 1s
+ lattice #10 n=26 H=6 open=1 totals={'closed1': 11, 'open': 1, ('M2', 'SAT'): 1, ('Em2', 'unsat'): 1, ('M', 'SAT'): 1, ('Em', 'unsat'): 1} 1s
+ lattice #11 n=16 H=6 open=0 totals={'closed1': 11, 'open': 1, ('M2', 'SAT'): 1, ('Em2', 'unsat'): 1, ('M', 'SAT'): 1, ('Em', 'unsat'): 1} 1s
+  #12 n=38 H=6 cyc=[7, 8, 13, 18, 17, 11] meet_h=0 edges_h=[1, 1, 1, 1] {'M2': 'SAT', 'Em2': 'unsat', 'M': 'SAT', 'Em': 'unsat'} 6s
+  #12 n=38 H=6 cyc=[7, 8, 13, 18, 17, 15] meet_h=0 edges_h=[1, 1, 1, 1] {'M2': 'SAT', 'Em2': 'unsat', 'M': 'SAT', 'Em': 'unsat'} 11s
+  #12 n=38 H=6 cyc=[9, 11, 16, 18, 14] meet_h=0 edges_h=[1, 1, 1, 1] {'M2': 'SAT', 'Em2': 'unsat', 'M': 'SAT', 'Em': 'unsat'} 16s
+  #12 n=38 H=6 cyc=[9, 14, 18, 16, 15] meet_h=0 edges_h=[1, 1, 1, 1] {'M2': 'SAT', 'Em2': 'unsat', 'M': 'SAT', 'Em': 'unsat'} 21s
+ lattice #12 n=38 H=6 open=4 totals={'closed1': 26, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #13 n=23 H=5 open=0 totals={'closed1': 26, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #14 n=22 H=5 open=0 totals={'closed1': 26, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #15 n=30 H=5 open=0 totals={'closed1': 28, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #17 n=27 H=6 open=0 totals={'closed1': 28, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #18 n=22 H=6 open=0 totals={'closed1': 28, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #19 n=24 H=6 open=0 totals={'closed1': 28, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #21 n=29 H=5 open=0 totals={'closed1': 30, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #22 n=22 H=5 open=0 totals={'closed1': 30, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #23 n=24 H=5 open=0 totals={'closed1': 30, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #24 n=29 H=5 open=0 totals={'closed1': 33, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #25 n=21 H=5 open=0 totals={'closed1': 33, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #26 n=21 H=5 open=0 totals={'closed1': 33, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #28 n=22 H=5 open=0 totals={'closed1': 33, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #29 n=19 H=5 open=0 totals={'closed1': 33, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #30 n=26 H=5 open=0 totals={'closed1': 39, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #31 n=30 H=6 open=0 totals={'closed1': 41, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #32 n=26 H=5 open=0 totals={'closed1': 44, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #33 n=17 H=5 open=0 totals={'closed1': 44, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #35 n=21 H=6 open=0 totals={'closed1': 44, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #36 n=20 H=5 open=0 totals={'closed1': 45, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #37 n=19 H=5 open=0 totals={'closed1': 45, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #38 n=19 H=6 open=0 totals={'closed1': 45, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+ lattice #39 n=21 H=6 open=0 totals={'closed1': 45, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5} 21s
+TOTAL {'closed1': 45, 'open': 5, ('M2', 'SAT'): 5, ('Em2', 'unsat'): 5, ('M', 'SAT'): 5, ('Em', 'unsat'): 5}

@@ -1,0 +1,14 @@
+§34.3z³⁶⁰ verdict on brief run 43 (archive brief360/). Every SAT model replayed by brute force.
+
+1. verify360.py (own brute force, written from the statements): all three brief counterexamples confirmed.
+   b43_lmcc_k3_h6    k 3, n 61, H 6: chordless 6-cycle, meet bot, NO HT failure at any element of height <= 3
+   b43_edgemcc_k3_h7 k 3, n 63, H 7: chordless 6-cycle, HT at meet + edge meets; fails only at atoms 1, 6
+   b43_edgeonly_k2_h6 k 2, n 38, H 6: chordless 6-cycle, HT at every edge meet, fails at the meet bot
+   Banked s360_lmcc_k3_h6, s360_edgemcc_k3_h7, s360_edgeonly_k2_h6.
+2. em.py (from direct359/abs3.py; independent of the brief's edge.py): per open configuration (k = 2, chordless,
+   length 5-6, meet bot, first landings), columns AbsMCc3 (HT at meet: mutant), EO (edge meets only: mutant),
+   EM (meet + edge meets = EdgeMCc):
+     closure 6 12 9 40   open 5   AbsMCc3 SAT 5   EO SAT 1   EM unsat 5
+     tall 8 4 1 24       open 6   AbsMCc3 SAT 6   EO SAT 2   EM unsat 6
+     closure 7 14 10 20  open 28 (parts 0, 2, 3 cut at the time cap)  AbsMCc3 SAT 28  EO SAT 16  EM unsat 28
+   -> EdgeMCc at k = 2 holds with power in two encodings (39 configurations here, 89 in the brief's).

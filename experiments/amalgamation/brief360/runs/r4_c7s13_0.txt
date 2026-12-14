@@ -1,0 +1,12 @@
+meet height <= 0 k 3 maxm 6 corpus ['closure', '7', '14', '13', '20'] part (0, 2) cols ['M', 'Em', 'I', 'LH1']
+SAT in a column = a chordless first-landing cycle (m>=4, meet height <= k-2) with lines closed, F monotone, HT on that column's set: a COUNTEREXAMPLE to the column's statement. M = mutant (MCcK).
+ lattice #0 n=46 H=6 open=0 totals={'closed1': 4} 0s
+ lattice #2 n=34 H=7 open=0 totals={'closed1': 4} 0s
+ lattice #4 n=43 H=6 open=0 totals={'closed1': 4} 0s
+ lattice #6 n=28 H=6 open=0 totals={'closed1': 4} 0s
+ lattice #8 n=36 H=6 open=0 totals={'closed1': 4} 0s
+ lattice #10 n=43 H=7 open=0 totals={'closed1': 4} 0s
+ lattice #12 n=33 H=6 open=0 totals={'closed1': 4} 0s
+ lattice #16 n=35 H=6 open=0 totals={'closed1': 4} 0s
+ lattice #18 n=32 H=6 open=0 totals={'closed1': 4} 0s
+TOTAL {'closed1': 4}

@@ -1,0 +1,22 @@
+meet height <= 0 k 3 maxm 6 corpus ['closure', '7', '14', '10', '20'] part None cols ['M', 'Em', 'I', 'LH1']
+SAT in a column = a chordless first-landing cycle (m>=4, meet height <= k-2) with lines closed, F monotone, HT on that column's set: a COUNTEREXAMPLE to the column's statement. M = mutant (MCcK).
+ lattice #0 n=45 H=6 open=0 totals={} 0s
+ lattice #1 n=34 H=6 open=0 totals={} 0s
+ lattice #2 n=45 H=6 open=0 totals={} 0s
+ lattice #3 n=40 H=7 open=0 totals={} 0s
+ lattice #5 n=42 H=6 open=0 totals={'closed1': 3} 0s
+ lattice #6 n=31 H=6 open=0 totals={'closed1': 3} 0s
+ lattice #7 n=37 H=6 open=0 totals={'closed1': 3} 0s
+ lattice #8 n=55 H=7 open=0 totals={'closed1': 3} 0s
+ lattice #9 n=42 H=6 open=0 totals={'closed1': 3} 0s
+ lattice #11 n=52 H=6 open=0 totals={'closed1': 7} 0s
+ lattice #12 n=33 H=7 open=0 totals={'closed1': 7} 0s
+ lattice #13 n=40 H=6 open=0 totals={'closed1': 7} 0s
+ lattice #14 n=28 H=7 open=0 totals={'closed1': 7} 0s
+ lattice #15 n=38 H=6 open=0 totals={'closed1': 7} 0s
+ lattice #16 n=43 H=6 open=0 totals={'closed1': 8} 0s
+ lattice #17 n=46 H=6 open=0 totals={'closed1': 8} 1s
+  #18 n=63 H=7 cyc=[28, 29, 32, 41, 40, 31] meet_h=0 edges_h=[2, 2, 2, 2, 2, 2] {'M': 'SAT', 'Em': 'SAT', 'I': 'unsat', 'LH1': 'unsat'} 40s
+ lattice #18 n=63 H=7 open=1 totals={'closed1': 9, 'open': 1, ('M', 'SAT'): 1, ('Em', 'SAT'): 1, ('I', 'unsat'): 1, ('LH1', 'unsat'): 1} 40s
+ lattice #19 n=30 H=7 open=0 totals={'closed1': 9, 'open': 1, ('M', 'SAT'): 1, ('Em', 'SAT'): 1, ('I', 'unsat'): 1, ('LH1', 'unsat'): 1} 40s
+TOTAL {'closed1': 9, 'open': 1, ('M', 'SAT'): 1, ('Em', 'SAT'): 1, ('I', 'unsat'): 1, ('LH1', 'unsat'): 1}

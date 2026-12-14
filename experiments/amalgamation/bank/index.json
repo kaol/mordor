@@ -1279,5 +1279,26 @@
   "source": "direct359/abs2.py column AbsMCc3 on closure 6 12 9 40 idx 10, k = 2; same lattice SAT for verdict357/ex5.py MCc5 noworld (second encoding); re-checked by brute force (exit-up digraph built, chordlessness checked over all pairs)",
   "statement": "MCc (chordless MeetCycle, HT at the meet only) at k = 2: a chordless 5-cycle of height-2 exit-up rows (26 elements, H 6, width 8) whose meet is bot with HT at bot. HT fails at an atom below a cycle row, so the local form LMCcK (HT at every element below a row, what tbK supplies) is not refuted.",
   "world": "relaxation: no world, HT at the meet only, k = 2"
+ },
+ {
+  "file": "s360_lmcc_k3_h6.json",
+  "section": "§360",
+  "source": "closure 7 14 13 20 idx 11, k = 3 (brief run 43, edge.py column LH1; verdict360/verify360.py brute force)",
+  "statement": "LMCcK (HT at every element below a cycle row) at k = 3, depth 3: chordless exit-up 6-cycle 26->27->29->28->32->33 (61 elements, H 6, width 17), meet bot, HT at EVERY element of height <= 3. Also refutes hereditary MeetCycle, HTPoly_k and CycCover in the HT-only world at k = 3.",
+  "world": "relaxation: no world (top in R_4, R_2 = L), HT at every element of height <= k, k = 3"
+ },
+ {
+  "file": "s360_edgemcc_k3_h7.json",
+  "section": "§360",
+  "source": "closure 7 14 10 20 idx 18, k = 3 (brief run 43, edge.py column Em; verdict360/verify360.py)",
+  "statement": "EdgeMCc without its depth bound at k = 3, depth 3: chordless 6-cycle (63 elements, H 7, width 19), meet bot, HT at the meet and every edge meet; HT fails only at atoms 1 and 6, the second-order edge meets.",
+  "world": "relaxation: no world, HT at the meet and edge meets, k = 3"
+ },
+ {
+  "file": "s360_edgeonly_k2_h6.json",
+  "section": "§360",
+  "source": "closure 6 12 9 40 idx 12, k = 2 (brief run 43, edge.py column E; verdict360/verify360.py)",
+  "statement": "EdgeMCc mutant \"HT at the edge meets only\" at k = 2: chordless 6-cycle 7->8->13->18->17->15 (38 elements, H 6, width 12), HT at every edge meet, fails at the meet bot.",
+  "world": "relaxation: no world, HT at the edge meets only, k = 2"
  }
 ]

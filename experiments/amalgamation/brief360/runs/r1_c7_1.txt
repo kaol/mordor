@@ -1,0 +1,49 @@
+k 2 maxm 6 corpus ['closure', '7', '14', '10', '20'] part (1, 2) cols ['M', 'E', 'Em', 'LH1']
+SAT in a column = a chordless first-landing cycle (m>=4, meet height <= k-2) with lines closed, F monotone, HT on that column's set: a COUNTEREXAMPLE to the column's statement. M = mutant (MCcK).
+  #1 n=34 H=6 cyc=[9, 10, 11, 16, 15] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 4s
+  #1 n=34 H=6 cyc=[9, 10, 11, 18, 15] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 10s
+  #1 n=34 H=6 cyc=[9, 12, 11, 16, 13] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 14s
+  #1 n=34 H=6 cyc=[10, 11, 12, 15, 13] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 17s
+  #1 n=34 H=6 cyc=[10, 11, 14, 15, 12] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 21s
+  #1 n=34 H=6 cyc=[10, 11, 14, 15, 13] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 24s
+  #1 n=34 H=6 cyc=[10, 11, 18, 15, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 27s
+  #1 n=34 H=6 cyc=[10, 12, 18, 14, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 31s
+ lattice #1 n=34 H=6 open=8 totals={'closed1': 15, 'open': 8, ('M', 'SAT'): 8, ('E', 'SAT'): 6, ('Em', 'unsat'): 8, ('LH1', 'unsat'): 8, ('E', 'unsat'): 2} 31s
+  #3 n=40 H=7 cyc=[9, 13, 12, 18, 19] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 38s
+ lattice #3 n=40 H=7 open=1 totals={'closed1': 18, 'open': 9, ('M', 'SAT'): 9, ('E', 'SAT'): 6, ('Em', 'unsat'): 9, ('LH1', 'unsat'): 9, ('E', 'unsat'): 3} 38s
+ lattice #5 n=42 H=6 open=0 totals={'closed1': 26, 'open': 9, ('M', 'SAT'): 9, ('E', 'SAT'): 6, ('Em', 'unsat'): 9, ('LH1', 'unsat'): 9, ('E', 'unsat'): 3} 38s
+ lattice #7 n=37 H=6 open=0 totals={'closed1': 27, 'open': 9, ('M', 'SAT'): 9, ('E', 'SAT'): 6, ('Em', 'unsat'): 9, ('LH1', 'unsat'): 9, ('E', 'unsat'): 3} 38s
+ lattice #9 n=42 H=6 open=0 totals={'closed1': 27, 'open': 9, ('M', 'SAT'): 9, ('E', 'SAT'): 6, ('Em', 'unsat'): 9, ('LH1', 'unsat'): 9, ('E', 'unsat'): 3} 38s
+  #11 n=52 H=6 cyc=[8, 9, 13, 19, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 55s
+  #11 n=52 H=6 cyc=[8, 9, 15, 14, 20, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 71s
+  #11 n=52 H=6 cyc=[8, 9, 15, 21, 20, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 87s
+  #11 n=52 H=6 cyc=[8, 9, 15, 22, 19, 14] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 105s
+  #11 n=52 H=6 cyc=[8, 9, 15, 22, 19, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 121s
+  #11 n=52 H=6 cyc=[8, 9, 16, 19, 14] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 137s
+  #11 n=52 H=6 cyc=[8, 10, 14, 22, 23, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 154s
+  #11 n=52 H=6 cyc=[8, 10, 15, 13, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 170s
+  #11 n=52 H=6 cyc=[8, 10, 15, 22, 19, 13] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 187s
+  #11 n=52 H=6 cyc=[8, 10, 15, 22, 19, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 204s
+  #11 n=52 H=6 cyc=[8, 10, 15, 22, 20, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 222s
+  #11 n=52 H=6 cyc=[8, 10, 20, 14, 19, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 238s
+  #11 n=52 H=6 cyc=[8, 10, 20, 17, 19, 13] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 254s
+  #11 n=52 H=6 cyc=[8, 10, 20, 22, 19, 13] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 270s
+  #11 n=52 H=6 cyc=[8, 10, 20, 22, 19, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 287s
+  #11 n=52 H=6 cyc=[8, 10, 20, 23, 19, 14] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 303s
+  #11 n=52 H=6 cyc=[8, 10, 20, 23, 19, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 321s
+  #11 n=52 H=6 cyc=[8, 10, 21, 15, 13] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 337s
+  #11 n=52 H=6 cyc=[8, 10, 21, 22, 14, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 354s
+  #11 n=52 H=6 cyc=[8, 10, 21, 22, 23, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 370s
+  #11 n=52 H=6 cyc=[8, 11, 13, 19, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 387s
+  #11 n=52 H=6 cyc=[8, 11, 16, 19, 14] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 404s
+  #11 n=52 H=6 cyc=[8, 12, 20, 14, 19, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 421s
+  #11 n=52 H=6 cyc=[8, 12, 20, 21, 15, 14] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 438s
+  #11 n=52 H=6 cyc=[8, 12, 20, 23, 19, 14] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 455s
+  #11 n=52 H=6 cyc=[8, 12, 20, 23, 19, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 472s
+  #11 n=52 H=6 cyc=[8, 13, 15, 10, 20, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 490s
+  #11 n=52 H=6 cyc=[8, 13, 15, 22, 19, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 507s
+  #11 n=52 H=6 cyc=[8, 13, 15, 22, 20, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 523s
+  #11 n=52 H=6 cyc=[8, 13, 19, 23, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 540s
+  #11 n=52 H=6 cyc=[8, 14, 15, 9, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'SAT', 'Em': 'unsat', 'LH1': 'unsat'} 556s
+  #11 n=52 H=6 cyc=[8, 14, 15, 21, 20, 17] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 572s
+  #11 n=52 H=6 cyc=[8, 14, 15, 22, 19, 16] meet_h=0 edges_h=[1, 1, 1, 1] {'M': 'SAT', 'E': 'unsat', 'Em': 'unsat', 'LH1': 'unsat'} 588s

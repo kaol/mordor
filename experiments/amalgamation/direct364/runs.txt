@@ -16,7 +16,7 @@ verify364.py: brute force from the statements (HU_{k-1}, TK_{k-2}, TK_{k-1}, cyc
    #18: HU2+TK1 SAT (162 s) | HU2+TK1+TO2 unsat (566 s) | HU2+TO2 unsat (557 s)
    (HU2 alone SAT on both: s362_upband_k3_h6/_h7.)
    -> TopBand(3): HU_{k-1} ∧ ⊤ ∉ R_{k-1} excludes every cycle of height-k rows, on both lattices with room; each
-      half alone does not. One encoding (ex45); cc3 HU2+TO2 on #11 and the HU2-alone mutant: NOT FINISHED (> 20 CPU-min each; owed).
+      half alone does not. One encoding (ex45); cc3 HU2-alone mutant on #11: SAT (1526 s, cycle 26 27 28 29 32 33 34 36, replayed: cc3 has power there); cc3 HU2+TO2 on #11: NOT FINISHED at commit (owed).
    cc3 (one-hot, n^3 value variables) is too slow at n ≈ 61; a second encoding at k = 3 needs a faster tester.
    Refuted and banked (verify364.py): HTK(3) = HU_2 ∧ TK_1 (s364_hutk_k3_h7, #18: ⊤ ∈ R_2), TopStage(3) = TK_1 ∧
    ⊤ ∉ R_2 (s364_topstage_k3_h6, #11: triangle 27-30-31, HU_2 fails).

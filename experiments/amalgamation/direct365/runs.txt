@@ -1,0 +1,18 @@
+§34.3z³⁶⁵ direct round: D1′ (a cycle under HU_{k−1} puts ⊤ into R_{k−1}) — which way does ⊤ enter?
+Tester: ex46.py = direct364/ex45.py + world flags (exact, one encoding; SAT replayed in the tester and by verify365.py):
+  TAj  forbid r ∈ R_j with F(r,⊤) = ⊤        (⊤ ∉ a(R_j))
+  TLj  TA only at r with h r ≤ k−1;  THj  TA only at r with h r ≥ k
+  TBj  forbid b⊤ ∈ R_j                         (⊤ ∉ b⁻¹(R_j))
+Column NCCr: SAT = some cycle of the exit-up relation among height-k rows q < λ_q (any rows, no R_k membership).
+k = 3, the two lattices with room (§361): closure 7 14 13 20 #11 (n 61, H 6), closure 7 14 10 20 #18 (n 63, H 7).
+
+flags          #11              #18
+HU2 TA1        unsat 391 s      unsat 674 s
+HU2 TH1        unsat 371 s      unsat 794 s       <- TopBandH(3)
+HU2 TL1        SAT 155 s        –                 (mutant: forbid only low r)  bank s365_hutl_k3_h6
+HU2 TB1        SAT 126 s        –                 (mutant: b-side)             bank s365_hutb_k3_h6
+(§364: HU2 alone SAT on both; HU2 ∧ ⊤∉R2 unsat on both.)
+
+verify365.py (brute force from the statements): both SAT models satisfy HU_2 and carry a cycle;
+  TB1 model: b⊤ ∉ R_1, TL/TH both fail; TL1 model: TL_1 holds, TH_1 fails (full rows of height 3, 4 in R_1).
+Logs r_hut*_{11,18}.txt; dumps ex46_*.json.

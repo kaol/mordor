@@ -18,6 +18,7 @@ Converse placement (paper, from `top_mem_of_b_top`): NB at height `n` in EVERY l
 So NB is not a separate rung: it is the main theorem at heights `< k`, supplied by the height induction.
 
 §34.3z³⁶⁴: `HU` and `hu_topOut_of_tk` place TopBand (`HU_{k-1} ∧ ⊤ ∉ R_{k-1}` excludes cycles) above StageC1.
+§34.3z³⁶⁵: `TH`, `th_of_topOut`, `th_zero` place TopBandH (`HU_{k-1} ∧ TH_{k-2}` excludes cycles) above TopBand.
 -/
 
 namespace Mordor.OrbitHeight
@@ -110,5 +111,23 @@ theorem hu_topOut_of_tk {H k : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : NoChain
     HU F H k (k - 1) ∧ (⊤ : α) ∉ Rk F (k - 1) :=
   ⟨fun _ hs _ hsB hB => htUp_of_tk_ohBelow (fun H' h => IH H' (by omega)) hn htk hs hsB hB,
     (top_not_mem_of_tk htk htop).1⟩
+
+/-- `TH_j` at level `k`: no `r ∈ R_j` of height `≥ k` has `F r ⊤ = ⊤` (no high stage element puts `⊤ = a r` into
+`R_{j+1}`). -/
+def TH (F : α →o α →o α) (H k j : ℕ) : Prop :=
+  ∀ r ∈ Rk F j, k ≤ height H r → F r (⊤ : α) ≠ ⊤
+
+/-- **Placement of TopBandH (§34.3z³⁶⁵).** `⊤ ∉ R_{j+1}` gives `TH_j`: an `r ∈ R_j` with `F r ⊤ = ⊤` has `a r = ⊤`, so
+`⊤ ∈ R_{j+1}`. Hence TopBandH (`HU_{k-1} ∧ TH_{k-2}` excludes cycles) implies TopBand, and so StageC1. -/
+theorem th_of_topOut {H k j : ℕ} (htop : (⊤ : α) ∉ Rk F (j + 1)) : TH F H k j :=
+  fun _ hr _ hF => htop (mem_succ_of_a hr (le_a (le_of_eq hF.symm)))
+
+/-- At `k = 2` (`j = 0`) `TH` holds outright: `R_0 = {⊥}` has no element of height `≥ 2`. TopBandH(2) is UpBandC1(2). -/
+theorem th_zero {H k : ℕ} (hk : 1 ≤ k) : TH F H k 0 := by
+  intro r hr hkr _
+  have hr0 : r = ⊥ := le_bot_iff.1 hr
+  subst hr0
+  have := height_bot_eq_zero (α := α) (H := H)
+  omega
 
 end Mordor.OrbitHeight

@@ -1363,5 +1363,19 @@
   "source": "closure 7 14 13 20 #11 (direct364/ex45.py flags TK1 TO2; direct364/verify364.py brute force)",
   "statement": "TopStage(3): TK_1 and ⊤ ∉ R_2 do not exclude a cycle (here the triangle 27, 30, 31) of height-3 rows. HU_2 fails, so TopBand stands.",
   "world": "relaxation: TK_1 and ⊤ ∉ R_2 only, k = 3"
+ },
+ {
+  "file": "s365_hutb_k3_h6.json",
+  "section": "§365",
+  "source": "direct365/ex46_HU2_TB1_NCCr_3_closure_7_14_13_20_p11.json",
+  "statement": "HU_{k-1} ∧ b⊤ ∉ R_{k-2} excludes exit-up cycles (k = 3): FALSE — cycle with HU_2 and b⊤ ∉ R_1 (closure 7 14 13 20 #11)",
+  "world": "HU_{k-1} + flag, k = 3, no W(k)"
+ },
+ {
+  "file": "s365_hutl_k3_h6.json",
+  "section": "§365",
+  "source": "direct365/ex46_HU2_TL1_NCCr_3_closure_7_14_13_20_p11.json",
+  "statement": "HU_{k-1} ∧ TL_{k-2} (no r ∈ R_{k-2} of height ≤ k-1 with F(r,⊤)=⊤) excludes exit-up cycles (k = 3): FALSE (closure 7 14 13 20 #11)",
+  "world": "HU_{k-1} + flag, k = 3, no W(k)"
  }
 ]

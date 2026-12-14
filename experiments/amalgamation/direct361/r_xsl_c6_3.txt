@@ -1,0 +1,4 @@
+k 2 cols ['XSL', 'XSLm'] corpus ['closure', '6', '12', '9', '8']  [] part (3, 4)
+  #3 n=24 H=6 w=6 XSL:SAT(X=[5, 7] sinks=[5, 7] good=[7]) XSLm:SAT(X=[5, 7] sinks=[5, 7] good=[7]) 1s
+  #7 n=24 H=6 w=7 XSL:SAT(X=[7, 10, 11] sinks=[7, 10, 11] good=[7]) XSLm:SAT(X=[7, 10, 11] sinks=[7, 10, 11] good=[7]) 0s
+TOTAL {('XSL', 'SAT'): 2, ('XSLm', 'SAT'): 2}

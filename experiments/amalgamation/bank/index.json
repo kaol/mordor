@@ -1300,5 +1300,12 @@
   "source": "closure 6 12 9 40 idx 12, k = 2 (brief run 43, edge.py column E; verdict360/verify360.py)",
   "statement": "EdgeMCc mutant \"HT at the edge meets only\" at k = 2: chordless 6-cycle 7->8->13->18->17->15 (38 elements, H 6, width 12), HT at every edge meet, fails at the meet bot.",
   "world": "relaxation: no world, HT at the edge meets only, k = 2"
+ },
+ {
+  "file": "s361_xsecondline_k2.json",
+  "section": "§361",
+  "source": "direct361/ex6.py column XSL, closure 6 12 9 8 idx 0, k = 2 (full world W(2) ∧ DiagFree; re-checked by an independent brute-force script)",
+  "statement": "XSecondLine (brief run 43: some on-time exit row lies on a second height-(k+1) descent point of a row above it) at k = 2: 18 elements, H 6; the only exit row 7 (landing 10) is good (fed, not a riser) and lies on no second line. XSL is SAT on 8/8 lattices of closure 6 12 9 8.",
+  "world": "W(2) ∧ DiagFree(2)"
  }
 ]

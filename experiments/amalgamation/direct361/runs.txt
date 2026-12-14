@@ -1,0 +1,18 @@
+§34.3z³⁶¹ direct round. Testers: verdict357/ex5.py (order encoding; default = W(k) ∧ DiagFree(k); NCC = cycle in X,
+NCCr = cycle among ANY height-k rows q < λ_q; flags HTj = HT at every x with h x <= j and no other world clause,
+TKj = HT at every x ∈ R_j and no other world clause, AHj = h(a x) <= k+1 on R_j, tightk = R_k tight only) and
+direct361/ex6.py (= ex5 + XSL/XSLm). Every SAT model replayed by brute force. JSON dumps of ex5 share one file name
+per lattice (flags not in the name): the stored #11 model is the TK1 one, the #18 model the TK1 one.
+
+1. C1 at k = 3 on the two lattices with open depth-3 shapes (brief run 43):
+   closure 7 14 13 20 #11 (n 61, H 6, w 17):
+     world NCC unsat (212s) | world NCCr unsat (434s) | HT3 NCCr SAT (calibrated mutant)
+     ablations, NCCr: TK3 unsat | TK3+AH3 unsat | tightk unsat | TK2 unsat | AH3 SAT | HT4 SAT | TK1 SAT
+   closure 7 14 10 20 #18 (n 63, H 7, w 18):
+     world NCC: time cap | TK3: time cap | TK2 unsat (525s) | TK1 SAT | HT3 SAT
+   -> C1 survives the full world on #11; on both lattices HT on the stage R_{k-1} = R_2 alone excludes every cycle of
+      height-3 rows, while HT on R_1, HT at every element of height <= k+1 (HT4), and Ta on R_3 do not.
+      In the TK1 cycle model R_2 = L (⊤ ∈ R_2): HT fails in R_2 at heights 2–6.
+2. XSecondLine (ex6.py, k = 2, closure 6 12 9 8, 4 parts): XSL SAT 8/8 (no exit row lies on a second line), XSLm SAT
+   8/8. -> XSecondLine REFUTED (good rows there are fed or risers without a second line). Smallest #0 (n 18): exit row 7
+   fed, not a riser, no second line; independent brute-force check. Banked s361_xsecondline_k2.

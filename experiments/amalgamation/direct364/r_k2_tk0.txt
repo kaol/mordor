@@ -1,0 +1,10 @@
+k 2 cols ['CY'] world TK0 corpus ['closure', '6', '12', '9', '8'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #0 n=18 H=6 CY:unsat 1s
+  #1 n=25 H=5 CY:SAT(rows=[12, 13, 14]) 3s
+  #2 n=24 H=5 CY:SAT(rows=[5, 8, 9, 10]) 3s
+  #3 n=24 H=6 CY:SAT(rows=[6, 7, 10]) 5s
+  #4 n=29 H=5 CY:SAT(rows=[10, 11, 13, 16]) 9s
+  #5 n=24 H=5 CY:SAT(rows=[7, 8, 9, 10]) 4s
+  #6 n=28 H=6 CY:SAT(rows=[6, 8, 11, 12, 13]) 4s
+  #7 n=24 H=6 CY:SAT(rows=[9, 10, 11, 12]) 5s
+TOTAL {('CY', 'unsat'): 1, ('CY', 'SAT'): 7}

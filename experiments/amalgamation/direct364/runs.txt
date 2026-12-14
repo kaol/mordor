@@ -1,0 +1,30 @@
+§34.3z³⁶⁴ direct round: StageC1 at k = 3, second encoding, and what the band condition is missing (D1).
+Testers: cc3.py = direct356/cc2.py + world flags TKj (HT on the stage R_j), TOj (⊤ ∉ R_j), HUj (HT at every x with
+h x <= j at high columns y >= x), joined with '+', and selector `only i` (one-hot F; stages encoded independently of
+ex5/ex7/ex44, by one-directional forcing: a real model satisfies them exactly, so UNSAT is sound; SAT replayed with
+exact stages). ex45.py = brief362/probes/ex44.py + flag TOj (dump names now carry the flags). CY / NCCr: SAT = the
+height-k rows q < λ_q carry a cycle of the exit-up relation (any height-k rows, no R_k membership).
+verify364.py: brute force from the statements (HU_{k-1}, TK_{k-2}, TK_{k-1}, cycle core, stage of ⊤).
+
+1. StageC1 second encoding (cc3.py CY):
+   k = 2 closure 6 12 9 8: TK1 unsat 8/8; mutant TK0 SAT 7/8 (#0 unsat)    -> holds with power, second encoding
+   k = 2 HU1 (part 0 of 4): unsat 2/2 (UpBandC1(2), third encoding, smoke test)
+   k = 3 closure 7 14 13 20 #11: TK1 SAT (272 s; mutant has power);  TK2: NOT FINISHED (cc3 > 50 CPU-min; still running at commit, owed)
+   k = 3 closure 7 14 10 20 #18: TK2: NOT FINISHED (cc3 > 50 CPU-min; owed)
+2. TopBand (ex45.py NCCr, k = 3):
+   #11: HU2+TK1 SAT (122 s) | HU2+TK1+TO2 unsat (231 s) | HU2+TO2 unsat (249 s) | TK1+TO2 SAT (12 s) | TO2 SAT (30 s)
+   #18: HU2+TK1 SAT (162 s) | HU2+TK1+TO2 unsat (566 s) | HU2+TO2 unsat (557 s)
+   (HU2 alone SAT on both: s362_upband_k3_h6/_h7.)
+   -> TopBand(3): HU_{k-1} ∧ ⊤ ∉ R_{k-1} excludes every cycle of height-k rows, on both lattices with room; each
+      half alone does not. One encoding (ex45); cc3 HU2+TO2 on #11 and the HU2-alone mutant: NOT FINISHED (> 20 CPU-min each; owed).
+   cc3 (one-hot, n^3 value variables) is too slow at n ≈ 61; a second encoding at k = 3 needs a faster tester.
+   Refuted and banked (verify364.py): HTK(3) = HU_2 ∧ TK_1 (s364_hutk_k3_h7, #18: ⊤ ∈ R_2), TopStage(3) = TK_1 ∧
+   ⊤ ∉ R_2 (s364_topstage_k3_h6, #11: triangle 27-30-31, HU_2 fails).
+   The first HU2+TK1 #11 model was overwritten by a later run (ex44 dump names carried no flags); it had been checked
+   by verify364.py before (HU true, TK1 true, TK2 false, ⊤ ∈ R_2). The #18 model is the banked one.
+3. Anatomy (samples only, anat364.py, topentry.py): in both s362 cycle models and the HTK model ⊤ enters R_2 as a(r)
+   for an r ∈ R_1 entered through b⁻¹(⊥) (F(⊥, r) = ⊥) with F(r, ⊤) = ⊤; the TK_2 violators are elements of
+   ↓b⁻¹(⊥) with lower cells at high columns NOT above them, plus ⊤. D1 sharpens to D1': a cycle under HU_{k-1} puts
+   ⊤ into R_{k-1}.
+Lean (StageNB.lean): HU (def), hu_topOut_of_tk — TK_{k-1} gives HU_{k-1} (OHAt below k) and ⊤ ∉ R_{k-1}, so
+TopBand ⟹ StageC1 ⟹ C1 in the world.

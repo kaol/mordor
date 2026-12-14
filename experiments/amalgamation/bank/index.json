@@ -1349,5 +1349,19 @@
   "source": "direct363/ex7_G4_G5_G4m_4_closure_6_12_9_40.json #35 (re-checked by direct363/verify363.py)",
   "statement": "CHh: every nonzero element x of the Kleene chain of a b-fixed column lies in R_{h x}.",
   "world": "none (arbitrary monotone F); no world hypothesis"
+ },
+ {
+  "file": "s364_hutk_k3_h7.json",
+  "section": "§364",
+  "source": "closure 7 14 10 20 #18 (brief362/probes/ex44.py flags HU2 TK1; direct364/verify364.py brute force)",
+  "statement": "HTK(3): HU_2 (no lower cell at a high column above an element of height <= 2) and TK_1 (HT on the stage R_1) do not exclude a cycle of height-3 rows in the exit-up relation. ⊤ enters R_2 through a(r), r ∈ R_1, F r ⊤ = ⊤; TK_2 fails, so StageC1 and TopBand stand.",
+  "world": "relaxation: HU_2 and TK_1 only, k = 3"
+ },
+ {
+  "file": "s364_topstage_k3_h6.json",
+  "section": "§364",
+  "source": "closure 7 14 13 20 #11 (direct364/ex45.py flags TK1 TO2; direct364/verify364.py brute force)",
+  "statement": "TopStage(3): TK_1 and ⊤ ∉ R_2 do not exclude a cycle (here the triangle 27, 30, 31) of height-3 rows. HU_2 fails, so TopBand stands.",
+  "world": "relaxation: TK_1 and ⊤ ∉ R_2 only, k = 3"
  }
 ]

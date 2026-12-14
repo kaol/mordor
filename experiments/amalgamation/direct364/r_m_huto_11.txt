@@ -1,0 +1,3 @@
+k 3 cols ['NCCr'] corpus ['closure', '7', '14', '13', '20']  [] part (11, 20)
+  #11 n=61 H=6 w=17 NCCr:unsat 249s
+TOTAL {('NCCr', 'unsat'): 1}

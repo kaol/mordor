@@ -16,6 +16,8 @@ level-`k` result already carries (`envViol_goodK_ohBelow`, `good_of_dip`, …), 
 Converse placement (paper, from `top_mem_of_b_top`): NB at height `n` in EVERY lattice is the case `b ⊤ = ⊤` of
 `OHAt n`, the only case `top_mem_reduction` leaves open, applied to `[⊥, u]` (which `F` preserves, `F u u = u`).
 So NB is not a separate rung: it is the main theorem at heights `< k`, supplied by the height induction.
+
+§34.3z³⁶⁴: `HU` and `hu_topOut_of_tk` place TopBand (`HU_{k-1} ∧ ⊤ ∉ R_{k-1}` excludes cycles) above StageC1.
 -/
 
 namespace Mordor.OrbitHeight
@@ -95,5 +97,18 @@ theorem ohAt_of_nbTop {H : ℕ} (IH : ∀ H' < H, OHAt.{u} H')
   by_cases hb : b G ⊤ = ⊤
   · exact Rk_mono (height_le _) (hnb β G hn hb)
   · exact top_mem_of_b_top IH hn hb
+
+/-- `HU_j` at level `k`: no element of height `≤ j` has a lower cell `F s B ≤ s` at a high column `B ≥ s`. -/
+def HU (F : α →o α →o α) (H k j : ℕ) : Prop :=
+  ∀ s : α, height H s ≤ j → ∀ B : α, s ≤ B → k + 1 < height H B → ¬ F s B ≤ s
+
+/-- **Placement of TopBand (§34.3z³⁶⁴).** StageC1's hypothesis `TK_{k-1}` gives TopBand's two hypotheses: the upward
+band `HU_{k-1}` (from `OHAt` below `k`) and `⊤ ∉ R_{k-1}`. So TopBand (`HU_{k-1} ∧ ⊤ ∉ R_{k-1}` excludes every cycle of
+height-`k` rows) implies StageC1, which implies C1 in the world. -/
+theorem hu_topOut_of_tk {H k : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : NoChain α (H + 1)) (hk : 1 ≤ k)
+    (htk : TK F H k (k - 1)) (htop : k + 1 < height H (⊤ : α)) :
+    HU F H k (k - 1) ∧ (⊤ : α) ∉ Rk F (k - 1) :=
+  ⟨fun _ hs _ hsB hB => htUp_of_tk_ohBelow (fun H' h => IH H' (by omega)) hn htk hs hsB hB,
+    (top_not_mem_of_tk htk htop).1⟩
 
 end Mordor.OrbitHeight

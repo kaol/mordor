@@ -223,3 +223,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁶¹: `direct361/` — k = 3 world and ablation runs for C1 (ex5 flags TKj/HTj/AHj); ex6.py adds XSL/XSLm (XSecondLine refuted). Banked s361_xsecondline_k2.
 - §34.3z³⁶²: `brief362/` (brief run 44 archive: ex44.py, anatomy and replay scripts) and `verdict362/` (verify362.py brute-force check; hu.py, second encoding of UpBandC1(2)). Banked s362_upband_k3_h6, s362_upband_k3_h7.
 - §34.3z³⁶³: `direct363/` (ex7.py, NB and candidate proof-lemma columns NBB, CHi, CHs, CHh, CHl, NBA, NBE, G4, G5; verify363.py brute-force check; runs.txt). Banked s363_chain_k4_h6, s363_nbminwit_h6, s363_g4_h6, s363_chainh_h6.
+- §34.3z³⁶⁴: `direct364/` (cc3.py, second encoding of StageC1 with TK/TO/HU world flags; ex45.py, ex44 + flag TOj; verify364.py brute force; anat364.py, topentry.py samples; runs.txt). Banked s364_hutk_k3_h7, s364_topstage_k3_h6.

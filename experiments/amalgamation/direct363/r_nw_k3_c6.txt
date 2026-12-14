@@ -1,0 +1,37 @@
+k 3 cols ['NBv'] corpus ['closure', '6', '12', '9', '40']  [] part None
+  #0 n=18 H=6 w=4 NBv:unsat 0s
+  #1 n=25 H=5 w=8 NBv:unsat 0s
+  #2 n=24 H=5 w=7 NBv:unsat 0s
+  #3 n=24 H=6 w=6 NBv:unsat 0s
+  #4 n=29 H=5 w=11 NBv:unsat 0s
+  #5 n=24 H=5 w=8 NBv:unsat 0s
+  #6 n=28 H=6 w=8 NBv:unsat 0s
+  #7 n=24 H=6 w=7 NBv:unsat 0s
+  #9 n=19 H=5 w=6 NBv:unsat 0s
+  #10 n=26 H=6 w=8 NBv:unsat 0s
+  #11 n=16 H=6 w=4 NBv:unsat 0s
+  #12 n=38 H=6 w=12 NBv:unsat 1s
+  #13 n=23 H=5 w=7 NBv:unsat 0s
+  #14 n=22 H=5 w=7 NBv:unsat 0s
+  #15 n=30 H=5 w=12 NBv:unsat 0s
+  #17 n=27 H=6 w=7 NBv:unsat 0s
+  #18 n=22 H=6 w=6 NBv:unsat 0s
+  #19 n=24 H=6 w=7 NBv:unsat 0s
+  #21 n=29 H=5 w=10 NBv:unsat 1s
+  #22 n=22 H=5 w=8 NBv:unsat 0s
+  #23 n=24 H=5 w=8 NBv:unsat 0s
+  #24 n=29 H=5 w=11 NBv:unsat 1s
+  #25 n=21 H=5 w=7 NBv:unsat 0s
+  #26 n=21 H=5 w=8 NBv:unsat 0s
+  #28 n=22 H=5 w=7 NBv:unsat 0s
+  #29 n=19 H=5 w=6 NBv:unsat 0s
+  #30 n=26 H=5 w=9 NBv:unsat 0s
+  #31 n=30 H=6 w=9 NBv:unsat 0s
+  #32 n=26 H=5 w=9 NBv:unsat 0s
+  #33 n=17 H=5 w=6 NBv:unsat 0s
+  #35 n=21 H=6 w=5 NBv:unsat 0s
+  #36 n=20 H=5 w=7 NBv:unsat 0s
+  #37 n=19 H=5 w=6 NBv:unsat 0s
+  #38 n=19 H=6 w=5 NBv:unsat 0s
+  #39 n=21 H=6 w=6 NBv:unsat 0s
+TOTAL {('NBv', 'unsat'): 35}

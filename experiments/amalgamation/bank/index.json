@@ -1321,5 +1321,33 @@
   "source": "closure 7 14 10 20 idx 18, k = 3 (brief run 44, ex44.py NCCr with HU2 NB2; verdict362/verify362.py brute force)",
   "statement": "UpBandC1(3): HU_2 (no lower cell at any high column above an element of height <= 2) and NB_2 (b-fixed points of height <= 2 in their stage) do not exclude a cycle of height-3 rows in the exit-up relation. TK_2 (HT on the stage R_2) fails, top enters at R_2, so StageC1 is not refuted.",
   "world": "relaxation: HU_2 and NB_2 only, k = 3"
+ },
+ {
+  "file": "s363_chain_k4_h6.json",
+  "section": "§363",
+  "source": "direct363/ex7_CHs_CHi_CHim_4_closure_6_12_9_40.json #11 (re-checked by direct363/verify363.py)",
+  "statement": "Kleene-chain lemmas for NB: CHi (every element x_i of the Kleene chain x_0 = ⊥, x_{i+1} = F(x_i,u) of a b-fixed column u lies in R_i), CHs (each chain step w → c enters directly: c ≤ a(w) or b(c) ≤ w), and NBE (some x < u with u ≤ F(x,u) is ⊥ or diagonal-prefixed). All three fail on this one model; NB itself holds here.",
+  "world": "none (arbitrary monotone F); no world hypothesis"
+ },
+ {
+  "file": "s363_nbminwit_h6.json",
+  "section": "§363",
+  "source": "direct363/ex7_G4_G5_G4m_4_closure_6_12_9_40.json #11 (re-checked by direct363/verify363.py)",
+  "statement": "NBA: for a b-fixed u, every minimal x < u with u ≤ F(x,u), x ≠ ⊥, lies in R_{h x}.",
+  "world": "none (arbitrary monotone F); no world hypothesis"
+ },
+ {
+  "file": "s363_g4_h6.json",
+  "section": "§363",
+  "source": "direct363/ex7_G4_G5_G4m_4_closure_6_12_9_40.json #11 (re-checked by direct363/verify363.py)",
+  "statement": "G4: every t ≠ ⊥ with t ≤ F(t,t) lies in R_{h t} (the diagonal-POST generalization of NB; the diagonal-FIXED one, G5, is diagGood_of_ohBelow).",
+  "world": "none (arbitrary monotone F); no world hypothesis"
+ },
+ {
+  "file": "s363_chainh_h6.json",
+  "section": "§363",
+  "source": "direct363/ex7_G4_G5_G4m_4_closure_6_12_9_40.json #35 (re-checked by direct363/verify363.py)",
+  "statement": "CHh: every nonzero element x of the Kleene chain of a b-fixed column lies in R_{h x}.",
+  "world": "none (arbitrary monotone F); no world hypothesis"
  }
 ]

@@ -1,0 +1,6 @@
+k 5 cols ['NBD', 'NBDc'] corpus ['tall', '10', '4', '1', '8']  [] part (1, 2)
+  #1 n=45 H=10 w=8 NBD:SAT(X=[15, 23, 25, 26, 29] sinks=[] good=[]) NBDc:SAT(X=[15, 23, 25, 26, 29] sinks=[] good=[]) 2s
+  #3 n=38 H=10 w=7 NBD:SAT(X=[21, 22, 23] sinks=[] good=[]) NBDc:SAT(X=[21, 22, 23] sinks=[] good=[]) 1s
+  #5 n=33 H=10 w=7 NBD:SAT(X=[16] sinks=[] good=[]) NBDc:SAT(X=[16] sinks=[] good=[]) 1s
+  #7 n=38 H=10 w=7 NBD:SAT(X=[20, 23, 24] sinks=[] good=[]) NBDc:SAT(X=[20, 21, 23, 24] sinks=[] good=[]) 1s
+TOTAL {('NBD', 'SAT'): 4, ('NBDc', 'SAT'): 4}

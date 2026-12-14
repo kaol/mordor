@@ -30,7 +30,8 @@ height-`k` rows in the exit-up relation.
   cycle line points into its own edge meet.
 * Proviso everywhere: every nonzero `b`-fixed `u` (`b u = u`) of height `≤ k − 1` lies in `R_{h u}`. In the
   DiagFree world this says no such `u` exists (it would be a diagonal base); 0 of 324 stored models violate it
-  inside the world (samples only).
+  inside the world (samples only). Discharged in `StageNB.lean` (§34.3z³⁶³): a `b`-fixed `u` has `F u u ≤ u`, so
+  `diagGood_of_ohBelow` places it from `OHAt` below `k` (`nb_of_ohBelow`; unconditional for `k ≤ 4`).
 -/
 
 namespace Mordor.OrbitHeight

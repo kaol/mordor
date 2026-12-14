@@ -1,0 +1,10 @@
+k 3 cols ['G4', 'G5', 'G4m'] corpus ['closure', '6', '12', '9', '8']  [] part None
+  #0 n=18 H=6 w=4 G4:SAT(X=[2, 3, 4, 5] sinks=[] good=[]) G5:unsat G4m:SAT(X=[3, 6] sinks=[] good=[]) 0s
+  #1 n=25 H=5 w=8 G4:SAT(X=[1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13] sinks=[] good=[]) G5:unsat G4m:SAT(X=[5, 8, 9, 10, 12, 13] sinks=[] good=[]) 0s
+  #2 n=24 H=5 w=7 G4:SAT(X=[1, 2, 3, 5, 6, 7, 8, 9, 10] sinks=[] good=[]) G5:unsat G4m:SAT(X=[5, 7, 10] sinks=[] good=[]) 0s
+  #3 n=24 H=6 w=6 G4:SAT(X=[1, 2, 4, 5, 6, 7, 8, 9] sinks=[] good=[]) G5:unsat G4m:SAT(X=[4, 5, 6, 7, 8, 9] sinks=[] good=[]) 0s
+  #4 n=29 H=5 w=11 G4:SAT(X=[1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] sinks=[] good=[]) G5:unsat G4m:SAT(X=[2, 7, 8, 9, 10, 11, 12, 13, 15] sinks=[] good=[]) 1s
+  #5 n=24 H=5 w=8 G4:SAT(X=[1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13] sinks=[] good=[]) G5:unsat G4m:SAT(X=[6, 8, 9, 10, 11, 12, 13] sinks=[] good=[]) 0s
+  #6 n=28 H=6 w=8 G4:SAT(X=[1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12] sinks=[] good=[]) G5:unsat G4m:SAT(X=[3, 6, 9, 10, 12] sinks=[] good=[]) 0s
+  #7 n=24 H=6 w=7 G4:SAT(X=[1, 2, 3, 4, 6, 7, 8, 9, 10, 11] sinks=[] good=[]) G5:unsat G4m:SAT(X=[1, 2, 5, 6, 7, 8, 9, 10, 11] sinks=[] good=[]) 0s
+TOTAL {('G4', 'SAT'): 8, ('G5', 'unsat'): 8, ('G4m', 'SAT'): 8}

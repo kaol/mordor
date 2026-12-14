@@ -1,0 +1,10 @@
+k 3 cols ['NBx', 'NBv'] corpus ['tall', '9', '4', '1', '8'] nodf [] part None
+  #0 n=22 H=9 w=4 NBx:SAT(X=[7] sinks=[] good=[]) NBv:unsat 0s
+  #1 n=32 H=9 w=7 NBx:SAT(X=[5] sinks=[] good=[]) NBv:unsat 1s
+  #2 n=29 H=9 w=5 NBx:SAT(X=[9] sinks=[] good=[]) NBv:unsat 1s
+  #3 n=34 H=9 w=8 NBx:SAT(X=[15] sinks=[] good=[]) NBv:unsat 1s
+  #4 n=33 H=9 w=7 NBx:SAT(X=[5] sinks=[] good=[]) NBv:unsat 1s
+  #5 n=22 H=9 w=5 NBx:SAT(X=[1] sinks=[] good=[]) NBv:unsat 0s
+  #6 n=33 H=9 w=6 NBx:SAT(X=[5] sinks=[] good=[]) NBv:unsat 1s
+  #7 n=44 H=9 w=9 NBx:SAT(X=[10] sinks=[] good=[]) NBv:unsat 5s
+TOTAL {('NBx', 'SAT'): 8, ('NBv', 'unsat'): 8}

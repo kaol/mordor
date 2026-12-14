@@ -1,0 +1,99 @@
+import Mordor.StageHinge
+import Mordor.FeederStage
+
+/-!
+# StageNB (§34.3z³⁶³): the `b`-fixed proviso of `StageHinge` is the main theorem below `k`
+
+`StageHinge.lean` (brief run 44) proved its stage-hinge results under the proviso NB: every `b`-fixed `u`
+(`b u = u`) of height `≤ j` lies in `R_{h u}`. This file discharges NB from `OHAt` below `k`, the hypothesis every
+level-`k` result already carries (`envViol_goodK_ohBelow`, `good_of_dip`, …), and unconditionally for `k ≤ 4`.
+
+* `nb_of_ohBelow`: a `b`-fixed `u` is diagonal-prefixed (`F u u = F (b u) u ≤ b u = u`, `col_b`), so
+  `diagGood_of_ohBelow` (the interval `[⊥, u]` and `OHAt (h u)`) puts it in `R_{h u}`.
+* `htUp_of_tk_ohBelow`, `noCycleK_cover_stage_ohBelow`, `noTriangleK_stage_ohBelow`: the StageHinge results
+  without the proviso, given `OHAt` below `k`; `…_le_four` versions are unconditional (`ohAt_lt_four`).
+
+Converse placement (paper, from `top_mem_of_b_top`): NB at height `n` in EVERY lattice is the case `b ⊤ = ⊤` of
+`OHAt n`, the only case `top_mem_reduction` leaves open, applied to `[⊥, u]` (which `F` preserves, `F u u = u`).
+So NB is not a separate rung: it is the main theorem at heights `< k`, supplied by the height induction.
+-/
+
+namespace Mordor.OrbitHeight
+
+open Mordor Mordor.Ground Mordor.GapPotential
+
+set_option linter.unusedSectionVars false
+
+universe u
+
+variable {α : Type u} [CompleteLattice α] {F : α →o α →o α}
+
+/-- **NB from the main theorem below `k`.** Every `b`-fixed `u` of height `≤ k - 1` lies in `R_{h u}`. -/
+theorem nb_of_ohBelow {k H : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : NoChain α (H + 1)) (hk : 1 ≤ k) :
+    ∀ u : α, height H u ≤ k - 1 → b F u = u → u ∈ Rk F (height H u) := fun u hu hbu => by
+  have hdp : F u u ≤ u := by
+    have h := (col_b (F := F) u).le
+    rwa [hbu] at h
+  exact diagGood_of_ohBelow IH hn hdp (by omega)
+
+/-- NB unconditionally at heights `≤ 3`. -/
+theorem nb_le_four {k H : ℕ} (hk4 : k ≤ 4) (hn : NoChain α (H + 1)) (hk : 1 ≤ k) :
+    ∀ u : α, height H u ≤ k - 1 → b F u = u → u ∈ Rk F (height H u) :=
+  nb_of_ohBelow (fun H' h => ohAt_lt_four H' (by omega)) hn hk
+
+/-- **Stage ⟹ upward height band**, without the proviso. -/
+theorem htUp_of_tk_ohBelow {H k j : ℕ} (IH : ∀ H' < j + 1, OHAt.{u} H') (hn : NoChain α (H + 1))
+    (htk : TK F H k j) {s : α} (hs : height H s ≤ j) {B : α} (hsB : s ≤ B) (hB : k + 1 < height H B) :
+    ¬ F s B ≤ s :=
+  htUp_of_tk hn htk (fun u hu hbu => nb_of_ohBelow IH hn (by omega) u (by omega) hbu) hs hsB hB
+
+/-- **StageC1 over a common lower cover**, without the proviso, from `OHAt` below `k`. -/
+theorem noCycleK_cover_stage_ohBelow {H k : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : NoChain α (H + 1))
+    (htk : TK F H k (k - 1)) {s : α} (hs : height H s + 1 = k)
+    (idx : α → ℕ) (S : Set α) (hSne : S.Nonempty)
+    (hlow : ∀ c ∈ S, height H ((F c)^[idx c] (⊤ : α)) ≤ k + 1)
+    (hk : ∀ c ∈ S, height H c = k) (hsc : ∀ c ∈ S, s ≤ c) (hself : ∀ c ∈ S, c ≤ (F c)^[idx c] (⊤ : α))
+    (hsucc : ∀ c ∈ S, ∃ e ∈ S, e ≤ (F c)^[idx c] (⊤ : α) ∧ (F e)^[idx e] (⊤ : α) ≠ (F c)^[idx c] (⊤ : α))
+    (hpred : ∀ c ∈ S, ∃ p ∈ S, c ≤ (F p)^[idx p] (⊤ : α) ∧ (F c)^[idx c] (⊤ : α) ≠ (F p)^[idx p] (⊤ : α)) :
+    False :=
+  noCycleK_cover_stage hn htk (nb_of_ohBelow IH hn (by omega)) hs idx S hSne hlow hk hsc hself hsucc hpred
+
+/-- **StageC1 for triangles**, without the proviso, from `OHAt` below `k`. -/
+theorem noTriangleK_stage_ohBelow {H k : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : NoChain α (H + 1))
+    (hk1 : 1 ≤ k) (htk : TK F H k (k - 1))
+    {c₁ c₂ c₃ : α} {i₁ i₂ i₃ : ℕ}
+    (hc₁ : height H c₁ = k) (hc₂ : height H c₂ = k) (hc₃ : height H c₃ = k)
+    (n12 : c₁ ≠ c₂) (n23 : c₂ ≠ c₃)
+    (h₁ : height H ((F c₁)^[i₁] (⊤ : α)) = k + 1) (h₂ : height H ((F c₂)^[i₂] (⊤ : α)) = k + 1)
+    (h₃ : height H ((F c₃)^[i₃] (⊤ : α)) = k + 1)
+    (h11 : c₁ ≤ (F c₁)^[i₁] (⊤ : α)) (h21 : c₂ ≤ (F c₁)^[i₁] (⊤ : α))
+    (h22 : c₂ ≤ (F c₂)^[i₂] (⊤ : α)) (h32 : c₃ ≤ (F c₂)^[i₂] (⊤ : α))
+    (h33 : c₃ ≤ (F c₃)^[i₃] (⊤ : α)) (h13 : c₁ ≤ (F c₃)^[i₃] (⊤ : α))
+    (d12 : (F c₁)^[i₁] (⊤ : α) ≠ (F c₂)^[i₂] (⊤ : α)) (d23 : (F c₂)^[i₂] (⊤ : α) ≠ (F c₃)^[i₃] (⊤ : α))
+    (d13 : (F c₁)^[i₁] (⊤ : α) ≠ (F c₃)^[i₃] (⊤ : α)) : False :=
+  noTriangleK_stage hn htk (nb_of_ohBelow IH hn hk1) hc₁ hc₂ hc₃ n12 n23 h₁ h₂ h₃ h11 h21 h22 h32 h33 h13
+    d12 d23 d13
+
+/-- StageC1 over a common lower cover, unconditionally for `k ≤ 4`. -/
+theorem noCycleK_cover_stage_le_four {H k : ℕ} (hk4 : k ≤ 4) (hn : NoChain α (H + 1))
+    (htk : TK F H k (k - 1)) {s : α} (hs : height H s + 1 = k)
+    (idx : α → ℕ) (S : Set α) (hSne : S.Nonempty)
+    (hlow : ∀ c ∈ S, height H ((F c)^[idx c] (⊤ : α)) ≤ k + 1)
+    (hk : ∀ c ∈ S, height H c = k) (hsc : ∀ c ∈ S, s ≤ c) (hself : ∀ c ∈ S, c ≤ (F c)^[idx c] (⊤ : α))
+    (hsucc : ∀ c ∈ S, ∃ e ∈ S, e ≤ (F c)^[idx c] (⊤ : α) ∧ (F e)^[idx e] (⊤ : α) ≠ (F c)^[idx c] (⊤ : α))
+    (hpred : ∀ c ∈ S, ∃ p ∈ S, c ≤ (F p)^[idx p] (⊤ : α) ∧ (F c)^[idx c] (⊤ : α) ≠ (F p)^[idx p] (⊤ : α)) :
+    False :=
+  noCycleK_cover_stage_ohBelow (fun H' h => ohAt_lt_four H' (by omega)) hn htk hs idx S hSne hlow hk hsc
+    hself hsucc hpred
+
+/-- **Converse placement: NB at the top is the open case of the main theorem.** Given `OHAt` below `H`, `OHAt H`
+follows from NB for the top alone (`b ⊤ = ⊤ → ⊤ ∈ R_{h ⊤}`); the case `b ⊤ ≠ ⊤` is `top_mem_of_b_top`. -/
+theorem ohAt_of_nbTop {H : ℕ} (IH : ∀ H' < H, OHAt.{u} H')
+    (hnb : ∀ (β : Type u) [CompleteLattice β] (G : β →o β →o β), NoChain β (H + 1) → b G ⊤ = ⊤ →
+      (⊤ : β) ∈ Rk G (height H (⊤ : β))) : OHAt.{u} H := by
+  intro β _ G hn
+  by_cases hb : b G ⊤ = ⊤
+  · exact Rk_mono (height_le _) (hnb β G hn hb)
+  · exact top_mem_of_b_top IH hn hb
+
+end Mordor.OrbitHeight

@@ -1,0 +1,10 @@
+k 2 cols ['NBx', 'NBv'] corpus ['closure', '6', '12', '9', '8'] nodf [] part None
+  #0 n=18 H=6 w=4 NBx:SAT(X=[1] sinks=[] good=[]) NBv:unsat 0s
+  #1 n=25 H=5 w=8 NBx:SAT(X=[2] sinks=[] good=[]) NBv:unsat 1s
+  #2 n=24 H=5 w=7 NBx:SAT(X=[2] sinks=[] good=[]) NBv:unsat 0s
+  #3 n=24 H=6 w=6 NBx:SAT(X=[4] sinks=[] good=[]) NBv:unsat 0s
+  #4 n=29 H=5 w=11 NBx:SAT(X=[3] sinks=[] good=[]) NBv:unsat 1s
+  #5 n=24 H=5 w=8 NBx:SAT(X=[4] sinks=[] good=[]) NBv:unsat 0s
+  #6 n=28 H=6 w=8 NBx:SAT(X=[4] sinks=[] good=[]) NBv:unsat 1s
+  #7 n=24 H=6 w=7 NBx:SAT(X=[5] sinks=[] good=[]) NBv:unsat 0s
+TOTAL {('NBx', 'SAT'): 8, ('NBv', 'unsat'): 8}

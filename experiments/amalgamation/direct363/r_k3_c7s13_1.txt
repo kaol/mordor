@@ -1,0 +1,12 @@
+k 3 cols ['NBx', 'NBv'] corpus ['closure', '7', '14', '13', '20']  [] part (1, 2)
+  #1 n=32 H=6 w=11 NBx:unsat NBv:unsat 1s
+  #3 n=50 H=6 w=15 NBx:unsat NBv:unsat 5s
+  #5 n=36 H=7 w=12 NBx:unsat NBv:unsat 1s
+  #7 n=28 H=6 w=9 NBx:unsat NBv:unsat 0s
+  #9 n=42 H=6 w=11 NBx:unsat NBv:unsat 2s
+  #11 n=61 H=6 w=17 NBx:unsat NBv:unsat 9s
+  #13 n=39 H=6 w=13 NBx:unsat NBv:unsat 2s
+  #15 n=38 H=5 w=12 NBx:unsat NBv:unsat 1s
+  #17 n=40 H=6 w=13 NBx:unsat NBv:unsat 2s
+  #19 n=30 H=5 w=10 NBx:unsat NBv:unsat 1s
+TOTAL {('NBx', 'unsat'): 10, ('NBv', 'unsat'): 10}

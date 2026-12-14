@@ -1,0 +1,16 @@
+k 4 cols ['NBD', 'NBDc'] corpus ['closure', '6', '12', '9', '40']  [] part None
+  #0 n=18 H=6 w=4 NBD:SAT(X=[9, 10, 11] sinks=[] good=[]) NBDc:SAT(X=[9, 10, 11] sinks=[] good=[]) 0s
+  #3 n=24 H=6 w=6 NBD:SAT(X=[13, 14, 15, 16] sinks=[] good=[]) NBDc:SAT(X=[13, 14, 15, 16] sinks=[] good=[]) 0s
+  #6 n=28 H=6 w=8 NBD:SAT(X=[17, 18, 19, 20] sinks=[] good=[]) NBDc:SAT(X=[17, 18, 19, 20] sinks=[] good=[]) 0s
+  #7 n=24 H=6 w=7 NBD:SAT(X=[13, 16, 17, 18] sinks=[] good=[]) NBDc:SAT(X=[13, 16, 17, 18] sinks=[] good=[]) 0s
+  #10 n=26 H=6 w=8 NBD:SAT(X=[9, 15, 18, 19, 20] sinks=[] good=[]) NBDc:SAT(X=[9, 15, 18, 19, 20] sinks=[] good=[]) 0s
+  #11 n=16 H=6 w=4 NBD:SAT(X=[8] sinks=[] good=[]) NBDc:SAT(X=[8] sinks=[] good=[]) 0s
+  #12 n=38 H=6 w=12 NBD:SAT(X=[23, 24, 25, 26, 27, 28] sinks=[] good=[]) NBDc:SAT(X=[23, 24, 25, 26, 27, 28] sinks=[] good=[]) 1s
+  #17 n=27 H=6 w=7 NBD:SAT(X=[16, 17, 18, 19] sinks=[] good=[]) NBDc:SAT(X=[16, 17, 18, 19] sinks=[] good=[]) 0s
+  #18 n=22 H=6 w=6 NBD:SAT(X=[14, 15, 16] sinks=[] good=[]) NBDc:SAT(X=[14, 15, 16] sinks=[] good=[]) 0s
+  #19 n=24 H=6 w=7 NBD:SAT(X=[15, 16, 17, 18] sinks=[] good=[]) NBDc:SAT(X=[15, 16, 17, 18] sinks=[] good=[]) 0s
+  #31 n=30 H=6 w=9 NBD:SAT(X=[17, 18, 19, 20, 21] sinks=[] good=[]) NBDc:SAT(X=[17, 18, 19, 20, 21] sinks=[] good=[]) 0s
+  #35 n=21 H=6 w=5 NBD:SAT(X=[6, 12, 13] sinks=[] good=[]) NBDc:SAT(X=[6, 12, 13] sinks=[] good=[]) 0s
+  #38 n=19 H=6 w=5 NBD:SAT(X=[12, 13] sinks=[] good=[]) NBDc:SAT(X=[12, 13] sinks=[] good=[]) 0s
+  #39 n=21 H=6 w=6 NBD:SAT(X=[12, 13, 14, 15] sinks=[] good=[]) NBDc:SAT(X=[12, 13, 14, 15] sinks=[] good=[]) 0s
+TOTAL {('NBD', 'SAT'): 14, ('NBDc', 'SAT'): 14}

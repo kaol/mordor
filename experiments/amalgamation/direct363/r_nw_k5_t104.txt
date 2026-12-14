@@ -1,0 +1,10 @@
+k 5 cols ['NBv'] corpus ['tall', '10', '4', '1', '8']  [] part None
+  #0 n=33 H=10 w=6 NBv:unsat 1s
+  #1 n=45 H=10 w=8 NBv:unsat 3s
+  #2 n=34 H=10 w=7 NBv:unsat 1s
+  #3 n=38 H=10 w=7 NBv:unsat 2s
+  #4 n=38 H=10 w=7 NBv:unsat 2s
+  #5 n=33 H=10 w=7 NBv:unsat 1s
+  #6 n=28 H=10 w=5 NBv:unsat 0s
+  #7 n=38 H=10 w=7 NBv:unsat 1s
+TOTAL {('NBv', 'unsat'): 8}

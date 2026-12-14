@@ -1,0 +1,6 @@
+k 5 cols ['G4', 'G5', 'G4m'] corpus ['tall', '10', '4', '1', '8']  [] part (0, 2)
+  #0 n=33 H=10 w=6 G4:SAT(X=[1, 5, 11, 12, 14, 16, 17] sinks=[] good=[]) G5:unsat G4m:SAT(X=[3, 6, 15] sinks=[] good=[]) 1s
+  #2 n=34 H=10 w=7 G4:SAT(X=[15, 16] sinks=[] good=[]) G5:unsat G4m:SAT(X=[13, 18, 20] sinks=[] good=[]) 1s
+  #4 n=38 H=10 w=7 G4:SAT(X=[6, 9, 10, 15, 17] sinks=[] good=[]) G5:unsat G4m:SAT(X=[12, 18] sinks=[] good=[]) 3s
+  #6 n=28 H=10 w=5 G4:SAT(X=[2, 3, 5, 6, 7, 8, 11, 12] sinks=[] good=[]) G5:unsat G4m:SAT(X=[1, 4, 15, 16] sinks=[] good=[]) 1s
+TOTAL {('G4', 'SAT'): 4, ('G5', 'unsat'): 4, ('G4m', 'SAT'): 4}

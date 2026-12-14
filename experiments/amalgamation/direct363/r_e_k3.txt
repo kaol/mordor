@@ -1,0 +1,10 @@
+k 3 cols ['NBE', 'NBF'] corpus ['closure', '6', '12', '9', '8']  [] part None
+  #0 n=18 H=6 w=4 NBE:SAT(X=[6] sinks=[] good=[]) NBF:SAT(X=[4, 5, 6, 7] sinks=[] good=[]) 0s
+  #1 n=25 H=5 w=8 NBE:SAT(X=[13] sinks=[] good=[]) NBF:SAT(X=[8, 9, 10, 11, 12, 13, 14] sinks=[] good=[]) 0s
+  #2 n=24 H=5 w=7 NBE:SAT(X=[8] sinks=[] good=[]) NBF:SAT(X=[7, 8, 9, 10, 11] sinks=[] good=[]) 0s
+  #3 n=24 H=6 w=6 NBE:SAT(X=[8] sinks=[] good=[]) NBF:SAT(X=[5, 6, 7, 8, 9, 10] sinks=[] good=[]) 0s
+  #4 n=29 H=5 w=11 NBE:SAT(X=[11] sinks=[] good=[]) NBF:SAT(X=[9, 10, 11, 12, 13, 14, 15, 16, 17] sinks=[] good=[]) 1s
+  #5 n=24 H=5 w=8 NBE:SAT(X=[14] sinks=[] good=[]) NBF:SAT(X=[12, 13, 14] sinks=[] good=[]) 0s
+  #6 n=28 H=6 w=8 NBE:SAT(X=[8] sinks=[] good=[]) NBF:SAT(X=[7, 8, 9, 10, 11, 12, 13] sinks=[] good=[]) 1s
+  #7 n=24 H=6 w=7 NBE:SAT(X=[8] sinks=[] good=[]) NBF:SAT(X=[6, 7, 8, 9, 10, 11, 12] sinks=[] good=[]) 0s
+TOTAL {('NBE', 'SAT'): 8, ('NBF', 'SAT'): 8}

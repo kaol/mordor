@@ -221,3 +221,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁵⁹: `direct359/` — AbsMCc and MCc refuted on open configurations (length ≥ 4, meet ⊥) in two encodings (abs2.py, ex5 noworld); local HT below the rows kills every refuting model (abs3.py, ex5 HT1). Banked s359_mcc_k2_h6.
 - §34.3z³⁶⁰: `brief360/` (brief run 43 archive: edge.py, replay_k3.py, anatomy) and `verdict360/` (verify360.py brute-force check of its counterexamples; em.py, second encoding of EdgeMCc). Banked s360_lmcc_k3_h6, s360_edgemcc_k3_h7, s360_edgeonly_k2_h6.
 - §34.3z³⁶¹: `direct361/` — k = 3 world and ablation runs for C1 (ex5 flags TKj/HTj/AHj); ex6.py adds XSL/XSLm (XSecondLine refuted). Banked s361_xsecondline_k2.
+- §34.3z³⁶²: `brief362/` (brief run 44 archive: ex44.py, anatomy and replay scripts) and `verdict362/` (verify362.py brute-force check; hu.py, second encoding of UpBandC1(2)). Banked s362_upband_k3_h6, s362_upband_k3_h7.

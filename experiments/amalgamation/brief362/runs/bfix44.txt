@@ -1,0 +1,1 @@
+{'models': 324, 'DP chains to bot': 3125, 'models with low nonzero b-fixed': 5}

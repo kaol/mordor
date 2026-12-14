@@ -1,0 +1,22 @@
+k 2 | SAT = a first-landing chordless cycle (m>=4, meet bot) with F monotone, lines closed, HT on the set
+  # 0 {} 0s
+  # 2 {} 0s
+  # 4 {} 0s
+  # 6 {} 0s
+  # 8 {} 0s
+  # 10 {'open': 1, ('AbsMCc3', 'SAT'): 1, ('HU', 'unsat'): 1} 1s
+  # 12 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 14 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 16 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 18 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 20 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 22 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 24 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 26 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 28 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 30 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 32 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 34 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 36 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+  # 38 {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5} 12s
+TOTAL {'open': 5, ('AbsMCc3', 'SAT'): 5, ('HU', 'unsat'): 5}

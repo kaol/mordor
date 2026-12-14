@@ -1,0 +1,15 @@
+§34.3z³⁶² verdict on brief run 44 (archive brief362/). Every SAT model replayed by brute force.
+
+1. verify362.py (own brute force from the statements): all three brief counterexamples confirmed.
+   b44_topstage_atk_k2_h6 (= bank s355_polygon_girth5_k2), k 2, n 24: cycle core [6..10]; TK_0 true, TK_1 false;
+     top first enters R_2; R_1 heights <= 3 -> refutes TopStage and ATK; StageC1 not refuted (TK_1 fails)
+   b44_upband_k3_h6, k 3, n 61 (closure 7 14 13 20 #11): cycle core of 7 rows; HU_2 and NB_2 true; TK_2 false
+   b44_upband_k3_h7, k 3, n 63 (closure 7 14 10 20 #18): cycle core of 7 rows; HU_2 and NB_2 true; TK_2 false
+   Banked s362_upband_k3_h6, s362_upband_k3_h7; s355_polygon_girth5_k2 annotated.
+2. hu.py (from verdict360/em.py; independent of the brief's ex44.py): per open configuration at k = 2 (chordless,
+   length 5-6, meet bot, first landings), HU = HT at every element of height <= k-1 at high columns above it
+   (NB not imposed, so the tested statement is stronger than UpBandC1(2)); mutant AbsMCc3 (HT at the meet only):
+     closure 6 12 9 40   open 5   AbsMCc3 SAT 5   HU unsat 5
+     tall 8 4 1 24       open 6   AbsMCc3 SAT 6   HU unsat 6
+     closure 7 14 10 20  open 28 (parts 0, 2, 3 cut at the time cap)   AbsMCc3 SAT 28   HU unsat 28
+   -> UpBandC1(2), even without NB, holds with power in a second encoding (brief: ex44 0/40 on closure 6 12 9 40).

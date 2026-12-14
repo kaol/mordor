@@ -1,0 +1,14 @@
+k 2 | SAT = a first-landing chordless cycle (m>=4, meet bot) with F monotone, lines closed, HT on the set
+  # 1 {} 0s
+  # 3 {} 0s
+  # 5 {} 0s
+  # 7 {} 0s
+  # 9 {} 0s
+  # 11 {} 0s
+  # 13 {} 0s
+  # 15 {} 0s
+  # 17 {} 0s
+  # 19 {} 0s
+  # 21 {} 0s
+  # 23 {} 0s
+TOTAL {}

@@ -1,0 +1,5 @@
+k 2 | SAT = a first-landing chordless cycle (m>=4, meet bot) with F monotone, lines closed, HT on the set
+  # 2 {'open': 11, ('AbsMCc3', 'SAT'): 11, ('HU', 'unsat'): 11} 55s
+  # 6 {'open': 11, ('AbsMCc3', 'SAT'): 11, ('HU', 'unsat'): 11} 55s
+  # 10 {'open': 14, ('AbsMCc3', 'SAT'): 14, ('HU', 'unsat'): 14} 72s
+  # 14 {'open': 14, ('AbsMCc3', 'SAT'): 14, ('HU', 'unsat'): 14} 72s

@@ -1,0 +1,5 @@
+ex2_NCCn_NCCr_2_closure_6_12_9_8.json 12 NCCn k 2 n 24 low b-fixed [(3, 1, 1)] W False DF False
+ex2_NCCn_NCCr_2_closure_6_12_9_8.json 13 NCCr k 2 n 24 low b-fixed [(3, 1, 1)] W False DF False
+ex2_NCCn_NCCr_2_tall_8_4_1_8.json 0 NCCn k 2 n 19 low b-fixed [(3, 1, 1)] W False DF False
+ex2_NCCn_NCCr_2_tall_8_4_1_8.json 1 NCCr k 2 n 19 low b-fixed [(3, 1, 1)] W False DF False
+ex2_NCCr_2_closure_6_12_9_8.json 4 NCCr k 2 n 24 low b-fixed [(1, 1, 1)] W False DF False

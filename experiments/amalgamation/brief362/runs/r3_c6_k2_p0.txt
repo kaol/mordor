@@ -1,0 +1,12 @@
+k 2 cols ['NCCr', 'NCCrH'] corpus ['closure', '6', '12', '9', '40']  [] part (0, 4)
+  #0 n=18 H=6 w=4 NCCr:unsat NCCrH:unsat 0s
+  #4 n=29 H=5 w=11 NCCr:unsat NCCrH:unsat 7s
+  #8 n=16 H=4 w=6 NCCr:unsat NCCrH:unsat 0s
+  #12 n=38 H=6 w=12 NCCr:unsat NCCrH:unsat 77s
+  #16 n=22 H=4 w=10 NCCr:unsat NCCrH:unsat 1s
+  #20 n=17 H=4 w=6 NCCr:unsat NCCrH:unsat 0s
+  #24 n=29 H=5 w=11 NCCr:unsat NCCrH:unsat 9s
+  #28 n=22 H=5 w=7 NCCr:unsat NCCrH:unsat 1s
+  #32 n=26 H=5 w=9 NCCr:unsat NCCrH:unsat 4s
+  #36 n=20 H=5 w=7 NCCr:unsat NCCrH:unsat 0s
+TOTAL {('NCCr', 'unsat'): 10, ('NCCrH', 'unsat'): 10}

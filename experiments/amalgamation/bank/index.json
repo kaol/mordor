@@ -1235,7 +1235,7 @@
   "file": "s355_polygon_girth5_k2.json",
   "section": "§355",
   "source": "direct354/ex3.py NCCr with flag HT0, closure 6 12 9 8 idx 3 (re-checked by brute force)",
-  "statement": "C1 (NoClosedCycle) for m >= 4 with HT only at height k-2 (k = 2: F(bot, y) != bot at high y): a triangle-free directed 5-cycle 6->7->10->9->8->6 of height-2 rows, landings 11, 15, 16, 13, 12; every row covers their meet 4, and HT_{k-1} fails only at 4 (F(4, y) = 4 for high y). TightCycle.noCycleK_cover excludes it once HT holds at 4.",
+  "statement": "C1 (NoClosedCycle) for m >= 4 with HT only at height k-2 (k = 2: F(bot, y) != bot at high y): a triangle-free directed 5-cycle 6->7->10->9->8->6 of height-2 rows, landings 11, 15, 16, 13, 12; every row covers their meet 4, and HT_{k-1} fails only at 4 (F(4, y) = 4 for high y). TightCycle.noCycleK_cover excludes it once HT holds at 4. §362: also refutes TopStage (TK_{k-2} and top not in R_{k-1} => no cycle) and ATK (R_{k-1} of height <= k+1 => no cycle) at k = 2 (brief run 44; verdict362/verify362.py).",
   "world": "relaxation: HT_{k-2} only, k = 2 (not the residue world)"
  },
  {
@@ -1307,5 +1307,19 @@
   "source": "direct361/ex6.py column XSL, closure 6 12 9 8 idx 0, k = 2 (full world W(2) ∧ DiagFree; re-checked by an independent brute-force script)",
   "statement": "XSecondLine (brief run 43: some on-time exit row lies on a second height-(k+1) descent point of a row above it) at k = 2: 18 elements, H 6; the only exit row 7 (landing 10) is good (fed, not a riser) and lies on no second line. XSL is SAT on 8/8 lattices of closure 6 12 9 8.",
   "world": "W(2) ∧ DiagFree(2)"
+ },
+ {
+  "file": "s362_upband_k3_h6.json",
+  "section": "§362",
+  "source": "closure 7 14 13 20 idx 11, k = 3 (brief run 44, ex44.py NCCr with HU2 NB2; verdict362/verify362.py brute force)",
+  "statement": "UpBandC1(3): HU_2 (no lower cell at any high column above an element of height <= 2) and NB_2 (b-fixed points of height <= 2 in their stage) do not exclude a cycle of height-3 rows in the exit-up relation. TK_2 (HT on the stage R_2) fails, top enters at R_2, so StageC1 is not refuted.",
+  "world": "relaxation: HU_2 and NB_2 only, k = 3"
+ },
+ {
+  "file": "s362_upband_k3_h7.json",
+  "section": "§362",
+  "source": "closure 7 14 10 20 idx 18, k = 3 (brief run 44, ex44.py NCCr with HU2 NB2; verdict362/verify362.py brute force)",
+  "statement": "UpBandC1(3): HU_2 (no lower cell at any high column above an element of height <= 2) and NB_2 (b-fixed points of height <= 2 in their stage) do not exclude a cycle of height-3 rows in the exit-up relation. TK_2 (HT on the stage R_2) fails, top enters at R_2, so StageC1 is not refuted.",
+  "world": "relaxation: HU_2 and NB_2 only, k = 3"
  }
 ]

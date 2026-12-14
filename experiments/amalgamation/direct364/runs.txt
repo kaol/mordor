@@ -11,7 +11,7 @@ verify364.py: brute force from the statements (HU_{k-1}, TK_{k-2}, TK_{k-1}, cyc
    k = 2 HU1 (part 0 of 4): unsat 2/2 (UpBandC1(2), third encoding, smoke test)
    k = 3 closure 7 14 13 20 #11: TK1 SAT (272 s; mutant has power);  TK2 unsat (3510 s) -> StageC1 at k = 3 on #11 holds
    with power in TWO encodings (ex5 §361 and cc3)
-   k = 3 closure 7 14 10 20 #18: TK2: NOT FINISHED (cc3 > 50 CPU-min; owed)
+   k = 3 closure 7 14 10 20 #18: TK2 unsat (4732 s) -> StageC1(3) on #18 in two encodings (ex5 §361 TK2 unsat; TK1 SAT there)
 2. TopBand (ex45.py NCCr, k = 3):
    #11: HU2+TK1 SAT (122 s) | HU2+TK1+TO2 unsat (231 s) | HU2+TO2 unsat (249 s) | TK1+TO2 SAT (12 s) | TO2 SAT (30 s)
    #18: HU2+TK1 SAT (162 s) | HU2+TK1+TO2 unsat (566 s) | HU2+TO2 unsat (557 s)

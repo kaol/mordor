@@ -1,0 +1,25 @@
+§34.3z³⁶⁸ direct round: the bottom row's fixed point a(⊥) and MaxDepth in landing form.
+
+AB(k): HU_{k-1} ∧ a(⊥) ≠ ⊥ admits no cycle of height-k rows (q < λ_q, exit-up edges).
+Flag AB0 encodes a(⊥) ≠ ⊥ as "some y ≠ ⊥ with y ≤ F(⊥, y)" (a post-fixed point of row ⊥ above ⊥); the replay asserts it.
+SAT = a cycle exists. Corpora: closure 7 14 13 20 #11 (61 elements, H 6), closure 7 14 10 20 #18 (H 7), k = 3.
+
+ex48.py (= ex47 + AB0; NCCr column, rank-function encoding of "no cycle"):
+  HU2 AB0  #11   unsat 293 s                       r_hu2_ab_11.txt
+  HU1 AB0  #11   SAT 32 s  (mutant)                r_hu1_ab_11.txt   model ex48_AB0_HU1_..._p11.json
+  HU2 AB0  #18   unsat 639 s (first try hit the 590 s cap; rerun without cap)   r_hu2_ab_18.txt
+cc6.py (= cc5 + world flag AB0; CY column, one-hot cycle-set encoding):
+  HU1+AB0  #11   SAT 115 s (mutant)                r_cc6_ab1_11.txt  model cc6_CY_3_HU1+AB0_....json
+  HU2+AB0  #11   unsat 1741 s                      r_cc6_ab_11.txt
+  k = 2 smoke (HU1+AB0, closure 6 12 9 8 #2): unsat.
+
+Both mutant models re-check under ../verdict367/verify367.py (cycle exists; HT-up fails at heights 2, 3, 6), and in both
+the edge-target sub-cycle lies above a(⊥) (a(⊥) = 3 of height 1: rows 30, 31, 35; a(⊥) = 14 of height 2: rows 28, 29, 36),
+as cycle_above_aBot (HUCycle.lean) proves in general.
+
+Lean (HUCycle.lean): aBot_le_a, aBot_le_desc, land_eq_sup_of_not_le, edgeTarget_above, cycle_above, cycle_above_aBot,
+landBound_bot_of_rowBound, rowBound_bot_of_landBound. So AB(k) ⟸ MaxDepth(k) is proved, and AB's runs are explained by
+MaxDepth(3) (two encodings, §34.3z³⁶⁷). In the residue a ⊥ = ⊥ anyway (a_bot_of_diagFree), so AB carries no world content.
+
+Samples only (anat368.py over the stored HU_2 cycle models): row ⊥'s descent is ⊤ → F(⊥,⊤) → ⊥ in every model;
+F(⊥,⊤) lies below some cycle landing; it is a bridge in some models and of height 2 in s362/s364/s365_hutl.

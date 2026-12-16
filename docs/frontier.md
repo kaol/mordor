@@ -1,14 +1,14 @@
-# Frontier — kaol/mordor @ §34.3z³⁶⁷
+# Frontier — kaol/mordor @ §34.3z³⁶⁸
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁶⁷, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁶⁸, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
 (203 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
 
-- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1502
-  jobs as of §34.3z³⁶³). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
+- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1503
+  jobs as of §34.3z³⁶⁸). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
 - Trust: every file in this lineage (EnvViolProof, LineDipLine, DiagBackGood, PhiBase, LateCover, LevelKCut, LevelKTransfer,
   CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB) uses only `propext`,
   `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Older generated certificate files (Height4/5,
@@ -22,7 +22,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 - Tags: [P] proved in Lean · [p] paper only · [O] open · [R] refuted (exact, banked) · [U] unverified (one encoding or
   samples) · [V] vacuous or untestable here · [N] normal form or restatement (proved equivalent, so no progress in itself).
 - Protocol: after two direct rounds in a row with no new rung, the next round is a brief (§34.3z³⁵², §34.3z³⁵⁶). Brief runs
-  37–44 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰ and ³⁶². The next brief is run 45.
+  37–45 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰, ³⁶² and ³⁶⁷. The next brief is run 46.
 
 ## 1. Definitions (as in the log)
 
@@ -282,6 +282,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                    Depth split under HU_{k−1} alone (no stage):
                        depth 1, triangles [P noCycleK_cover_hu, noTriangleK_hu (§³⁶⁷; before that only under TK)]
                        MaxDepth(k): every cycle has meet ⊥                                      [O, 2 enc k=3 #11 #18]
+                           ⟺ LandMeet(k): every cycle's landings meet in ⊥  [N landBound_bot_of_rowBound, rowBound_bot_of_landBound]
+                           ⟹ AB(k): a cycle forces a ⊥ = ⊥  [P cycle_above_aBot; vacuous in the residue: a_bot_of_diagFree]
                            depth d < k ⟸ level-d cycle in ρ-form on [t, ⊤] under F ⊔ t
                              [p LevelTransfer; P steps iter_sup_eq, sup_cell_iff]; k=3: depth 2 ⟸ UpBandC1^ρ(2)
                        given MaxDepth(3): TopBandH(3) ⟺ BotCycleH(3): HU_2 ∧ TH_1 exclude meet-⊥ cycles   [O]
@@ -426,15 +428,17 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify365.py, one per round with refutations.
 
-## 8. NEXT — after §34.3z³⁶⁷ (verdict on brief run 45)
+## 8. NEXT — after §34.3z³⁶⁸ (direct round)
 
-- **Direct round §34.3z³⁶⁸.**
+- §34.3z³⁶⁸ added the normal form MaxDepth ⟺ LandMeet and the tool `cycle_above` (any common lower bound of a cycle's
+  landings bounds a sub-cycle's rows). AB(k) (a ⊥ ≠ ⊥ excludes cycles) collapses onto MaxDepth.
+- **Direct round §34.3z³⁶⁹.**
   - (a) Lean: LevelTransfer step 3 (landings and edges of `F ⊔ t` equal those of F for rows ≥ t) and ρ-forms of
     `meet_lines` / `noClosedCycleK_up`, to state DepthTwo(3) ⟸ UpBandC1^ρ(2) as a conditional lemma.
-  - (b) BotCycleH(3): anatomy (samples) of meet-⊥ cycles under HU_2 and how TH_1 / the bridge kills them; an exact
-    probe of a bottom-meet statement that does not name the bridge (e.g. something about the cycle's landings' join or
-    `F(⊥, ⊤)`, which the brief's samples found to be the bridge in 4 bank models).
+  - (b) BotCycleH(3) via LandMeet: in a meet-⊥ cycle under HU_2 the landings also meet in ⊥ (if MaxDepth). Exact probe
+    of what TH_1 adds there, phrased on landings (e.g. "some landing lies above a height-k row r ∈ R_1 with F(r,⊤)=⊤").
   - (c) owed: second encoding of BridgeLand(3) and FullLand(3); a calibrated CycleBridge mutant on #18.
+- If §34.3z³⁶⁹ adds no rung: brief run 46 (two direct rounds since run 45).
 - **Owed:** a k = 4 corpus with room under HU_3 (#18 has none); tall 10 4 #6–#7 (k = 2) and k = 4 #3–#7 for PhiCert, CKox,
   CellFix (§34.3z³⁴⁷); the HTTa probe (§34.3z³⁶⁰).
 

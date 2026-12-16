@@ -167,4 +167,91 @@ theorem noTriangleK_hu {H k : ℕ} (hn : NoChain α (H + 1)) (hu : HU F H k (k -
     (fun A hA => land_capture_row hs1 le_rfl hA) (fun A hA => land_capture_row hs2 le_rfl hA)
     (fun A hA => land_capture_row hs3 le_rfl hA) h₁ h₂ h₃ hc₂ hc₁ hc₃ h21 h11 h22 h32 h13 h33 hx₃ hy₂ hz₁
 
+/-! ### The bottom row's fixed point (§34.3z³⁶⁸)
+
+`A = a F ⊥` lies below every descent point of every row, hence below every landing. If `A ≠ ⊥` the landing of a
+height-`k` row `c` with `A ≰ c` is `c ⊔ A`, so two such rows cannot be joined by an exit-up edge. -/
+
+/-- `a F ⊥` lies below `a F q` for every row `q`. -/
+theorem aBot_le_a (q : α) : a F ⊥ ≤ a F q :=
+  le_a ((row_a (F := F) ⊥).symm.le.trans ((F.mono bot_le) (a F ⊥)))
+
+/-- `a F ⊥` lies below every descent point of every row. -/
+theorem aBot_le_desc (q : α) (i : ℕ) : a F ⊥ ≤ (F q)^[i] (⊤ : α) :=
+  (aBot_le_a q).trans (a_le_rowDesc q i)
+
+/-- **Landings off `a F ⊥` are joins.** A height-`(k+1)` element above a height-`k` element `c` and above `A` with
+`A ≰ c` equals `c ⊔ A`. -/
+theorem land_eq_sup_of_not_le {H k : ℕ} (hn : NoChain α (H + 1)) {A c l : α} (hc : height H c = k)
+    (hl : height H l = k + 1) (hcl : c ≤ l) (hAl : A ≤ l) (hAc : ¬ A ≤ c) : l = c ⊔ A := by
+  have hlt : c < c ⊔ A := lt_of_le_of_ne le_sup_left (fun h => hAc (h ▸ le_sup_right))
+  have h1 := height_strictMono hn hlt
+  exact (eq_of_le_of_height_ge hn (sup_le hcl hAl) (by omega)).symm
+
+/-- **Edge targets lie above `A`.** If both landings `λ_c`, `λ_e` (height `k + 1`) lie above `A`, `e` has height `k`,
+`e ≤ λ_e`, `e ≤ λ_c` and `λ_e ≠ λ_c` (an exit-up edge `c → e`), then `A ≤ e`. -/
+theorem edgeTarget_above {H k : ℕ} (hn : NoChain α (H + 1)) {A e lc le' : α}
+    (he : height H e = k) (hlc : height H lc = k + 1) (hle : height H le' = k + 1)
+    (hele : e ≤ le') (hAlc : A ≤ lc) (hAle : A ≤ le') (hedge : e ≤ lc) (hne : le' ≠ lc) : A ≤ e := by
+  by_contra hAe
+  exact hne ((land_eq_sup_of_not_le hn he hle hele hAle hAe).trans
+    (land_eq_sup_of_not_le hn he hlc hedge hAlc hAe).symm)
+
+/-- **A cycle above `A`.** Let `S` be a nonempty successor-closed set of height-`k` rows with landing map `L`
+(`c ≤ L c`, `h (L c) ≤ k + 1`, every `c` has `e ∈ S` with `e ≤ L c`, `L e ≠ L c`), all landings above `A`. Then the
+edge targets in `S` form a nonempty successor-closed subset whose rows all lie above `A`. -/
+theorem cycle_above {H k : ℕ} (hn : NoChain α (H + 1)) {A : α} (L : α → α) (S : Set α) (hSne : S.Nonempty)
+    (hlow : ∀ c ∈ S, height H (L c) ≤ k + 1) (hk : ∀ c ∈ S, height H c = k) (hself : ∀ c ∈ S, c ≤ L c)
+    (hA : ∀ c ∈ S, A ≤ L c) (hsucc : ∀ c ∈ S, ∃ e ∈ S, e ≤ L c ∧ L e ≠ L c) :
+    ∃ S' ⊆ S, S'.Nonempty ∧ (∀ c ∈ S', ∃ e ∈ S', e ≤ L c ∧ L e ≠ L c) ∧ ∀ e ∈ S', A ≤ e := by
+  -- landings of nodes have height exactly `k + 1`
+  have hL : ∀ c ∈ S, height H (L c) = k + 1 := by
+    intro c hc
+    obtain ⟨e, heS, heL, hne⟩ := hsucc c hc
+    have hcL : c < L c := lt_of_le_of_ne (hself c hc) (fun h => hne (by
+      have : e = c := eq_of_le_of_height_ge hn (h ▸ heL) (by rw [hk e heS, hk c hc])
+      rw [this]))
+    have h1 := height_strictMono hn hcL
+    have h2 := hlow c hc
+    have h3 := hk c hc
+    omega
+  refine ⟨{e | e ∈ S ∧ ∃ c ∈ S, e ≤ L c ∧ L e ≠ L c}, fun e he => he.1, ?_, ?_, ?_⟩
+  · obtain ⟨c, hc⟩ := hSne
+    obtain ⟨e, heS, heL, hne⟩ := hsucc c hc
+    exact ⟨e, heS, c, hc, heL, hne⟩
+  · rintro c ⟨hcS, -⟩
+    obtain ⟨e, heS, heL, hne⟩ := hsucc c hcS
+    exact ⟨e, ⟨heS, c, hcS, heL, hne⟩, heL, hne⟩
+  · rintro e ⟨heS, c, hcS, heL, hne⟩
+    exact edgeTarget_above hn (hk e heS) (hL c hcS) (hL e heS) (hself e heS) (hA c hcS) (hA e heS) heL hne
+
+/-- **A cycle forces `a F ⊥` into its own meet** (for row descents): with landings `L c = (F c)^[idx c] ⊤`, every
+cycle contains a cycle all of whose rows lie above `a F ⊥`. So MaxDepth (every cycle has meet `⊥`) gives `a F ⊥ = ⊥`
+whenever a cycle exists. -/
+theorem cycle_above_aBot {H k : ℕ} (hn : NoChain α (H + 1)) (idx : α → ℕ) (S : Set α) (hSne : S.Nonempty)
+    (hlow : ∀ c ∈ S, height H ((F c)^[idx c] (⊤ : α)) ≤ k + 1) (hk : ∀ c ∈ S, height H c = k)
+    (hself : ∀ c ∈ S, c ≤ (F c)^[idx c] (⊤ : α))
+    (hsucc : ∀ c ∈ S, ∃ e ∈ S, e ≤ (F c)^[idx c] (⊤ : α) ∧ (F e)^[idx e] (⊤ : α) ≠ (F c)^[idx c] (⊤ : α)) :
+    ∃ S' ⊆ S, S'.Nonempty ∧
+      (∀ c ∈ S', ∃ e ∈ S', e ≤ (F c)^[idx c] (⊤ : α) ∧ (F e)^[idx e] (⊤ : α) ≠ (F c)^[idx c] (⊤ : α)) ∧
+      ∀ e ∈ S', a F ⊥ ≤ e :=
+  cycle_above hn (fun c => (F c)^[idx c] (⊤ : α)) S hSne hlow hk hself (fun c _ => aBot_le_desc c (idx c)) hsucc
+
+/-- **MaxDepth in landing form, ⟸.** If every cycle inside `S` has only `⊥` as a common lower bound of its rows, then the
+landings of `S` itself have only `⊥` as a common lower bound. -/
+theorem landBound_bot_of_rowBound {H k : ℕ} (hn : NoChain α (H + 1)) (L : α → α) (S : Set α) (hSne : S.Nonempty)
+    (hlow : ∀ c ∈ S, height H (L c) ≤ k + 1) (hk : ∀ c ∈ S, height H c = k) (hself : ∀ c ∈ S, c ≤ L c)
+    (hsucc : ∀ c ∈ S, ∃ e ∈ S, e ≤ L c ∧ L e ≠ L c)
+    (hmd : ∀ S' ⊆ S, S'.Nonempty → (∀ c ∈ S', ∃ e ∈ S', e ≤ L c ∧ L e ≠ L c) →
+      ∀ A, (∀ e ∈ S', A ≤ e) → A = ⊥) :
+    ∀ A, (∀ c ∈ S, A ≤ L c) → A = ⊥ := by
+  intro A hA
+  obtain ⟨S', hsub, hne, hsc, hab⟩ := cycle_above hn L S hSne hlow hk hself hA hsucc
+  exact hmd S' hsub hne hsc A hab
+
+/-- **MaxDepth in landing form, ⟹.** If the landings of `S` have only `⊥` as a common lower bound, so do its rows. -/
+theorem rowBound_bot_of_landBound (L : α → α) (S : Set α) (hself : ∀ c ∈ S, c ≤ L c)
+    (hland : ∀ A, (∀ c ∈ S, A ≤ L c) → A = ⊥) : ∀ A, (∀ c ∈ S, A ≤ c) → A = ⊥ :=
+  fun A hA => hland A (fun c hc => (hA c hc).trans (hself c hc))
+
 end Mordor.OrbitHeight

@@ -1,0 +1,3 @@
+k 3 cols ['NCCr'] FLAGS ['AB0', 'HU2'] corpus ['closure', '7', '14', '10', '20']  [] part (18, 20)
+  #18 n=63 H=7 w=18 NCCr:unsat 639s
+TOTAL {('NCCr', 'unsat'): 1}

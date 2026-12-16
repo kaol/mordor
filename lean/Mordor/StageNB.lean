@@ -130,4 +130,14 @@ theorem th_zero {H k : ℕ} (hk : 1 ≤ k) : TH F H k 0 := by
   have := height_bot_eq_zero (α := α) (H := H)
   omega
 
+/-- **Bridges (§34.3z³⁶⁶).** A *bridge* is an `r` with `F ⊥ r = ⊥` and `F r ⊤ = ⊤`. A bridge lies in `R_1`
+(through `b r = ⊥`), so `TH_1` excludes bridges of height `≥ k`: the bridge form of the cycle ban ("`HU_{k−1}` and no
+bridge of height `k` exclude cycles", k = 3) implies TopBandH(3). -/
+theorem bridge_mem_one {r : α} (hb : F ⊥ r = ⊥) : r ∈ Rk F 1 :=
+  mem_succ_of_le_b le_rfl (show b F r ≤ ⊥ from b_le (le_of_eq hb))
+
+theorem noBridge_of_th {H k : ℕ} (hth : TH F H k 1) {r : α} (hk : k ≤ height H r) (hb : F ⊥ r = ⊥) :
+    F r (⊤ : α) ≠ ⊤ :=
+  hth r (bridge_mem_one hb) hk
+
 end Mordor.OrbitHeight

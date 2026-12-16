@@ -1,0 +1,448 @@
+# Frontier — kaol/mordor @ §34.3z³⁶⁵ (commit f484bf1)
+
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁶⁵, rebuilt
+from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
+(197 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+`lean/Mordor/*.lean` with its file given.
+
+## 0. Build, trust, evidence
+
+- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1502
+  jobs as of §34.3z³⁶³). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
+- Trust: every file in this lineage (EnvViolProof, LineDipLine, DiagBackGood, PhiBase, LateCover, LevelKCut, LevelKTransfer,
+  CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB) uses only `propext`,
+  `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Older generated certificate files (Height4/5,
+  CutHeight4/5, OHHeight4, OHHeight4R, OHCube4*) use `bv_decide`, which adds `Lean.ofReduceBool`. The log reports
+  standard axioms for every lineage theorem. The lineage takes its lower heights from `ohAt_lt_four` (FeederStage.lean)
+  and never from `ohAt_lt_five` (OHRigid.lean, §34.3z³⁴⁷).
+- Evidence rule: only exact (SAT/UNSAT) runs count. A run counts only if the hypothesis has models on the corpus and a
+  deliberately false mutant fails on the same corpus ("holds with power"). Every SAT model is replayed by brute force.
+  Two independent encodings make a claim evidence. One encoding makes it **Unverified**. Samples over stored models are
+  never evidence.
+- Tags: [P] proved in Lean · [p] paper only · [O] open · [R] refuted (exact, banked) · [U] unverified (one encoding or
+  samples) · [V] vacuous or untestable here · [N] normal form or restatement (proved equivalent, so no progress in itself).
+- Protocol: after two direct rounds in a row with no new rung, the next round is a brief (§34.3z³⁵², §34.3z³⁵⁶). Brief runs
+  37–44 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰ and ³⁶². The next brief is run 45.
+
+## 1. Definitions (as in the log)
+
+- **Lattice.** L is a complete lattice with `NoChain α (H+1)` (edge-height ≤ H). h = `height H` is the edge-height rank,
+  with h ⊥ = 0. A column y is **high** at level k when h y ≥ k + 2.
+- **Map.** `F : α →o α →o α` is monotone in both arguments. Row x is y ↦ F(x, y) and column y is x ↦ F(x, y).
+  - a(x) = νy.F(x, y) is the gfp of row x. b(y) = μx.F(x, y) is the lfp of column y (Derived.lean).
+  - A **rise** is q < a q.
+  - A **lower cell** of x at y is F(x, y) ≤ x. An **upper cell** is y ≤ F(x, y).
+- **Stages.** R_0 = ↓⊥ and R_{k+1} = ↓(R_k ∪ a(R_k) ∪ b⁻¹(R_k)) (`Rk`, `step`, Orbit.lean). The stages are increasing down-sets.
+  The a-route is `mem_succ_of_a` (SideEntry.lean).
+  - R_k is **tight** when every z ∈ R_k has h z ≤ k.
+  - An **ahead** element lies in R_j with h > j. It is never good when R_{j+1} is tight (`not_good_of_ahead`, LateParent.lean).
+  - q is **on time** when q ∈ R_k and h q = k.
+- **OHAt H** (HeightInduction.lean): for every lattice of edge-height ≤ H and every G, ⊤ ∈ R_H.
+  - Proved with standard axioms for H < 4 (`ohAt_lt_four`). H = 4 is proved only with `bv_decide` (`ohAt_4'`).
+  - "OHAt below k" (∀ H' < k, OHAt H') is the height-induction hypothesis that every level-k lemma carries.
+  - Its `_le_four` corollaries are unconditional for k ≤ 4.
+- **Top target.** `CutMaps F` (Cut.lean): every nonempty down-set closed under a and under b-preimages is all of L. The
+  target is CutMaps for every F at every edge-height. It is proved at H ≤ 5 (with `bv_decide` trust) and open at 6
+  (§34.3z³⁴⁷).
+  - Chain to the target: `cutMaps_of_restartGood` (RestartGood), `restartGood_of_backGood1` (BackGood1). `BackGood1`,
+    `RestartGood` and `IsGood` are in LateParent.lean; `BackGood1At` is in DiagBackGood.lean.
+- **Good** (`IsGood`): p ≤ a p, or (F p)^i ⊤ = p for some i, i.e. row p's descent from ⊤ meets p.
+- **Descent and landing.** The descent of row q is d_i = (F q)^i ⊤. The **landing** λ_q = λ_k q is the first d_i with
+  h ≤ k + 1. Row q's **own cell** is q ≤ F(q, λ_q).
+- **World W(k).** ⊤ ∉ R_{k+1}, R_{k+1} tight, R_k not tight (brief346/brief.md; carried as hypotheses in `BackGood1At`,
+  `PhiCert`, `CertAtomK`). Several Lean lemmas use only the first two clauses ("level-k world").
+- **DiagFree(k)** (`DiagFree F H k`): no r ∈ R_i with 1 ≤ i < k, i ≤ h r and r ≤ F(r, r). The **residue** is W(k) ∧ DiagFree(k).
+  In it a ⊥ = ⊥ (`a_bot_of_diagFree`), and no on-time x ∈ R_i with i + 1 < k rises (`not_rise_of_diagFree`).
+- **ResGood(k), k ≥ 2.** In the residue, some g ∈ R_k with g ≠ ⊤ and h g ≥ k is good, so g is on time. This is exactly the
+  hypothesis `hres` of `cutMaps_all_of_diagFree`.
+- **Level-k normal forms.**
+  - **CellK / CellProduction:** some on-time q has q ≤ F(q, λ_q).
+  - Φ_q(y) = ⨆_{r ⋖ q} F(r, y) (`phiK`).
+  - **PhiCert(k)** (`PhiCert`): some on-time q rises or has Φ_q(λ_q) = q.
+  - **CellFix:** for on-time q, F(q, λ_q) = q ⟹ Φ_q(λ_q) = q.
+- **Level-k violators and cuts.**
+  - **Full base:** every lower cover of q lies in R_{k−1}.
+  - **LateCfg / LateCover:** see `LateCfg` and `LateCover` (LateCover.lean).
+  - **Dip** at q: λ_q ⊓ Φ_q(⊤) ≤ q.
+  - **Cut** w: w ≠ ⊤, h w ≥ k + 2, and F(x, w) ≤ w for every x ∈ R_k ∩ ↓w.
+  - **Φ-cut:** a cut with Φ_x(⊤) ≤ w for the on-time x ≤ w.
+- **HT conditions** (all at level k).
+  - **HT at s:** ∀ B with h B ≥ k + 2, ¬ F(s, B) ≤ s. In the world HT holds on R_k (`tbK`, PhiBase.lean).
+  - **ZT** (level 1) is HT at ⊥ with k = 1. **Ta / AH_j:** h(a x) ≤ k + 1 for x ∈ R_j.
+  - **HT_j:** HT at every x with h x ≤ j, at every high column.
+  - **HU_j** (`HU F H k j`): HT at every s with h s ≤ j, but only at high columns B ≥ s. HU_j is weaker than HT_j.
+  - **TK_j** (`TK F H k j`): HT on the stage R_j, at every high column. Its normal form is `tk_iff_bstage`: every y with
+    b y ∈ R_j has h y ≤ k + 1.
+- **Top-entry flags** (ex45–ex47).
+  - **TO_j:** ⊤ ∉ R_j.
+  - **TA_j:** no r ∈ R_j has F(r, ⊤) = ⊤, i.e. ⊤ ∉ a(R_j).
+  - **TH_j** (`TH F H k j`): TA_j restricted to r with h r ≥ k. **TL_j:** TA_j restricted to h r ≤ k − 1.
+  - **TB_j:** b ⊤ ∉ R_j.
+  - **NB_j:** every u with b u = u and h u ≤ j lies in R_{h u}.
+- **Exit-up digraph** (§34.3z³⁵³).
+  - Vertices X: on-time q ∈ R_k with q < λ_q, λ_q ≠ q and λ_q ∉ R_k.
+  - Edge c → e iff e ≤ λ_c and λ_e ≠ λ_c. Then λ_c = c ⊔ e (`line_eq_sup`), and there are no 2-cycles
+    (`exitUp_no_twoCycle`). A **sink** has no out-edge.
+  - Rows split into **riser** (F(q, λ) = λ), **fed** (F(q, λ) = q = b λ) and **sideways** (F(q, λ) ∥ q)
+    (`exitUp_trichotomy_ohBelow`). Only sideways rows lack the cell.
+  - From §34.3z³⁶¹ on, "cycle" usually means a cycle of the same edge relation among **any** height-k rows q < λ_q, with no
+    R_k membership (tester column NCCr, flag `noworld` or flagged worlds).
+- **Statements about the digraph.**
+  - **C1** (NoClosedCycle_k): no directed cycle.
+  - **C2** (SinkCert_k): some sink is good.
+  - **SinkCell:** some sink is a riser or fed.
+  - **ExitUpExists:** X ≠ ∅.
+- **Cycle shape.**
+  - A cycle is **chordless** when it is a minimal nonempty successor-closed set (`SuccClosedK`, MeetCycleMin.lean).
+  - Its **meet** is ⨅C. An **edge meet** is c_i ⊓ c_{i+1}.
+  - **depth** := k − h(⨅C). Depth 1 is the common-lower-cover case.
+  - **DepthBound:** every minimal successor-closed subfamily has depth ≤ 2.
+- **Named conjectures.** "No cycle of height-k rows" under each hypothesis:
+  - **StageC1(k):** TK_{k−1}.
+  - **UpBandC1(k):** HU_{k−1} (∧ NB_{k−1}).
+  - **TopBand(k):** HU_{k−1} ∧ ⊤ ∉ R_{k−1}.
+  - **TopBandH(k):** HU_{k−1} ∧ TH_{k−2}.
+  - **HTK(3):** HU_2 ∧ TK_1. **TopStage:** TK_{k−2} ∧ ⊤ ∉ R_{k−1}. **ATK:** R_{k−1} of height ≤ k + 1.
+  - **D1′:** a cycle under HU_{k−1} puts ⊤ into R_{k−1}. This is TopBand's contrapositive.
+  - **D1″:** a cycle under HU_{k−1} gives r ∈ R_{k−2} with h r ≥ k and F(r, ⊤) = ⊤. This is TopBandH's contrapositive.
+
+## 2. Buckets
+
+### 2a. Established [P]
+
+- **Level 1 is closed (§34.3z³⁴³, EnvViolProof.lean, LineDipLine.lean).**
+  - `trap_seq`, `line_selfLand_seq`, `envViol_fixed_gen`, `envViolFix_W0`.
+  - **`certAtom_all`**: CertAtom for every map, via `certAtom_of_envViolFix2` and `certAtom_of_reduceN_IH`.
+  - `cert1_of_certAtom`, **`goodAtom1_all`**, `backGood1_one_all`, `no_dipLine`, `lineDip_of_lineDip0`.
+- **Ladder audit and stage collapse (§34.3z³⁴⁴, DiagBackGood.lean).**
+  - `backGood1At_zero`, `restartGood_one_all`, `goodBase_one_all`, `goodBaseAt_of_backGood1At`,
+    `restartGoodAt_of_backGood1At`.
+  - The diagonal stage collapse `backGood1At_of_diag`, with `isGood_of_restr` and `height_val_Icc`, plus `diagPostInv` and
+    `Rk_restr` (IntervalOrbit.lean).
+  - `topGood_of_backGood1_below`, **`backGood1_all_of_diagFree`**, **`cutMaps_all_of_diagFree`**: Cut for every map ⟸ ResGood.
+  - `isGood_of_landCell`, `good_of_certAtomK`, `cutMaps_all_of_certAtomK`.
+- **Normal forms of ResGood [N].** All of these are proved equivalences, so none counts as progress.
+  - `isGood_iff_cellK` (§34.3z³⁴⁶): ResGood ⟺ CellK. `certK_up`: CKox ⟺ CKmox.
+  - `isGood_iff_exitCell` with `landExit_of_ownCell` and `cellExit_world` (§34.3z³⁵¹): an own cell forces λ_q ∉ R_k and
+    h λ_q = k + 1.
+  - **CellFix** (`cellFix_world_ohBelow`, `cellFix_world_le_four`) and **PhiCert ⟺ ResGood** (`phiCert_of_resGood_ohBelow`,
+    `_le_four`, `good_of_phiCert`), both §34.3z³⁵¹.
+  - `isGood_iff_raiseCell`: every raise, envelope or meet-of-descents programme is a search for one DL point.
+  - `isGood_iff_feeder_ohBelow`: q is good iff it rises or b(λ_q) = q. `exitUp_trichotomy_ohBelow` (§34.3z³⁵³).
+  - `exitRow_of_good` (§34.3z³⁵⁷): ResGood ⟹ ExitUpExists.
+- **Conditional certificates.** Each is proved, but its existence hypothesis is refuted (§2c).
+  - The violator lemma `envViol_goodK` (full base, §34.3z³⁴⁶) and `envViol_goodK_ohBelow` (no full base, via
+    `lateCover_of_ohBelow` and `lateCover_le_four`, §34.3z³⁴⁷).
+  - The dip certificate `violator_of_dip` and `good_of_dip` (§34.3z³⁴⁸).
+  - The restriction lemmas `Rk_restrict_sub`, `restrict_tight`, `restrict_top_not_mem`, `diagFree_restrict`, `aGood_restrict`
+    (§34.3z³⁴⁸).
+  - The transfer across a Φ-cut `good_of_phiTransfer` and `good_restrict_phi` (§34.3z³⁴⁹).
+  - The second line `good_of_secondLine_ohBelow` (§34.3z³⁶⁰).
+- **C1 rungs.**
+  - Triangles: `noTriangleK_core`, `noTriangleK`, `noTriangleK_world` (TightPoly.lean, §34.3z³⁵⁴).
+  - Depth 1, cycles over a common s of height k − 1: `noClosedCycleK`, `noCycleK_cover`, `noCycleK_world` (TightCycle.lean,
+    §34.3z³⁵⁵). The general hinge `hingeK_gen` gives some s < ψ ≤ b (§34.3z³⁵⁶).
+  - Payoffs, each from a conjecture to C1 in the world on a finite L: `noCycleK_world_of_meetCycle` (§34.3z³⁵⁷),
+    `meetCycle_of_mcc` and `noCycleK_world_of_mcc` (§34.3z³⁵⁸), `lmcc_of_mcc` and `noCycleK_world_of_lmcc` (§34.3z³⁵⁹),
+    `noCycleK_world_of_edge` from EdgeMCcK ∧ DepthBound (§34.3z³⁶⁰).
+  - Tools: `closed_sInf`, `closed_point`, `lineStep`, `tallCap_world` (caps have h ≥ k + 3), `splitClose_collapse`,
+    `exists_pendantK`, `line_image_le_edge`.
+- **Stage versions (§34.3z³⁶²–³⁶³).**
+  - `diagPre_mem_Rk`: F t t ≤ t ⟹ t ∈ R_{h t}, given NB.
+  - `htUp_of_tk`: TK_j ∧ NB_j ⟹ HU_j. `meet_diagPre`; `flatLine_mem` and `exitLine_not_flat` say no exit line is flat over
+    its meet.
+  - **`nb_of_ohBelow`** (D2) and `nb_le_four`.
+  - `noCycleK_cover_stage_ohBelow`, `noTriangleK_stage_ohBelow`, `noCycleK_cover_stage_le_four`: StageC1 at depth 1 and for
+    triangles, for any height-k rows, from OHAt below k alone.
+  - `ohAt_of_nbTop`: OHAt below H plus NB at ⊤ gives OHAt H.
+- **Placements (§34.3z³⁶⁴–³⁶⁵, StageNB.lean).**
+  - **`hu_topOut_of_tk`**: TK_{k−1}, OHAt below k and h ⊤ ≥ k + 2 give HU_{k−1} ∧ ⊤ ∉ R_{k−1}. So TopBand ⟹ StageC1.
+  - **`th_of_topOut`**: ⊤ ∉ R_{j+1} ⟹ TH_j, so TopBandH ⟹ TopBand.
+  - `th_zero`: TH_0 holds for k ≥ 1.
+
+### 2b. Open [O]
+
+| statement | status / evidence | § |
+|---|---|---|
+| **ResGood(k), k ≥ 2** (= CellProduction) | the target. Holds with power in two encodings (resgood.py one-hot, rg2.py order) at k = 2, 3, 4; mutants RGo, CKb fail on every lattice | §34.3z³⁴⁴, ³⁵¹ |
+| C2 SinkCert | two encodings with power (brief pc8, ex2); "some source good" fails | §34.3z³⁵³ |
+| SinkCell | must stay a disjunction: SKr (no sink rises) and SKf (no sink is fed) are each SAT on 24/24 lattices (ex4, one encoding) | §34.3z³⁵⁵ |
+| C1 in the world | k = 2: two encodings. k = 3: #11 full world unsat (ex5), #18 full world hit the time cap. Implied on both by StageC1(3) | §34.3z³⁵³, ³⁶¹ |
+| **StageC1(k)** beyond depth 1 and triangles | k = 2: TK1 unsat 8/8, mutant TK0 SAT 7/8 (cc3; ex3 earlier). k = 3: TK2 unsat on #11 and #18 in two encodings (ex5 §34.3z³⁶¹; cc3 3510 s, 4732 s); TK1 mutant SAT | §34.3z³⁶¹, ³⁶⁴ |
+| **TopBand(k)** (= D1′) | k = 3: unsat on #11 in two encodings (ex45 249 s, cc3 3054 s) and on #18 in one (ex45 557 s). Each half alone gives a cycle. k = 2 is UpBandC1(2) | §34.3z³⁶⁴ |
+| **TopBandH(k)** (= D1″) | **Unverified:** one encoding (ex46, #11 371 s, #18 794 s). Mutants TL1, TB1 SAT on #11; on #18 power comes from HU2-alone SAT (§34.3z³⁶²). k = 2 is UpBandC1(2) (`th_zero`) | §34.3z³⁶⁵ |
+| UpBandC1(2) | two encodings: hu.py 39/39 open configurations unsat, meet-only mutant 39/39 SAT; ex44 0/40 on closure 6 12 9 40, mutant 28/40 | §34.3z³⁶² |
+| EdgeMCcK, depth ≤ 2 | k = 2: two encodings (brief edge.py 89/89; em.py EM unsat 39/39, meet-only mutant 39/39 SAT, edge-only mutant 19/39 SAT). k = 3, depth 2: one encoding (22/22, closure 7 14 10 20). Open steps TF and TripleReduction | §34.3z³⁶⁰ |
+| DepthBound | HT-only forms refuted at depth 3. HTTa (HT and Ta at every element of height ≤ k) unprobed. StageC1 took its role (§34.3z³⁶¹) | §34.3z³⁶⁰ |
+| LMCcK at k = 2 | holds with power in two forms: ex5 with global HT₁ unsat 40/40, mutant 2/40; abs3 LH1/LH2 unsat on 39/39 configurations | §34.3z³⁵⁹ |
+| CycCover at k = 2 | two encodings (ex4 rank functions, cc2 strict orders) under HT at ⊥ | §34.3z³⁵⁵–³⁵⁶ |
+| CKox (= CKmox) | two encodings (rg3, pc2), but CertAtomK = CellK plus an unused row, so it asks for more than the target | §34.3z³⁴⁵–³⁴⁶ |
+
+### 2c. Refuted or exhausted [R]
+
+Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a brute-force `verify3NN.py`.
+
+| statement | reason | bank / § |
+|---|---|---|
+| BackGood(1,2), BackGood(2,2), hence BackGood(j, m ≥ 2) of §34.3z²⁵⁷ | goodness cannot be certified backwards across a non-tight stage | `s344_backgood12_closure6_h6`, `s344_backgood22_tall9_h9` §34.3z³⁴⁴ |
+| DiagTopK; AheadGood | no diagonal element of R_k in the residue | `s344_diagtopk_tall8_h8` §34.3z³⁴⁴ |
+| CertAtomK with r = ⊥ (CKb) | fails on every lattice in both encodings (runs only) | §34.3z³⁴⁴ |
+| DGC, EDG, CKA, CKl | no descent-good base row at level k | `s345_dgc_h8`, `s345_edg_h6`, `s345_cka_h8`, `s345_ckl_h8` §34.3z³⁴⁵ |
+| PreDiagCollapse (i): R^G_2 ⊆ R_{i+2} | the rounded interval breaks the second stage | `s345_prediag_r2_h8` §34.3z³⁴⁵ |
+| canonical roundings F ∨ ρ, F ∨ (ρ ⊓ y) | break the world or the transfer | `s346_roundv1on_world_h6`, `s346_roundv2on_world_h6`, `s346_roundv1all_transfer_h6` |
+| anchoring at the tops of R_k | the tops carry nothing | `s346_topcovergood_h6`, `s346_goodbelowtoplanding_h8` §34.3z³⁴⁶ |
+| PhiCertB/BR (full base); PhiFix (mutant); a direct violator on L | full base is not available | `s346_phicertb_h8`, `s346_phicertbr_h8`, `s346_phifix_h6`, `s346_violk_direct_h6` |
+| FullBaseExists | 31/32 lattices | `s347_fullbase_absent_h6` §34.3z³⁴⁷ |
+| SelfDip (= violator on L, O2) | two encodings (rg6, pc4) | `s348_selfdip_k2_h8`, `s348_selfdip_k3_h9` §34.3z³⁴⁸ |
+| Dip ∨ Cut; Rise ∨ Dip ∨ (Φ-)Cut | the no-cut world is the main case: Φ* = ⊤ in 13/23 models | `s348_diporcut_k2_h8`, `_k3_h9`, `s350_noRiseDipCut_k2_h6` §34.3z³⁵⁰ |
+| CutTransfer | row 9 leaks: F(9, ⊤) ≰ w | `s349_cuttransfer_k2_h8` §34.3z³⁴⁹ |
+| CommonLanding ⟹ good (also CLn, CLc) | necessary, not sufficient | `s351_commonlanding_k2` §34.3z³⁵¹ |
+| CollapseExists, RCollapseExists, PairCollapseExists; ZTExists | no collapse meets the level-1 world | on `s346_phifix_h6`; `s346_violk_direct_h6` §34.3z³⁵¹ |
+| ExitLandingGood, MaxLandingGood | named landings | `s352_exitlanding_k2`, `s352_maxlanding_k2` §34.3z³⁵² |
+| EverySinkGood; shared-landing NCC mutant | — | `s353_everysinkgood_k2`, `_k3`, `s353_ncc_sharedlanding_k2` §34.3z³⁵³ |
+| C1 with only R_1 tight; C1 (m ≥ 4) with HT_{k−2} only | needs HT below R_{k+1}, beyond the row ⊥ | `s353_polygon_tight1_k2`, `s355_polygon_girth5_k2` |
+| CycCover with no world; CycCover with HT only at k = 3 | — | `s355_cyccover_noworld_k2`; `s360_lmcc_k3_h6` §34.3z³⁶⁰ |
+| MeetCycle (simple, closed-set, succ/pred forms); MC at k = 3 | a chord closes a triangle | `s357_meetcycle_k2_h8_w8`, `s357_meetcycle_closedset_k2_h8`, `s358_meetcycle_k3_h9` |
+| GoodIsSink | exact; 53 samples had misled | `s357_goodissink_k2` §34.3z³⁵⁷ |
+| AbsMCc, MCc (so `noCycleK_world_of_mcc` has a false hypothesis) | HT at the meet alone | `s359_mcc_k2_h6` §34.3z³⁵⁹ |
+| LMCcK at k = 3, hereditary MeetCycle, HTPoly (HT_{k−1}, all m) | depth 3 with HT at every element of height ≤ 3 | `s360_lmcc_k3_h6` §34.3z³⁶⁰ |
+| EdgeMCc without the depth bound; edge-only mutant | — | `s360_edgemcc_k3_h7`, `s360_edgeonly_k2_h6` |
+| XSecondLine | the only exit row is fed and on no second line | `s361_xsecondline_k2` §34.3z³⁶¹ |
+| TopStage(2), ATK(2) | girth-5 model | `s355_polygon_girth5_k2` (annotated) §34.3z³⁶² |
+| UpBandC1(3): HU_2 ∧ NB_2 | TK_2 fails, so StageC1 stands | `s362_upband_k3_h6`, `s362_upband_k3_h7` |
+| NB proof lemmas CHi, CHs, CHh, NBA, NBE, G4 | not needed: `nb_of_ohBelow` | `s363_chain_k4_h6`, `s363_chainh_h6`, `s363_nbminwit_h6`, `s363_g4_h6` |
+| HTK(3) = HU_2 ∧ TK_1; TopStage(3) = TK_1 ∧ ⊤ ∉ R_2 | ⊤ ∈ R_2; triangle 27–30–31 with HU_2 failing | `s364_hutk_k3_h7`, `s364_topstage_k3_h6` |
+| HU_2 ∧ TB_1; HU_2 ∧ TL_1 | the b-side and the low rows are not the mechanism | `s365_hutb_k3_h6`, `s365_hutl_k3_h6` §34.3z³⁶⁵ |
+
+Moot because their only payoff is proved (§34.3z³⁴⁴): FeedChain, bq, S, MinLevelW(k ≥ 2), EntryCert, D1, A3, DLGood,
+ExactlyOne, DPartner, DepthExchange. BlockedLine (§34.3z³⁵⁷) was MCc's decisive step, and MCc is refuted. D1 (§34.3z³⁶²) is
+superseded by D1′ and then D1″.
+
+### 2d. Unverified [U]
+
+- **TopBandH(3)**: one encoding (ex46). Its second encoding is NEXT (a).
+- HighStage(3) and ASide(3): one encoding on one lattice (§34.3z³⁶²).
+- TopBand(3) on #18: one encoding (§34.3z³⁶⁴).
+- EdgeMCcK at k = 3, depth 2: one encoding (§34.3z³⁶⁰).
+- C1(3) full world on #11: ex5 only (§34.3z³⁶¹), but implied by StageC1(3) (two encodings).
+- SinkCell anatomy, SKr and SKf: one encoding (§34.3z³⁵⁵).
+- Anatomy, samples only:
+  - (§34.3z³⁶⁴) In every cycle model under HU_2, ⊤ enters R_2 as a(r) with r ∈ R_1, F(⊥, r) = ⊥ and F(r, ⊤) = ⊤.
+  - (§34.3z³⁶²) In four stored k = 3 cycle models, r ∈ R_1 with F r ⊤ = ⊤.
+  - NB: 0/324 samples (§34.3z³⁶²), superseded by D2.
+- Other samples:
+  - P0 of the rounded interval: 333 rows (§34.3z³⁴⁵).
+  - CutTransfer under F(g, ⊤) ≤ w: 1187 cuts (§34.3z³⁴⁸), superseded by `good_restrict_phi`.
+  - Late-element producers (§34.3z³⁵²).
+  - Counting invariants: none found (§34.3z³⁵³).
+  - The virtual top row J (programme C): refuted on samples only and unbanked (§34.3z³⁵¹).
+
+## 3. Implication ladder (top → open rungs)
+
+```
+CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; P ≤5 with bv_decide]
+ ⟸ RestartGood ∀k              [P cutMaps_of_restartGood]
+ ⟸ BackGood1 ∀k                [P restartGood_of_backGood1]   (k=0,1: P backGood1At_zero, backGood1_one_all)
+ ⟸ ResGood(k) ∀k≥2, residue    [P backGood1_all_of_diagFree, cutMaps_all_of_diagFree]          [O, 2 enc §³⁴⁴]
+     ResGood ⟺ CellK [P isGood_iff_cellK] ⟺ ExitCell [P isGood_iff_exitCell]
+             ⟺ PhiCert [P good_of_phiCert + phiCert_of_resGood_ohBelow/_le_four]
+             ⟺ rise ∨ b(λ_q)=q [P isGood_iff_feeder_ohBelow] ⟺ raise cell [P isGood_iff_raiseCell]   [N]
+             ⟸ CertAtomK [P good_of_certAtomK] ⟸ CKox ⟺ CKmox [P certK_up]       (asks more; set aside)
+             ⟸ ViolK on L [P envViol_goodK_ohBelow]; existence = SelfDip         [R s348_selfdip_*]
+             ⟸ Φ-cut induction [P good_restrict_phi, restriction lemmas]; no-cut case = PhiCert   [collapses]
+             ⟸ XSecondLine [P good_of_secondLine_ohBelow]                        [R s361_xsecondline_k2]
+     ResGood ⟸ C2 SinkCert [p §³⁵³]                                             [O, 2 enc]
+       C2 ⟸ ExitUpExists ∧ C1 ∧ SinkCell [p, finite L; trichotomy P exitUp_trichotomy_ohBelow]
+         ExitUpExists                  [V: ResGood ⟹ it, P exitRow_of_good]
+         SinkCell (riser ∨ fed sink)   [O; neither disjunct alone, ex4 §³⁵⁵]
+         C1 (world)                    [O]
+           triangles                   [P noTriangleK_world]
+           depth 1                     [P noCycleK_world]
+           ⟸ MeetCycle                [P noCycleK_world_of_meetCycle; MeetCycle R]
+           ⟸ MCcK                     [P noCycleK_world_of_mcc; MCcK R s359_mcc_k2_h6]
+           ⟸ LMCcK                    [P noCycleK_world_of_lmcc; O k=2, R k=3 s360_lmcc_k3_h6]
+           ⟸ EdgeMCcK ∧ DepthBound    [P noCycleK_world_of_edge; EdgeMCcK O; DepthBound O (free at k=2)]
+           ⟸ CycCover + noCycleK_world (HT read locally)  [p §³⁵⁵/³⁵⁷; CycCover O k=2, R k=3 HT-only]
+           ⟸ StageC1(k)               [p: the world gives HT on R_k ⊇ R_{k−1} (tbK)]          [O, 2 enc k=2,3]
+               depth 1, triangles      [P noCycleK_cover_stage_ohBelow, noTriangleK_stage_ohBelow; NB = D2 P nb_of_ohBelow]
+               ⟸ TopBand(k) = D1′     [P hu_topOut_of_tk]                                      [O]
+                   ⟸ TopBandH(k) = D1″ [P th_of_topOut]                                        [U, 1 enc k=3]
+                   k=2: TopBandH(2) = UpBandC1(2) [P th_zero]                                  [O, 2 enc]
+```
+
+Current open rungs, from the bottom up: **D1″ / TopBandH(k ≥ 3)** (cycles beyond depth 1 and triangles), then SinkCell and
+C2. Two facts constrain the route. Non-tightness of R_k is used by no proved rung, and can only enter through
+ExitUpExists (§34.3z³⁵³). Every C1 statement from §34.3z³⁶¹ on concerns any height-k rows, with no R_k membership.
+
+## 4. Refuted routes and the recurring failure signature
+
+One line per route, in order. Banked reasons are in §2c.
+
+- Certify backwards across a non-tight stage (BackGood(j, m ≥ 2)), §34.3z³⁴⁴.
+- Choose the certifying row: CertAtomK's BaseRow, the descent-good row (DGC/EDG), the rounded interval above one row.
+  §34.3z³⁴⁶ found that the row is unused: "every 'choose the row' route proves more than the target".
+- Anchor at the tops of R_k (§34.3z³⁴⁶). Full base (§34.3z³⁴⁷).
+- A violator on L (SelfDip, §34.3z³⁴⁸).
+- Restriction to a cut F ⊓ w (§34.3z³⁴⁸–³⁵⁰): the no-cut world is the main case, because the base rows of R_{k−1} join
+  to ⊤.
+- Collapse at q, the virtual top row, a raise of non-base rows (§34.3z³⁵¹).
+- An extremal landing (min, max, exiting) carries the cell (§34.3z³⁵²).
+- EverySinkGood (§34.3z³⁵³). GoodIsSink (§34.3z³⁵⁷).
+- C1 from one lower row's HT:
+  - polygon under R_1 tight, or HT_{k−2} (§34.3z³⁵³, ³⁵⁵);
+  - MeetCycle and MCc, HT at the meet (§34.3z³⁵⁷, ³⁵⁹);
+  - LMCc, HT at every element below a row, at k = 3 (§34.3z³⁶⁰).
+- C1 from height bands. HT_3, HT_4 and AH_3 alone admit cycles at k = 3 (§34.3z³⁶¹). UpBandC1(3) (§34.3z³⁶²), HTK(3),
+  TopStage(3) (§34.3z³⁶⁴) and HU ∧ TB / TL (§34.3z³⁶⁵) are refuted.
+- An exit row on a second line (XSecondLine, §34.3z³⁶¹).
+
+**Failure signature (as stated in the log).** The base form is "one canonical element, argued from", or "name one cut,
+argue from it" (§34.3z³⁴¹–³⁴²). It recurs as:
+- "change the map by cutting below one element w" (§34.3z³⁵⁰);
+- "the named-element signature again, now on landings" (§34.3z³⁵²);
+- "every C1 attempt fixes one lower row s" (§34.3z³⁵⁷);
+- "HT at one lower element (the meet) is not enough; the proof must use HT at several elements below the rows"
+  (§34.3z³⁵⁹).
+
+At k = 3 the same pattern reappears as a single height band. HT at heights ≤ j does not exclude cycles. What does is the
+stage R_{k−1} (TK) (§34.3z³⁶¹). What HU lacks is ⊤ outside R_{k−1} (§34.3z³⁶⁴), and the ⊤ that matters is fed by a high
+full row of R_{k−2} (§34.3z³⁶⁵).
+
+**Design rules.**
+- Goodness cannot be certified backwards across a non-tight stage. A proof of ResGood must produce its good element in R_k
+  from the tightness of R_{k+1} (§34.3z³⁴⁴).
+- Residue statements do not lift along the stage lift, so each level is probed separately (§34.3z³⁴⁴).
+- Do not anchor at a top. A transfer through a modified map must keep R_{k+1} tight (§34.3z³⁴⁶).
+
+## 5. Set-aside choices
+
+| choice not taken | reason | § |
+|---|---|---|
+| BaseRow (choose r ∈ R_{k−1} for CertAtomK) | the row is discarded by `good_of_certAtomK`; asks for more than the target | §34.3z³⁴⁶ |
+| PreDiagCollapse / rounded interval F ⊔ p | (i) refuted; the rest needs a rule picking r plus a transfer, samples only | §34.3z³⁴⁵ |
+| `ohAt_lt_five` (would give LateCover at k = 5) | `bv_decide` certificates (Lean.ofReduceBool) | §34.3z³⁴⁷ |
+| NoCutPhiCert | PhiCert restated, unless a proof uses "every cut fails" | §34.3z³⁴⁸ |
+| raise before cutting (programme C of brief 39) | not probed; later shown a restatement (`isGood_iff_raiseCell`) | §34.3z³⁴⁸, ³⁵³ |
+| restriction route (Φ-cuts) | proved parts kept as conditional lemmas; the no-cut world dominates | §34.3z³⁵⁰ |
+| derived maps / collapse at q | collapses onto CollapseExists / FullBase | §34.3z³⁵¹, ³⁵³ |
+| weakening C1 to "a sink exists" | gains nothing: the girth-5 model has no sink under HT at ⊥; needs finite L anyway | §34.3z³⁵⁷ |
+| per-edge lower rows / one T for all F s | collapse onto `noCycleK_cover` (`splitClose_collapse`) | §34.3z³⁵⁷ |
+| HT-band routes and DepthBound via HTTa | replaced by the stage version StageC1 | §34.3z³⁶¹ |
+| NB as a separate rung | it is OHAt below k (`nb_of_ohBelow`) | §34.3z³⁶³ |
+
+## 6. Vacuity and untestability map
+
+- **NB at heights ≤ 4** is untestable. It is the case b ⊤ = ⊤ of OHAt on [⊥, u], and OHAt is a theorem there: with standard
+  axioms for h < 4, and with `bv_decide` at h = 4. The 59-lattice no-world runs of §34.3z³⁶³ are therefore not evidence.
+  In W(k) ∧ DiagFree(k), no nonzero b-fixed u of height ≤ k − 1 exists at all, so NB is vacuous there.
+- **ExitUpExists** is untestable while ResGood holds on the corpora (`exitRow_of_good`, §34.3z³⁵⁷, ³⁶⁰).
+- **TH_0** holds outright (`th_zero`). So TopBandH, the TL/TH split and D1″ have content only at k ≥ 3.
+- **DepthBound** is automatic at k = 2. At k = 2 the local and global HT readings agree (§34.3z³⁵⁷, ³⁶⁰).
+- **k = 3 on the tall 9 x 1 8 corpora** had "no room (no open shapes)" (§34.3z³⁶⁰). At k = 3 MCc was silent on every
+  corpus (§34.3z³⁵⁷), so k = 3 C1, CycCover and HTPoly runs there are weak. The one exception is the MC/MCc separation on
+  tall 9 6 #5 (§34.3z³⁵⁸). Open k = 3 shapes live only on closure 7 14 13 20 #11 and
+  closure 7 14 10 20 #18. At k = 3 the corpora did not separate the world clauses for CycCover (§34.3z³⁵⁶).
+- Silent runs:
+  - tall 10 4 #5 (PF unsat, so PhiCert is silent there; §34.3z³⁴⁷);
+  - cc2 on tall 10 4 1 8 (mutant 0/4; §34.3z³⁵⁶);
+  - closure 6 12 9 8 #0 for StageC1(2) (TK0 unsat; §34.3z³⁶⁴);
+  - the brief's C1 mutant, which fails only by a trivial 2-cycle (§34.3z³⁵³).
+- PhiCert runs are not independent of ResGood runs, since PhiCert ⟺ ResGood (§34.3z³⁴⁶, ³⁵¹). MaxLand is height-forced
+  (§34.3z³⁵²).
+- **LateCover's late-cell case** (LLL) is UNSAT with no world at all, because the late cover is diagonal pre-fixed
+  (§34.3z³⁴⁷).
+- In the residue k ≤ H − 2. So at edge-height ≤ 6, "OHAt below k" is met by `ohAt_lt_four` (§34.3z³⁴⁷).
+- CertAtom and GoodAtom1 bank replay is a consistency check only (§34.3z³⁴³).
+- The level-1 dip analogue fails on 15/61 W0 models. This is expected, since level 1 needed restriction (§34.3z³⁴⁸).
+
+## 7. Corpora and testers
+
+**Generators** are `tight_probe.lattices` in `experiments/amalgamation/tight_probe.py`.
+- `closure n m sd cnt`: a closure system on n points from m random sets, seed sd, cnt lattices.
+- `tall n m sd cnt`: a random maximal chain on n points plus m random sets, meet-closed, so the height is exactly n.
+- `#i` is the generator index (selectors `part i n` / `only i`).
+
+| corpus | size | k with room | notes |
+|---|---|---|---|
+| closure 6 12 9 8 | \|L\| 18–29, H 5–6 | 2 | main k = 2 corpus §34.3z³⁴⁴–³⁶⁴ |
+| closure 6 12 9 40 | 40 lattices | 2 (open configurations) | MCc refuted on #10, #12; UpBandC1(2) 0/40 |
+| tall 8 4 1 8 | \|L\| 19–33, H 8 | 2 | |
+| tall 8 6 1 8 | \|L\| 22–42, H 8 | 2 | complete since §34.3z³⁴⁷ |
+| tall 10 4 1 8 | \|L\| 28–45, H 10 | 2, 4 | partly run (k = 4 #3–#7 owed, §34.3z³⁴⁷) |
+| tall 9 4 1 8 | \|L\| 22–44, H 9 | 3 (residue) | #7 \|L\| 44 took 209 s; no open cycle shapes |
+| tall 9 6 1 8 | \|L\| 30–49, H 9, width 8–13 | 3 | first k = 3 MC/MCc separation on #5 (§34.3z³⁵⁸) |
+| tall 8 4 1 24, closure 7 14 10 20 | — | open configurations | AbsMCc open configurations: 6 and 260 (§34.3z³⁵⁹) |
+| **closure 7 14 13 20 #11** | 61 elements, H 6, width 17 | **3, depth 3** | room for k = 3 cycles; the whole corpus (20) was used for NB at k = 3 |
+| **closure 7 14 10 20 #18** | 63 elements, H 7 | **3, depth 3** | room for k = 3 cycles |
+
+The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction used by em.py and hu.py.
+
+**Run times at k = 3.**
+- ex45/ex46 take 2–13 minutes per run: TopBandH #11 371 s, #18 794 s; TopBand #11 249 s, #18 557 s.
+- cc3 takes about 1 h: TK2 #11 3510 s, #18 4732 s; HU2 ∧ TO2 #11 3054 s; HU2-alone mutant SAT 1526 s.
+- §34.3z³⁶⁴ notes that cc3 is one-hot with n³ value variables and too slow at n ≈ 61.
+
+**Testers.** All are in `experiments/amalgamation/`. Encoding lineages count as independent only across lineages.
+- **Order lineage** (P(x, y, u) ⟺ u ≤ F(x, y); a and b through post- and pre-fixed points; Kleene replay):
+  - rg2 (verdict344), rg3 (direct345), rg4 (brief346), rg5 (direct347), rg6 (brief348).
+  - ex2 (verdict353, exit-up columns NCC/SK), then ex3 (direct354, +HTj/TKj/AHj), ex4 (direct355, +SKr/SKf/NCCn/NCCc with
+    rank functions), ex5 (verdict357, +MCc with fixed-length one-hot positions; used in §34.3z³⁵⁸, ³⁵⁹, ³⁶¹), ex6
+    (direct361, +XSL).
+  - ex44 (brief362/probes, +HUj/NBj and NCCr/NCCrH/NCCrA), ex45 (direct364, +TOj), **ex46** (direct365,
+    +TAj/TLj/THj/TBj), ex47 (direct366, +LFj/LG0; not yet in the log).
+- **One-hot lineage** (`amalg_sat.Enc`):
+  - resgood.py (brief344); pc2 (verdict346, Φ_q by an explicit join chain).
+  - pc3 (direct347, LateCover), pc4 (verdict348, SelfDip), pc5 (direct349, CutTransfer), pc6 (direct350, NPC), pc7
+    (verdict351, CXw/CL), pc8 (brief353), pc9 (verdict357, GoodIsSink).
+  - ex7 (direct363, NB, one-hot).
+- **cc lineage** (self-contained one-hot F with a down-set shadow, strict-order acyclicity certificates, stages by
+  one-directional forcing, so UNSAT is sound and SAT is replayed):
+  - cc2 (direct356, CycCover).
+  - **cc3** (direct364, +TKj/TOj/HUj, selector `only i`).
+  - **cc4** (direct366 = cc3 + THj/TLj; not yet in the log).
+- **Abstractions:** absmcc/abs2/abs3 (direct359), em.py (verdict360, from abs3), hu.py (verdict362, from em), and the
+  brief's sc/sc2 (one-hot on cc2) and edge.py.
+- **Brute-force re-checkers:** verify344 … verify365.py, one per round with refutations.
+
+## 8. NEXT — direct round §34.3z³⁶⁶
+
+Working-tree note: `experiments/amalgamation/direct366/` is untracked (not in f484bf1). It holds `cc4.py`, `ex47.py`,
+`anat366.py` and logs `r_cc4_huth_11.txt`, `r_cc4_huth_18.txt`, `r_cc4_hutl_11.txt`, `r_hu_LF1_11.txt`. The logs contain
+header lines only. No result exists yet, so check those files before re-running.
+
+- **(a) Second encoding of TopBandH(3).** Run `direct366/cc4.py` (cc3 + TH/TL flags) at k = 3 on #11 and #18:
+  - world HU2+TH1, expected unsat;
+  - mutant HU2+TL1 on #11, expected SAT, as `s365_hutl_k3_h6` shows.
+  
+  Budget is about 1 h or more per run (cc3 timings). Two encodings would move TopBandH from [U] to [O] with evidence.
+- **(b) Does the cycle's own landing carry ⊤ into the stage?** Run `direct366/ex47.py` with flags:
+  - LFj: no landing z = λ_q of a height-k row q < z with z ∈ R_j and F(z, ⊤) = ⊤;
+  - LG0: no such landing with F(z, ⊤) = ⊤ at any stage.
+  
+  Pair each with a mutant on #11 and #18. If HU2 ∧ LF1 (or LG0) already excludes cycles, the high full row of D1″ can be
+  taken from the cycle itself. That would avoid naming an outside element, which is the failure signature.
+- **(c) The open step D1″.** Under HU_{k−1}, a cycle of height-k rows yields a high r ∈ R_{k−2} (h r ≥ k) with
+  F(r, ⊤) = ⊤. Equivalently, prove TopBandH and place it by `th_of_topOut`, `hu_topOut_of_tk` and `tbK`. Use the stage
+  and b-chain tools (`diagPre_mem_Rk`, `meet_diagPre`, `exitLine_not_flat`) and the depth-1/triangle proofs
+  (`noCycleK_cover_stage_ohBelow`, `noTriangleK_stage_ohBelow`) as templates.
+- **Owed:**
+  - tall 10 4 #6–#7 (k = 2) and k = 4 #3–#7 for PhiCert, CKox, CellFix (§34.3z³⁴⁷);
+  - the HTTa probe (§34.3z³⁶⁰);
+  - a second encoding of HighStage/ASide (§34.3z³⁶²) if they are revived;
+  - SinkCell and C2 remain after C1.
+- **Then:** if §34.3z³⁶⁶ adds no rung, the next round is **brief run 45** on this file.
+
+## 9. Source caveats found while rebuilding
+
+- §34.3z³⁴⁷ says `ohAt_lt_five`'s certificates use `native_decide`. The Lean sources use `bv_decide`: `native_decide`
+  appears only in a LateCover.lean comment. Both add `Lean.ofReduceBool`.
+- §34.3z³⁶³ says "OHAt is a theorem at heights ≤ 4". With standard axioms only H < 4 is proved (`ohAt_lt_four`). H = 4
+  needs `bv_decide` (`ohAt_4'`). `nb_le_four` covers h u ≤ 3 only.
+- Supersessions within the log:
+  - §34.3z³⁵³–³⁵⁶ k = 3 support for C1, TightPoly/HTPoly and CycCover came from corpora with no open shapes (§34.3z³⁶⁰).
+    HTPoly and CycCover (HT-only) are refuted at k = 3 by `s360_lmcc_k3_h6`.
+  - §34.3z³⁵⁷ refutes the brief's "SinkCell is ResGood restated".
+  - §34.3z³⁴⁴ corrects the old frontier's "BackGood1 (equivalently RestartGood)".
+  - §34.3z³⁵⁷ corrects §34.3z³⁵⁵'s "C1 ⟸ CycCover + noCycleK_world": HT must be read locally.
+- The build count is 1478 jobs at §34.3z³⁵¹ and 1502 at §34.3z³⁶³. Eight new lineage files account for only part of the
+  difference. This was not checked, because no build was run.

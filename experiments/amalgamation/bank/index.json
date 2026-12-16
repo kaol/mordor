@@ -1377,5 +1377,19 @@
   "source": "direct365/ex46_HU2_TL1_NCCr_3_closure_7_14_13_20_p11.json",
   "statement": "HU_{k-1} ∧ TL_{k-2} (no r ∈ R_{k-2} of height ≤ k-1 with F(r,⊤)=⊤) excludes exit-up cycles (k = 3): FALSE (closure 7 14 13 20 #11)",
   "world": "HU_{k-1} + flag, k = 3, no W(k)"
+ },
+ {
+  "file": "s366_hubk_k3_h6.json",
+  "section": "§366",
+  "source": "direct366/ex47_BK0_HU2_NCCr_3_closure_7_14_13_20_p11.json",
+  "statement": "HU_{k-1} ∧ no bridge of height k+1 (r with F(⊥,r)=⊥, F(r,⊤)=⊤) excludes exit-up cycles (k = 3): FALSE — cycle with HU_2, bridges only at height k (closure 7 14 13 20 #11)",
+  "world": "HU_{k-1} + flag, k = 3, no W(k)"
+ },
+ {
+  "file": "s366_hulf_k3_h6.json",
+  "section": "§366",
+  "source": "direct366/ex47_HU2_LF1_NCCr_3_closure_7_14_13_20_p11.json",
+  "statement": "HU_{k-1} ∧ no full landing λ_q ∈ R_{k-2} (F(λ_q,⊤)=⊤) excludes exit-up cycles (k = 3): FALSE (closure 7 14 13 20 #11)",
+  "world": "HU_{k-1} + flag, k = 3, no W(k)"
  }
 ]

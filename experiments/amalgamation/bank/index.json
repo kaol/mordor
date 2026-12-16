@@ -1419,5 +1419,19 @@
   "source": "verdict367/cc5_CYd_3_HU1_closure_7_14_10_20.json",
   "statement": "MaxDepth with HU_{k-2} in place of HU_{k-1} (k = 3): FALSE on a second lattice — a cycle above atoms 1 and 6; HT-up fails at height 2 (closure 7 14 10 20 #18, cc5 encoding)",
   "world": "HU_1, k = 3"
+ },
+ {
+  "file": "s369_ru1_mutant_k3_h6.json",
+  "section": "§369",
+  "source": "direct369/cc7_CYd_3_RU1_closure_7_14_13_20.json",
+  "statement": "HT at the selected atom t alone (RU1) excludes cycles of height-3 exit rows above t: FALSE (mutant)",
+  "world": "HT at t only, k = 3, closure 7 14 13 20 #11"
+ },
+ {
+  "file": "s369_cbm_hu1_k3_h7.json",
+  "section": "§369",
+  "source": "direct369/cc5_CYb_3_HU1_closure_7_14_10_20.json",
+  "statement": "CycleBridge(3) under HU_1: every cycle has a height-k bridge below a landing of its rows: FALSE (mutant)",
+  "world": "HU_1, k = 3, closure 7 14 10 20 #18"
  }
 ]

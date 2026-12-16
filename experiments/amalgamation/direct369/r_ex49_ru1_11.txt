@@ -1,0 +1,4 @@
+k 3 cols ['NCCd'] corpus ['closure', '7', '14', '13', '20']  [] part (11, 20) WORLD FLAGS PARSED ['RU1'] 
+  column NCCd | SAT = such a cycle lies above an atom (meet != bot): MaxDepth fails
+  #11 n=61 H=6 w=17 NCCd:SAT(cycle=[26, 27, 30, 31, 35] lam=[41, 44, 43, 46, 49] meet=None h=None) 32s
+TOTAL {('NCCd', 'SAT'): 1}

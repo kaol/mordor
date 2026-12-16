@@ -254,4 +254,43 @@ theorem rowBound_bot_of_landBound (L : α → α) (S : Set α) (hself : ∀ c �
     (hland : ∀ A, (∀ c ∈ S, A ≤ L c) → A = ⊥) : ∀ A, (∀ c ∈ S, A ≤ c) → A = ⊥ :=
   fun A hA => hland A (fun c hc => (hA c hc).trans (hself c hc))
 
+/-- Row `⊥`'s `m`-th descent point lies below every landing reached in at most `m` steps. -/
+theorem botDesc_le_land {c : α} {i m : ℕ} (him : i ≤ m) : (F ⊥)^[m] (⊤ : α) ≤ (F c)^[i] (⊤ : α) :=
+  (iter_antitone_of_le (F ⊥).monotone le_top him).trans (desc_mono_row bot_le i)
+
+/-- **A cycle forces row `⊥` down within the cycle's landing time.** If every row of the cycle lands within `m` steps,
+the cycle contains a sub-cycle above `(F ⊥)^[m] ⊤`. So MaxDepth gives `(F ⊥)^[m] ⊤ = ⊥`: row `⊥`'s descent reaches `⊥`
+no later than the slowest landing of the cycle. -/
+theorem cycle_above_botDesc {H k : ℕ} (hn : NoChain α (H + 1)) (idx : α → ℕ) (m : ℕ) (S : Set α)
+    (hSne : S.Nonempty) (hm : ∀ c ∈ S, idx c ≤ m)
+    (hlow : ∀ c ∈ S, height H ((F c)^[idx c] (⊤ : α)) ≤ k + 1) (hk : ∀ c ∈ S, height H c = k)
+    (hself : ∀ c ∈ S, c ≤ (F c)^[idx c] (⊤ : α))
+    (hsucc : ∀ c ∈ S, ∃ e ∈ S, e ≤ (F c)^[idx c] (⊤ : α) ∧ (F e)^[idx e] (⊤ : α) ≠ (F c)^[idx c] (⊤ : α)) :
+    ∃ S' ⊆ S, S'.Nonempty ∧
+      (∀ c ∈ S', ∃ e ∈ S', e ≤ (F c)^[idx c] (⊤ : α) ∧ (F e)^[idx e] (⊤ : α) ≠ (F c)^[idx c] (⊤ : α)) ∧
+      ∀ e ∈ S', (F ⊥)^[m] (⊤ : α) ≤ e :=
+  cycle_above hn (fun c => (F c)^[idx c] (⊤ : α)) S hSne hlow hk hself (fun c hc => botDesc_le_land (hm c hc)) hsucc
+
+/-- **Row `⊥` lands before it dies.** With HT at `⊥` (`F ⊥ B ≠ ⊥` at every high `B`), if `(F ⊥)^[m] ⊤ = ⊥` and
+`⊤ ≠ ⊥`, some descent point `p = (F ⊥)^[j] ⊤` with `j < m` is nonzero, low (`h p ≤ k + 1`) and has `F ⊥ p = ⊥`. -/
+theorem botDesc_lowStep {H k m : ℕ} (htop : (⊤ : α) ≠ ⊥)
+    (hht : ∀ B : α, k + 2 ≤ height H B → F ⊥ B ≠ ⊥) (hm : (F ⊥)^[m] (⊤ : α) = ⊥) :
+    ∃ j < m, (F ⊥)^[j] (⊤ : α) ≠ ⊥ ∧ height H ((F ⊥)^[j] (⊤ : α)) ≤ k + 1 ∧ F ⊥ ((F ⊥)^[j] (⊤ : α)) = ⊥ := by
+  classical
+  have hex : ∃ i, (F ⊥)^[i] (⊤ : α) = ⊥ := ⟨m, hm⟩
+  set i := Nat.find hex with hi
+  have hi0 : i ≠ 0 := by
+    intro h0
+    have := Nat.find_spec hex
+    rw [← hi, h0] at this
+    exact htop this
+  obtain ⟨j, hj⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
+  have hspec : (F ⊥)^[j + 1] (⊤ : α) = ⊥ := by rw [← hj, hi]; exact Nat.find_spec hex
+  have hne : (F ⊥)^[j] (⊤ : α) ≠ ⊥ := Nat.find_min hex (by omega)
+  have hstep : F ⊥ ((F ⊥)^[j] (⊤ : α)) = ⊥ := by rw [Function.iterate_succ_apply'] at hspec; exact hspec
+  have hjm : j + 1 ≤ m := by rw [← hj, hi]; exact Nat.find_min' hex hm
+  refine ⟨j, by omega, hne, ?_, hstep⟩
+  by_contra hlt
+  exact hht _ (by omega) hstep
+
 end Mordor.OrbitHeight

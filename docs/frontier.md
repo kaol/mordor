@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁶⁸
+# Frontier — kaol/mordor @ §34.3z³⁶⁹
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁶⁸, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁶⁹, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(203 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(205 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -175,7 +175,8 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **BridgeLand(3)**: the same with only bridges r ≤ λ_q for some height-k q < λ_q forbidden | one encoding (ex47 #11 272 s, #18 582 s); implies Bridge(3) | §34.3z³⁶⁶ |
 | FullLand(3) (not placed on the ladder by any lemma): HU_2 and no landing λ_q with F(λ_q,⊤) = ⊤ exclude cycles | one encoding (ex47 #11 246 s, #18 554 s); the stage-restricted form (LF1) is refuted (`s366_hulf_k3_h6`) | §34.3z³⁶⁶ |
 | **MaxDepth(3)**: under HU_2 every cycle of height-3 rows has meet ⊥ | two encodings with power: ex367 and cc5 unsat on #11 (cc5 1743 s) and #18 (cc5 2577 s); mutant HU_1 SAT on both (cc5; `s367_hu1_depth_mutant_k3_h6/h7`), HT at {0, 2} SAT on #11 (`s367_hx02_depth2_mutant_k3_h6`) | §34.3z³⁶⁷ |
-| CycleBridge(3) | ex367 and cc5 unsat on #11; mutant (height k+1) SAT on #11 in both (`s367_cbm_mutant_k3_h6`); #18 silent (mutant unsat there) | §34.3z³⁶⁷ |
+| **RelUpBand(3)**: a cycle of height-3 exit rows above atom t is excluded by HT at x ≥ t, h x ≤ 2, high y ≥ x (nothing else); implies MaxDepth(3) | two encodings: ex49 unsat on #11 (114 s) and #18 (234 s); cc7 unsat on #11 (1610 s), #18 (2746 s); mutant RU1 (HT at t only) SAT on both in both (`s369_ru1_mutant_k3_h6`) | §34.3z³⁶⁹ |
+| CycleBridge(3) | ex367 and cc5 unsat on #11 and #18 (cc5 #18 3178 s, §34.3z³⁶⁹); mutant (height k+1) SAT on #11 in both (`s367_cbm_mutant_k3_h6`); on #18 the cc5 mutant HU_1 is SAT (`s369_cbm_hu1_k3_h7`) | §34.3z³⁶⁷, ³⁶⁹ |
 | UpBandC1(2) | two encodings: hu.py 39/39 open configurations unsat, meet-only mutant 39/39 SAT; ex44 0/40 on closure 6 12 9 40, mutant 28/40 | §34.3z³⁶² |
 | EdgeMCcK, depth ≤ 2 | k = 2: two encodings (brief edge.py 89/89; em.py EM unsat 39/39, meet-only mutant 39/39 SAT, edge-only mutant 19/39 SAT). k = 3, depth 2: one encoding (22/22, closure 7 14 10 20). Open steps TF and TripleReduction | §34.3z³⁶⁰ |
 | DepthBound | HT-only forms refuted at depth 3. HTTa (HT and Ta at every element of height ≤ k) unprobed. StageC1 took its role (§34.3z³⁶¹) | §34.3z³⁶⁰ |
@@ -277,11 +278,14 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                    ⟸ TopBandH(k) = D1″ [P th_of_topOut]                                        [O, 2 enc k=3]
                        ⟸ Bridge(3)       [P noBridge_of_th, bridge_mem_one]                      [O, 2 enc]   
                            ⟸ BridgeLand(3) [trivial]                                           [U, 1 enc]
-                               ⟸ CycleBridge(3) (bridge below a landing of a cycle row)          [O, 2 enc #11; #18 silent]
+                               ⟸ CycleBridge(3) (bridge below a landing of a cycle row)          [O, 2 enc #11 #18]
                        Bridge(k), any k ≥ 3 [P noBridgeK_of_th, mem_of_lowB; = Bridge(3) by lowB_three_iff]  [untestable: no k=4 room]
                    Depth split under HU_{k−1} alone (no stage):
                        depth 1, triangles [P noCycleK_cover_hu, noTriangleK_hu (§³⁶⁷; before that only under TK)]
                        MaxDepth(k): every cycle has meet ⊥                                      [O, 2 enc k=3 #11 #18]
+                           ⟸ RelUpBand(k): HT on [t,⊤] at heights ≤ k−1 excludes cycles above atom t  [trivial; O, k=3 2 enc]
+                              (= UpBand at gap 2 on [t,⊤]; at t = ⊥, gap 3, it is UpBandC1(3): R s362)
+                           ⟹ row ⊥ reaches ⊥ before the cycle's slowest landing [P cycle_above_botDesc, botDesc_lowStep]
                            ⟺ LandMeet(k): every cycle's landings meet in ⊥  [N landBound_bot_of_rowBound, rowBound_bot_of_landBound]
                            ⟹ AB(k): a cycle forces a ⊥ = ⊥  [P cycle_above_aBot; vacuous in the residue: a_bot_of_diagFree]
                            depth d < k ⟸ level-d cycle in ρ-form on [t, ⊤] under F ⊔ t
@@ -428,19 +432,18 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify365.py, one per round with refutations.
 
-## 8. NEXT — after §34.3z³⁶⁸ (direct round)
+## 8. NEXT — after §34.3z³⁶⁹ (direct round)
 
-- §34.3z³⁶⁸ added the normal form MaxDepth ⟺ LandMeet and the tool `cycle_above` (any common lower bound of a cycle's
-  landings bounds a sub-cycle's rows). AB(k) (a ⊥ ≠ ⊥ excludes cycles) collapses onto MaxDepth.
-- **Direct round §34.3z³⁶⁹.**
-  - (a) Lean: LevelTransfer step 3 (landings and edges of `F ⊔ t` equal those of F for rows ≥ t) and ρ-forms of
-    `meet_lines` / `noClosedCycleK_up`, to state DepthTwo(3) ⟸ UpBandC1^ρ(2) as a conditional lemma.
-  - (b) BotCycleH(3) via LandMeet: in a meet-⊥ cycle under HU_2 the landings also meet in ⊥ (if MaxDepth). Exact probe
-    of what TH_1 adds there, phrased on landings (e.g. "some landing lies above a height-k row r ∈ R_1 with F(r,⊤)=⊤").
-  - (c) owed: second encoding of BridgeLand(3) and FullLand(3); a calibrated CycleBridge mutant on #18.
-- If §34.3z³⁶⁹ adds no rung: brief run 46 (two direct rounds since run 45).
-- **Owed:** a k = 4 corpus with room under HU_3 (#18 has none); tall 10 4 #6–#7 (k = 2) and k = 4 #3–#7 for PhiCert, CKox,
-  CellFix (§34.3z³⁴⁷); the HTTa probe (§34.3z³⁶⁰).
+- §34.3z³⁶⁸–³⁶⁹: MaxDepth ⟺ LandMeet; AB collapses onto MaxDepth; RelUpBand(3) (HT on [t, ⊤] alone) holds in two
+  encodings, so LevelTransfer's reduction is exact at k = 3. UpBand holds at gap 2 (UpBandC1(2), RelUpBand(3)) and fails at
+  gap 3 (UpBandC1(3)).
+- **Brief run 46** (two direct rounds since run 45; both added only reductions and normal forms). Subject: **UpBand at gap
+  2** (one statement covering UpBandC1(2) and RelUpBand(3): a cycle of height-(h t + 2) rows above t is excluded by HT on
+  [t, ⊤] at heights ≤ h t + 1), and **BotCycleH(3)** (gap 3, where HU fails and TH_1 must enter). Failure signature to
+  break: every route names one lower element (⊥, the meet, an edge meet, the bridge, a(⊥)) and argues from HT there; the
+  gap-2 / gap-3 boundary says HT must be used at two consecutive heights above the base.
+- **Owed:** a k = 4 corpus with room under HU_3; tall 10 4 #6–#7 (k = 2) and k = 4 #3–#7 for PhiCert, CKox, CellFix
+  (§34.3z³⁴⁷); the HTTa probe (§34.3z³⁶⁰); second encodings of FullLand(3).
 
 ## 9. Source caveats found while rebuilding
 

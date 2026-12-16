@@ -1,0 +1,3 @@
+k 3 cols ['CYd'] world RU2 corpus ['closure', '7', '14', '13', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #11 n=61 H=6 CYd:unsat 1610s
+TOTAL {('CYd', 'unsat'): 1}

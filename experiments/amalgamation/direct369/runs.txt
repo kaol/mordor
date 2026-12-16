@@ -1,0 +1,27 @@
+§34.3z³⁶⁹ direct round: the LevelTransfer reduction tested exactly (RelUpBand), CycleBridge on #18, row ⊥'s landing time.
+
+RU_j (world flag, with the "cycle above one atom" column): HT at every x above the selected atom t with h x <= j, at every
+high column y >= x (h y >= k+2); no HT anywhere else. SAT = some atom t has a cycle of height-k exit rows (q < λ_q,
+successor-closed under exit-up edges) all above t, AND HT holds on [t, ⊤] at heights <= j.
+RelUpBand(3) = RU2 unsat: a cycle above t is excluded by HT on [t, ⊤] alone (LevelTransfer: depth 2 reduces to a level-2
+statement on [t, ⊤]). Mutant RU1: HT at t only.
+
+Encodings: cc7.py (= verdict367/cc5.py + RU flag on column CYd; one-hot F, own cycle-set encoding)
+           ex49.py (= brief367/probes/ex367.py + RU flag on column NCCd; rank-function encoding)
+k = 2 smoke, closure 6 12 9 8: RU1 unsat 8/8 and RU0 SAT 7/8 in both encodings (identical per lattice).
+
+k = 3                 closure 7 14 13 20 #11              closure 7 14 10 20 #18
+RU2  cc7              unsat 1610 s                        unsat 2746 s
+RU2  ex49             unsat 114 s                         unsat 234 s
+RU1  cc7 (mutant)     SAT 327 s                           SAT 215 s
+RU1  ex49 (mutant)    SAT 32 s                            SAT 41 s
+
+CycleBridge(3) second encoding on #18 (cc5.py column CYb: SAT = a cycle with no height-k bridge below its own landings):
+CYb HU2  #18          unsat 3178 s
+CYb HU1  #18 (mutant) SAT 591 s   (calibrates #18 for cc5; ex367's height-(k+1) mutant was unsat there)
+
+Mutant models re-checked by ../verdict367/verify367.py. Banked: s369_ru1_mutant_k3_h6 (RU1 #11), s369_cbm_hu1_k3_h7.
+
+Lean (HUCycle.lean): botDesc_le_land, cycle_above_botDesc (a cycle whose rows land within m steps has a sub-cycle above
+(F ⊥)^[m] ⊤; so MaxDepth gives (F ⊥)^[m] ⊤ = ⊥), botDesc_lowStep (with HT at ⊥, row ⊥ then has a nonzero low descent
+point p, j < m, with F(⊥, p) = ⊥).

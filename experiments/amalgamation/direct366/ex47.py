@@ -1,6 +1,6 @@
 """§34.3z³⁶⁶: ex47.py = ex46 + flags LFj (no landing z = λ_q of a height-k row q < z with z ∈ R_j and F(z,⊤) = ⊤)
 and LG0 (no such landing with F(z,⊤) = ⊤ at all, any stage);
-BH0: no r of height >= k with F(⊥,r) = ⊥ and F(r,⊤) = ⊤ (any stage); BK0 / BJ0: same, only r of height k+1 / k.
+BH0: no r of height >= k with F(⊥,r) = ⊥ and F(r,⊤) = ⊤ (any stage); BK0 / BJ0: same, only r of height k+1 / k; BL0: BJ0 only for r below some landing λ_q (q < λ_q, h q = k).
 §34.3z³⁶⁵: ex46.py = ex45.py + world flags TAj (no r ∈ R_j with F(r,⊤) = ⊤, i.e. ⊤ ∉ a(R_j)) and TBj (b ⊤ ∉ R_j); TLj / THj: TA only at r of height <= k-1 / >= k.
 §34.3z³⁶⁴: ex45.py = brief362/probes/ex44.py + world flag TOj (⊤ ∉ R_j), combinable with HUj/TKj.
 BRIEF RUN 44 (ex44.py = verdict357/ex5.py + the flags and columns below; anchors asserted when patching).
@@ -55,7 +55,7 @@ sys.path.insert(0, '/home/user/mordor/experiments/amalgamation/verdict357')
 from pysat.solvers import Cadical153
 from tight_probe import lattices
 argv = sys.argv[1:]; k = int(argv[0]); COLS = argv[1].split(','); rest = argv[2:]
-NOW = 'noworld' in rest; ABL = set(a for a in rest if a in ('noNT', 'noTop', 'onlyZT', 'tight1', 'tightk') or a[:2] in ('TK', 'AH', 'HT', 'HU', 'NB', 'TO', 'TA', 'TB', 'TL', 'TH', 'LF', 'LG', 'BH', 'BK', 'BJ')); rest = [a for a in rest if a not in ('noworld', 'noNT', 'noTop', 'onlyZT', 'tight1', 'tightk') and a[:2] not in ('TK', 'AH', 'HT', 'HU', 'NB', 'TO', 'TA', 'TB', 'TL', 'TH', 'LF', 'LG', 'BH', 'BK', 'BJ')]; NODF = 'nodf' in rest; BR = [a for a in rest if a in ('r1T', 'r1n')]; rest = [a for a in rest if a not in ('nodf', 'r1T', 'r1n')]
+NOW = 'noworld' in rest; ABL = set(a for a in rest if a in ('noNT', 'noTop', 'onlyZT', 'tight1', 'tightk') or a[:2] in ('TK', 'AH', 'HT', 'HU', 'NB', 'TO', 'TA', 'TB', 'TL', 'TH', 'LF', 'LG', 'BH', 'BK', 'BJ', 'BL')); rest = [a for a in rest if a not in ('noworld', 'noNT', 'noTop', 'onlyZT', 'tight1', 'tightk') and a[:2] not in ('TK', 'AH', 'HT', 'HU', 'NB', 'TO', 'TA', 'TB', 'TL', 'TH', 'LF', 'LG', 'BH', 'BK', 'BJ', 'BL')]; NODF = 'nodf' in rest; BR = [a for a in rest if a in ('r1T', 'r1n')]; rest = [a for a in rest if a not in ('nodf', 'r1T', 'r1n')]
 part = None
 if 'part' in rest:
     j = rest.index('part'); part = (int(rest[j + 1]), int(rest[j + 2])); rest = rest[:j] + rest[j + 3:]
@@ -172,11 +172,19 @@ def run(L):
                 for y in range(n):
                     if h[y] >= k + 2: add([-pre(x, y)])
         if any(a[:2] == 'HT' for a in ABL): return
-        fam = [a for a in ABL if a[:2] in ('TK', 'AH', 'TO', 'TA', 'TB', 'TL', 'TH', 'LF', 'LG', 'BH', 'BK', 'BJ')]
+        fam = [a for a in ABL if a[:2] in ('TK', 'AH', 'TO', 'TA', 'TB', 'TL', 'TH', 'LF', 'LG', 'BH', 'BK', 'BJ', 'BL')]
         if fam:
             for a in fam:
                 j = int(a[2:])
                 if a[:2] == 'TO': add([-R(j, top)]); continue
+                if a[:2] == 'BL':
+                    for r in range(n):
+                        if h[r] != k: continue
+                        for q in range(n):
+                            if h[q] != k or q == top: continue
+                            for z in range(n):
+                                if h[z] <= k + 1 and le[q][z] and z != q and le[r][z]: add([-pre(0, r), -P(r, top, top), -v('LD', q, z)])
+                    continue
                 if a[:2] in ('BH', 'BK', 'BJ'):
                     for r in range(n):
                         if (h[r] >= k if a[:2] == 'BH' else h[r] == (k + 1 if a[:2] == 'BK' else k)): add([-pre(0, r), -P(r, top, top)])
@@ -370,6 +378,7 @@ def run(L):
             if a0[:2] == 'TA': assert not any(F[r][top] == top for r in Rs[int(a0[2:])]), 'TA replay'
             if a0[:2] == 'TL': assert not any(F[r][top] == top for r in Rs[int(a0[2:])] if h[r] <= k - 1), 'TL replay'
             if a0[:2] == 'TH': assert not any(F[r][top] == top for r in Rs[int(a0[2:])] if h[r] > k - 1), 'TH replay'
+            if a0[:2] == 'BL': assert not any(h[r] == k and F[0][r] == 0 and F[r][top] == top and le[r][lam(q)] for r in range(n) for q in on if lam(q) != top and le[q][lam(q)] and lam(q) != q), 'BL replay'
             if a0[:2] in ('BH', 'BK', 'BJ'): assert not any((h[r] >= k if a0[:2] == 'BH' else h[r] == (k + 1 if a0[:2] == 'BK' else k)) and F[0][r] == 0 and F[r][top] == top for r in range(n)), a0 + ' replay'
             if a0[:2] in ('LF', 'LG'): assert not any(F[lam(q)][top] == top and (a0[:2] == 'LG' or lam(q) in Rs[int(a0[2:])]) for q in on if lam(q) != top and le[q][lam(q)] and lam(q) != q), a0 + ' replay'
             if a0[:2] == 'TB': assert B[top] not in Rs[int(a0[2:])], 'TB replay'

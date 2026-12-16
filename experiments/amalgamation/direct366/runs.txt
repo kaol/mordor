@@ -1,0 +1,28 @@
+§34.3z³⁶⁶ direct round: second encoding of TopBandH(3); the full row is a height-k bridge below a landing.
+k = 3, the two lattices with room: closure 7 14 13 20 #11 (n 61, H 6), closure 7 14 10 20 #18 (n 63, H 7).
+Power on both: HU2 alone admits a cycle (§364, ex45 and cc3).
+
+(1) Second encoding, cc4.py = direct364/cc3.py (one-hot F, stages encoded independently, one-directional forcing,
+    SAT replayed) + flags THj / TLj (no r ∈ R_j, h r ≥ k / ≤ k−1, F(r,⊤) = ⊤) and BJ0 (no r of height k with
+    F(⊥,r) = ⊥ and F(r,⊤) = ⊤). Column CY: SAT = a cycle of the exit-up relation among height-k rows q < λ_q.
+      HU2+TH1   #11 unsat 3553 s    #18 unsat 5094 s     TopBandH(3): now two encodings on both
+      HU2+TL1   #11 SAT 2367 s                          (mutant; agrees with ex46)
+      HU2+BJ0   #11 unsat 2318 s    #18 unsat 3366 s     Bridge(3): two encodings on both
+(2) ex47.py = direct365/ex46.py + flags (exact, SAT replayed in the tester; dump names carry the flags):
+      LFj  no landing z = λ_q (h q = k, q < z) with z ∈ R_j and F(z,⊤) = ⊤
+      LG0  no such landing with F(z,⊤) = ⊤ at any stage
+      BH0  no bridge (F(⊥,r) = ⊥, F(r,⊤) = ⊤) of height ≥ k;  BK0 / BJ0  only height k+1 / k
+      BL0  BJ0 only for bridges r ≤ λ_q for some q (h q = k, q < λ_q)
+    NCCr: SAT = cycle among height-k rows q < λ_q.
+                    #11              #18
+      HU2 LF1       SAT 122 s        –            bank s366_hulf_k3_h6
+      HU2 LG0       unsat 246 s      unsat 554 s  FullLand(3)
+      HU2 BH0       unsat 278 s      unsat 550 s
+      HU2 BK0       SAT 405 s        –            bank s366_hubk_k3_h6 (height k+1 bridges are not the channel)
+      HU2 BJ0       unsat 441 s      unsat 609 s  Bridge(3)
+      HU2 BL0       unsat 272 s      unsat 582 s  BridgeLand(3)
+    (A first BL0 run was invalid: the patch adding the flag failed, so it ran HU2 alone; its log was deleted and
+    the flag re-added and re-run.)
+verify366.py (brute force from the statements): both SAT models satisfy HU_2 and carry a cycle; the BK0 model has
+bridges only at height k (25, 39, 40), the LF1 model has no full landing in R_1.
+anat366.py, anat366b.py: samples only (bridges, full landings, descents).

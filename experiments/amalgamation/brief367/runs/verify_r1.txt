@@ -1,0 +1,2 @@
+ex367_HU2_NCCr_NCCd_CBy_3_closure_7_14_13_20_p11 NCCr {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+ex367_HU2_NCCr_NCCd_CBy_3_closure_7_14_13_20_p11 CBm {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [26, 27, 28, 29, 32, 33, 34, 35, 36], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}

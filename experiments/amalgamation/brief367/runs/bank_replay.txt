@@ -1,0 +1,16 @@
+s362_upband_k3_h6.json  {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+s362_upband_k3_h7.json  {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+s364_hutk_k3_h7.json  {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+s364_topstage_k3_h6.json  {'HU': False, 'cycle': True, 'MaxDepth_fails': [3, 4], 'CycleBridge_fails': [27, 30, 31], 'mutant_k+1_fails': [27, 30, 31], 'BridgeLand_fails': True, 'chordless_meet_heights': [2]}
+s365_hutb_k3_h6.json  {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+s365_hutl_k3_h6.json  {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+s366_hubk_k3_h6.json  {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [26, 27, 28, 29, 30, 31, 32, 33, 36], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+s366_hulf_k3_h6.json  {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [26, 27, 28, 29, 31, 32, 33, 34, 35], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+s360_lmcc_k3_h6.json  {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [26, 27, 28, 29, 32, 33], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+s360_edgemcc_k3_h7.json  {'HU': False, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [28, 29, 31, 32, 40, 41], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+s358_meetcycle_k3_h9.json  {'HU': False, 'cycle': True, 'MaxDepth_fails': [3], 'CycleBridge_fails': [13, 14, 16, 18, 19], 'mutant_k+1_fails': [], 'BridgeLand_fails': True, 'chordless_meet_heights': [2]}
+cc4_CY_3_HU2+TL1_closure_7_14_13_20.json CY {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+ex46_HU2_TB1_NCCr_3_closure_7_14_13_20_p11.json NCCr {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+ex46_HU2_TL1_NCCr_3_closure_7_14_13_20_p11.json NCCr {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+ex47_BK0_HU2_NCCr_3_closure_7_14_13_20_p11.json NCCr {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [26, 27, 28, 29, 30, 31, 32, 33, 36], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}
+ex47_HU2_LF1_NCCr_3_closure_7_14_13_20_p11.json NCCr {'HU': True, 'cycle': True, 'MaxDepth_fails': [], 'CycleBridge_fails': [], 'mutant_k+1_fails': [26, 27, 28, 29, 31, 32, 33, 34, 35], 'BridgeLand_fails': False, 'chordless_meet_heights': [0]}

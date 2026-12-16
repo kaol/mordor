@@ -1,0 +1,2 @@
+k 3 cols ['CYd'] world HU2 WORLD PARTS ['HU2'] corpus ['closure', '7', '14', '13', '20'] part None only {11} | CY: SAT = a cycle exists; CYd: SAT = a cycle above an atom (MaxDepth fails); CBy: SAT = a cycle with no height-k bridge on its own lines (CycleBridge fails); CBm: same, height k+1 (mutant)
+stopped by the briefer at Wed Dec 16 18:16:22 UTC 2026 after ~4.5 min, before any output; no result; slot reassigned to the depth-2 room run (run 5)

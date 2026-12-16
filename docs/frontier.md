@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁶⁶
+# Frontier — kaol/mordor @ §34.3z³⁶⁷
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁶⁶, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁶⁷, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(199 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(203 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -145,7 +145,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
   - Payoffs, each from a conjecture to C1 in the world on a finite L: `noCycleK_world_of_meetCycle` (§34.3z³⁵⁷),
     `meetCycle_of_mcc` and `noCycleK_world_of_mcc` (§34.3z³⁵⁸), `lmcc_of_mcc` and `noCycleK_world_of_lmcc` (§34.3z³⁵⁹),
     `noCycleK_world_of_edge` from EdgeMCcK ∧ DepthBound (§34.3z³⁶⁰).
-  - Tools: `closed_sInf`, `closed_point`, `lineStep`, `tallCap_world` (caps have h ≥ k + 3), `splitClose_collapse`,
+  - Tools: `closed_sInf`, `closed_point`, `lineStep`, `tallCap_world` (MeetCycle.lean; caps have h ≥ k + 3), `splitClose_collapse`,
     `exists_pendantK`, `line_image_le_edge`.
 - **Stage versions (§34.3z³⁶²–³⁶³).**
   - `diagPre_mem_Rk`: F t t ≤ t ⟹ t ∈ R_{h t}, given NB.
@@ -173,7 +173,9 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **TopBandH(k)** (= D1″) | k = 3: two encodings on #11 and #18 (ex46 371 s / 794 s; cc4 3553 s / 5094 s). Mutants TL1 (both encodings), TB1 SAT on #11; on #18 power comes from HU2-alone SAT. k = 2 is UpBandC1(2) (`th_zero`) | §34.3z³⁶⁵–³⁶⁶ |
 | **Bridge(3)**: HU_2 and no height-k bridge (F(⊥,r) = ⊥, F(r,⊤) = ⊤, h r = k) exclude cycles | ex47 unsat on #11 and #18; cc4 unsat on #11 (2318 s) and #18 (3366 s). Mutant (forbid only height-k+1 bridges) SAT on #11 (`s366_hubk_k3_h6`). Placed above TopBandH(3) by `noBridge_of_th` | §34.3z³⁶⁶ |
 | **BridgeLand(3)**: the same with only bridges r ≤ λ_q for some height-k q < λ_q forbidden | one encoding (ex47 #11 272 s, #18 582 s); implies Bridge(3) | §34.3z³⁶⁶ |
-| FullLand(3): HU_2 and no landing λ_q with F(λ_q,⊤) = ⊤ exclude cycles | one encoding (ex47 #11 246 s, #18 554 s); the stage-restricted form (LF1) is refuted (`s366_hulf_k3_h6`) | §34.3z³⁶⁶ |
+| FullLand(3) (not placed on the ladder by any lemma): HU_2 and no landing λ_q with F(λ_q,⊤) = ⊤ exclude cycles | one encoding (ex47 #11 246 s, #18 554 s); the stage-restricted form (LF1) is refuted (`s366_hulf_k3_h6`) | §34.3z³⁶⁶ |
+| **MaxDepth(3)**: under HU_2 every cycle of height-3 rows has meet ⊥ | two encodings with power: ex367 and cc5 unsat on #11 (cc5 1743 s) and #18 (cc5 2577 s); mutant HU_1 SAT on both (cc5; `s367_hu1_depth_mutant_k3_h6/h7`), HT at {0, 2} SAT on #11 (`s367_hx02_depth2_mutant_k3_h6`) | §34.3z³⁶⁷ |
+| CycleBridge(3) | ex367 and cc5 unsat on #11; mutant (height k+1) SAT on #11 in both (`s367_cbm_mutant_k3_h6`); #18 silent (mutant unsat there) | §34.3z³⁶⁷ |
 | UpBandC1(2) | two encodings: hu.py 39/39 open configurations unsat, meet-only mutant 39/39 SAT; ex44 0/40 on closure 6 12 9 40, mutant 28/40 | §34.3z³⁶² |
 | EdgeMCcK, depth ≤ 2 | k = 2: two encodings (brief edge.py 89/89; em.py EM unsat 39/39, meet-only mutant 39/39 SAT, edge-only mutant 19/39 SAT). k = 3, depth 2: one encoding (22/22, closure 7 14 10 20). Open steps TF and TripleReduction | §34.3z³⁶⁰ |
 | DepthBound | HT-only forms refuted at depth 3. HTTa (HT and Ta at every element of height ≤ k) unprobed. StageC1 took its role (§34.3z³⁶¹) | §34.3z³⁶⁰ |
@@ -270,15 +272,27 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
            ⟸ CycCover + noCycleK_world (HT read locally)  [p §³⁵⁵/³⁵⁷; CycCover O k=2, R k=3 HT-only]
            ⟸ StageC1(k)               [p: the world gives HT on R_k ⊇ R_{k−1} (tbK)]          [O, 2 enc k=2,3]
                depth 1, triangles      [P noCycleK_cover_stage_ohBelow, noTriangleK_stage_ohBelow; NB = D2 P nb_of_ohBelow]
-               ⟸ TopBand(k) = D1′     [P hu_topOut_of_tk]                                      [O]
+           ⟸ TopBandW(k): HU_{k−1} ∧ ⊤ ∉ R_{k+1} ⟹ no cycle  [P hu_of_world; silent where TopBand holds]   [O]
+               ⟸ TopBand(k) = D1′     [P hu_topOut_of_tk (⟹ StageC1), topOut_succ_mono (⟹ TopBandW)]   [O]
                    ⟸ TopBandH(k) = D1″ [P th_of_topOut]                                        [O, 2 enc k=3]
                        ⟸ Bridge(3)       [P noBridge_of_th, bridge_mem_one]                      [O, 2 enc]   
                            ⟸ BridgeLand(3) [trivial]                                           [U, 1 enc]
+                               ⟸ CycleBridge(3) (bridge below a landing of a cycle row)          [O, 2 enc #11; #18 silent]
+                       Bridge(k), any k ≥ 3 [P noBridgeK_of_th, mem_of_lowB; = Bridge(3) by lowB_three_iff]  [untestable: no k=4 room]
+                   Depth split under HU_{k−1} alone (no stage):
+                       depth 1, triangles [P noCycleK_cover_hu, noTriangleK_hu (§³⁶⁷; before that only under TK)]
+                       MaxDepth(k): every cycle has meet ⊥                                      [O, 2 enc k=3 #11 #18]
+                           depth d < k ⟸ level-d cycle in ρ-form on [t, ⊤] under F ⊔ t
+                             [p LevelTransfer; P steps iter_sup_eq, sup_cell_iff]; k=3: depth 2 ⟸ UpBandC1^ρ(2)
+                       given MaxDepth(3): TopBandH(3) ⟺ BotCycleH(3): HU_2 ∧ TH_1 exclude meet-⊥ cycles   [O]
+                       (HU_2 alone admits meet-⊥ cycles: UpBandC1(3) R s362_upband_k3_h6/h7)
                    k=2: TopBandH(2) = UpBandC1(2) [P th_zero]                                  [O, 2 enc]
 ```
 
-Current open rungs, from the bottom up: **D1″ / TopBandH(k ≥ 3)** (cycles beyond depth 1 and triangles), then SinkCell and
-C2. Two facts constrain the route. Non-tightness of R_k is used by no proved rung, and can only enter through
+Current open rungs, from the bottom up: **BotCycleH(3)** (meet-⊥ cycles under HU_2 ∧ TH_1, equivalently via bridges),
+**UpBandC1(2)** (needed in ρ-form for depth 2 at k = 3 via LevelTransfer), then SinkCell and C2. The k = 2 hinge lemmas
+(`meet_lines`, `line_eq_sup`) use only `height_strictMono` and `eq_of_le_of_height_ge`, so they hold for any strictly
+monotone ρ. Two facts constrain the route. Non-tightness of R_k is used by no proved rung, and can only enter through
 ExitUpExists (§34.3z³⁵³). Every C1 statement from §34.3z³⁶¹ on concerns any height-k rows, with no R_k membership.
 
 ## 4. Refuted routes and the recurring failure signature
@@ -396,7 +410,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
     rank functions), ex5 (verdict357, +MCc with fixed-length one-hot positions; used in §34.3z³⁵⁸, ³⁵⁹, ³⁶¹), ex6
     (direct361, +XSL).
   - ex44 (brief362/probes, +HUj/NBj and NCCr/NCCrH/NCCrA), ex45 (direct364, +TOj), **ex46** (direct365,
-    +TAj/TLj/THj/TBj), ex47 (direct366, +LFj/LG0; not yet in the log).
+    +TAj/TLj/THj/TBj), ex47 (direct366, +LFj/LG0/BH0/BK0/BJ0/BL0; §34.3z³⁶⁶), ex367 (brief367, +NCCd/CBy/CBm/HX; prints parsed flags).
 - **One-hot lineage** (`amalg_sat.Enc`):
   - resgood.py (brief344); pc2 (verdict346, Φ_q by an explicit join chain).
   - pc3 (direct347, LateCover), pc4 (verdict348, SelfDip), pc5 (direct349, CutTransfer), pc6 (direct350, NPC), pc7
@@ -406,23 +420,23 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   one-directional forcing, so UNSAT is sound and SAT is replayed):
   - cc2 (direct356, CycCover).
   - **cc3** (direct364, +TKj/TOj/HUj, selector `only i`).
-  - **cc4** (direct366 = cc3 + THj/TLj; not yet in the log).
+  - **cc4** (direct366 = cc3 + THj/TLj/BJ0; §34.3z³⁶⁶), **cc5** (verdict367 = cc4 + CYd/CYb/CYm; §34.3z³⁶⁷), cc367 (brief367, unused).
+  - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
 - **Abstractions:** absmcc/abs2/abs3 (direct359), em.py (verdict360, from abs3), hu.py (verdict362, from em), and the
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify365.py, one per round with refutations.
 
-## 8. NEXT — after §34.3z³⁶⁶
+## 8. NEXT — after §34.3z³⁶⁷ (verdict on brief run 45)
 
-§34.3z³⁶⁶ was the second direct round since brief run 44 (§34.3z³⁶²); §34.3z³⁶³–³⁶⁶ each added a rung, but none is a
-proof of the open step, which is still "a cycle under HU_{k−1} produces a high full row" (now: a height-k bridge below
-a landing). The candidates keep naming one lower element (the bridge), the old failure signature.
-
-- **Brief run 45** on this file. Subject: why a cycle of height-k rows under HU_{k−1} forces a bridge, without naming it
-  in advance; the general-k form of Bridge (what replaces b r = ⊥, i.e. entry into R_{k−2}); SinkCell and C2 after C1.
-  Corpora: closure 7 14 13 20 #11, closure 7 14 10 20 #18 (k = 3). Testers: ex47.py (fast, ~5–10 min per run), cc4.py
-  (independent encoding, ~40–85 min per run).
-- **Owed:** second encoding of BridgeLand(3) and FullLand(3); a k = 4 corpus with room (none known);
-  tall 10 4 #6–#7 (k = 2) and k = 4 #3–#7 for PhiCert, CKox, CellFix (§34.3z³⁴⁷); the HTTa probe (§34.3z³⁶⁰).
+- **Direct round §34.3z³⁶⁸.**
+  - (a) Lean: LevelTransfer step 3 (landings and edges of `F ⊔ t` equal those of F for rows ≥ t) and ρ-forms of
+    `meet_lines` / `noClosedCycleK_up`, to state DepthTwo(3) ⟸ UpBandC1^ρ(2) as a conditional lemma.
+  - (b) BotCycleH(3): anatomy (samples) of meet-⊥ cycles under HU_2 and how TH_1 / the bridge kills them; an exact
+    probe of a bottom-meet statement that does not name the bridge (e.g. something about the cycle's landings' join or
+    `F(⊥, ⊤)`, which the brief's samples found to be the bridge in 4 bank models).
+  - (c) owed: second encoding of BridgeLand(3) and FullLand(3); a calibrated CycleBridge mutant on #18.
+- **Owed:** a k = 4 corpus with room under HU_3 (#18 has none); tall 10 4 #6–#7 (k = 2) and k = 4 #3–#7 for PhiCert, CKox,
+  CellFix (§34.3z³⁴⁷); the HTTa probe (§34.3z³⁶⁰).
 
 ## 9. Source caveats found while rebuilding
 

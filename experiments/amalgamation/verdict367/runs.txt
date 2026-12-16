@@ -1,0 +1,15 @@
+§34.3z³⁶⁷ verdict on brief run 45 (brief367/). Second encoding: cc5.py = direct366/cc4.py (one-hot F, own stage and cycle
+encoding, SAT replayed) + columns:
+  CYd  SAT = a successor-closed set S of height-k exit rows (q < λ_q) all above one atom (one-hot selector): MaxDepth fails
+  CYb  SAT = such an S (any meet) with no height-k bridge r (F(⊥,r) = ⊥, F(r,⊤) = ⊤) below λ_q for q ∈ S: CycleBridge fails
+  CYm  mutant of CYb: only height-(k+1) bridges forbidden
+k = 3, closure 7 14 13 20 #11 (n 61, H 6) and closure 7 14 10 20 #18 (n 63, H 7).
+
+                 #11                     #18
+CYd  HU2         unsat 1743 s            unsat 2577 s          MaxDepth(3): two encodings (brief ex367 unsat on both)
+CYd  HU1         SAT 214 s (smoke run)   SAT 884 s             mutant; bank s367_hu1_depth_mutant_k3_h7 (#18)
+CYb  HU2         unsat 1983 s            not run               CycleBridge(3) (brief ex367 unsat on both; its mutant is
+CYm  HU2         SAT 1800 s              –                     unsat on #18, so #18 is silent and was dropped)
+
+verify367.py (brute force from the statements) re-checks the brief's three cex models and the cc5 SAT models:
+HT-up failure heights, cycle core, cycles above atoms, cycles surviving without bridges of height k / k+1.

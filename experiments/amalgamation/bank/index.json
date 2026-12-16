@@ -1391,5 +1391,33 @@
   "source": "direct366/ex47_HU2_LF1_NCCr_3_closure_7_14_13_20_p11.json",
   "statement": "HU_{k-1} ∧ no full landing λ_q ∈ R_{k-2} (F(λ_q,⊤)=⊤) excludes exit-up cycles (k = 3): FALSE (closure 7 14 13 20 #11)",
   "world": "HU_{k-1} + flag, k = 3, no W(k)"
+ },
+ {
+  "file": "s367_hu1_depth_mutant_k3_h6.json",
+  "section": "§367",
+  "source": "brief367/cex/b367_hu1_depth_mutant_k3_h6.json",
+  "statement": "MaxDepth with HU_{k-2} in place of HU_{k-1} (k = 3): FALSE — a cycle of height-3 rows above atoms 3 and 4 (meet ≠ ⊥); HT-up fails at height 2 (closure 7 14 13 20 #11)",
+  "world": "HU_1, k = 3"
+ },
+ {
+  "file": "s367_hx02_depth2_mutant_k3_h6.json",
+  "section": "§367",
+  "source": "brief367/cex/b367_hx02_depth2_mutant_k3_h6.json",
+  "statement": "MaxDepth with HT-up only at heights 0 and 2 (k = 3): FALSE — a depth-2 cycle above atom 2; HT-up fails at height 1 (closure 7 14 13 20 #11)",
+  "world": "HT-up at heights 0, 2; k = 3"
+ },
+ {
+  "file": "s367_cbm_mutant_k3_h6.json",
+  "section": "§367",
+  "source": "brief367/cex/b367_cbm_mutant_k3_h6.json",
+  "statement": "CycleBridge with height-(k+1) bridges (k = 3): FALSE — under HU_2 a cycle whose rows have no height-(k+1) bridge below their landings (closure 7 14 13 20 #11)",
+  "world": "HU_2, k = 3"
+ },
+ {
+  "file": "s367_hu1_depth_mutant_k3_h7.json",
+  "section": "§367",
+  "source": "verdict367/cc5_CYd_3_HU1_closure_7_14_10_20.json",
+  "statement": "MaxDepth with HU_{k-2} in place of HU_{k-1} (k = 3): FALSE on a second lattice — a cycle above atoms 1 and 6; HT-up fails at height 2 (closure 7 14 10 20 #18, cc5 encoding)",
+  "world": "HU_1, k = 3"
  }
 ]

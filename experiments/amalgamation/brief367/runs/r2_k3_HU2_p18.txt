@@ -1,0 +1,7 @@
+k 3 cols ['NCCr', 'NCCd', 'CBy', 'CBm'] corpus ['closure', '7', '14', '10', '20']  [] part (18, 20) WORLD FLAGS PARSED ['HU2'] 
+  column NCCr | SAT = a cycle (succ-closed S) of height-k rows q < lam_q exists
+  column NCCd | SAT = such a cycle lies above an atom (meet != bot): MaxDepth fails
+  column CBy | SAT = such a cycle with no height-k bridge below any of its own landings: CycleBridge fails
+  column CBm | SAT = such a cycle with no height-(k+1) bridge below its landings (mutant)
+  #18 n=63 H=7 w=18 NCCr:SAT(X=[] sinks=[] good=[24, 26, 32, 34, 36, 37]) NCCd:unsat CBy:unsat CBm:unsat 847s
+TOTAL {('NCCr', 'SAT'): 1, ('NCCd', 'unsat'): 1, ('CBy', 'unsat'): 1, ('CBm', 'unsat'): 1}

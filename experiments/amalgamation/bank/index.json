@@ -1461,5 +1461,12 @@
   "source": "verdict370/tg.py M35 on closure 7 14 13 20 #11; verify370w.py",
   "statement": "M3 (HT-up at t and at every non-triple edge meet excludes depth-2 chordless cycles): FALSE (mutant). 5-cycle [26,33,34,29,27], t = atom 4, triple 11 where HT-up fails",
   "world": "none, k = 3"
+ },
+ {
+  "file": "s370_m3_triple_k3_h7.json",
+  "section": "§370",
+  "source": "verdict370/tg.py M35 on closure 7 14 10 20 #18; verify370w.py",
+  "statement": "M3 (HT-up at t and at every non-triple edge meet excludes depth-2 chordless cycles): FALSE (mutant). 5-cycle [30,31,40,41,39], t = atom 6, triple 23 where HT-up fails",
+  "world": "none, k = 3"
  }
 ]

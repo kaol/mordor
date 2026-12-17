@@ -1,0 +1,14 @@
+§34.3z³⁷⁰ verdict on brief run 46 (brief370/). Tester: tg.py (cc lineage, from direct369/cc7.py) — columns TGm (TripleGap
+counterexample: induced chordless m-cycle of height-k exit-up rows, t one-hot at height k−2 forced to be the exact meet,
+HT-up at t and at every triple), M3m (mutant: HT-up at t and at the non-triple edge meets), M1m (HT at t only), M0m (no
+HT). SAT = counterexample (TG) / mutant model (M*). Every SAT model replayed in tg.py and re-checked by verify370w.py.
+
+k=2 closure 6 12 9 8, M04,M05 / M14,TG4: M04 SAT #2 #4 (depth 2, no HT); M05 0/8; M14, TG4 0/8.
+k=2 closure 6 12 9 40 (parts r_k2_c40_p0..3), TG4 TG5 TG6 M34 M35 M36:
+  TG 0/40 at every length; M35 SAT #10 (801 s part) and #12; M36 SAT #12; M34 0/40.
+k=3 closure 7 14 13 20 #11: TG4,M34 unsat/unsat 4056 s (r_k3_a11); TG5 unsat, M35 SAT (t = atom 4) 3701 s (r_k3_b11);
+  TG6,M36: time cap 3200 s, no result (r_k3_c11).
+k=3 closure 7 14 10 20 #18: TG4,M34 unsat/unsat 5914 s (r_k3_a18); TG5 unsat, M35 SAT (t = atom 6) 5890 s (r_k3_b18).
+verify370w.py on every dump: TripleGap failures 0; M3 models as above, HT fails exactly at the triples.
+flat370.py (samples only): in all five M3 models every cycle line is flat over t, no free edge, one or two runs of length 2.
+Bank: s370_m3_triple_k2_c10, s370_m3_triple_k2_c12_m35, s370_m3_triple_k2_c12_m36, s370_m3_triple_k3_h6, s370_m3_triple_k3_h7.

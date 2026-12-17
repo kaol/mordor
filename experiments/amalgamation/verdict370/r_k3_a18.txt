@@ -1,1 +1,3 @@
 k 3 cols ['TG4', 'M34'] world none corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #18 n=63 H=7 TG4:unsat M34:unsat 5914s
+TOTAL {('TG4', 'unsat'): 1, ('M34', 'unsat'): 1}

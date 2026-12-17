@@ -1,0 +1,2 @@
+k 3 cols ['TG6', 'M36'] world none corpus ['closure', '7', '14', '13', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  [timeout 3200 s: no result for TG6,M36 on #11]

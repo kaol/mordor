@@ -527,10 +527,14 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   full-HT forms (StageC1, EdgeMCcK, LMCcK(2)) and TopBandW stand; StageC1(2) on #18 is running (`direct375/r_stage_18.txt`,
   ej5 with world TK1 alone, columns EG6 and NCCr).
 - Then StageC1(2) fell as well (`s374_stagec1_k2_c7_18`: TK_1 holds, ⊤ ∈ R_2), with EdgeMCcK(2) and LMCcK(2).
-- **Next:** read the exact C1-in-world run on #18 (`direct375/r_world_18.txt`: ej5 NCCr, EG6 under W(2) ∧ DiagFree;
-  mutant `r_notop_18.txt`: the same without ⊤ ∉ R_3). If C1 fails in the world, the C2/SinkCert route to ResGood is
-  dead at k = 2 and the programme returns to ResGood directly. If it holds with power, brief run 48 on TopBandW / C1
-  with ⊤ ∉ R_{k+1} as the input every proof must use; sharpness witness `s374_stagec1_k2_c7_18`.
+- C1 in the world holds on #18 (k = 2): ej5 NCCr under W(2) ∧ DiagFree unsat in 6017 s (`direct375/r_notop_18.txt`;
+  the `noTop` flag drops only the explicit ⊤ ∉ R_3 clause, which the height clause re-imposes, so it is not a mutant).
+- **Brief run 48**: subject **C1 in the world** and **TopBandW(k)** (HU_{k−1} ∧ ⊤ ∉ R_{k+1}). Mission: every HT-only
+  rung is refuted at k = 2 (`s374_linegap_*`, `s374_tripleexists_*`, `s374_edgegap_hu1_*`, `s374_stagec1_*`, all on
+  closure 7 14 10 20 #18, length 6), while C1 in the world holds there. So a proof must use the tightness of R_{k+1}
+  (what puts ⊤, or high elements, into R_2 in `s374_stagec1_k2_c7_18`), not HT. Sharpness witness:
+  `s374_stagec1_k2_c7_18` (TK_1 holds, ⊤ ∈ R_2). A real mutant for C1-in-world (W(k) with R_{k+1} tightness weakened,
+  e.g. heights ≤ k + 3) is owed. Reusable: `hu_of_world`, `topOut_succ_mono`, `tbK`, `noCycleK_world`, the stage lemmas.
 - **Owed:** tg.py EG6/TG6 on #18 (second encoding of the EdgeGap result, `direct375/r_eg6_18.txt`); StageC1(2) on #18;
   a k = 3 corpus with length-6 room;
   EdgeFull(3)'s exact run; a second encoding of AbsGapTwo(2); TripleGap at length 6 on #18; closure 7 14 10 20 #8 for

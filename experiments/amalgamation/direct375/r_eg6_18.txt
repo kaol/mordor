@@ -1,2 +1,5 @@
 k 2 cols ['EG6', 'TG6'] world none corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
    replay ([8, 19, 21, 18, 17, 15], 0, [1, 7, 4, 6, 6, 1])
+   replay ([8, 20, 21, 18, 17, 15], 0, [2, 7, 4, 6, 6, 1])
+  #18 n=63 H=7 EG6:SAT(rows=[8, 9, 10, 12, 15, 16, 17, 18, 19, 21, 23]) TG6:SAT(rows=[8, 9, 15, 16, 17, 18, 19, 20, 21, 23]) 6963s
+TOTAL {('EG6', 'SAT'): 1, ('TG6', 'SAT'): 1}

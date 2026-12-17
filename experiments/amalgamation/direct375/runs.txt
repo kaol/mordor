@@ -10,3 +10,5 @@
     (brute force, R_1 from rstages = 41 elements), chordless 6-cycles with full HT at meet and edge meets; st(top)=2.
   tg.py EG6,TG6 on #18: timed out at 7000 s, no output.
   ej5 NCCr,EG6 default world W(2)+DiagFree on #18: r_world_18.txt; mutant noTop: r_notop_18.txt.
+  ej5 NCCr with W(2)+DiagFree, noTop flag (explicit top clause dropped; re-imposed by the height clause) on #18: NCCr unsat (6017 s).
+  ej5 NCCr,EG6 with the full default world on #18: did not finish (timeout 6500 s).

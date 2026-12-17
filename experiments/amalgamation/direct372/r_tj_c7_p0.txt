@@ -1,0 +1,10 @@
+k 2 cols ['TJ4', 'TY4', 'TJ5', 'TY5', 'TJ6', 'TY6'] corpus ['closure', '7', '14', '10', '20']  [] part (0, 2)
+  #0 n=45 H=6 w=13 TJ4:unsat TY4:SAT(cycle=[20, 19, 9, 13] lam=[33, 31, 26, 32] meet=0 h=0) TJ5:unsat TY5:SAT(cycle=[8, 13, 16, 12, 11] lam=[23, 26, 29, 22, 21] meet=0 h=0) TJ6:unsat TY6:SAT(cycle=[11, 8, 18, 20, 16, 12] lam=[21, 30, 32, 33, 29, 22] meet=0 h=0) 60s
+  #2 n=45 H=6 w=15 TJ4:unsat TY4:SAT(cycle=[8, 15, 18, 11] lam=[26, 28, 30, 23] meet=0 h=0) TJ5:unsat TY5:SAT(cycle=[8, 17, 18, 22, 20] lam=[26, 30, 35, 33, 31] meet=0 h=0) TJ6:unsat TY6:SAT(cycle=[10, 18, 16, 9, 21, 20] lam=[28, 29, 27, 32, 31, 33] meet=0 h=0) 68s
+  #4 n=30 H=5 w=11 TJ4:unsat TY4:unsat TJ5:unsat TY5:unsat TJ6:unsat TY6:unsat 2s
+  #6 n=31 H=6 w=10 TJ4:unsat TY4:unsat TJ5:unsat TY5:unsat TJ6:unsat TY6:unsat 7s
+  #8 n=55 H=7 w=15 TJ4:SAT(cycle=[15, 9, 13, 18] lam=[28, 24, 31, 30] meet=0 h=0) TY4:SAT(cycle=[15, 9, 13, 18] lam=[28, 24, 31, 30] meet=0 h=0) TJ5:unsat TY5:SAT(cycle=[22, 19, 11, 13, 16] lam=[36, 34, 24, 31, 37] meet=0 h=0) TJ6:unsat TY6:SAT(cycle=[10, 16, 22, 19, 11, 14] lam=[29, 37, 36, 34, 25, 26] meet=0 h=0) 572s
+  #10 n=44 H=5 w=16 TJ4:unsat TY4:SAT(cycle=[10, 16, 15, 17] lam=[26, 27, 37, 29] meet=0 h=0) TJ5:unsat TY5:SAT(cycle=[21, 18, 23, 22, 9] lam=[32, 36, 33, 34, 37] meet=0 h=0) TJ6:unsat TY6:SAT(cycle=[8, 14, 15, 12, 20, 17] lam=[24, 25, 27, 31, 29, 28] meet=0 h=0) 52s
+  #12 n=33 H=7 w=8 TJ4:unsat TY4:unsat TJ5:unsat TY5:unsat TJ6:unsat TY6:unsat 1s
+  #14 n=28 H=7 w=7 TJ4:unsat TY4:unsat TJ5:unsat TY5:unsat TJ6:unsat TY6:unsat 0s
+  #16 n=43 H=6 w=15 TJ4:unsat TY4:unsat TJ5:unsat TY5:unsat TJ6:unsat TY6:unsat 40s

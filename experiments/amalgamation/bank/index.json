@@ -1503,5 +1503,19 @@
   "source": "direct371/ex5_BJ5_BK5_BJ6_2_closure_7_14_10_20.json BJ5 on closure 7 14 10 20 #11; brute force (verify371.py / ejcheck.py)",
   "statement": "EitherJoin (at a run of length 2, the start join or the end join is an HT witness): FALSE. 5-cycle [10,14,19,23,20], run 2 (start 20, end 14), joins 50, 49 both fail; HT still fails at 2",
   "world": "none, k = 2"
+ },
+ {
+  "file": "s372_joingap_k2_c7_11.json",
+  "section": "§372",
+  "source": "direct372/ej3.py (re-checked by direct372/verify372.py)",
+  "statement": "JoinGap(2): HT-up at t only at the joins λ(z_i) ⊔ λ(z_{i+1}) of consecutive cycle lines excludes chordless triple-free depth-2 cycles (also JoinGap2, joins of height k+2: all four joins are the same element of height k+2) — REFUTED",
+  "world": "closure 7 14 10 20 #11, k = 2: 4-cycle [17, 19, 22, 20], lines [32, 38, 35, 37], t = ⊥, em [6, 5, 7, 2]; every consecutive join is 45 (h 4), F(⊥,45) = 3; HT fails at ⊥ at columns 40, 43, 48, 49, 50 above single lines"
+ },
+ {
+  "file": "s372_singlejoin_k2_c12.json",
+  "section": "§372",
+  "source": "direct372/ej3.py (re-checked by direct372/verify372.py)",
+  "statement": "SingleJoin(2): HT-up at t at ONE consecutive join (J_0) excludes chordless triple-free depth-2 cycles — REFUTED",
+  "world": "closure 6 12 9 40 #12, k = 2: 5-cycle [7, 16, 18, 14, 9], t = ⊥; joins J = 37, 35, 34, 37, 32 with 34 and 32 flat over ⊥"
  }
 ]

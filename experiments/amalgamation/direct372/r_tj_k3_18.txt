@@ -1,0 +1,3 @@
+k 3 cols ['TJ4', 'TY4', 'TJ5', 'TY5', 'TJ6', 'TY6'] corpus ['closure', '7', '14', '10', '20']  [] part None
+  #18 n=63 H=7 w=18 TJ4:unsat TY4:SAT(cycle=[40, 38, 32, 33] lam=[51, 52, 46, 54] meet=6 h=1) TJ5:unsat TY5:SAT(cycle=[41, 39, 30, 31, 33] lam=[53, 50, 45, 46, 54] meet=6 h=1) TJ6:unsat TY6:unsat 207s
+TOTAL {('TJ4', 'unsat'): 1, ('TY4', 'SAT'): 1, ('TJ5', 'unsat'): 1, ('TY5', 'SAT'): 1, ('TJ6', 'unsat'): 1, ('TY6', 'unsat'): 1}

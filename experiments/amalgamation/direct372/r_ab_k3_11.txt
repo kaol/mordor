@@ -1,0 +1,3 @@
+k 3 cols ['TA4', 'TB4', 'TD4', 'TC4', 'TA5', 'TB5', 'TD5', 'TC5', 'TA6', 'TB6', 'TD6', 'TC6'] corpus ['closure', '7', '14', '13', '20']  [] part None
+  #11 n=61 H=6 w=17 TA4:unsat TB4:unsat TD4:unsat TC4:unsat TA5:unsat TB5:unsat TD5:unsat TC5:unsat TA6:unsat TB6:unsat TD6:unsat TC6:unsat 305s
+TOTAL {('TA4', 'unsat'): 1, ('TB4', 'unsat'): 1, ('TD4', 'unsat'): 1, ('TC4', 'unsat'): 1, ('TA5', 'unsat'): 1, ('TB5', 'unsat'): 1, ('TD5', 'unsat'): 1, ('TC5', 'unsat'): 1, ('TA6', 'unsat'): 1, ('TB6', 'unsat'): 1, ('TD6', 'unsat'): 1, ('TC6', 'unsat'): 1}

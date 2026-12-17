@@ -1,0 +1,10 @@
+k 2 cols ['JG4', 'JG5', 'JG6', 'TN4', 'TN5', 'TN6'] world none corpus ['closure', '6', '12', '9', '40'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #0 n=18 H=6 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 1s
+  #1 n=25 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 61s
+   replay ([5, 9, 10, 6], 0, [2, 4, 3, 1])
+  #2 n=24 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:SAT(rows=[5, 6, 7, 8, 9, 10]) TN5:unsat TN6:unsat 49s
+  #3 n=24 H=6 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 2s
+   replay ([10, 13, 17, 15], 0, [4, 5, 6, 2])
+  #4 n=29 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:SAT(rows=[8, 10, 13, 14, 15, 17]) TN5:unsat TN6:unsat 135s
+  #5 n=24 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 26s
+  #6 n=28 H=6 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 302s

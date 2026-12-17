@@ -1,0 +1,8 @@
+§34.3z³⁷⁴ late runs (direct375).
+  ej5.py = direct374/ej4.py + EG (chordless depth-2 cycle, triples allowed, HT-up at t and at every edge meet; SAT = EdgeGap counterexample).
+  ej5 EG4,EG5,EG6,TX5 on closure 6 12 9 40 #10,#12 (smoke): all unsat.
+  ej5 EG6,EG5,TX6 on closure 7 14 10 20 #18 (k=2): EG6 SAT | EG5 unsat | TX6 SAT (2874 s).
+    EG6 model (bank s374_edgegap_hu1_k2_c7_18): 6-cycle [8,20,21,18,17,9], t=0; brute force: HU_1 holds (HT-up at every
+    element of height <= 1), NB_1 vacuous, st(top)=2. TK_1 fails at atom 1 via a column not above 1; top in R_2.
+  tg.py EG6,TG6 on #18 (second encoding, cc/tg lineage): r_eg6_18.txt.
+  ej5 EG6,NCCr with world TK1 alone on #18 (StageC1(2)): r_stage_18.txt.

@@ -1,0 +1,3 @@
+k 2 cols ['EG6', 'EG5', 'TX6'] corpus ['closure', '7', '14', '10', '20']  [] part None
+  #18 n=63 H=7 w=18 EG6:SAT(cycle=[8, 20, 21, 23, 17, 9] lam=[35, 37, 41, 40, 31, 24] meet=0 h=0) EG5:unsat TX6:SAT(cycle=[17, 18, 21, 20, 8, 9] lam=[33, 41, 37, 35, 24, 31] meet=0 h=0) 2874s
+TOTAL {('EG6', 'SAT'): 1, ('EG5', 'unsat'): 1, ('TX6', 'SAT'): 1}

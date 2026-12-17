@@ -1,1 +1,2 @@
 k 2 cols ['EG6', 'TG6'] world none corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+   replay ([8, 19, 21, 18, 17, 15], 0, [1, 7, 4, 6, 6, 1])

@@ -151,7 +151,10 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
     (a non-D row with no triple is dominated by a neighbour), `hingeK_gen_w`, `cycle_pointer`, `all_dom_fwd`,
     `pointer_closing`; the assembly **`pointerForm`** (for every closed c, t ≤ c ≤ T, T ≰ c, a peak: adjacent rows not
     dominated by c dominating each other), **`twoPeaks`** (two peaks on disjoint row pairs, rows not below D) and
-    **`lineGap_of_onePeak`** (overlapping peaks only ⟹ no triple-free LH cycle).
+    **`lineGap_of_onePeak`** (overlapping peaks only ⟹ no triple-free LH cycle). Hinge form: `row_hinge`,
+    **`pointerFormHinge`** (the peak is the brief's PEAK: each row has a hinge column on the line whose point is not
+    below the other row), **`peak_flat`** (a PEAK line through a non-D row is flat: F t λ ≤ t) and **`twoFlatPeaks`**
+    (two PEAKs on disjoint row pairs, rows not below D, both lines flat).
   - Tools: `closed_sInf`, `closed_point`, `lineStep`, `tallCap_world` (MeetCycle.lean; caps have h ≥ k + 3), `splitClose_collapse`,
     `exists_pendantK`, `line_image_le_edge`.
 - **Stage versions (§34.3z³⁶²–³⁶³).**
@@ -322,6 +325,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                                    (JoinGap, SingleJoin, LineGap2: R s372_*)
                                    LineGap ⟸ OnePeak(k): no triple-free LH cycle has two disjoint domination peaks
                                      [P lineGap_of_onePeak; twoPeaks: every such cycle has two]   [N; open step TwoPeak]
+                                     sharper: every such cycle has two disjoint flat PEAKs (hinge form) [P twoFlatPeaks]
                                    LineGap ⟸ PeakSink(k): #PEAK ≤ #SINK + 1 under LH, triples allowed  [p; O, 2 enc k=2]
                                    (PeakDominator: R s373_sinkwitness_k2_c7_11 in the triple world, restatement on triple-free cycles)
                                  TripleGap ⟸ PeakSink ∧ SomeSinkWitness(k)  [p §³⁷³; SomeSinkWitness U; SinkWitness R s373_sinkwitness_*]
@@ -502,11 +506,12 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   cycle has two disjoint domination peaks (`twoPeaks`), so LineGap ⟸ OnePeak (`lineGap_of_onePeak`). PeakSink holds
   with power in two encodings at k = 2 (ej373, tg4). SinkWitness and PeakDominator are refuted.
 - **Direct round §34.3z³⁷⁴** (the verdict added a rung: PointerForm [P], PeakSink [O, 2 enc]):
-  - **TwoPeak** in Lean. First the hinge-form variant of `pointerForm` (pointers read from hinge points, so its peaks
-    are the brief's PEAKs; a domination peak need not be one). Then the brief's unused facts at a PEAK λ_l: flatness (`edge_le_of_nonflat` +
-    `le_of_two_points` give φ λ_l ≤ t), the third point p = ψ(z_l) ⊔ ψ(z_{l+1}) of height k with λ_l ≤ φ T ⊔ p, and
-    w⁺ ⊓ w⁻ = λ_l for hinge columns of the two rows. Target: two disjoint peaks force a closed c ≤ T, T ≰ c, dominating
-    the rows of both (then `pointerForm` with that c contradicts), first candidate c = p.
+  - **TwoPeak** in Lean, from `twoFlatPeaks` (two disjoint flat PEAKs, done this round). The brief's remaining unused
+    facts at a PEAK λ_l: the third point p = ψ(z_l) ⊔ ψ(z_{l+1}) of height k with λ_l ≤ φ T ⊔ p, and w⁺ ⊓ w⁻ = λ_l for
+    hinge columns of the two rows (else a flat high column above λ_l, against LH). Target (= LineGap by `twoFlatPeaks`): no triple-free LH
+    cycle has two disjoint flat PEAKs. The brief's candidate "a closed c dominating the rows of both peaks, c = p" is
+    dead where p = D (all samples): c = D would put the non-D peak rows below D. The flat PEAK lines are the columns
+    PolygonGap forbids (`flat_of_not_ht_band`), so HT must be used above them at heights ≥ k + 2.
   - Exact, tg4: "≥ 3 PEAKs" under LH with triples (samples show exactly two); SomeSinkWitness (all SINKs have HT-up and
     one SINK exists; mutant: some SINK with HT-up); PeakSink at length 7 with the hypothesis column KH7 (room for one
     sink with three peaks).

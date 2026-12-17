@@ -382,4 +382,176 @@ theorem lineGap_of_onePeak {H k m : ℕ} [NeZero m] (hn : NoChain α (H + 1)) {t
   · exact h2 e
   · exact h3 e
 
+
+/-- **Row dichotomy, hinge form.** As `row_pointer`, but naming the pointer by its hinge point: a non-D row with no
+triple has a hinge point not below its previous row (column `wa` on `La`) or not below its next row (column `wb` on
+`Lb`). -/
+theorem row_hinge {H k : ℕ} (hn : NoChain α (H + 1)) {φ : α →o α} {t z zp zn wa wb T : α}
+    (hz : height H z = k) (hzp : height H zp = k) (hzn : height H zn = k) (hpz : zp ≠ z) (hnz : zn ≠ z)
+    (ht : height H t + 2 = k)
+    (hwaT : wa ≤ T) (hψa : t < φ wa ⊔ t) (hψaz : φ wa ⊔ t ≤ z)
+    (hwbT : wb ≤ T) (hψb : t < φ wb ⊔ t) (hψbz : φ wb ⊔ t ≤ z)
+    (hem : zp ⊓ z ≠ z ⊓ zn) :
+    z ≤ φ T ⊔ t ∨ ¬ φ wa ⊔ t ≤ zp ∨ ¬ φ wb ⊔ t ≤ zn := by
+  have haD : φ wa ⊔ t ≤ φ T ⊔ t := sup_le_sup_right (φ.mono hwaT) t
+  have hbD : φ wb ⊔ t ≤ φ T ⊔ t := sup_le_sup_right (φ.mono hwbT) t
+  have ha1 := height_strictMono hn hψa
+  have hb1 := height_strictMono hn hψb
+  have ha2 := (height_strictMono hn).monotone hψaz
+  have hb2 := (height_strictMono hn).monotone hψbz
+  by_cases hak : height H (φ wa ⊔ t) = k
+  · left; have e := eq_of_le_of_height_ge hn hψaz (by omega); exact e ▸ haD
+  by_cases hbk : height H (φ wb ⊔ t) = k
+  · left; have e := eq_of_le_of_height_ge hn hψbz (by omega); exact e ▸ hbD
+  by_cases hab : φ wa ⊔ t = φ wb ⊔ t
+  swap
+  · left; exact le_of_two_points hn (by omega) (by omega) hz hab hψaz hψbz haD hbD
+  have hlt_a : zp ⊓ z < z := lt_of_le_of_ne inf_le_right (fun e => hpz
+    (eq_of_le_of_height_ge hn (e ▸ inf_le_left : z ≤ zp) (by omega)).symm)
+  have hlt_b : z ⊓ zn < z := lt_of_le_of_ne inf_le_left (fun e => hnz
+    (eq_of_le_of_height_ge hn (e ▸ inf_le_right : z ≤ zn) (by omega)).symm)
+  have hha := height_strictMono hn hlt_a
+  have hhb := height_strictMono hn hlt_b
+  by_cases hpa : φ wa ⊔ t ≤ zp
+  · have e1 : φ wa ⊔ t = zp ⊓ z := eq_of_le_of_height_ge hn (le_inf hpa hψaz) (by omega)
+    right; right
+    intro hle
+    have e2 : φ wb ⊔ t = z ⊓ zn := eq_of_le_of_height_ge hn (le_inf hψbz hle) (by omega)
+    exact hem (e1.symm.trans (hab.trans e2))
+  · right; left; exact hpa
+
+/-- **PointerForm, hinge form.** Under the hypotheses of `pointerForm`, for every closed `c` with `t ≤ c ≤ T` and
+`T ≰ c` there is a line `L i` whose two rows are not dominated by `c` and each carry a hinge column on `L i` whose
+point is not below the other row: the brief's PEAK (neither hinge point is the edge meet). -/
+theorem pointerFormHinge {H k m : ℕ} [NeZero m] (hn : NoChain α (H + 1)) {t T : α} (z L : ZMod m → α)
+    (hz : ∀ i, height H (z i) = k) (hL : ∀ i, height H (L i) = k + 1)
+    (hzL : ∀ i, z i ≤ L i) (hzL' : ∀ i, z (i + 1) ≤ L i)
+    (hzne : ∀ i, z i ≠ z (i + 1)) (hLne : ∀ i, L i ≠ L (i + 1))
+    (ht : height H t + 2 = k) (htz : ∀ i, t ≤ z i)
+    (hcl : ∀ i A, A ≤ F t A ⊔ L i → A ≤ L i) (hzc : ∀ i A, A ≤ F t A ⊔ z i → A ≤ z i)
+    (hne : ∀ i B, k + 1 < height H B → L i ≤ B → ¬ F t B ≤ t)
+    (htri : ∀ i, z i ⊓ z (i + 1) ≠ z (i + 1) ⊓ z (i + 2))
+    (hLT : ∀ i, L i ≤ T) (hTp : F t T ≤ T) (hTmin : ∀ E, (∀ i, L i ≤ E) → F t E ≤ E → T ≤ E)
+    {c : α} (htc : t ≤ c) (hcT : c ≤ T) (hc : ∀ A, A ≤ F t A ⊔ c → A ≤ c) (hTc : ¬ T ≤ c) :
+    ∃ i, ¬ z i ≤ F t T ⊔ c ∧ ¬ z (i + 1) ≤ F t T ⊔ c ∧
+      (∃ w, w ≤ T ∧ F t w ≤ L i ∧ t < F t w ⊔ t ∧ F t w ⊔ t ≤ z i ∧ ¬ F t w ⊔ t ≤ z (i + 1)) ∧
+      (∃ w, w ≤ T ∧ F t w ≤ L i ∧ t < F t w ⊔ t ∧ F t w ⊔ t ≤ z (i + 1) ∧ ¬ F t w ⊔ t ≤ z i) := by
+  by_contra hno
+  push_neg at hno
+  apply hTc
+  have hzL1 : ∀ i, z i ≤ L (i - 1) := fun i => by simpa using hzL' (i - 1)
+  have hLz : ∀ i, L i ≤ z i ⊔ z (i + 1) := by
+    intro i
+    have hnle : ¬ z (i + 1) ≤ z i := fun h =>
+      hzne i (eq_of_le_of_height_ge hn h (by rw [hz, hz])).symm
+    have hlt : z i < z i ⊔ z (i + 1) :=
+      lt_of_le_of_ne le_sup_left (fun e => hnle (le_sup_right.trans e.symm.le))
+    have h1 := height_strictMono hn hlt
+    have h2 := hz i
+    have h3 := hL i
+    exact (eq_of_le_of_height_ge hn (sup_le (hzL i) (hzL' i)) (by omega)).symm.le
+  have hTz : ∀ i, ¬ T ≤ z i := by
+    intro i h
+    have := (height_strictMono hn).monotone ((hLT i).trans h)
+    have h2 := hz i; have h3 := hL i; omega
+  refine pointer_closing (φ := F t) z L hTp hTmin hLz hcT hc (fun i => (hzL i).trans (hLT i)) hzc hTz
+    (fun i => ∃ w, w ≤ T ∧ F t w ≤ L i ∧ t < F t w ⊔ t ∧ F t w ⊔ t ≤ z i ∧ ¬ F t w ⊔ t ≤ z (i + 1))
+    (fun i => ∃ w, w ≤ T ∧ F t w ≤ L (i - 1) ∧ t < F t w ⊔ t ∧ F t w ⊔ t ≤ z i ∧ ¬ F t w ⊔ t ≤ z (i - 1))
+    ?_ ?_ ?_ ?_
+  · rintro i ⟨w, hwT, hφw, -, -, hnp⟩
+    exact (arrow_of_psi hn (hL i) hwT hφw (hz (i + 1)) (htz _) (hzL' i) hnp).trans' (hzL i)
+  · rintro i ⟨w, hwT, hφw, -, -, hnp⟩
+    exact (arrow_of_psi hn (hL (i - 1)) hwT hφw (hz (i - 1)) (htz _) (hzL (i - 1)) hnp).trans' (hzL1 i)
+  · intro i hic
+    have hLL : ∀ j, ¬ L (j + 1) ≤ L j := fun j h =>
+      hLne j (eq_of_le_of_height_ge hn h (by rw [hL, hL])).symm
+    have h10a : ¬ L i ≤ L (i - 1) := by simpa using hLL (i - 1)
+    have h10b : ¬ L (i - 1) ≤ L i := fun h =>
+      hLne (i - 1) (by simpa using (eq_of_le_of_height_ge hn h (by rw [hL, hL])))
+    obtain ⟨wa, -, hwaT, -, hφa, hψa, hψaz⟩ := hingeK_gen_w (F := F) hn (s := t) (hne (i - 1)) (hcl (i - 1))
+      (hcl i) (hL (i - 1)) (hL i).le (hz i) (htz i) (hzL1 i) (hzL i) h10a (hLT _) (hLT _) hTp
+    obtain ⟨wb, -, hwbT, -, hφb, hψb, hψbz⟩ := hingeK_gen_w (F := F) hn (s := t) (hne i) (hcl i)
+      (hcl (i - 1)) (hL i) (hL (i - 1)).le (hz i) (htz i) (hzL i) (hzL1 i) h10b (hLT _) (hLT _) hTp
+    have hpz : z (i - 1) ≠ z i := by simpa using hzne (i - 1)
+    have hem : z (i - 1) ⊓ z i ≠ z i ⊓ z (i + 1) := by
+      have := htri (i - 1)
+      rwa [show i - 1 + 1 = i by ring, show i - 1 + 2 = i + 1 by ring] at this
+    rcases row_hinge (φ := F t) hn (hz i) (hz (i - 1)) (hz (i + 1)) hpz (hzne i).symm ht hwaT hψa hψaz
+      hwbT hψb hψbz hem with h | h | h
+    · exact (hic (h.trans (sup_le_sup_left htc _))).elim
+    · exact Or.inr ⟨wa, hwaT, hφa, hψa, hψaz, h⟩
+    · exact Or.inl ⟨wb, hwbT, hφb, hψb, hψbz, h⟩
+  · rintro i h1 h2 hf ⟨w, hwT, hφw, hψ, hψz, hnp⟩
+    obtain ⟨w', hw'T, hφw', hψ', hψ'z, hnp'⟩ := hf
+    have := hno i h1 h2 ⟨w', hw'T, hφw', hψ', hψ'z, hnp'⟩ w hwT (by simpa using hφw) hψ hψz
+    exact hnp (by simpa using this)
+
+/-- **Peak lines are flat.** A line `l` through two closed height-`k` rows `a ≠ b` above `t` (`h t = k − 2`), with
+`F t l ≤ l` and `l ≤ T`, and a hinge column of `a` whose point lies below `a` but not below `b`: if `a` is not below
+`D = F t T ⊔ t`, then `F t l ≤ t`. -/
+theorem peak_flat {H k : ℕ} (hn : NoChain α (H + 1)) {t T a b l w : α}
+    (ha : height H a = k) (hb : height H b = k) (hl : height H l = k + 1) (hal : a ≤ l) (hbl : b ≤ l)
+    (hpre : F t l ≤ l) (hca : ∀ A, A ≤ F t A ⊔ a → A ≤ a) (hcb : ∀ A, A ≤ F t A ⊔ b → A ≤ b)
+    (ht : height H t + 2 = k) (hta : t ≤ a) (htb : t ≤ b) (hab : a ≠ b) (hlT : l ≤ T)
+    (hwT : w ≤ T) (hψ : t < F t w ⊔ t) (hψa : F t w ⊔ t ≤ a) (hψb : ¬ F t w ⊔ t ≤ b)
+    (hnD : ¬ a ≤ F t T ⊔ t) : F t l ≤ t := by
+  by_contra hflat
+  have h1 : F t l ≤ a ⊓ b := line_image_le_edge hn ha hb hl hal hbl hpre hca hcb
+  have hte : t ≤ a ⊓ b := le_inf hta htb
+  have hlt : a ⊓ b < a := lt_of_le_of_ne inf_le_left (fun e => hab
+    (eq_of_le_of_height_ge hn (e ▸ inf_le_right : a ≤ b) (by omega)))
+  have hh1 := height_strictMono hn hlt
+  have hh2 := (height_strictMono hn).monotone hte
+  by_cases he : height H (a ⊓ b) + 1 = k
+  · have hemD := edge_le_of_nonflat (φ := F t) hn ha hb hl hal hbl hpre hca hcb ht hte he hlT hflat
+    have hψD : F t w ⊔ t ≤ F t T ⊔ t := sup_le_sup_right ((F t).mono hwT) t
+    have hψ1 := height_strictMono hn hψ
+    have hψ2 := (height_strictMono hn).monotone hψa
+    by_cases hk : height H (F t w ⊔ t) = k
+    · exact hnD ((eq_of_le_of_height_ge hn hψa (by omega)) ▸ hψD)
+    · have hne' : F t w ⊔ t ≠ a ⊓ b := fun e => hψb (e ▸ inf_le_right)
+      exact hnD (le_of_two_points hn (by omega) he ha hne' hψa inf_le_left hψD hemD)
+  · have e : t = a ⊓ b := eq_of_le_of_height_ge hn hte (by omega)
+    exact hflat (e ▸ h1)
+
+/-- **Two flat PEAKs.** Under the hypotheses of `pointerFormHinge` (with `t` closed and the lines `F t`-prefixed),
+every triple-free LH cycle has two PEAKs (hinge form) on disjoint row pairs, both rows of each not below
+`D = F t T ⊔ t`, and both PEAK lines flat over `t`. -/
+theorem twoFlatPeaks {H k m : ℕ} [NeZero m] (hn : NoChain α (H + 1)) {t T : α} (z L : ZMod m → α)
+    (hz : ∀ i, height H (z i) = k) (hL : ∀ i, height H (L i) = k + 1)
+    (hzL : ∀ i, z i ≤ L i) (hzL' : ∀ i, z (i + 1) ≤ L i)
+    (hzne : ∀ i, z i ≠ z (i + 1)) (hLne : ∀ i, L i ≠ L (i + 1))
+    (ht : height H t + 2 = k) (htz : ∀ i, t ≤ z i) (htc : ∀ A, A ≤ F t A ⊔ t → A ≤ t)
+    (hcl : ∀ i A, A ≤ F t A ⊔ L i → A ≤ L i) (hzc : ∀ i A, A ≤ F t A ⊔ z i → A ≤ z i)
+    (hLpre : ∀ i, F t (L i) ≤ L i)
+    (hne : ∀ i B, k + 1 < height H B → L i ≤ B → ¬ F t B ≤ t)
+    (htri : ∀ i, z i ⊓ z (i + 1) ≠ z (i + 1) ⊓ z (i + 2))
+    (hLT : ∀ i, L i ≤ T) (hTp : F t T ≤ T) (hTmin : ∀ E, (∀ i, L i ≤ E) → F t E ≤ E → T ≤ E) :
+    ∃ l j, ¬ z l ≤ F t T ⊔ t ∧ ¬ z (l + 1) ≤ F t T ⊔ t ∧ ¬ z j ≤ F t T ⊔ t ∧ ¬ z (j + 1) ≤ F t T ⊔ t ∧
+      F t (L l) ≤ t ∧ F t (L j) ≤ t ∧ j ≠ l ∧ j ≠ l + 1 ∧ j + 1 ≠ l := by
+  have hzT : ∀ i, z i ≤ T := fun i => (hzL i).trans (hLT i)
+  have hTz : ∀ i, ¬ T ≤ z i := by
+    intro i h
+    have := (height_strictMono hn).monotone ((hLT i).trans h)
+    have h2 := hz i; have h3 := hL i; omega
+  have hTt : ¬ T ≤ t := fun h => hTz 0 (h.trans (htz 0))
+  obtain ⟨l, hl1, hl2, ⟨wl, hwlT, -, hψl, hψlz, hnl⟩, ⟨wl', hwl'T, hφl', -, -, hnl'⟩⟩ :=
+    pointerFormHinge hn z L hz hL hzL hzL' hzne hLne ht htz hcl hzc hne htri hLT hTp hTmin le_rfl
+      ((htz 0).trans (hzT 0)) htc hTt
+  obtain ⟨j, hj1, hj2, ⟨wj, hwjT, -, hψj, hψjz, hnj⟩, -⟩ :=
+    pointerFormHinge hn z L hz hL hzL hzL' hzne hLne ht htz hcl hzc hne htri hLT hTp hTmin (htz l) (hzT l)
+      (hzc l) (hTz l)
+  have hmono : ∀ x, ¬ x ≤ F t T ⊔ z l → ¬ x ≤ F t T ⊔ t :=
+    fun x h h' => h (h'.trans (sup_le_sup_left (htz l) _))
+  have hl4 : z (l + 1) ≤ F t T ⊔ z l :=
+    (arrow_of_psi hn (hL l) hwl'T hφl' (hz l) (htz l) (hzL l) hnl').trans' (hzL' l)
+  refine ⟨l, j, hl1, hl2, hmono _ hj1, hmono _ hj2, ?_, ?_, ?_, ?_, ?_⟩
+  · exact peak_flat hn (hz l) (hz (l + 1)) (hL l) (hzL l) (hzL' l) (hLpre l) (hzc l) (hzc (l + 1)) ht (htz _)
+      (htz _) (hzne l) (hLT l) hwlT hψl hψlz hnl hl1
+  · exact peak_flat hn (hz j) (hz (j + 1)) (hL j) (hzL j) (hzL' j) (hLpre j) (hzc j) (hzc (j + 1)) ht (htz _)
+      (htz _) (hzne j) (hLT j) hwjT hψj hψjz hnj (hmono _ hj1)
+  · rintro rfl; exact hj1 le_sup_right
+  · rintro rfl; exact hj1 hl4
+  · intro e; rw [e] at hj2; exact hj2 le_sup_right
+
 end Mordor.OrbitHeight

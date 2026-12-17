@@ -1,0 +1,9 @@
+k 2 cols ['TQ4', 'TQ5', 'TQ6', 'TR4', 'TR5', 'TR6'] corpus ['closure', '7', '14', '10', '20']  [] part (1, 3)
+  #1 n=34 H=6 w=11 TQ4:unsat TQ5:unsat TQ6:unsat TR4:SAT(cycle=[15, 16, 11, 18] lam=[24, 23, 25, 26] meet=0 h=0) TR5:SAT(cycle=[15, 14, 11, 10, 9] lam=[26, 23, 19, 20, 21] meet=0 h=0) TR6:unsat 23s
+  #4 n=30 H=5 w=11 TQ4:unsat TQ5:unsat TQ6:unsat TR4:unsat TR5:unsat TR6:unsat 2s
+  #7 n=37 H=6 w=12 TQ4:unsat TQ5:unsat TQ6:unsat TR4:unsat TR5:unsat TR6:unsat 20s
+  #10 n=44 H=5 w=16 TQ4:unsat TQ5:unsat TQ6:unsat TR4:SAT(cycle=[16, 15, 17, 10] lam=[27, 37, 29, 26] meet=0 h=0) TR5:SAT(cycle=[20, 18, 14, 15, 12] lam=[30, 32, 25, 27, 31] meet=0 h=0) TR6:SAT(cycle=[15, 14, 8, 17, 20, 12] lam=[25, 24, 28, 29, 31, 27] meet=0 h=0) 74s
+  #13 n=40 H=6 w=15 TQ4:unsat TQ5:unsat TQ6:unsat TR4:unsat TR5:unsat TR6:unsat 16s
+  #16 n=43 H=6 w=15 TQ4:unsat TQ5:unsat TQ6:unsat TR4:unsat TR5:unsat TR6:unsat 42s
+  #19 n=30 H=7 w=9 TQ4:unsat TQ5:unsat TQ6:unsat TR4:unsat TR5:unsat TR6:unsat 5s
+TOTAL {('TQ4', 'unsat'): 7, ('TQ5', 'unsat'): 7, ('TQ6', 'unsat'): 7, ('TR4', 'SAT'): 2, ('TR5', 'SAT'): 2, ('TR6', 'unsat'): 6, ('TR4', 'unsat'): 5, ('TR5', 'unsat'): 5, ('TR6', 'SAT'): 1}

@@ -1559,5 +1559,12 @@
   "source": "brief373/probes/ej373.py SV6 (run 2); re-checked by probes/verify373.py; re-checked independently by verdict373/dom373.py",
   "statement": "ValleyWitness — REFUTED (length 6)",
   "world": "closure 6 12 9 40 #12, k = 2: 6-cycle [7, 8, 13, 18, 17, 11], two sinks, valley (18, 17)"
+ },
+ {
+  "file": "s374_linegap_k2_c7_18.json",
+  "section": "§374",
+  "source": "direct374/ej4.py TQ6 on closure 7 14 10 20 #18 (k=2); re-checked by direct374/verify374.py and verdict373/dom373.py",
+  "statement": "LineGap(2) refuted: triple-free chordless depth-2 6-cycle Z=[8,9,17,18,21,20], t=0, all six lines flat, no high y above a cycle line with F(t,y)<=t (LH holds). Also refutes FlatLineGap(2), PeakSink(2) (3 PEAKs, 0 SINKs) and \"at most two PEAKs\". Full HT-up at t fails only at y=43,44,49 (height 4), each above exactly one cycle row and no line, so TripleExists/TripleGap are not refuted.",
+  "world": "noworld; HT-up at t above cycle lines only"
  }
 ]

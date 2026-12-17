@@ -1,0 +1,1 @@
+k 3 cols ['FB5', 'FR5'] world none corpus ['closure', '7', '14', '13', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists

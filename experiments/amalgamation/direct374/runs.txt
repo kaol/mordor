@@ -1,0 +1,25 @@
+§34.3z³⁷⁴ direct round: TwoPeak / FlatLineGap; LineGap(2) refuted.
+
+Testers
+  ej4.py  = direct372/ej3.py + TQ (no triple; HT-up at t ONLY at high columns y (h y >= k+2) above a FLAT cycle line,
+            F(t,λ) <= t) and TR (only above a NON-flat cycle line). SAT = a triple-free chordless depth-2 cycle exists
+            whose t satisfies that restricted HT. TQ is FlatLineGap; TR is its mutant.
+  tg5.py  = verdict373/tg4.py + FB/FR (flat / non-flat line HT, triple-free, one-hot lineage) and P3/P2
+            (an LH cycle with >= 3 / >= 2 PEAKs). SAT of FB = FlatLineGap fails; SAT of P3 = ">= 3 PEAKs" occurs.
+  verify374.py  brute force over triple-free chordless depth-2 cycles of a stored model: flat lines, LH and flat-HT violators.
+
+Runs (exact; SAT = counterexample to the candidate column)
+  ej4 TQ4-6 / TR4-6, closure 6 12 9 40 #10,#12, k=2: TQ unsat 2/2 | TR SAT 2/2
+  ej4 TQ4-6 / TR4-6, closure 7 14 10 20 (20 lattices, parts 0-2), k=2:
+      TQ unsat on 19/20; TQ6 SAT on #18 (cycle [20,8,9,17,18,21], lam [35,24,31,33,41,37], meet 0)
+      TR SAT on #0,#1,#2,#5,#8,#10,#11,#17,#18
+  ej4 TQ4,5 / TR4,5, k=3: closure 7 14 13 20 #11 TQ unsat, TR SAT (112 s); closure 7 14 10 20 #18 TQ unsat, TR SAT (191 s)
+  tg5 FB4,5 / FR4,5, closure 6 12 9 40 #2,#4,#10,#12, k=2: FB unsat 4/4 | FR4 SAT 4/4
+  tg5 P35 / P25 / P36, closure 6 12 9 40 #10,#12, k=2: P35 unsat 2/2 | P25 SAT 2/2 | P36 unsat (no m=6 mutant)
+  tg5 FB5/FR5, closure 7 14 13 20 #11, k=3: no output before turn end (owed)
+  ej4 TX6,TA6,TD6,TX5, closure 7 14 10 20 #18, k=2: see r_tx_c7_18.txt (TripleExists length 6 on #18; owed if empty)
+
+The #18 TQ6 model (bank s374_linegap_k2_c7_18): verify374 -> all six lines flat, no triple, LH_viol = [], so the full
+LineGap(2) hypothesis holds: LineGap(2) refuted at length 6. dom373 -> PEAKs [1,3,5], SINKs [] : PeakSink(2) refuted,
+">= 3 PEAKs" occurs. Full HT-up at t=0 fails only at y = 43, 44, 49 (height 4), each above exactly one cycle row
+(8, 9, 18 resp.) and above no cycle line: TripleExists / TripleGap are not refuted by it.

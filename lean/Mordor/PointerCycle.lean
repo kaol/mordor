@@ -420,6 +420,24 @@ theorem row_hinge {H k : ℕ} (hn : NoChain α (H + 1)) {φ : α →o α} {t z z
     exact hem (e1.symm.trans (hab.trans e2))
   · right; left; exact hpa
 
+/-- **A hinge column on every line** (§34.3z³⁷⁴). On a line `L₀` through two closed height-`k` rows `b, b'` above `t`,
+paired with a second line `L₁ ∌` (`¬ L₁ ≤ L₀`) through `b`: if `L₀` is non-flat (`F t L₀ ≰ t`) the line itself is a
+column (its image lies below the edge meet `b ⊓ b'`, `line_image_le_edge`), so HT is needed only when `L₀` is flat. -/
+theorem lineColumn {H k : ℕ} (hn : NoChain α (H + 1)) {t T L₀ L₁ b b' : α}
+    (hne : F t L₀ ≤ t → ∀ B, k + 1 < height H B → L₀ ≤ B → ¬ F t B ≤ t)
+    (hc₀ : ∀ A, A ≤ F t A ⊔ L₀ → A ≤ L₀) (hc₁ : ∀ A, A ≤ F t A ⊔ L₁ → A ≤ L₁)
+    (h₀ : height H L₀ = k + 1) (h₁ : height H L₁ ≤ k + 1) (hb : height H b = k) (hb' : height H b' = k)
+    (htb : t ≤ b) (hb₀ : b ≤ L₀) (hb'₀ : b' ≤ L₀) (hb₁ : b ≤ L₁) (h10 : ¬ L₁ ≤ L₀) (hpre : F t L₀ ≤ L₀)
+    (hcb : ∀ A, A ≤ F t A ⊔ b → A ≤ b) (hcb' : ∀ A, A ≤ F t A ⊔ b' → A ≤ b')
+    (hT₀ : L₀ ≤ T) (hT₁ : L₁ ≤ T) (hTp : F t T ≤ T) :
+    ∃ w, w ≤ T ∧ F t w ≤ L₀ ∧ t < F t w ⊔ t ∧ F t w ⊔ t ≤ b := by
+  by_cases hf : F t L₀ ≤ t
+  · obtain ⟨w, -, hwT, -, hφw, hψ, hψb⟩ := hingeK_gen_w (F := F) hn (s := t) (hne hf) hc₀ hc₁ h₀ h₁ hb htb
+      hb₀ hb₁ h10 hT₀ hT₁ hTp
+    exact ⟨w, hwT, hφw, hψ, hψb⟩
+  · refine ⟨L₀, hT₀, hpre, lt_of_le_of_ne le_sup_right (fun e => hf (le_sup_left.trans e.symm.le)), ?_⟩
+    exact sup_le ((line_image_le_edge hn hb hb' h₀ hb₀ hb'₀ hpre hcb hcb').trans inf_le_left) htb
+
 /-- **PointerForm, hinge form.** Under the hypotheses of `pointerForm`, for every closed `c` with `t ≤ c ≤ T` and
 `T ≰ c` there is a line `L i` whose two rows are not dominated by `c` and each carry a hinge column on `L i` whose
 point is not below the other row: the brief's PEAK (neither hinge point is the edge meet). -/
@@ -429,7 +447,8 @@ theorem pointerFormHinge {H k m : ℕ} [NeZero m] (hn : NoChain α (H + 1)) {t T
     (hzne : ∀ i, z i ≠ z (i + 1)) (hLne : ∀ i, L i ≠ L (i + 1))
     (ht : height H t + 2 = k) (htz : ∀ i, t ≤ z i)
     (hcl : ∀ i A, A ≤ F t A ⊔ L i → A ≤ L i) (hzc : ∀ i A, A ≤ F t A ⊔ z i → A ≤ z i)
-    (hne : ∀ i B, k + 1 < height H B → L i ≤ B → ¬ F t B ≤ t)
+    (hLpre : ∀ i, F t (L i) ≤ L i)
+    (hne : ∀ i, F t (L i) ≤ t → ∀ B, k + 1 < height H B → L i ≤ B → ¬ F t B ≤ t)
     (htri : ∀ i, z i ⊓ z (i + 1) ≠ z (i + 1) ⊓ z (i + 2))
     (hLT : ∀ i, L i ≤ T) (hTp : F t T ≤ T) (hTmin : ∀ E, (∀ i, L i ≤ E) → F t E ≤ E → T ≤ E)
     {c : α} (htc : t ≤ c) (hcT : c ≤ T) (hc : ∀ A, A ≤ F t A ⊔ c → A ≤ c) (hTc : ¬ T ≤ c) :
@@ -468,10 +487,12 @@ theorem pointerFormHinge {H k m : ℕ} [NeZero m] (hn : NoChain α (H + 1)) {t T
     have h10a : ¬ L i ≤ L (i - 1) := by simpa using hLL (i - 1)
     have h10b : ¬ L (i - 1) ≤ L i := fun h =>
       hLne (i - 1) (by simpa using (eq_of_le_of_height_ge hn h (by rw [hL, hL])))
-    obtain ⟨wa, -, hwaT, -, hφa, hψa, hψaz⟩ := hingeK_gen_w (F := F) hn (s := t) (hne (i - 1)) (hcl (i - 1))
-      (hcl i) (hL (i - 1)) (hL i).le (hz i) (htz i) (hzL1 i) (hzL i) h10a (hLT _) (hLT _) hTp
-    obtain ⟨wb, -, hwbT, -, hφb, hψb, hψbz⟩ := hingeK_gen_w (F := F) hn (s := t) (hne i) (hcl i)
-      (hcl (i - 1)) (hL i) (hL (i - 1)).le (hz i) (htz i) (hzL i) (hzL1 i) h10b (hLT _) (hLT _) hTp
+    obtain ⟨wa, hwaT, hφa, hψa, hψaz⟩ := lineColumn (F := F) hn (hne (i - 1)) (hcl (i - 1)) (hcl i)
+      (hL (i - 1)) (hL i).le (hz i) (hz (i - 1)) (htz i) (hzL1 i) (hzL (i - 1)) (hzL i) h10a (hLpre (i - 1))
+      (hzc i) (hzc (i - 1)) (hLT _) (hLT _) hTp
+    obtain ⟨wb, hwbT, hφb, hψb, hψbz⟩ := lineColumn (F := F) hn (hne i) (hcl i) (hcl (i - 1))
+      (hL i) (hL (i - 1)).le (hz i) (hz (i + 1)) (htz i) (hzL i) (hzL' i) (hzL1 i) h10b (hLpre i)
+      (hzc i) (hzc (i + 1)) (hLT _) (hLT _) hTp
     have hpz : z (i - 1) ≠ z i := by simpa using hzne (i - 1)
     have hem : z (i - 1) ⊓ z i ≠ z i ⊓ z (i + 1) := by
       have := htri (i - 1)
@@ -524,7 +545,7 @@ theorem twoFlatPeaks {H k m : ℕ} [NeZero m] (hn : NoChain α (H + 1)) {t T : �
     (ht : height H t + 2 = k) (htz : ∀ i, t ≤ z i) (htc : ∀ A, A ≤ F t A ⊔ t → A ≤ t)
     (hcl : ∀ i A, A ≤ F t A ⊔ L i → A ≤ L i) (hzc : ∀ i A, A ≤ F t A ⊔ z i → A ≤ z i)
     (hLpre : ∀ i, F t (L i) ≤ L i)
-    (hne : ∀ i B, k + 1 < height H B → L i ≤ B → ¬ F t B ≤ t)
+    (hne : ∀ i, F t (L i) ≤ t → ∀ B, k + 1 < height H B → L i ≤ B → ¬ F t B ≤ t)
     (htri : ∀ i, z i ⊓ z (i + 1) ≠ z (i + 1) ⊓ z (i + 2))
     (hLT : ∀ i, L i ≤ T) (hTp : F t T ≤ T) (hTmin : ∀ E, (∀ i, L i ≤ E) → F t E ≤ E → T ≤ E) :
     ∃ l j, ¬ z l ≤ F t T ⊔ t ∧ ¬ z (l + 1) ≤ F t T ⊔ t ∧ ¬ z j ≤ F t T ⊔ t ∧ ¬ z (j + 1) ≤ F t T ⊔ t ∧
@@ -536,10 +557,10 @@ theorem twoFlatPeaks {H k m : ℕ} [NeZero m] (hn : NoChain α (H + 1)) {t T : �
     have h2 := hz i; have h3 := hL i; omega
   have hTt : ¬ T ≤ t := fun h => hTz 0 (h.trans (htz 0))
   obtain ⟨l, hl1, hl2, ⟨wl, hwlT, -, hψl, hψlz, hnl⟩, ⟨wl', hwl'T, hφl', -, -, hnl'⟩⟩ :=
-    pointerFormHinge hn z L hz hL hzL hzL' hzne hLne ht htz hcl hzc hne htri hLT hTp hTmin le_rfl
+    pointerFormHinge hn z L hz hL hzL hzL' hzne hLne ht htz hcl hzc hLpre hne htri hLT hTp hTmin le_rfl
       ((htz 0).trans (hzT 0)) htc hTt
   obtain ⟨j, hj1, hj2, ⟨wj, hwjT, -, hψj, hψjz, hnj⟩, -⟩ :=
-    pointerFormHinge hn z L hz hL hzL hzL' hzne hLne ht htz hcl hzc hne htri hLT hTp hTmin (htz l) (hzT l)
+    pointerFormHinge hn z L hz hL hzL hzL' hzne hLne ht htz hcl hzc hLpre hne htri hLT hTp hTmin (htz l) (hzT l)
       (hzc l) (hTz l)
   have hmono : ∀ x, ¬ x ≤ F t T ⊔ z l → ¬ x ≤ F t T ⊔ t :=
     fun x h h' => h (h'.trans (sup_le_sup_left (htz l) _))

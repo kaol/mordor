@@ -1,0 +1,1 @@
+k 2 cols ['TX6', 'TA6', 'TD6', 'TX5'] corpus ['closure', '7', '14', '10', '20']  [] part None

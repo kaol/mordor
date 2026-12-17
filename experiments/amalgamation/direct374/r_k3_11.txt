@@ -1,0 +1,3 @@
+k 3 cols ['TQ4', 'TQ5', 'TR4', 'TR5'] corpus ['closure', '7', '14', '13', '20']  [] part None
+  #11 n=61 H=6 w=17 TQ4:unsat TQ5:unsat TR4:SAT(cycle=[25, 29, 36, 32] lam=[42, 51, 50, 47] meet=2 h=1) TR5:SAT(cycle=[30, 35, 33, 25, 29] lam=[52, 48, 47, 42, 43] meet=4 h=1) 112s
+TOTAL {('TQ4', 'unsat'): 1, ('TQ5', 'unsat'): 1, ('TR4', 'SAT'): 1, ('TR5', 'SAT'): 1}

@@ -23,13 +23,14 @@ closure 7 14 10 20 (k=2), ej3:
 closure 7 14 13 20 #11 (k=3), ej3: TJ TA TB TD TC unsat (lengths 4-6); TY4 TY5 SAT.
 closure 7 14 10 20 #18 (k=3), ej3: TJ unsat (lengths 4-6); TY4 TY5 SAT.
 tg3 (second encoding), k=2:
-  closure 6 12 9 40 (all 40): LB4-6 0/40, JG4-6 and JH4-6 0/40; TN SAT on #2 #4 #12 -> LineGap holds with power (two encodings at #12; #2 #4 one-hot only).
+  closure 6 12 9 40 (all 40): LB4-6 0/40, JH4-6 0/40, JG4-6 0/28 (stopped); TN SAT on #2 #4 #12 -> LineGap holds with power (two encodings at #12; #2 #4 one-hot only).
   closure 6 12 9 8: JG 0/8, TN4 SAT #2 #4.
-  closure 7 14 13 20 #11 (k=3) LB5: see r_tg3_k3_lb11.txt.
+  closure 7 14 13 20 #11 (k=3) LB5: unsat (2311 s); tg2 TN5 SAT there (§34.3z³⁷¹) -> power at k=3 in the second encoding.
+  r_tg3_c40_jg stopped at #27 by hand (JoinGap already refuted).
 
 Verdicts:
   LineGap(k) (TB: HT at t over high columns above a cycle line excludes triple-free cycles) — new conjecture, holds with
-    power in two encodings at k=2; one encoding at k=3 (#11). These are exactly hingeK's hypotheses at s = t.
+    power in two encodings at k=2 (c40 #12) and k=3 (#11, length 5). These are exactly hingeK's hypotheses at s = t.
   TripleExists ⟸ LineGap (weaker hypothesis). Also TA, TD (height k+2 only) and TC (chords allowed) hold, ej3 only.
   JoinGap, JoinGap2, SingleJoin, LineGap2 REFUTED (single named column sets again).
 psi372.py (samples only): on the five banked §370 triple models the level-k hinge at s = t gives at each row

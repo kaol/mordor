@@ -179,7 +179,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | CycleBridge(3) | ex367 and cc5 unsat on #11 and #18 (cc5 #18 3178 s, §34.3z³⁶⁹); mutant (height k+1) SAT on #11 in both (`s367_cbm_mutant_k3_h6`); on #18 the cc5 mutant HU_1 is SAT (`s369_cbm_hu1_k3_h7`) | §34.3z³⁶⁷, ³⁶⁹ |
 | **TripleGap(k)**: no chordless exit-up cycle with meet t (h t = k − 2), HT-up at t and at every triple (x = z_i ⊓ z_{i+1} = z_{i+1} ⊓ z_{i+2}) | two encodings with power: k = 2 closure 6 12 9 40 0/40 (brief ex370; tg.py lengths 4–6), mutant M3 (HT at t and the non-triple edge meets) SAT at depth 2 on #10, #12 (tg.py); k = 3 #11 and #18 0 (ex370; tg.py lengths 4–5), mutants M1/M2 (ex370) and M3 (tg.py) SAT at depth 2 on both. Decisive open step FlatTriple | §34.3z³⁷⁰ |
 | **TripleExists(k)**: a depth-2 chordless cycle with HT-up at t has a triple (= TripleGap on triple-free cycles; FlatTriple's all-runs-length-1 case) | two encodings with power: tg2 and ej2 on closure 6 12 9 40 #12 (k = 2) and #11 (k = 3); ej2 also closure 7 14 10 20 0/19 (mutant 8/20) and #18. Mutant: no HT at t | §34.3z³⁷¹ |
-| **LineGap(k)**: HT-up at t ONLY at columns of height ≥ k + 2 above a cycle line λ(z_i) excludes triple-free depth-2 chordless cycles (exactly `hingeK`'s hypothesis at s = t). Implies TripleExists | two encodings with power at k = 2: ej3 TB on closure 6 12 9 40 #10, #12 and closure 7 14 10 20 (8 lattices with room), tg3 LB on closure 6 12 9 40 (0/40, mutant SAT #2 #4 #12); ej3 at k = 3 #11. Also holding (ej3 only): HT only above a row (TA), only at height k + 2 (TD), chords allowed (TC) | §34.3z³⁷² |
+| **LineGap(k)**: HT-up at t ONLY at columns of height ≥ k + 2 above a cycle line λ(z_i) excludes triple-free depth-2 chordless cycles (exactly `hingeK`'s hypothesis at s = t). Implies TripleExists | two encodings with power at k = 2: ej3 TB on closure 6 12 9 40 #10, #12 and closure 7 14 10 20 (8 lattices with room), tg3 LB on closure 6 12 9 40 (0/40, mutant SAT #2 #4 #12); at k = 3 #11 both ej3 TB and tg3 LB5 (2311 s) unsat, mutant SAT in both lineages. Also holding (ej3 only): HT only above a row (TA), only at height k + 2 (TD), chords allowed (TC) | §34.3z³⁷² |
 | GapTwo(k): a cycle of height-k rows above t (h t = k − 2) is excluded by HT-up on [t, ⊤] at heights ≤ k − 1 | implied by TripleGap (paper); covers UpBandC1(2), RelUpBand(3), MaxDepth at depth 2 | §34.3z³⁷⁰ |
 | UpBandC1(2) | two encodings: hu.py 39/39 open configurations unsat, meet-only mutant 39/39 SAT; ex44 0/40 on closure 6 12 9 40, mutant 28/40 | §34.3z³⁶² |
 | EdgeMCcK, depth ≤ 2 | k = 2: two encodings (brief edge.py 89/89; em.py EM unsat 39/39, meet-only mutant 39/39 SAT, edge-only mutant 19/39 SAT). k = 3, depth 2: one encoding (22/22, closure 7 14 10 20). Open steps TF and TripleReduction | §34.3z³⁶⁰ |
@@ -301,7 +301,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                              GapTwo(k) ⟸ EdgeGap(k) (HT at t and every edge meet) ⟸ TripleGap(k)   [O, 2 enc k=2, 3]
                                TripleGap ⟸ PolygonGap [P noRunPolygon, noEdgePolygonL; glue p] ∧ FlatTriple(k) [O]
                                TripleGap ⟺ TripleExists(k) [O, 2 enc k=2,3] ∧ TripleFail(k) (cycles with a triple) [O]
-                                 TripleExists ⟸ LineGap(k): HT at t only above cycle lines [O, 2 enc k=2; trivial placement]
+                                 TripleExists ⟸ LineGap(k): HT at t only above cycle lines [O, 2 enc k=2,3; trivial placement]
                                    (JoinGap, SingleJoin, LineGap2: R s372_*)
                                  at a triple x: F x λ_mid ≤ x, height k+1 [P tripleCell]
                                (WideBase(t), HT at t alone: R s353_polygon_tight1_k2, s364_topstage_k3_h6)
@@ -472,13 +472,13 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
 ## 8. NEXT — after §34.3z³⁷² (direct round)
 
 - §34.3z³⁷²: ablations of TripleExists (ej3, tg3). What it uses is HT at t over the high columns above the cycle
-  LINES (LineGap, two encodings at k = 2), which is exactly `hingeK_gen`'s hypothesis at s = t. Every named smaller
+  LINES (LineGap, two encodings at k = 2 and 3), which is exactly `hingeK_gen`'s hypothesis at s = t. Every named smaller
   column set is refuted (JoinGap, SingleJoin, LineGap2). Samples (`psi372.py`): the level-k hinge at s = t returns at
   each row a point ψ that is one of the row's two edge meets; no row lies below F t T ⊔ t.
 - **Brief run 47** (two direct rounds since brief 46; the failure signature recurred as named column sets):
   subject LineGap / TripleExists and TripleFail; the hinge at s = t (`hingeK_gen`) gives ψ ∈ (t, z_{i+1}] below
   F t T ⊔ t at every row; the missing step is how the absence of a triple turns these ψ into a row below F t T ⊔ t
-  (then `noClosedCycleK_upI`'s closing argument applies). Owed with it: LineGap at k = 3 in the second encoding.
+  (then `noClosedCycleK_upI`'s closing argument applies).
 
 ## (superseded) NEXT — after §34.3z³⁷¹ (direct round)
 

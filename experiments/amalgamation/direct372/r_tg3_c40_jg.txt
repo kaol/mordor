@@ -19,3 +19,19 @@ k 2 cols ['JG4', 'JG5', 'JG6', 'TN4', 'TN5', 'TN6'] world none corpus ['closure'
   #12 n=38 H=6 JG4:unsat JG5:unsat JG6:unsat TN4:SAT(rows=[7, 9, 11, 16, 17]) TN5:SAT(rows=[7, 8, 9, 11, 12, 13, 14, 15, 16, 18]) TN6:unsat 1558s
   #13 n=23 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 27s
   #14 n=22 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 20s
+  #15 n=30 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 89s
+   replay ([10, 11, 14, 13], 0, [5, 2, 6, 1])
+  #16 n=22 H=4 JG4:unsat JG5:unsat JG6:unsat TN4:SAT(rows=[10, 11, 13, 14]) TN5:unsat TN6:unsat 9s
+  #17 n=27 H=6 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 24s
+  #18 n=22 H=6 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 5s
+  #19 n=24 H=6 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 24s
+  #20 n=17 H=4 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 2s
+  #21 n=29 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 104s
+  #22 n=22 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 13s
+  #23 n=24 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 20s
+   replay ([10, 12, 16, 13], 0, [5, 4, 6, 1])
+  #24 n=29 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:SAT(rows=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16]) TN5:unsat TN6:unsat 126s
+  #25 n=21 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 1s
+  #26 n=21 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 15s
+  #27 n=17 H=4 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 0s
+[stopped at #27 by hand: JoinGap already refuted by ej3 on closure 7 14 10 20 #8, #11; JG/JH 0 failures on #0-#27 / #0-#39]

@@ -1,0 +1,4 @@
+NBE2 HU1+NBE2 NCCr flags {'HU1': True, 'NBE2': True} all flags hold: True
+  successor-closed rows [8, 9, 13, 17, 18, 19, 21] shortest cycle {'cycle': [8, 19, 21, 18, 17, 9], 'lam': [35, 36, 41, 33, 31, 24], 'meet': 0, 'hmeet': 0, 'em': [1, 7, 4, 6, 3, 1], 'chordless': True}
+  st(top) 2 top entry {'via_a': [(24, 3, 1, 0), (25, 3, 1, 0), (26, 3, 1, 0), (27, 3, 1, 0), (28, 3, 1, 0), (29, 3, 1, 0), (30, 3, 1, 0), (31, 3, 1, 0), (32, 3, 1, 0), (33, 3, 1, 0), (34, 3, 1, 0), (35, 3, 1, 0), (36, 3, 1, 0), (37, 3, 1, 0), (38, 3, 1, 0), (39, 3, 1, 0), (40, 3, 1, 0), (41, 3, 1, 0)], 'via_b': (False, 62, 7)} Rsizes [1, 42, 63]
+  flags(anat) {'HU1': True, 'HT1': False, 'TK0': True, 'TK1': False, 'TKk': False, 'AHkm1': False, 'AHk': False, 'TA_km1': False, 'TH_km1': False, 'Rk_le_k1': False, 'Rk1_tight': False, 'Rk1_le_k2': False, 'Rk_not_tight': True, 'DF': False, 'abot': 0, 'top_in_Rkm1': False, 'top_in_Rk': True, 'top_in_Rk1': True}

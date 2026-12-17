@@ -1587,5 +1587,26 @@
   "source": "direct375/ej5.py EG6,NCCr with world TK1 alone on closure 7 14 10 20 #18 (k=2), 1361 s; re-checked by brute force (exit-up digraph, chordless cycles, full HT scans, rstages.stages)",
   "statement": "StageC1(2) (TK_1: HT on R_1 at ALL high columns), EdgeMCcK(2) at depth 2 (full HT at the meet and every edge meet) and the global-HT_1 form of LMCcK(2) refuted: chordless depth-2 exit-up 6-cycles, e.g. Z=[9,14,11,21,23,17], t=0, edge meets [1,1,4,7,6,3], with HT at every element of R_1 (41 elements, all heights <= 1 included) at all high columns. st(top)=2: top in R_2, so the world (top not in R_3), TopBandW(2) and C1 in the world are not refuted.",
   "world": "TK1 alone"
+ },
+ {
+  "file": "s375_cyclebridgek_k2_c7_18.json",
+  "section": "§375",
+  "source": "brief run 48 (brief375/cex), re-checked by verdict375/vrf375.py",
+  "statement": "CycleBridgeK(2): HU_1 and no bridge of height exactly k = 2 still admit a cycle of height-2 rows (closure 7 14 10 20 #18; every bridge has height 3; chordless 6-cycle [8,19,21,18,17,9], meet ⊥). The forced bridge height is not k at k = 2.",
+  "world": "HU_1 ∧ no height-2 bridge"
+ },
+ {
+  "file": "s375_stagec1_mutant_k2_c7_18.json",
+  "section": "§375",
+  "source": "brief run 48 (brief375/cex), re-checked by verdict375/vrf375.py",
+  "statement": "StageC1(2) (TK_1 alone excludes cycles), refuted again by search (calibration mutant of StageC1⁺(2)); ⊤ ∈ R_2.",
+  "world": "TK_1"
+ },
+ {
+  "file": "s375_topband_mutant_k2_c7_18.json",
+  "section": "§375",
+  "source": "brief run 48 (brief375/cex), re-checked by verdict375/vrf375.py",
+  "statement": "TopBand(2) (HU_1 ∧ ⊤ ∉ R_1 excludes cycles), refuted again by search (calibration mutant of TopBandK(2)); ⊤ ∈ R_2.",
+  "world": "HU_1 ∧ ⊤ ∉ R_1"
  }
 ]

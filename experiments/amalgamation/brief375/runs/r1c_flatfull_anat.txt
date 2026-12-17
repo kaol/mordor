@@ -1,0 +1,11 @@
+s360_lmcc_k3_h6.json k 3 len 6 h t 0 #ff 1 heights [3] line False row False below a line True h=k below a line True t full False
+s362_upband_k3_h6.json k 3 len 6 h t 0 #ff 21 heights [2, 3, 4] line True row False below a line True h=k below a line True t full False
+s362_upband_k3_h7.json k 3 len 7 h t 0 #ff 15 heights [3, 4] line True row False below a line True h=k below a line True t full False
+s364_hutk_k3_h7.json k 3 len 7 h t 0 #ff 12 heights [2, 3, 4] line True row False below a line True h=k below a line True t full False
+s365_hutb_k3_h6.json k 3 len 6 h t 0 #ff 21 heights [2, 3, 4] line True row False below a line True h=k below a line True t full False
+s365_hutl_k3_h6.json k 3 len 6 h t 0 #ff 19 heights [3, 4] line True row False below a line True h=k below a line True t full False
+s366_hubk_k3_h6.json k 3 len 6 h t 0 #ff 3 heights [3] line False row False below a line True h=k below a line True t full False
+s366_hulf_k3_h6.json k 3 len 6 h t 0 #ff 10 heights [3, 4] line False row False below a line True h=k below a line True t full False
+s367_cbm_mutant_k3_h6.json k 3 len 6 h t 0 #ff 16 heights [1, 2, 3, 4] line False row False below a line True h=k below a line True t full False
+s374_edgegap_hu1_k2_c7_18.json k 2 len 6 h t 0 #ff 19 heights [2, 3] line True row False below a line True h=k below a line True t full False
+s374_stagec1_k2_c7_18.json k 2 len 6 h t 0 #ff 21 heights [2, 3] line True row False below a line True h=k below a line True t full False

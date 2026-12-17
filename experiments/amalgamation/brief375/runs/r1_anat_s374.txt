@@ -1,0 +1,104 @@
+  name: s374_linegap_k2_c7_18.json
+  n: 63
+  H: 7
+  st_top: 2
+  nstages: 2
+  Rsizes: [1, 43, 63]
+  maxh: [0, 4, 7]
+  top_entry: {'via_a': [(12, 2, 1, 0), (24, 3, 1, 0), (25, 3, 1, 0), (27, 3, 1, 0), (28, 3, 1, 0), (29, 3, 1, 0), (30, 3, 1, 0), (31, 3, 1, 0), (32, 3, 1, 0), (33, 3, 1, 0), (34, 3, 1, 0), (35, 3, 1, 0), (36, 3, 1, 0), (37, 3, 1, 0), (38, 3, 1, 0), (39, 3, 1, 0), (41, 3, 1, 0), (43, 4, 1, 0), (44, 4, 1, 0), (49, 4, 1, 0)], 'via_b': (False, 62, 7)}
+  first_high_stage: 1
+  high_entry: [(43, 4, 'b', [], 0), (44, 4, 'b', [], 0), (49, 4, 'b', [], 0)]
+  flags: {'HU1': False, 'HT1': False, 'TK0': False, 'TK1': False, 'TKk': False, 'AHkm1': False, 'AHk': False, 'TA_km1': False, 'TH_km1': False, 'Rk_le_k1': False, 'Rk1_tight': False, 'Rk1_le_k2': False, 'Rk_not_tight': True, 'DF': False, 'abot': 0, 'top_in_Rkm1': False, 'top_in_Rk': True, 'top_in_Rk1': True}
+  cycle_rows: [8, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 23]
+  exit_cycle: []
+  rows_stage: {8: (1, 24, 3, 1, 24, 3, 1), 9: (1, 31, 3, 1, 0, 0, 0), 10: (1, 24, 3, 1, 2, 1, 1), 11: (1, 36, 3, 1, 0, 0, 0), 13: (1, 33, 3, 1, 0, 0, 0), 15: (1, 31, 3, 1, 0, 0, 0), 16: (1, 30, 3, 1, 0, 0, 0), 17: (1, 33, 3, 1, 0, 0, 0), 18: (1, 41, 3, 1, 18, 2, 1), 19: (1, 38, 3, 1, 6, 1, 1), 20: (1, 35, 3, 1, 35, 3, 1), 21: (1, 37, 3, 1, 7, 1, 1), 23: (1, 40, 3, 2, 17, 2, 1)}
+
+  name: s374_tripleexists_k2_c7_18.json
+  n: 63
+  H: 7
+  st_top: 2
+  nstages: 2
+  Rsizes: [1, 42, 63]
+  maxh: [0, 3, 7]
+  top_entry: {'via_a': [(10, 2, 1, 0), (22, 2, 1, 0), (24, 3, 1, 0), (25, 3, 1, 0), (26, 3, 1, 0), (27, 3, 1, 0), (28, 3, 1, 0), (29, 3, 1, 0), (30, 3, 1, 0), (31, 3, 1, 0), (32, 3, 1, 0), (33, 3, 1, 0), (34, 3, 1, 0), (35, 3, 1, 0), (36, 3, 1, 0), (37, 3, 1, 0), (38, 3, 1, 0), (40, 3, 1, 0)], 'via_b': (False, 62, 7)}
+  first_high_stage: 2
+  high_entry: [(62, 7, 'a', [10, 22, 24, 25, 26, 27], 62)]
+  flags: {'HU1': False, 'HT1': False, 'TK0': True, 'TK1': False, 'TKk': False, 'AHkm1': False, 'AHk': False, 'TA_km1': False, 'TH_km1': False, 'Rk_le_k1': False, 'Rk1_tight': False, 'Rk1_le_k2': False, 'Rk_not_tight': True, 'DF': False, 'abot': 0, 'top_in_Rkm1': False, 'top_in_Rk': True, 'top_in_Rk1': True}
+  cycle_rows: [8, 9, 15, 17, 18, 19, 20, 21]
+  exit_cycle: []
+  rows_stage: {8: (1, 24, 3, 1, 0, 0, 0), 9: (1, 31, 3, 1, 0, 0, 0), 15: (1, 30, 3, 1, 1, 1, 1), 17: (1, 33, 3, 1, 0, 0, 0), 18: (1, 41, 3, 1, 0, 0, 0), 19: (1, 38, 3, 1, 0, 0, 0), 20: (1, 35, 3, 1, 0, 0, 0), 21: (1, 37, 3, 1, 0, 0, 0)}
+
+  name: s374_edgegap_hu1_k2_c7_18.json
+  n: 63
+  H: 7
+  st_top: 2
+  nstages: 2
+  Rsizes: [1, 42, 63]
+  maxh: [0, 3, 7]
+  top_entry: {'via_a': [(15, 2, 1, 0), (24, 3, 1, 0), (25, 3, 1, 0), (26, 3, 1, 0), (27, 3, 1, 0), (28, 3, 1, 0), (29, 3, 1, 0), (30, 3, 1, 0), (31, 3, 1, 0), (32, 3, 1, 0), (33, 3, 1, 0), (34, 3, 1, 0), (35, 3, 1, 0), (36, 3, 1, 0), (37, 3, 1, 0), (38, 3, 1, 0), (39, 3, 1, 0), (40, 3, 1, 0), (41, 3, 1, 0)], 'via_b': (False, 62, 7)}
+  first_high_stage: 2
+  high_entry: [(62, 7, 'a', [15, 24, 25, 26, 27, 28], 62)]
+  flags: {'HU1': True, 'HT1': False, 'TK0': True, 'TK1': False, 'TKk': False, 'AHkm1': False, 'AHk': False, 'TA_km1': False, 'TH_km1': False, 'Rk_le_k1': False, 'Rk1_tight': False, 'Rk1_le_k2': False, 'Rk_not_tight': True, 'DF': False, 'abot': 0, 'top_in_Rkm1': False, 'top_in_Rk': True, 'top_in_Rk1': True}
+  cycle_rows: [8, 9, 11, 12, 13, 16, 17, 18, 20, 21, 23]
+  exit_cycle: []
+  rows_stage: {8: (1, 35, 3, 1, 0, 0, 0), 9: (1, 24, 3, 1, 0, 0, 0), 11: (1, 36, 3, 1, 0, 0, 0), 12: (1, 37, 3, 1, 0, 0, 0), 13: (1, 33, 3, 1, 0, 0, 0), 16: (1, 30, 3, 1, 0, 0, 0), 17: (1, 31, 3, 1, 0, 0, 0), 18: (1, 33, 3, 1, 0, 0, 0), 20: (1, 37, 3, 1, 0, 0, 0), 21: (1, 41, 3, 1, 0, 0, 0), 23: (1, 40, 3, 1, 0, 0, 0)}
+
+  name: s374_stagec1_k2_c7_18.json
+  n: 63
+  H: 7
+  st_top: 2
+  nstages: 2
+  Rsizes: [1, 41, 63]
+  maxh: [0, 3, 7]
+  top_entry: {'via_a': [(8, 2, 1, 0), (12, 2, 1, 0), (13, 2, 1, 0), (18, 2, 1, 0), (19, 2, 1, 0), (20, 2, 1, 0), (22, 2, 1, 0), (24, 3, 1, 0), (25, 3, 1, 0), (26, 3, 1, 0), (27, 3, 1, 0), (29, 3, 1, 0), (30, 3, 1, 0), (32, 3, 1, 0), (33, 3, 1, 0), (35, 3, 1, 0), (37, 3, 1, 0), (38, 3, 1, 0), (39, 3, 1, 0), (40, 3, 1, 0), (41, 3, 1, 0)], 'via_b': (False, 62, 7)}
+  first_high_stage: 2
+  high_entry: [(62, 7, 'a', [8, 12, 13, 18, 19, 20], 62)]
+  flags: {'HU1': True, 'HT1': True, 'TK0': True, 'TK1': True, 'TKk': False, 'AHkm1': False, 'AHk': False, 'TA_km1': False, 'TH_km1': False, 'Rk_le_k1': False, 'Rk1_tight': False, 'Rk1_le_k2': False, 'Rk_not_tight': True, 'DF': False, 'abot': 0, 'top_in_Rkm1': False, 'top_in_Rk': True, 'top_in_Rk1': True}
+  cycle_rows: [9, 11, 14, 15, 17, 21, 23]
+  exit_cycle: []
+  rows_stage: {9: (1, 28, 3, 1, 0, 0, 0), 11: (1, 36, 3, 2, 0, 0, 0), 14: (1, 29, 3, 1, 0, 0, 0), 15: (1, 34, 3, 1, 0, 0, 0), 17: (1, 31, 3, 1, 0, 0, 0), 21: (1, 41, 3, 1, 21, 2, 1), 23: (1, 40, 3, 1, 0, 0, 0)}
+
+cycle detail s374_linegap_k2_c7_18 [8, 9, 17, 18, 21, 20]
+    {'c': 8, 'lam': 24, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 59, 'F_bot_c': 0, 'em': 1, 'F_bot_em': 0, 'J': 45, 'hJ': 4}
+    {'c': 9, 'lam': 31, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 60, 'F_bot_c': 0, 'em': 3, 'F_bot_em': 0, 'J': 46, 'hJ': 4}
+    {'c': 17, 'lam': 33, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 60, 'F_bot_c': 0, 'em': 6, 'F_bot_em': 0, 'J': 54, 'hJ': 4}
+    {'c': 18, 'lam': 41, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 61, 'F_bot_c': 0, 'em': 4, 'F_bot_em': 0, 'J': 53, 'hJ': 4}
+    {'c': 21, 'lam': 37, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 61, 'F_bot_c': 0, 'em': 7, 'F_bot_em': 0, 'J': 58, 'hJ': 5}
+    {'c': 20, 'lam': 35, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 59, 'F_bot_c': 0, 'em': 2, 'F_bot_em': 0, 'J': 59, 'hJ': 5}
+cycle detail s374_tripleexists_k2_c7_18 [8, 9, 17, 18, 21, 20]
+    {'c': 8, 'lam': 24, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 59, 'F_bot_c': 0, 'em': 1, 'F_bot_em': 0, 'J': 45, 'hJ': 4}
+    {'c': 9, 'lam': 31, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 59, 'F_bot_c': 0, 'em': 3, 'F_bot_em': 0, 'J': 46, 'hJ': 4}
+    {'c': 17, 'lam': 33, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 60, 'F_bot_c': 0, 'em': 6, 'F_bot_em': 0, 'J': 54, 'hJ': 4}
+    {'c': 18, 'lam': 41, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 61, 'F_c_top': 61, 'F_bot_c': 0, 'em': 4, 'F_bot_em': 0, 'J': 53, 'hJ': 4}
+    {'c': 21, 'lam': 37, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 61, 'F_bot_c': 0, 'em': 7, 'F_bot_em': 0, 'J': 58, 'hJ': 5}
+    {'c': 20, 'lam': 35, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 61, 'F_bot_c': 0, 'em': 2, 'F_bot_em': 0, 'J': 59, 'hJ': 5}
+cycle detail s374_edgegap_hu1_k2_c7_18 [8, 20, 21, 18, 17, 9]
+    {'c': 8, 'lam': 35, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 59, 'F_bot_c': 0, 'em': 2, 'F_bot_em': 0, 'J': 58, 'hJ': 5}
+    {'c': 20, 'lam': 37, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 61, 'F_bot_c': 0, 'em': 7, 'F_bot_em': 0, 'J': 53, 'hJ': 4}
+    {'c': 21, 'lam': 41, 'idx': 2, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 60, 'F_bot_c': 0, 'em': 4, 'F_bot_em': 0, 'J': 54, 'hJ': 4}
+    {'c': 18, 'lam': 33, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 60, 'F_bot_c': 0, 'em': 6, 'F_bot_em': 0, 'J': 46, 'hJ': 4}
+    {'c': 17, 'lam': 31, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 60, 'F_bot_c': 0, 'em': 3, 'F_bot_em': 0, 'J': 45, 'hJ': 4}
+    {'c': 9, 'lam': 24, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 59, 'F_bot_c': 0, 'em': 1, 'F_bot_em': 0, 'J': 59, 'hJ': 5}
+cycle detail s374_stagec1_k2_c7_18 [9, 14, 11, 21, 23, 17]
+    {'c': 9, 'lam': 28, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 57, 'F_c_top': 57, 'F_bot_c': 0, 'em': 1, 'F_bot_em': 0, 'J': 44, 'hJ': 4}
+    {'c': 14, 'lam': 29, 'idx': 2, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 49, 'F_bot_c': 0, 'em': 1, 'F_bot_em': 0, 'J': 58, 'hJ': 5}
+    {'c': 11, 'lam': 36, 'idx': 3, 'F_bot_lam': 4, 'F_lam_top': 62, 'F_c_top': 61, 'F_bot_c': 0, 'em': 4, 'F_bot_em': 0, 'J': 52, 'hJ': 4}
+    {'c': 21, 'lam': 41, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 60, 'F_bot_c': 0, 'em': 7, 'F_bot_em': 0, 'J': 54, 'hJ': 4}
+    {'c': 23, 'lam': 40, 'idx': 3, 'F_bot_lam': 0, 'F_lam_top': 62, 'F_c_top': 60, 'F_bot_c': 0, 'em': 6, 'F_bot_em': 0, 'J': 51, 'hJ': 4}
+    {'c': 17, 'lam': 31, 'idx': 2, 'F_bot_lam': 0, 'F_lam_top': 57, 'F_c_top': 57, 'F_bot_c': 0, 'em': 3, 'F_bot_em': 0, 'J': 48, 'hJ': 4}
+height-k bridges (F(bot,r)=bot, F(r,top)=top, h r = k) vs the banked cycle:
+s374_linegap_k2_c7_18 lines [24, 31, 33, 41, 37, 35] em [1, 3, 6, 4, 7, 2]
+   r 12 below lines [37] edge meets below [4, 2] cycle rows comparable [] F(c,r) for c with r<=lam_c [(21, 21, 2)]
+s374_tripleexists_k2_c7_18 lines [24, 31, 33, 41, 37, 35] em [1, 3, 6, 4, 7, 2]
+   r 10 below lines [24] edge meets below [3, 2] cycle rows comparable [] F(c,r) for c with r<=lam_c [(8, 0, 0)]
+   r 22 below lines [] edge meets below [7] cycle rows comparable [] F(c,r) for c with r<=lam_c []
+s374_edgegap_hu1_k2_c7_18 lines [35, 37, 41, 33, 31, 24] em [2, 7, 4, 6, 3, 1]
+   r 15 below lines [31] edge meets below [6, 1] cycle rows comparable [] F(c,r) for c with r<=lam_c [(17, 0, 0)]
+s374_stagec1_k2_c7_18 lines [28, 29, 36, 41, 40, 31] em [1, 1, 4, 7, 6, 3]
+   r 8 below lines [] edge meets below [1, 1] cycle rows comparable [] F(c,r) for c with r<=lam_c []
+   r 12 below lines [] edge meets below [4] cycle rows comparable [] F(c,r) for c with r<=lam_c []
+   r 13 below lines [] edge meets below [4, 3] cycle rows comparable [] F(c,r) for c with r<=lam_c []
+   r 18 below lines [41] edge meets below [4, 6] cycle rows comparable [] F(c,r) for c with r<=lam_c [(21, 0, 0)]
+   r 19 below lines [36] edge meets below [1, 1, 7] cycle rows comparable [] F(c,r) for c with r<=lam_c [(11, 0, 0)]
+   r 20 below lines [] edge meets below [7] cycle rows comparable [] F(c,r) for c with r<=lam_c []
+   r 22 below lines [] edge meets below [7] cycle rows comparable [] F(c,r) for c with r<=lam_c []

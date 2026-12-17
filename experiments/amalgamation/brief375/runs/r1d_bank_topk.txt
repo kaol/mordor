@@ -1,0 +1,4 @@
+banked models with a cycle: 46
+of them with top not in R_k (TO_k alone fails there): 2
+   ('s353_polygon_tight1_k2.json', 2, 3, {'TO2': True, 'TO3': False, 'HU1': False}, 1, 3)
+   ('s364_topstage_k3_h6.json', 3, 4, {'TO3': True, 'TO4': False, 'HU2': False}, 2, 3)

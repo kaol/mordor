@@ -1,0 +1,49 @@
+s353_polygon_tight1_k2.json 0 k 2 cycle len 3 meet h 1 flatfull-over-meet True {}
+s355_cyccover_noworld_k2.json 0 k 2 cycle len 4 meet h 0 flatfull-over-meet True {}
+s355_polygon_girth5_k2.json 0 k 2 cycle len 5 meet h 1 flatfull-over-meet True {}
+s357_meetcycle_closedset_k2_h8.json 0 k 2 cycle len 3 meet h 1 flatfull-over-meet True {}
+s357_meetcycle_k2_h8_w8.json 0 k 2 cycle len 3 meet h 1 flatfull-over-meet True {}
+s358_meetcycle_k3_h9.json 0 k 3 cycle len 3 meet h 2 flatfull-over-meet True {}
+s359_mcc_k2_h6.json 0 k 2 cycle len 5 meet h 0 flatfull-over-meet True {}
+s360_edgemcc_k3_h7.json 0 k 3 cycle len 6 meet h 0 flatfull-over-meet True {}
+s360_edgeonly_k2_h6.json 0 k 2 cycle len 6 meet h 0 flatfull-over-meet True {}
+s360_lmcc_k3_h6.json 0 k 3 cycle len 6 meet h 0 flatfull-over-meet True {}
+s362_upband_k3_h6.json 0 k 3 cycle len 6 meet h 0 flatfull-over-meet True {}
+s362_upband_k3_h7.json 0 k 3 cycle len 7 meet h 0 flatfull-over-meet True {}
+s364_hutk_k3_h7.json 0 k 3 cycle len 7 meet h 0 flatfull-over-meet True {}
+s364_topstage_k3_h6.json 0 k 3 cycle len 3 meet h 2 flatfull-over-meet False {}
+s365_hutb_k3_h6.json 0 k 3 cycle len 6 meet h 0 flatfull-over-meet True {}
+s365_hutl_k3_h6.json 0 k 3 cycle len 6 meet h 0 flatfull-over-meet True {}
+s366_hubk_k3_h6.json 0 k 3 cycle len 6 meet h 0 flatfull-over-meet True {}
+s366_hulf_k3_h6.json 0 k 3 cycle len 6 meet h 0 flatfull-over-meet True {}
+s367_cbm_mutant_k3_h6.json 0 k 3 cycle len 6 meet h 0 flatfull-over-meet True {}
+s367_hu1_depth_mutant_k3_h6.json 0 k 3 cycle len 3 meet h 2 flatfull-over-meet True {}
+s367_hu1_depth_mutant_k3_h7.json 0 k 3 cycle len 3 meet h 2 flatfull-over-meet True {}
+s367_hx02_depth2_mutant_k3_h6.json 0 k 3 cycle len 4 meet h 1 flatfull-over-meet True {}
+s369_cbm_hu1_k3_h7.json 0 k 3 cycle len 3 meet h 2 flatfull-over-meet True {}
+s369_ru1_mutant_k3_h6.json 0 k 3 cycle len 3 meet h 2 flatfull-over-meet True {}
+s370_m3_triple_k2_c10.json 0 k 2 cycle len 4 meet h 1 flatfull-over-meet True {}
+s370_m3_triple_k2_c12_m35.json 0 k 2 cycle len 3 meet h 1 flatfull-over-meet True {}
+s370_m3_triple_k2_c12_m36.json 0 k 2 cycle len 6 meet h 0 flatfull-over-meet True {}
+s370_m3_triple_k3_h6.json 0 k 3 cycle len 5 meet h 1 flatfull-over-meet True {}
+s370_m3_triple_k3_h7.json 0 k 3 cycle len 5 meet h 1 flatfull-over-meet True {}
+s371_allflat_k2_c10.json 0 k 2 cycle len 4 meet h 1 flatfull-over-meet True {}
+s371_eitherjoin_k2_c7_11.json 0 k 2 cycle len 4 meet h 1 flatfull-over-meet True {}
+s371_endjoin_k2_c7_11.json 0 k 2 cycle len 5 meet h 0 flatfull-over-meet True {}
+s371_penulttriple_k2_c12.json 0 k 2 cycle len 4 meet h 1 flatfull-over-meet True {}
+s371_startjoin_k2_c10.json 0 k 2 cycle len 3 meet h 1 flatfull-over-meet True {}
+s372_joingap_k2_c7_11.json 0 k 2 cycle len 3 meet h 1 flatfull-over-meet True {}
+s372_linegap2_k2_c7_1.json 0 k 2 cycle len 5 meet h 0 flatfull-over-meet True {}
+s372_singlejoin_k2_c12.json 0 k 2 cycle len 3 meet h 1 flatfull-over-meet True {}
+s373_peakLeSink_k2_c40_10.json 0 k 2 cycle len 4 meet h 1 flatfull-over-meet True {}
+s373_sinkwitness_k2_c7_0.json 0 k 2 cycle len 4 meet h 1 flatfull-over-meet True {}
+s373_sinkwitness_k2_c7_11.json 0 k 2 cycle len 4 meet h 1 flatfull-over-meet True {}
+s373_valleywitness_k2_c40_12.json 0 k 2 cycle len 5 meet h 0 flatfull-over-meet True {}
+s373_valleywitness_k2_c40_12_m6.json 0 k 2 cycle len 6 meet h 0 flatfull-over-meet True {}
+s374_edgegap_hu1_k2_c7_18.json 0 k 2 cycle len 6 meet h 0 flatfull-over-meet True {'TopBand': True}
+s374_linegap_k2_c7_18.json 0 k 2 cycle len 3 meet h 1 flatfull-over-meet True {}
+s374_stagec1_k2_c7_18.json 0 k 2 cycle len 6 meet h 0 flatfull-over-meet True {'TopBand': True}
+s374_tripleexists_k2_c7_18.json 0 k 2 cycle len 3 meet h 1 flatfull-over-meet True {}
+models replayed 81
+candidate failures (hypothesis holds and a cycle exists): {'TopBand': 2}
+   TopBand ['s374_edgegap_hu1_k2_c7_18.json', 's374_stagec1_k2_c7_18.json']

@@ -1,0 +1,4 @@
+MS TK1 NCCr flags {'TK1': True} all flags hold: True
+  successor-closed rows [8, 9, 12, 15, 17, 18, 20, 21] shortest cycle {'cycle': [8, 20, 21, 18, 17, 15], 'lam': [35, 37, 41, 33, 31, 30], 'meet': 0, 'hmeet': 0, 'em': [2, 7, 4, 6, 6, 1], 'chordless': True}
+  st(top) 2 top entry {'via_a': [(11, 2, 1, 0), (14, 2, 1, 0), (16, 2, 1, 0), (19, 2, 1, 0), (23, 2, 1, 0), (24, 3, 1, 0), (25, 3, 1, 0), (26, 3, 1, 0), (27, 3, 1, 0), (28, 3, 1, 0), (29, 3, 1, 0), (30, 3, 1, 0), (31, 3, 1, 0), (32, 3, 1, 0), (33, 3, 1, 0), (34, 3, 1, 0), (35, 3, 1, 0), (36, 3, 1, 0), (38, 3, 1, 0), (39, 3, 1, 0), (40, 3, 1, 0), (41, 3, 1, 0)], 'via_b': (False, 62, 7)} Rsizes [1, 42, 63]
+  flags(anat) {'HU1': True, 'HT1': True, 'TK0': True, 'TK1': True, 'TKk': False, 'AHkm1': False, 'AHk': False, 'TA_km1': False, 'TH_km1': False, 'Rk_le_k1': False, 'Rk1_tight': False, 'Rk1_le_k2': False, 'Rk_not_tight': True, 'DF': False, 'abot': 0, 'top_in_Rkm1': False, 'top_in_Rk': True, 'top_in_Rk1': True}

@@ -188,7 +188,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **RelUpBand(3)**: a cycle of height-3 exit rows above atom t is excluded by HT at x ≥ t, h x ≤ 2, high y ≥ x (nothing else); implies MaxDepth(3) | two encodings: ex49 unsat on #11 (114 s) and #18 (234 s); cc7 unsat on #11 (1610 s), #18 (2746 s); mutant RU1 (HT at t only) SAT on both in both (`s369_ru1_mutant_k3_h6`) | §34.3z³⁶⁹ |
 | CycleBridge(3) | ex367 and cc5 unsat on #11 and #18 (cc5 #18 3178 s, §34.3z³⁶⁹); mutant (height k+1) SAT on #11 in both (`s367_cbm_mutant_k3_h6`); on #18 the cc5 mutant HU_1 is SAT (`s369_cbm_hu1_k3_h7`) | §34.3z³⁶⁷, ³⁶⁹ |
 | **EdgeGap(k)** (= EdgeMCcK at depth 2): no chordless exit-up cycle with meet t (h t = k − 2), HT-up at t and at every edge meet z_i ⊓ z_{i+1}. Lowest surviving rung under GapTwo | k = 2: two encodings (brief edge.py 89/89; em.py 39/39, meet-only mutant 39/39 SAT); k = 3 depth 2 one encoding (22/22). Length 6 on closure 7 14 10 20 #18 running (direct375 tg.py EG6, mutant TG6). Sharpness witness: `s374_tripleexists_k2_c7_18` (HT at t holds, fails at three edge meets) | §34.3z³⁶⁰, ³⁷⁴ |
-| **FlatLineGap(3)**: HT-up at t only above FLAT cycle lines excludes triple-free depth-2 cycles (all Lean needs: `lineColumn`, `twoFlatPeaks`) | one encoding: ej4 TQ4,5 unsat on #11 (112 s), #18 (191 s), mutant TR SAT on both. Refuted at k = 2 (`s374_linegap_k2_c7_18`, length 6) | §34.3z³⁷⁴ |
+| **FlatLineGap(3)**: HT-up at t only above FLAT cycle lines excludes triple-free depth-2 cycles (all Lean needs: `lineColumn`, `twoFlatPeaks`) | ej4 TQ4,5 unsat on #11 (112 s), #18 (191 s), mutant TR SAT on both; tg5 FB5 unsat on #11 (3263 s), FR5 SAT: two encodings on #11 at length ≤ 5. Silent beyond length 5 (k = 2 needed length 6). Refuted at k = 2 (`s374_linegap_k2_c7_18`, length 6) | §34.3z³⁷⁴ |
 | SomeSinkWitness(k): an LH cycle with a SINK has a SINK whose triple point fails HT-up | samples only (both SinkWitness counterexamples); exact run owed | §34.3z³⁷³ |
 | GapTwo(k): a cycle of height-k rows above t (h t = k − 2) is excluded by HT-up on [t, ⊤] at heights ≤ k − 1 | implied by TripleGap (paper); covers UpBandC1(2), RelUpBand(3), MaxDepth at depth 2 | §34.3z³⁷⁰ |
 | UpBandC1(2) | two encodings: hu.py 39/39 open configurations unsat, meet-only mutant 39/39 SAT; ex44 0/40 on closure 6 12 9 40, mutant 28/40 | §34.3z³⁶² |
@@ -322,7 +322,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                                TripleGap [R at k=2: s374_tripleexists_k2_c7_18] ⟸ PolygonGap [P] ∧ FlatTriple(k) [R with it]
                                TripleGap ⟺ TripleExists(k) [R k=2, s374] ∧ TripleFail(k) (cycles with a triple) [O, moot]
                                  TripleExists ⟸ LineGap(k) ⟸ FlatLineGap(k): HT at t only above (flat) cycle lines
-                                   [R at k=2: s374_linegap_k2_c7_18, length 6; FlatLineGap(3) O, 1 enc]
+                                   [R at k=2: s374_linegap_k2_c7_18, length 6; FlatLineGap(3) O, 2 enc on #11, length ≤ 5]
                                    (JoinGap, SingleJoin, LineGap2: R s372_*; PeakSink, OnePeak, ≤ 2 PEAKs: R s374)
                                    normal forms kept: LineGap ⟸ OnePeak [P lineGap_of_onePeak]; two disjoint flat PEAKs
                                      [P twoFlatPeaks], needing HT only above flat lines [P lineColumn]
@@ -521,7 +521,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   (`noRunPolygon`, `noEdgePolygonL`), `closing_at`, `EdgeCycle.lean`. Room to fail: k = 2, length 6, closure 7 14 10 20
   #18 (width 18); length ≤ 5 and narrower lattices were silent for TripleExists.
 - **Owed:** EdgeGap at length 6 on #18 (direct375 tg.py EG6/TG6, `direct375/r_eg6_18.txt`);
-  FlatLineGap(3) in a second encoding (tg5 FB5 on #11 gave no output before turn end); a k = 3 corpus with length-6 room;
+  a k = 3 corpus with length-6 room;
   EdgeFull(3)'s exact run; a second encoding of AbsGapTwo(2); TripleGap at length 6 on #18; closure 7 14 10 20 #8 for
   TripleExists; a k = 4 corpus with room under HU_3; tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷); HTTa (§34.3z³⁶⁰);
   second encodings of FullLand(3) and BridgeLand(3); SomeSinkWitness (moot unless TripleFail needs it).

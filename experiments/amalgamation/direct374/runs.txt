@@ -16,7 +16,7 @@ Runs (exact; SAT = counterexample to the candidate column)
   ej4 TQ4,5 / TR4,5, k=3: closure 7 14 13 20 #11 TQ unsat, TR SAT (112 s); closure 7 14 10 20 #18 TQ unsat, TR SAT (191 s)
   tg5 FB4,5 / FR4,5, closure 6 12 9 40 #2,#4,#10,#12, k=2: FB unsat 4/4 | FR4 SAT 4/4
   tg5 P35 / P25 / P36, closure 6 12 9 40 #10,#12, k=2: P35 unsat 2/2 | P25 SAT 2/2 | P36 unsat (no m=6 mutant)
-  tg5 FB5/FR5, closure 7 14 13 20 #11, k=3: no output before turn end (owed)
+  tg5 FB5/FR5, closure 7 14 13 20 #11, k=3: FB5 unsat | FR5 SAT (3263 s)
   ej4 TX6,TA6,TD6,TX5, closure 7 14 10 20 #18, k=2: see r_tx_c7_18.txt (TripleExists length 6 on #18; owed if empty)
 
 The #18 TQ6 model (bank s374_linegap_k2_c7_18): verify374 -> all six lines flat, no triple, LH_viol = [], so the full

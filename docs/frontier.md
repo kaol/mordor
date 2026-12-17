@@ -290,7 +290,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
        C2 ⟸ ExitUpExists ∧ C1 ∧ SinkCell [p, finite L; trichotomy P exitUp_trichotomy_ohBelow]
          ExitUpExists                  [V: ResGood ⟹ it, P exitRow_of_good]
          SinkCell (riser ∨ fed sink)   [O; neither disjunct alone, ex4 §³⁵⁵]
-         C1 (world)                    [O]
+         C1 (world)                    [O; holds on c7 #18 k=2, 1 enc, where every HT-only rung below fails]
            triangles                   [P noTriangleK_world]
            depth 1                     [P noCycleK_world]
            ⟸ MeetCycle                [P noCycleK_world_of_meetCycle; MeetCycle R]

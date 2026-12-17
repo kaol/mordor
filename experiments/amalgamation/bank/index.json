@@ -1580,5 +1580,12 @@
   "source": "direct375/ej5.py EG6 on closure 7 14 10 20 #18 (k=2), 2874 s, EG5 unsat; re-checked by brute force (first-landing exit-up digraph, chordless cycles, HT scans, rstages.stages)",
   "statement": "EdgeGap(2), GapTwo(2), UpBandC1(2) (HU_1, NB_1 vacuous), TopBandH(2) and TopBand(2) refuted: chordless depth-2 exit-up 6-cycle Z=[8,20,21,18,17,9], t=0, edge meets [2,7,4,6,3,1], with HT-up at EVERY element of height <= 1 (HU_1) and st(top)=2 (top not in R_1). TK_1 fails (atom 1 has F(1,y)<=1 at a high y not above 1) and top in R_2 (so not R_3-tight): StageC1(2), TopBandW(2) and C1 in the world are not refuted.",
   "world": "noworld; HU_1 holds"
+ },
+ {
+  "file": "s374_stagec1_k2_c7_18.json",
+  "section": "§374",
+  "source": "direct375/ej5.py EG6,NCCr with world TK1 alone on closure 7 14 10 20 #18 (k=2), 1361 s; re-checked by brute force (exit-up digraph, chordless cycles, full HT scans, rstages.stages)",
+  "statement": "StageC1(2) (TK_1: HT on R_1 at ALL high columns), EdgeMCcK(2) at depth 2 (full HT at the meet and every edge meet) and the global-HT_1 form of LMCcK(2) refuted: chordless depth-2 exit-up 6-cycles, e.g. Z=[9,14,11,21,23,17], t=0, edge meets [1,1,4,7,6,3], with HT at every element of R_1 (41 elements, all heights <= 1 included) at all high columns. st(top)=2: top in R_2, so the world (top not in R_3), TopBandW(2) and C1 in the world are not refuted.",
+  "world": "TK1 alone"
  }
 ]

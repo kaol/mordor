@@ -6,3 +6,7 @@
     element of height <= 1), NB_1 vacuous, st(top)=2. TK_1 fails at atom 1 via a column not above 1; top in R_2.
   tg.py EG6,TG6 on #18 (second encoding, cc/tg lineage): r_eg6_18.txt.
   ej5 EG6,NCCr with world TK1 alone on #18 (StageC1(2)): r_stage_18.txt.
+  ej5 EG6,NCCr with world TK1 alone on #18: EG6 SAT | NCCr SAT (1361 s). Model (bank s374_stagec1_k2_c7_18): TK_1 holds
+    (brute force, R_1 from rstages = 41 elements), chordless 6-cycles with full HT at meet and edge meets; st(top)=2.
+  tg.py EG6,TG6 on #18: timed out at 7000 s, no output.
+  ej5 NCCr,EG6 default world W(2)+DiagFree on #18: r_world_18.txt; mutant noTop: r_notop_18.txt.

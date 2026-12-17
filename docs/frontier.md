@@ -2,7 +2,7 @@
 
 Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷⁴, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(226 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(227 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -295,10 +295,10 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
            depth 1                     [P noCycleK_world]
            ⟸ MeetCycle                [P noCycleK_world_of_meetCycle; MeetCycle R]
            ⟸ MCcK                     [P noCycleK_world_of_mcc; MCcK R s359_mcc_k2_h6]
-           ⟸ LMCcK                    [P noCycleK_world_of_lmcc; O k=2, R k=3 s360_lmcc_k3_h6]
-           ⟸ EdgeMCcK ∧ DepthBound    [P noCycleK_world_of_edge; EdgeMCcK O; DepthBound O (free at k=2)]
+           ⟸ LMCcK                    [P noCycleK_world_of_lmcc; R k=2 (global HT_1) s374_stagec1, R k=3 s360_lmcc_k3_h6]
+           ⟸ EdgeMCcK ∧ DepthBound    [P noCycleK_world_of_edge; EdgeMCcK R k=2 s374_stagec1; DepthBound O (free at k=2)]
            ⟸ CycCover + noCycleK_world (HT read locally)  [p §³⁵⁵/³⁵⁷; CycCover O k=2, R k=3 HT-only]
-           ⟸ StageC1(k)               [p: the world gives HT on R_k ⊇ R_{k−1} (tbK)]          [O, 2 enc k=2,3]
+           ⟸ StageC1(k)               [p: the world gives HT on R_k ⊇ R_{k−1} (tbK)]          [R k=2 s374_stagec1_k2_c7_18; O k=3]
                depth 1, triangles      [P noCycleK_cover_stage_ohBelow, noTriangleK_stage_ohBelow; NB = D2 P nb_of_ohBelow]
            ⟸ TopBandW(k): HU_{k−1} ∧ ⊤ ∉ R_{k+1} ⟹ no cycle  [P hu_of_world]   [O; the k=2 counterexample has ⊤ ∈ R_2]
                ⟸ TopBand(k) = D1′     [P hu_topOut_of_tk (⟹ StageC1), topOut_succ_mono (⟹ TopBandW)]   [R k=2 s374_edgegap_hu1; O k=3]
@@ -338,8 +338,9 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
 ```
 
 Current open rungs (§34.3z³⁷⁴): every HU-form (HT only at columns above the element) is refuted at k = 2 by one length-6
-model on closure 7 14 10 20 #18; the full-HT forms stand: **StageC1(k)** (TK_{k−1}: HT on R_{k−1} at ALL high columns),
-**EdgeMCcK** (full HT at the meet and the edge meets), LMCcK(2) with global HT_1, **TopBandW(k)** (needs ⊤ ∉ R_{k+1}).
+model on closure 7 14 10 20 #18, and so are the full-HT forms StageC1(2), EdgeMCcK(2) and LMCcK(2) with global HT_1
+(`s374_stagec1_k2_c7_18`: HT on all of R_1, ⊤ ∈ R_2). Left: **TopBandW(k)** and **C1 in the world**, which use
+⊤ ∉ R_{k+1}.
 The k = 3 HU-forms (MaxDepth, RelUpBand, TopBandH(3), Bridge(3), CycleBridge) hold only at lengths ≤ 5, where their k = 2
 analogues also held. Then SinkCell and C2. EdgeMCcK (`EdgeCycle.lean`) is the full-HT form; its HU form at depth 2
 (EdgeGap) is refuted. The k = 2 hinge lemmas
@@ -383,6 +384,9 @@ One line per route, in order. Banked reasons are in §2c.
   EdgeGap(2), TopBandH(2), TopBand(2). In the model TK_1 fails at atom 1 through a high column not above 1. TripleGap
   and TripleExists fall earlier (`s374_tripleexists_k2_c7_18`). Every rung since §34.3z³⁶² that uses HU in place of HT
   (the upward band) is affected; all their support came from lengths ≤ 5 or widths ≤ 17.
+- **Full-HT forms at k = 2** (§34.3z³⁷⁴, `s374_stagec1_k2_c7_18`): HT on all of R_1 at every high column (TK_1) admits
+  chordless depth-2 6-cycles with full HT at the meet and every edge meet. StageC1(2), EdgeMCcK(2), LMCcK(2) refuted.
+  Every C1 rung that does not use ⊤ ∉ R_{k+1} is now refuted at k = 2.
 - HT at t restricted to the columns above cycle lines, flat or all (LineGap, FlatLineGap), and every count of peaks
   and sinks built on it (PeakSink, OnePeak) (§34.3z³⁷⁴, `s374_linegap_k2_c7_18`): the hinge only sees columns above
   lines, and the counterexample's HT failures sit above single rows. The failure signature as "restrict HT to the
@@ -522,14 +526,11 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   ⊤ ∉ R_1 (`s374_edgegap_hu1_k2_c7_18`): UpBandC1(2), GapTwo(2), EdgeGap(2), TopBandH(2), TopBand(2) are refuted. The
   full-HT forms (StageC1, EdgeMCcK, LMCcK(2)) and TopBandW stand; StageC1(2) on #18 is running (`direct375/r_stage_18.txt`,
   ej5 with world TK1 alone, columns EG6 and NCCr).
-- **Brief run 48**: subject **StageC1(k)** (TK_{k−1}: HT on R_{k−1} at ALL high columns excludes cycles of height-k
-  rows) and **EdgeMCcK** at depth 2 (full HT at the meet and every edge meet). Mission: use HT at high columns that are
-  NOT above the element (what HU drops). Sharpness witness: `s374_edgegap_hu1_k2_c7_18` (HU_1 holds, ⊤ ∉ R_1; TK_1 fails
-  at atom 1 = an edge meet, through a column not above it), with `s374_tripleexists_k2_c7_18` and
-  `s374_linegap_k2_c7_18`. Reusable: `hu_topOut_of_tk`, `noCycleK_cover_stage_ohBelow`, `noTriangleK_stage_ohBelow`,
-  `EdgeCycle.lean`, `lineColumn`, `tripleCell`, `closing_at`. Every hinge lemma reads HT only at columns above a line
-  (`hingeK`, `noClosedCycleK_upL`), which is exactly the HU restriction: a proof must leave it. Room to fail: k = 2,
-  length 6, closure 7 14 10 20 #18; also re-probe the k = 3 HU-forms at length 6 where a corpus allows.
+- Then StageC1(2) fell as well (`s374_stagec1_k2_c7_18`: TK_1 holds, ⊤ ∈ R_2), with EdgeMCcK(2) and LMCcK(2).
+- **Next:** read the exact C1-in-world run on #18 (`direct375/r_world_18.txt`: ej5 NCCr, EG6 under W(2) ∧ DiagFree;
+  mutant `r_notop_18.txt`: the same without ⊤ ∉ R_3). If C1 fails in the world, the C2/SinkCert route to ResGood is
+  dead at k = 2 and the programme returns to ResGood directly. If it holds with power, brief run 48 on TopBandW / C1
+  with ⊤ ∉ R_{k+1} as the input every proof must use; sharpness witness `s374_stagec1_k2_c7_18`.
 - **Owed:** tg.py EG6/TG6 on #18 (second encoding of the EdgeGap result, `direct375/r_eg6_18.txt`); StageC1(2) on #18;
   a k = 3 corpus with length-6 room;
   EdgeFull(3)'s exact run; a second encoding of AbsGapTwo(2); TripleGap at length 6 on #18; closure 7 14 10 20 #8 for

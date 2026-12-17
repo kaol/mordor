@@ -1,0 +1,1 @@
+k 2 cols ['NCCr'] corpus ['closure', '7', '14', '10', '20']  [] part None

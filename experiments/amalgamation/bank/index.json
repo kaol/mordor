@@ -1517,5 +1517,12 @@
   "source": "direct372/ej3.py (re-checked by direct372/verify372.py)",
   "statement": "SingleJoin(2): HT-up at t at ONE consecutive join (J_0) excludes chordless triple-free depth-2 cycles — REFUTED",
   "world": "closure 6 12 9 40 #12, k = 2: 5-cycle [7, 16, 18, 14, 9], t = ⊥; joins J = 37, 35, 34, 37, 32 with 34 and 32 flat over ⊥"
+ },
+ {
+  "file": "s372_linegap2_k2_c7_1.json",
+  "section": "§372",
+  "source": "direct372/ej3.py column TF5 (re-checked by direct372/verify372.py)",
+  "statement": "LineGap2(2): HT-up at t only at columns of height exactly k+2 above a cycle line excludes chordless triple-free depth-2 cycles — REFUTED",
+  "world": "closure 7 14 10 20 #1, k = 2: 5-cycle [10, 11, 18, 15, 13], lines [19, 25, 26, 21, 22], t = ⊥, em [5, 3, 4, 6, 1]; the only flat high columns above lines are 31 = λ(15) ⊔ λ(13) (h 5) and none of height 4 above a line; LineGap (all heights) holds"
  }
 ]

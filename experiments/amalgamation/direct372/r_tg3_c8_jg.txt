@@ -8,3 +8,5 @@ k 2 cols ['JG4', 'JG5', 'JG6', 'TN4', 'TN5', 'TN6'] world none corpus ['closure'
   #4 n=29 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:SAT(rows=[8, 10, 13, 14, 15, 17]) TN5:unsat TN6:unsat 134s
   #5 n=24 H=5 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 23s
   #6 n=28 H=6 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 290s
+  #7 n=24 H=6 JG4:unsat JG5:unsat JG6:unsat TN4:unsat TN5:unsat TN6:unsat 112s
+TOTAL {('JG4', 'unsat'): 8, ('JG5', 'unsat'): 8, ('JG6', 'unsat'): 8, ('TN4', 'unsat'): 6, ('TN5', 'unsat'): 8, ('TN6', 'unsat'): 8, ('TN4', 'SAT'): 2}

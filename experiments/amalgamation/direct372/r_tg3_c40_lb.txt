@@ -11,3 +11,32 @@ k 2 cols ['LB4', 'LB5', 'LB6'] world none corpus ['closure', '6', '12', '9', '40
   #9 n=19 H=5 LB4:unsat LB5:unsat LB6:unsat 0s
   #10 n=26 H=6 LB4:unsat LB5:unsat LB6:unsat 41s
   #11 n=16 H=6 LB4:unsat LB5:unsat LB6:unsat 0s
+  #12 n=38 H=6 LB4:unsat LB5:unsat LB6:unsat 574s
+  #13 n=23 H=5 LB4:unsat LB5:unsat LB6:unsat 21s
+  #14 n=22 H=5 LB4:unsat LB5:unsat LB6:unsat 16s
+  #15 n=30 H=5 LB4:unsat LB5:unsat LB6:unsat 79s
+  #16 n=22 H=4 LB4:unsat LB5:unsat LB6:unsat 8s
+  #17 n=27 H=6 LB4:unsat LB5:unsat LB6:unsat 21s
+  #18 n=22 H=6 LB4:unsat LB5:unsat LB6:unsat 3s
+  #19 n=24 H=6 LB4:unsat LB5:unsat LB6:unsat 16s
+  #20 n=17 H=4 LB4:unsat LB5:unsat LB6:unsat 2s
+  #21 n=29 H=5 LB4:unsat LB5:unsat LB6:unsat 92s
+  #22 n=22 H=5 LB4:unsat LB5:unsat LB6:unsat 13s
+  #23 n=24 H=5 LB4:unsat LB5:unsat LB6:unsat 17s
+  #24 n=29 H=5 LB4:unsat LB5:unsat LB6:unsat 99s
+  #25 n=21 H=5 LB4:unsat LB5:unsat LB6:unsat 1s
+  #26 n=21 H=5 LB4:unsat LB5:unsat LB6:unsat 11s
+  #27 n=17 H=4 LB4:unsat LB5:unsat LB6:unsat 0s
+  #28 n=22 H=5 LB4:unsat LB5:unsat LB6:unsat 14s
+  #29 n=19 H=5 LB4:unsat LB5:unsat LB6:unsat 0s
+  #30 n=26 H=5 LB4:unsat LB5:unsat LB6:unsat 58s
+  #31 n=30 H=6 LB4:unsat LB5:unsat LB6:unsat 81s
+  #32 n=26 H=5 LB4:unsat LB5:unsat LB6:unsat 44s
+  #33 n=17 H=5 LB4:unsat LB5:unsat LB6:unsat 0s
+  #34 n=21 H=4 LB4:unsat LB5:unsat LB6:unsat 12s
+  #35 n=21 H=6 LB4:unsat LB5:unsat LB6:unsat 1s
+  #36 n=20 H=5 LB4:unsat LB5:unsat LB6:unsat 10s
+  #37 n=19 H=5 LB4:unsat LB5:unsat LB6:unsat 1s
+  #38 n=19 H=6 LB4:unsat LB5:unsat LB6:unsat 1s
+  #39 n=21 H=6 LB4:unsat LB5:unsat LB6:unsat 1s
+TOTAL {('LB4', 'unsat'): 40, ('LB5', 'unsat'): 40, ('LB6', 'unsat'): 40}

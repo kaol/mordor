@@ -3,6 +3,8 @@ exit-up cycle Z (length 3..7) of height-k rows with t = ⨅Z of height k-2 and N
   JG  HT at t holds at every consecutive join J_i = λ(z_i) ⊔ λ(z_{i+1}) of height >= k+2   (refutes JoinGap)
   JH  the same, only joins of height exactly k+2                                              (refutes JoinGap2)
   J0  HT at t holds at J_0 for some rotation (some single consecutive join)                   (refutes SingleJoin)
+  LB  HT at t at every high column above some cycle line                                      (refutes LineGap)
+  TF  the same, only columns of height exactly k+2                                             (refutes LineGap2)
 plus the HT witnesses at t (y >= t, h y >= k+2, F(t,y) <= t)."""
 import json, sys
 sys.path.insert(0, '..'); sys.path.insert(0, '/home/user/mordor/experiments/separation')
@@ -39,5 +41,7 @@ for fn in sys.argv[1:]:
             jh = all(not flat(y) for y in J if h[y] == k + 2)
             j0 = any(h[y] >= k + 2 and not flat(y) for y in J)
             wit = [y for y in range(n) if h[y] >= k + 2 and le[t][y] and flat(y)]
+            abv = [y for y in range(n) if h[y] >= k + 2 and any(le[lam(q)][y] for q in Z)]
+            lb = all(not flat(y) for y in abv); tf = all(not flat(y) for y in abv if h[y] == k + 2)
             print(fn.split('/')[-1][:44], M.get('col'), M.get('idx'), 'Z', Z, 'lam', [lam(q) for q in Z], 't', t, 'em', em,
-                  'J', [(y, h[y], flat(y)) for y in J], '| JG', jg, 'JH', jh, 'J0', j0, '| flat high cols at t', [(y, h[y]) for y in wit])
+                  'J', [(y, h[y], flat(y)) for y in J], '| JG', jg, 'JH', jh, 'J0', j0, 'LB', lb, 'TF', tf, '| flat high cols at t', [(y, h[y]) for y in wit])

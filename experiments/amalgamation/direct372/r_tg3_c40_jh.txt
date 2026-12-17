@@ -11,3 +11,32 @@ k 2 cols ['JH4', 'JH5', 'JH6'] world none corpus ['closure', '6', '12', '9', '40
   #9 n=19 H=5 JH4:unsat JH5:unsat JH6:unsat 0s
   #10 n=26 H=6 JH4:unsat JH5:unsat JH6:unsat 30s
   #11 n=16 H=6 JH4:unsat JH5:unsat JH6:unsat 0s
+  #12 n=38 H=6 JH4:unsat JH5:unsat JH6:unsat 1405s
+  #13 n=23 H=5 JH4:unsat JH5:unsat JH6:unsat 33s
+  #14 n=22 H=5 JH4:unsat JH5:unsat JH6:unsat 29s
+  #15 n=30 H=5 JH4:unsat JH5:unsat JH6:unsat 131s
+  #16 n=22 H=4 JH4:unsat JH5:unsat JH6:unsat 11s
+  #17 n=27 H=6 JH4:unsat JH5:unsat JH6:unsat 28s
+  #18 n=22 H=6 JH4:unsat JH5:unsat JH6:unsat 4s
+  #19 n=24 H=6 JH4:unsat JH5:unsat JH6:unsat 27s
+  #20 n=17 H=4 JH4:unsat JH5:unsat JH6:unsat 3s
+  #21 n=29 H=5 JH4:unsat JH5:unsat JH6:unsat 138s
+  #22 n=22 H=5 JH4:unsat JH5:unsat JH6:unsat 18s
+  #23 n=24 H=5 JH4:unsat JH5:unsat JH6:unsat 28s
+  #24 n=29 H=5 JH4:unsat JH5:unsat JH6:unsat 133s
+  #25 n=21 H=5 JH4:unsat JH5:unsat JH6:unsat 1s
+  #26 n=21 H=5 JH4:unsat JH5:unsat JH6:unsat 15s
+  #27 n=17 H=4 JH4:unsat JH5:unsat JH6:unsat 0s
+  #28 n=22 H=5 JH4:unsat JH5:unsat JH6:unsat 20s
+  #29 n=19 H=5 JH4:unsat JH5:unsat JH6:unsat 1s
+  #30 n=26 H=5 JH4:unsat JH5:unsat JH6:unsat 83s
+  #31 n=30 H=6 JH4:unsat JH5:unsat JH6:unsat 75s
+  #32 n=26 H=5 JH4:unsat JH5:unsat JH6:unsat 31s
+  #33 n=17 H=5 JH4:unsat JH5:unsat JH6:unsat 0s
+  #34 n=21 H=4 JH4:unsat JH5:unsat JH6:unsat 8s
+  #35 n=21 H=6 JH4:unsat JH5:unsat JH6:unsat 0s
+  #36 n=20 H=5 JH4:unsat JH5:unsat JH6:unsat 7s
+  #37 n=19 H=5 JH4:unsat JH5:unsat JH6:unsat 0s
+  #38 n=19 H=6 JH4:unsat JH5:unsat JH6:unsat 0s
+  #39 n=21 H=6 JH4:unsat JH5:unsat JH6:unsat 0s
+TOTAL {('JH4', 'unsat'): 40, ('JH5', 'unsat'): 40, ('JH6', 'unsat'): 40}

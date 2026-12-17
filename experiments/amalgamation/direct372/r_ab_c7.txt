@@ -2,3 +2,9 @@ k 2 cols ['TA4', 'TB4', 'TD4', 'TC4', 'TA5', 'TB5', 'TD5', 'TC5', 'TA6', 'TB6', 
   #0 n=45 H=6 w=13 TA4:unsat TB4:unsat TD4:unsat TC4:unsat TA5:unsat TB5:unsat TD5:unsat TC5:unsat TA6:unsat TB6:unsat TD6:unsat TC6:unsat 136s
   #1 n=34 H=6 w=11 TA4:unsat TB4:unsat TD4:unsat TC4:unsat TA5:unsat TB5:unsat TD5:unsat TC5:unsat TA6:unsat TB6:unsat TD6:unsat TC6:unsat 44s
   #2 n=45 H=6 w=15 TA4:unsat TB4:unsat TD4:unsat TC4:unsat TA5:unsat TB5:unsat TD5:unsat TC5:unsat TA6:unsat TB6:unsat TD6:unsat TC6:unsat 163s
+  #5 n=42 H=6 w=14 TA4:unsat TB4:unsat TD4:unsat TC4:unsat TA5:unsat TB5:unsat TD5:unsat TC5:unsat TA6:unsat TB6:unsat TD6:unsat TC6:unsat 82s
+  #8 n=55 H=7 w=15 TA4:unsat TB4:unsat TD4:unsat TC4:unsat TA5:unsat TB5:unsat TD5:unsat TC5:unsat TA6:unsat TB6:unsat TD6:unsat TC6:unsat 1204s
+  #10 n=44 H=5 w=16 TA4:unsat TB4:unsat TD4:unsat TC4:unsat TA5:unsat TB5:unsat TD5:unsat TC5:unsat TA6:unsat TB6:unsat TD6:unsat TC6:unsat 76s
+  #11 n=52 H=6 w=16 TA4:unsat TB4:unsat TD4:unsat TC4:unsat TA5:unsat TB5:unsat TD5:unsat TC5:unsat TA6:unsat TB6:unsat TD6:unsat TC6:unsat 316s
+  #17 n=46 H=6 w=14 TA4:unsat TB4:unsat TD4:unsat TC4:unsat TA5:unsat TB5:unsat TD5:unsat TC5:unsat TA6:unsat TB6:unsat TD6:unsat TC6:unsat 140s
+TOTAL {('TA4', 'unsat'): 8, ('TB4', 'unsat'): 8, ('TD4', 'unsat'): 8, ('TC4', 'unsat'): 8, ('TA5', 'unsat'): 8, ('TB5', 'unsat'): 8, ('TD5', 'unsat'): 8, ('TC5', 'unsat'): 8, ('TA6', 'unsat'): 8, ('TB6', 'unsat'): 8, ('TD6', 'unsat'): 8, ('TC6', 'unsat'): 8}

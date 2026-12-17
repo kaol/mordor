@@ -1,0 +1,36 @@
+§34.3z³⁷² direct round: what TripleExists(k) uses. Counterexample = chordless depth-2 cycle (t = ⨅Z, h t = k-2) of
+height-k exit-up rows with NO triple (em_i != em_{i+1}); HT-up at t is required only on the named column set.
+SAT = the weakened hypothesis admits a triple-free cycle (the dropped part is needed); unsat = not needed. Mutant
+TY/TN = no HT at all (a triple-free cycle exists). Every SAT model replayed by brute force (ej3/tg3 replay, and
+verify372.py written from the statements).
+
+ej3.py (ORDER lineage, = direct371/ej2.py + columns):
+  TA  HT at t only at columns above a cycle ROW         TB  only above a cycle LINE λ(z_i)
+  TD  only at columns of height exactly k+2             TC  full HT, chords allowed
+  TJ  only at consecutive joins J_i = λ_i ⊔ λ_{i+1}     TL  only at joins of any two cycle lines
+  TO  only at the one join J_0                          TE  only at consecutive joins of height k+2
+  TF  only above a cycle line AND at height k+2
+tg3.py (ONE-HOT lineage, = direct371/tg2.py + columns): JG = TJ, JH = TE, LB = TB.
+
+closure 6 12 9 40 #10,#12 (k=2), lengths 4-6, ej3: TX TA TB TD TC TJ TL TE TF unsat everywhere; TY4 SAT #10 #12, TY5 SAT #12.
+  TO5 SAT #12 -> SingleJoin REFUTED (s372_singlejoin_k2_c12).
+closure 7 14 10 20 (k=2), ej3:
+  TJ/TY all 20 lattices: TJ4 SAT on #8 and #11 (TY SAT on #0 #1 #2 #5 #8 #10 #11 #17) -> JoinGap REFUTED
+    (s372_joingap_k2_c7_11: all four consecutive joins are one element of height k+2, not flat; so JoinGap2 too).
+  TA TB TD TC on #0 #1 #2 #5 #8 #10 #11 #17 (the lattices with room), lengths 4-6: 0 SAT.
+  TF on the same: TF5 SAT on #1 and #8 -> LineGap2 REFUTED (s372_linegap2_k2_c7_1; the flat column above a line is
+    a consecutive join of height k+3).
+closure 7 14 13 20 #11 (k=3), ej3: TJ TA TB TD TC unsat (lengths 4-6); TY4 TY5 SAT.
+closure 7 14 10 20 #18 (k=3), ej3: TJ unsat (lengths 4-6); TY4 TY5 SAT.
+tg3 (second encoding), k=2:
+  closure 6 12 9 40 (all 40): LB4-6 0/40, JG4-6 and JH4-6 0/40; TN SAT on #2 #4 #12 -> LineGap holds with power (two encodings at #12; #2 #4 one-hot only).
+  closure 6 12 9 8: JG 0/8, TN4 SAT #2 #4.
+  closure 7 14 13 20 #11 (k=3) LB5: see r_tg3_k3_lb11.txt.
+
+Verdicts:
+  LineGap(k) (TB: HT at t over high columns above a cycle line excludes triple-free cycles) — new conjecture, holds with
+    power in two encodings at k=2; one encoding at k=3 (#11). These are exactly hingeK's hypotheses at s = t.
+  TripleExists ⟸ LineGap (weaker hypothesis). Also TA, TD (height k+2 only) and TC (chords allowed) hold, ej3 only.
+  JoinGap, JoinGap2, SingleJoin, LineGap2 REFUTED (single named column sets again).
+psi372.py (samples only): on the five banked §370 triple models the level-k hinge at s = t gives at each row
+  z_{i+1} a point ψ that is one of its two edge meets, the same in both orientations; no row lies below F t T ⊔ t.

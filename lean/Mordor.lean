@@ -196,3 +196,4 @@ import Mordor.EdgeCycle
 import Mordor.StageHinge
 import Mordor.StageNB
 import Mordor.HUCycle
+import Mordor.EdgePolygon

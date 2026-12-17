@@ -1,0 +1,12 @@
+k 2 cols ['TG4', 'TG5', 'TG6', 'M34', 'M35', 'M36'] world none corpus ['closure', '6', '12', '9', '40'] part (3, 4) | SAT of CC refutes CycCover; CY = a cycle exists
+  #3 n=24 H=6 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 30s
+  #7 n=24 H=6 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 27s
+  #11 n=16 H=6 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 0s
+  #15 n=30 H=5 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 111s
+  #19 n=24 H=6 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 25s
+  #23 n=24 H=5 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 25s
+  #27 n=17 H=4 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 1s
+  #31 n=30 H=6 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 187s
+  #35 n=21 H=6 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 5s
+  #39 n=21 H=6 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 3s
+TOTAL {('TG4', 'unsat'): 10, ('TG5', 'unsat'): 10, ('TG6', 'unsat'): 10, ('M34', 'unsat'): 10, ('M35', 'unsat'): 10, ('M36', 'unsat'): 10}

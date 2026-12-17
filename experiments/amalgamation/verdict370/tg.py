@@ -7,6 +7,7 @@ Edge meets em_i = z_i ⊓ z_{i+1}; a triple is x = em_i = em_{i+1}. HT-up at x: 
   EG  HT-up at t and at every edge meet         SAT refutes EdgeGap(k)
   M3  HT-up at t and at every NON-triple edge meet (mutant; depth 2 is forced by the encoding)
   M1  HT-up at t only (mutant)
+  M0  no HT at all (existence check)
 World 'none' (no other HT). Replay: brute-force enumeration of chordless m-cycles of exit-up edges with these properties.
 """
 """§34.3z³⁶⁹: cc7.py = cc5.py + world flag RUj (only with column CYd): HT at every s above the selected atom with
@@ -157,9 +158,9 @@ def solve(L, col):
                 t = v('Ez', c, e, z); iff_and(t, [LAND(c, z), -LAND(e, z)]); ts.append(t)
         oz = v('Eo', c, e); iff_or(oz, ts); iff_and(o, [X[c], X[e], oz]); return o
     Sm = lambda q: v('S', q)
-    if col[:2] not in ('TG', 'EG', 'M3', 'M1'): add([Sm(q) for q in rowsk])
+    if col[:2] not in ('TG', 'EG', 'M3', 'M1', 'M0'): add([Sm(q) for q in rowsk])
     for q in rowsk:
-        if col[:2] in ('TG', 'EG', 'M3', 'M1'): break
+        if col[:2] in ('TG', 'EG', 'M3', 'M1', 'M0'): break
         add([-Sm(q)] + [v('So', q, e) for e in rowsk if e != q])
         for e in rowsk:
             if e != q: iff_and(v('So', q, e), [Sm(e), E(q, e)])
@@ -200,7 +201,7 @@ def solve(L, col):
                 for b in A:
                     if a != b: add([-E(a, b), B(a, b)])
                     for c in A: add([-B(a, b), -B(b, c), B(a, c)])
-    if col[:2] in ('TG', 'EG', 'M3', 'M1'):
+    if col[:2] in ('TG', 'EG', 'M3', 'M1', 'M0'):
         m = int(col[2:]); P = lambda i, q: v('P', i, q)
         for i in range(m):
             add([P(i, q) for q in rowsk])
@@ -241,7 +242,8 @@ def solve(L, col):
                 if h[y] >= k + 2 and le[x][y]:
                     for w in range(n):
                         if le[w][x]: add([-lit, -f(x, y, w)])
-        for t in tset: noHT(t, T(t))
+        for t in tset:
+            if col[:2] != 'M0': noHT(t, T(t))
         for i in range(m):
             for x in range(n):
                 if col[:2] == 'EG': noHT(x, EM(i, x))
@@ -302,7 +304,7 @@ def replay(L, F, col):
             T = {c for c in V if any(e in V for e in E[c])}
             if T == V: return V
             V = T
-    if col[:2] in ('TG', 'EG', 'M3', 'M1'):
+    if col[:2] in ('TG', 'EG', 'M3', 'M1', 'M0'):
         m = int(col[2:]); Es = {(c, e) for c in Xs for e in E[c]}
         ht = lambda x: not any(le[x][y] and h[y] >= k + 2 and le[F[x][y]][x] for y in range(n))
         found = []
@@ -318,7 +320,7 @@ def replay(L, F, col):
                 em = [L.meet[Z[i]][Z[(i + 1) % m]] for i in range(m)]
                 tri = {em[i] for i in range(m) if em[i] == em[(i + 1) % m]}
                 nontri = {em[i] for i in range(m) if em[i] != em[(i + 1) % m] and em[i] != em[(i - 1) % m]}
-                need = {t} | ({'TG': tri, 'EG': set(em), 'M3': nontri, 'M1': set()}[col[:2]])
+                need = (set() if col[:2] == 'M0' else {t}) | ({'TG': tri, 'EG': set(em), 'M3': nontri, 'M1': set(), 'M0': set()}[col[:2]])
                 if all(ht(x) for x in need): found.append((Z, t, em))
                 return
             for e in E[path[-1]]:

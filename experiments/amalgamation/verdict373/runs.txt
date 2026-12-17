@@ -1,0 +1,13 @@
+§34.3z³⁷³ verdict on brief run 47: second encoding of PeakSink (tg4.py, one-hot lineage, from the brief's definitions)
+SAT of KSm = LH chordless depth-2 m-cycle with #PEAK >= #SINK + 2 (refutes PeakSink); KMm = mutant (#PEAK >= #SINK + 1);
+KHm = hypothesis only. Every SAT model replayed by tg4's own brute force.
+  closure 6 12 9 40 #10,#12  k=2 m=5: KH5 SAT 2/2, KS5 unsat 2/2, KM5 SAT 2/2 (42 s, 513 s; foreground run)
+  closure 7 14 10 20 #0      k=2 m=6: KS6 unsat, KM6 SAT (934 s)        r_k2_c7_m6_0.txt
+  closure 7 14 10 20 #11     k=2 m=6: KS6 unsat, KM6 SAT (3896 s)       r_k2_c7_m6_11.txt
+  closure 7 14 10 20 #17     k=2 m=6: KS6 unsat, KM6 SAT (1046 s)       r_k2_c7_m6_17.txt
+  closure 7 14 13 20 #11     k=3 m=5: KS5 unsat, KM5 SAT (4946 s)       r_k3_c13_m5_11.txt
+  closure 7 14 10 20 #18     k=3 m=5: stopped by hand after ~6800 s, no output (owed)   r_k3_c10_m5_18.txt
+  length 7, k=2: KS7/KM7 unsat on c40 #12 (303 s), c7 #0 (1035 s); KH7 unsat on c40 #12 (155 s), c7 #0 (530 s), c7 #17 (1570 s)
+    -> no LH chordless depth-2 7-cycle on these lattices (vacuous here)
+dom373.py (samples only): 29 stored LH cycle instances; exactly two PEAKs each, domination peaks = PEAKs, #SINK >= 1;
+PeakDominator fails on s373_sinkwitness_k2_c7_11 and s370_m3_triple_k2_c12_m36; all five brief373/cex models re-checked.

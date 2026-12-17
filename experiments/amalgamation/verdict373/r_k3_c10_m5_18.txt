@@ -1,1 +1,2 @@
 k 3 cols ['KS5', 'KM5'] world none corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+STOPPED by hand after ~6800 s with no instance output (k = 3 #18 KS5/KM5); owed

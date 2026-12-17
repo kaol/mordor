@@ -1,0 +1,5 @@
+k 2 cols ['TG', 'M3'] corpus ['file', '../../bank/s359_mcc_k2_h6.json']  [] part None WORLD FLAGS PARSED [] noworld
+  column TG | SAT = succ-closed S above a gap-2 base t with HT-up at t and at every triple of S: TripleGap fails
+  column M3 | SAT = same with HT-up at t and at every NON-triple edge meet of S (calibrated mutant of TG)
+  #0 n=26 H=6 w=8 TG:unsat M3:SAT(cycle=[10, 12, 13] lam=[18, 16, 20] meet=5 h=1 base=[0]) 4s
+TOTAL {('TG', 'unsat'): 1, ('M3', 'SAT'): 1}

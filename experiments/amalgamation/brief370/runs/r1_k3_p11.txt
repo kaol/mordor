@@ -1,0 +1,10 @@
+k 3 cols ['TG', 'EG', 'M1', 'M1x', 'M2', 'WB3', 'WB4'] corpus ['closure', '7', '14', '13', '20']  [] part (11, 20) WORLD FLAGS PARSED [] noworld
+  column TG | SAT = succ-closed S above a gap-2 base t with HT-up at t and at every triple of S: TripleGap fails
+  column EG | SAT = same with HT-up at t and every edge meet of S: EdgeGap fails
+  column M1 | SAT = same with HT-up at t only (mutant)
+  column M1x | SAT = M1 with meet(S) = t exactly (mutant at depth 2)
+  column M2 | SAT = same with HT-up at the edge meets only (mutant)
+  column WB3 | SAT = a cycle with HU_{k-1} and HT-up at bot over h y >= 3: WideBot(3) fails
+  column WB4 | SAT = a cycle with HU_{k-1} and HT-up at bot over h y >= 4 (mutant)
+  #11 n=61 H=6 w=17 TG:unsat EG:unsat M1:SAT(cycle=[26, 27, 29, 33, 34, 38] lam=[48, 41, 43, 47, 51, 51] meet=4 h=1 base=[4]) M1x:SAT(cycle=[26, 27, 29, 33, 34] lam=[48, 41, 43, 47, 51] meet=4 h=1 base=[4]) M2:SAT(cycle=[27, 28, 29, 32, 34] lam=[43, 50, 42, 47, 51] meet=2 h=1 base=[2]) WB3:unsat WB4:SAT(cycle=[26, 27, 28, 29, 32, 33] lam=[41, 43, 50, 42, 47, 48] meet=0 h=0 base=None) 157s
+TOTAL {('TG', 'unsat'): 1, ('EG', 'unsat'): 1, ('M1', 'SAT'): 1, ('M1x', 'SAT'): 1, ('M2', 'SAT'): 1, ('WB3', 'unsat'): 1, ('WB4', 'SAT'): 1}

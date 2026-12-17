@@ -1,0 +1,56 @@
+s350_noRiseDipCut_k2_h6.json 0 col None idx None k 2 n 18 core [] HU True bot band>=3 False bot band>=4 True
+s351_commonlanding_k2.json 0 col None idx None k 2 n 18 core [] HU True bot band>=3 True bot band>=4 True
+s352_exitlanding_k2.json 0 col None idx None k 2 n 18 core [] HU True bot band>=3 False bot band>=4 True
+s352_maxlanding_k2.json 0 col None idx None k 2 n 18 core [] HU True bot band>=3 False bot band>=4 True
+s353_everysinkgood_k2.json 0 col None idx None k 2 n 18 core [] HU True bot band>=3 True bot band>=4 True
+s353_everysinkgood_k3.json 0 col None idx None k 3 n 22 core [] HU True bot band>=3 False bot band>=4 False
+s353_ncc_sharedlanding_k2.json 0 col None idx None k 2 n 18 core [] HU True bot band>=3 True bot band>=4 True
+s353_polygon_tight1_k2.json 0 col None idx None k 2 n 24 core [5, 6, 8, 9, 10] HU False bot band>=3 True bot band>=4 True
+   chordless (5, 8, 6) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 0
+s355_cyccover_noworld_k2.json 0 col None idx None k 2 n 24 core [5, 6, 9, 10] HU False bot band>=3 False bot band>=4 False
+   chordless (5, 9, 10, 6) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges False triples [] flat(k+1) over t 6
+s355_polygon_girth5_k2.json 0 col None idx None k 2 n 24 core [6, 7, 8, 9, 10] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 7, 10, 9, 8) meet 4 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [4] flat(k+1) over t 6
+s357_goodissink_k2.json 0 col None idx None k 2 n 18 core [] HU True bot band>=3 True bot band>=4 True
+s357_meetcycle_closedset_k2_h8.json 0 col None idx None k 2 n 19 core [4, 5, 6, 7] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 7, 6) meet 3 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [3] flat(k+1) over t 4
+s357_meetcycle_k2_h8_w8.json 0 col None idx None k 2 n 32 core [5, 7, 8, 9, 10] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 7, 9) meet 2 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [2] flat(k+1) over t 8
+s358_meetcycle_k3_h9.json 0 col None idx None k 3 n 41 core [13, 14, 16, 18, 19] HU False bot band>=3 False bot band>=4 False
+   chordless (13, 18, 14) meet 7 h 2 base 3 TG fails False EG fails False HT@t True HT@edges False triples [7] flat(k+1) over t 9
+s359_mcc_k2_h6.json 0 col None idx None k 2 n 26 core [7, 8, 10, 11, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 8, 11, 12, 10) meet 0 h 0 base 0 TG fails False EG fails False HT@t True HT@edges False triples [5] flat(k+1) over t 2
+s360_edgemcc_k3_h7.json 0 col None idx None k 3 n 63 core [28, 29, 31, 32, 40, 41] HU False bot band>=3 False bot band>=4 False
+s360_edgeonly_k2_h6.json 0 col None idx None k 2 n 38 core [7, 8, 13, 15, 17, 18] HU False bot band>=3 False bot band>=4 False
+   chordless (7, 8, 13, 18, 17, 15) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [3, 6] flat(k+1) over t 10
+s360_lmcc_k3_h6.json 0 col None idx None k 3 n 61 core [26, 27, 28, 29, 32, 33] HU True bot band>=3 False bot band>=4 True
+s361_xsecondline_k2.json 0 col None idx None k 2 n 18 core [] HU True bot band>=3 True bot band>=4 True
+s362_upband_k3_h6.json 0 col None idx None k 3 n 61 core [26, 27, 29, 32, 33, 36, 38] HU True bot band>=3 False bot band>=4 False
+s362_upband_k3_h7.json 0 col None idx None k 3 n 63 core [25, 27, 28, 30, 33, 38, 41] HU True bot band>=3 False bot band>=4 False
+s363_chain_k4_h6.json 0 col None idx None k 4 n 16 core [] HU True bot band>=3 True bot band>=4 True
+s363_chainh_h6.json 0 col None idx None k 4 n 21 core [] HU True bot band>=3 True bot band>=4 True
+s363_g4_h6.json 0 col None idx None k 4 n 16 core [] HU True bot band>=3 False bot band>=4 True
+s363_nbminwit_h6.json 0 col None idx None k 4 n 16 core [] HU True bot band>=3 True bot band>=4 True
+s364_hutk_k3_h7.json 0 col None idx None k 3 n 63 core [24, 25, 27, 28, 30, 33, 35, 36, 39, 41] HU True bot band>=3 False bot band>=4 False
+s364_topstage_k3_h6.json 0 col None idx None k 3 n 61 core [27, 30, 31] HU False bot band>=3 True bot band>=4 True
+   chordless (27, 30, 31) meet 12 h 2 base 3 TG fails False EG fails False HT@t True HT@edges False triples [12] flat(k+1) over t 0
+   chordless (27, 30, 31) meet 12 h 2 base 4 TG fails False EG fails False HT@t True HT@edges False triples [12] flat(k+1) over t 0
+s365_hutb_k3_h6.json 0 col None idx None k 3 n 61 core [27, 28, 29, 30, 31, 32, 33, 35] HU True bot band>=3 False bot band>=4 False
+s365_hutl_k3_h6.json 0 col None idx None k 3 n 61 core [26, 27, 28, 29, 31, 32, 33, 35] HU True bot band>=3 False bot band>=4 False
+s366_hubk_k3_h6.json 0 col None idx None k 3 n 61 core [26, 27, 28, 29, 30, 31, 32, 33, 36] HU True bot band>=3 False bot band>=4 False
+s366_hulf_k3_h6.json 0 col None idx None k 3 n 61 core [26, 27, 28, 29, 31, 32, 33, 34, 35] HU True bot band>=3 False bot band>=4 False
+s367_cbm_mutant_k3_h6.json 0 col None idx None k 3 n 61 core [26, 27, 28, 29, 32, 33, 34, 35, 36] HU True bot band>=3 False bot band>=4 False
+s367_hu1_depth_mutant_k3_h6.json 0 col None idx None k 3 n 61 core [30, 31, 35, 37] HU False bot band>=3 False bot band>=4 False
+   chordless (30, 35, 31) meet 12 h 2 base 3 TG fails False EG fails False HT@t True HT@edges False triples [12] flat(k+1) over t 8
+   chordless (30, 35, 31) meet 12 h 2 base 4 TG fails False EG fails False HT@t True HT@edges False triples [12] flat(k+1) over t 11
+s367_hu1_depth_mutant_k3_h7.json 0 col None idx None k 3 n 63 core [31, 32, 36, 38, 41] HU False bot band>=3 False bot band>=4 False
+   chordless (31, 32, 38) meet 15 h 2 base 1 TG fails False EG fails False HT@t True HT@edges False triples [15] flat(k+1) over t 11
+   chordless (31, 32, 38) meet 15 h 2 base 6 TG fails False EG fails False HT@t True HT@edges False triples [15] flat(k+1) over t 10
+s367_hx02_depth2_mutant_k3_h6.json 0 col None idx None k 3 n 61 core [25, 29, 32, 33, 36] HU False bot band>=3 False bot band>=4 False
+   chordless (25, 29, 36, 32) meet 2 h 1 base 2 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 9
+s369_cbm_hu1_k3_h7.json 0 col None idx None k 3 n 63 core [30, 32, 38, 39, 40, 41] HU False bot band>=3 False bot band>=4 False
+   chordless (38, 41, 39) meet 23 h 2 base 6 TG fails False EG fails False HT@t True HT@edges False triples [23] flat(k+1) over t 10
+   chordless (38, 41, 39) meet 23 h 2 base 7 TG fails False EG fails False HT@t True HT@edges False triples [23] flat(k+1) over t 3
+s369_ru1_mutant_k3_h6.json 0 col None idx None k 3 n 61 core [25, 27, 30, 34, 37] HU False bot band>=3 False bot band>=4 False
+   chordless (25, 27, 34) meet 11 h 2 base 2 TG fails False EG fails False HT@t True HT@edges False triples [11] flat(k+1) over t 9
+   chordless (25, 27, 34) meet 11 h 2 base 4 TG fails False EG fails False HT@t False HT@edges False triples [11] flat(k+1) over t 11

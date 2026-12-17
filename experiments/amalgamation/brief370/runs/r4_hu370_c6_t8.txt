@@ -1,0 +1,17 @@
+k 2 | per open configuration (chordless, m>=4, meet bot, open for the single-map abstraction with HT at the meet)
+  AbsHU    SAT = an F, monotone in both arguments, with every line closed for F(x, .) for x <= its owner row and prefixed
+           for the owner row, NO first-landing condition, and HU_1 (HT-up at bot and every atom): refutes AbsGapTwo(2)
+  AbsMCc2  SAT = the same with HT at the meet only (mutant, the abs2 abstraction of brief run 42)
+  HU3      SAT = AbsHU plus the first-landing condition (= verdict362 HU column; expected unsat, consistency check)
+   c6 # 10 cycle [7, 8, 11, 12, 10] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 1s
+   c6 # 12 cycle [7, 8, 13, 18, 17, 11] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 4s
+   c6 # 12 cycle [7, 8, 13, 18, 17, 15] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 8s
+   c6 # 12 cycle [9, 11, 16, 18, 14] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 11s
+   c6 # 12 cycle [9, 14, 18, 16, 15] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 14s
+   t8 # 22 cycle [7, 8, 16, 17, 12, 10] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 21s
+   t8 # 22 cycle [7, 9, 16, 17, 14] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 28s
+   t8 # 22 cycle [7, 10, 12, 17, 16, 15] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 34s
+   t8 # 22 cycle [7, 11, 9, 16, 14] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 40s
+   t8 # 22 cycle [8, 9, 11, 10, 12, 14] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 47s
+   t8 # 22 cycle [9, 11, 10, 12, 14, 15] {'AbsMCc2': 'SAT', 'AbsHU': 'unsat', 'HU3': 'unsat'} 53s
+TOTAL {'open': 11, ('AbsMCc2', 'SAT'): 11, ('AbsHU', 'unsat'): 11, ('HU3', 'unsat'): 11}

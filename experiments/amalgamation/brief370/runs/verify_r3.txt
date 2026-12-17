@@ -1,0 +1,133 @@
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 0 col M1 idx 1 k 2 n 25 core [10, 11, 12, 14] HU False bot band>=3 False bot band>=4 True
+   chordless (11, 14, 12) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 1 col M1x idx 1 k 2 n 25 core [10, 11, 12, 14] HU False bot band>=3 False bot band>=4 True
+   chordless (11, 14, 12) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 2 col M1 idx 2 k 2 n 24 core [5, 6, 7, 9] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 7, 9) meet 2 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [2] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 3 col M1x idx 2 k 2 n 24 core [5, 6, 7, 9] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 7, 9) meet 2 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [2] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 4 col M2 idx 2 k 2 n 24 core [6, 7, 8, 9] HU False bot band>=3 False bot band>=4 False
+   chordless (6, 8, 9, 7) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 5 col M1 idx 3 k 2 n 24 core [6, 7, 10] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 10, 7) meet 4 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [4] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 6 col M1x idx 3 k 2 n 24 core [5, 6, 7, 10] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 10, 7) meet 4 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [4] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 7 col M1 idx 4 k 2 n 29 core [10, 12, 13, 14, 15, 16, 17] HU False bot band>=3 False bot band>=4 True
+   chordless (15, 17, 16) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 8 col M1x idx 4 k 2 n 29 core [10, 12, 13, 14, 15, 16, 17] HU False bot band>=3 False bot band>=4 True
+   chordless (15, 17, 16) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 9 col M2 idx 4 k 2 n 29 core [10, 12, 16, 17] HU False bot band>=3 False bot band>=4 False
+   chordless (10, 12, 17, 16) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 10 col M1 idx 5 k 2 n 24 core [7, 8, 10, 11] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 8, 10) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 5
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 11 col M1x idx 5 k 2 n 24 core [7, 8, 10, 11] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 8, 10) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 5
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 12 col M1 idx 6 k 2 n 28 core [8, 9, 10, 11, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (8, 9, 11) meet 3 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [3] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 13 col M1x idx 6 k 2 n 28 core [8, 9, 10, 11, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (8, 9, 11) meet 3 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [3] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 14 col M1 idx 7 k 2 n 24 core [6, 7, 10, 11, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 11, 7) meet 3 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [3] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 15 col M1x idx 7 k 2 n 24 core [6, 7, 10, 11, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 11, 7) meet 3 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [3] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 16 col M1 idx 10 k 2 n 26 core [10, 11, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (10, 13, 11) meet 5 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [5] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 17 col M1x idx 10 k 2 n 26 core [8, 10, 11, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (10, 13, 11) meet 5 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [5] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 18 col M2 idx 10 k 2 n 26 core [6, 7, 11, 13] HU False bot band>=3 False bot band>=4 False
+   chordless (6, 7, 13, 11) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 19 col M1 idx 12 k 2 n 38 core [9, 14, 17, 18] HU False bot band>=3 False bot band>=4 True
+   chordless (9, 14, 17) meet 4 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [4] flat(k+1) over t 10
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 20 col M1x idx 12 k 2 n 38 core [9, 14, 17, 18] HU False bot band>=3 False bot band>=4 True
+   chordless (9, 14, 17) meet 4 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [4] flat(k+1) over t 10
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 21 col M2 idx 12 k 2 n 38 core [9, 11, 15, 16] HU False bot band>=3 False bot band>=4 False
+   chordless (9, 15, 16, 11) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 10
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 22 col M1 idx 13 k 2 n 23 core [9, 10, 11, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (9, 12, 11, 10) meet 5 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [5] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 23 col M1x idx 13 k 2 n 23 core [6, 7, 9, 10, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 7, 9) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 24 col M1 idx 14 k 2 n 22 core [5, 6, 7, 9, 11] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 11, 7) meet 2 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [2] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 25 col M1x idx 14 k 2 n 22 core [5, 6, 7, 9, 11] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 11, 7) meet 2 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [2] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 26 col M1 idx 15 k 2 n 30 core [7, 8, 12, 13, 14] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 8, 13) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 8
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 27 col M1x idx 15 k 2 n 30 core [7, 8, 12, 13, 14] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 8, 13) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 8
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 28 col M1 idx 16 k 2 n 22 core [10, 11, 13, 14, 16] HU False bot band>=3 False bot band>=4 True
+   chordless (13, 14, 16) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 29 col M1x idx 16 k 2 n 22 core [10, 11, 13, 14, 16] HU False bot band>=3 False bot band>=4 True
+   chordless (13, 14, 16) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 30 col M2 idx 16 k 2 n 22 core [10, 11, 13, 14] HU False bot band>=3 False bot band>=4 False
+   chordless (10, 13, 14, 11) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 31 col M1 idx 17 k 2 n 27 core [6, 8, 9, 10, 11] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 8, 11) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 32 col M1x idx 17 k 2 n 27 core [6, 8, 9, 10, 11] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 8, 11) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 33 col M1 idx 19 k 2 n 24 core [10, 11, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (10, 11, 12) meet 5 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [5] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 34 col M1x idx 19 k 2 n 24 core [7, 10, 11, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (10, 11, 12) meet 5 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [5] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 35 col M1 idx 21 k 2 n 29 core [7, 9, 10, 14, 15, 16] HU False bot band>=3 False bot band>=4 True
+   chordless (14, 15, 16) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 36 col M1x idx 21 k 2 n 29 core [7, 9, 10, 14, 15, 16] HU False bot band>=3 False bot band>=4 True
+   chordless (14, 15, 16) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 37 col M2 idx 21 k 2 n 29 core [7, 10, 11, 12, 14, 15] HU False bot band>=3 False bot band>=4 False
+   chordless (7, 10, 12, 11, 15, 14) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [3] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 38 col M1 idx 22 k 2 n 22 core [7, 8, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 13, 8) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 39 col M1x idx 22 k 2 n 22 core [7, 8, 13, 17] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 13, 8) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 40 col M1 idx 23 k 2 n 24 core [8, 10, 11, 12, 13, 14] HU False bot band>=3 False bot band>=4 True
+   chordless (12, 14, 13) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 41 col M1x idx 23 k 2 n 24 core [8, 10, 11, 12, 13, 14] HU False bot band>=3 False bot band>=4 True
+   chordless (12, 14, 13) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 42 col M1 idx 24 k 2 n 29 core [9, 10, 12, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (9, 10, 13) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 43 col M1x idx 24 k 2 n 29 core [9, 10, 12, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (9, 10, 13) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 44 col M2 idx 24 k 2 n 29 core [7, 9, 10, 16, 17] HU False bot band>=3 False bot band>=4 False
+   chordless (9, 16, 17, 10) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 45 col M1 idx 27 k 2 n 17 core [7, 9, 10] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 9, 10) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 46 col M1x idx 27 k 2 n 17 core [7, 9, 10, 11] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 9, 10) meet 6 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [6] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 47 col M1 idx 28 k 2 n 22 core [8, 9, 12, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (8, 9, 13) meet 5 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [5] flat(k+1) over t 5
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 48 col M1x idx 28 k 2 n 22 core [8, 9, 12, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (8, 9, 13) meet 5 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [5] flat(k+1) over t 5
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 49 col M1 idx 30 k 2 n 26 core [6, 8, 9, 10, 11, 13, 14] HU False bot band>=3 False bot band>=4 True
+   chordless (10, 14, 11) meet 4 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [4] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 50 col M1x idx 30 k 2 n 26 core [6, 8, 9, 10, 11, 13, 14] HU False bot band>=3 False bot band>=4 True
+   chordless (10, 14, 11) meet 4 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [4] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 51 col M2 idx 30 k 2 n 26 core [7, 10, 12, 14] HU False bot band>=3 False bot band>=4 False
+   chordless (7, 10, 14, 12) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 52 col M1 idx 31 k 2 n 30 core [5, 7, 8, 10, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 8, 10) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 9
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 53 col M1x idx 31 k 2 n 30 core [5, 7, 8, 10, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 8, 10) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 9
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 54 col M1 idx 32 k 2 n 26 core [7, 8, 11, 12, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 8, 13) meet 3 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [3] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 55 col M1x idx 32 k 2 n 26 core [7, 8, 11, 12, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (7, 8, 13) meet 3 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [3] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 56 col M2 idx 32 k 2 n 26 core [7, 8, 11, 12] HU False bot band>=3 False bot band>=4 False
+   chordless (7, 8, 12, 11) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 7
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 57 col M1 idx 34 k 2 n 21 core [6, 7, 8, 10, 11, 12, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 11, 8) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 58 col M1x idx 34 k 2 n 21 core [6, 7, 8, 10, 11, 12, 13] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 11, 8) meet 1 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [1] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 59 col M2 idx 34 k 2 n 21 core [6, 7, 9, 10, 11, 12] HU False bot band>=3 False bot band>=4 False
+   chordless (6, 10, 9, 12, 11) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 6
+   chordless (7, 9, 12, 11) meet 0 h 0 base 0 TG fails False EG fails False HT@t False HT@edges False triples [0] flat(k+1) over t 6
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 60 col M1 idx 35 k 2 n 21 core [5, 7, 9] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 7, 9) meet 2 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [2] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 61 col M1x idx 35 k 2 n 21 core [5, 7, 8, 9] HU False bot band>=3 False bot band>=4 True
+   chordless (5, 7, 9) meet 2 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [2] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 62 col M1 idx 36 k 2 n 20 core [6, 7, 8, 9, 10] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 8, 9) meet 2 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [2] flat(k+1) over t 5
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 63 col M1x idx 36 k 2 n 20 core [6, 7, 8, 9, 10] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 8, 9) meet 2 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [2] flat(k+1) over t 5
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 64 col M1 idx 37 k 2 n 19 core [4, 5, 6, 7, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 7, 12) meet 3 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [3] flat(k+1) over t 4
+ex370_TG_EG_M1_M1x_M2_2_closure_6_12_9_40.json 65 col M1x idx 37 k 2 n 19 core [4, 5, 6, 7, 12] HU False bot band>=3 False bot band>=4 True
+   chordless (6, 7, 12) meet 3 h 1 base 0 TG fails False EG fails False HT@t True HT@edges False triples [3] flat(k+1) over t 4

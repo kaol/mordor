@@ -1,0 +1,18 @@
+ex370_TG_EG_M1_M1x_M2_WB3_WB4_3_closure_7_14_10_20_p18.json 0 col M1 idx 18 k 3 n 63 core [24, 25, 27, 28, 29, 30, 31, 32, 34, 38] HU False bot band>=3 False bot band>=4 False
+   chordless (24, 27, 34, 31) meet 1 h 1 base 1 TG fails False EG fails False HT@t False HT@edges False triples [] flat(k+1) over t 11
+   chordless (24, 28, 25, 31) meet 9 h 2 base 1 TG fails False EG fails False HT@t False HT@edges False triples [9] flat(k+1) over t 11
+   chordless (24, 28, 25, 31) meet 9 h 2 base 3 TG fails False EG fails False HT@t False HT@edges False triples [9] flat(k+1) over t 7
+   chordless (27, 34, 28, 29) meet 14 h 2 base 1 TG fails False EG fails False HT@t False HT@edges False triples [14] flat(k+1) over t 11
+   chordless (27, 34, 28, 29) meet 14 h 2 base 5 TG fails False EG fails False HT@t True HT@edges False triples [14] flat(k+1) over t 6
+   chordless (30, 34, 31) meet 15 h 2 base 1 TG fails False EG fails False HT@t False HT@edges False triples [15] flat(k+1) over t 11
+   chordless (30, 34, 31) meet 15 h 2 base 6 TG fails False EG fails False HT@t True HT@edges False triples [15] flat(k+1) over t 10
+ex370_TG_EG_M1_M1x_M2_WB3_WB4_3_closure_7_14_10_20_p18.json 1 col M1x idx 18 k 3 n 63 core [24, 25, 27, 28, 29, 30, 31, 32, 34, 38, 40] HU False bot band>=3 False bot band>=4 False
+   chordless (24, 27, 34, 31) meet 1 h 1 base 1 TG fails False EG fails False HT@t False HT@edges False triples [] flat(k+1) over t 11
+   chordless (24, 28, 25, 31) meet 9 h 2 base 1 TG fails False EG fails False HT@t False HT@edges False triples [9] flat(k+1) over t 11
+   chordless (24, 28, 25, 31) meet 9 h 2 base 3 TG fails False EG fails False HT@t False HT@edges False triples [9] flat(k+1) over t 7
+   chordless (27, 34, 28, 29) meet 14 h 2 base 1 TG fails False EG fails False HT@t False HT@edges False triples [14] flat(k+1) over t 11
+   chordless (27, 34, 28, 29) meet 14 h 2 base 5 TG fails False EG fails False HT@t True HT@edges False triples [14] flat(k+1) over t 6
+   chordless (30, 34, 31) meet 15 h 2 base 1 TG fails False EG fails False HT@t False HT@edges False triples [15] flat(k+1) over t 11
+   chordless (30, 34, 31) meet 15 h 2 base 6 TG fails False EG fails False HT@t True HT@edges False triples [15] flat(k+1) over t 10
+ex370_TG_EG_M1_M1x_M2_WB3_WB4_3_closure_7_14_10_20_p18.json 2 col M2 idx 18 k 3 n 63 core [24, 25, 28, 32, 33, 34, 36, 37, 38, 39, 40, 41] HU False bot band>=3 False bot band>=4 False
+   chordless (25, 32, 34, 28) meet 1 h 1 base 1 TG fails False EG fails False HT@t False HT@edges True triples [] flat(k+1) over t 11

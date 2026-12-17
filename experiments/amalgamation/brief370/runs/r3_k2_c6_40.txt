@@ -1,0 +1,47 @@
+k 2 cols ['TG', 'EG', 'M1', 'M1x', 'M2'] corpus ['closure', '6', '12', '9', '40']  [] part None WORLD FLAGS PARSED [] noworld
+  column TG | SAT = succ-closed S above a gap-2 base t with HT-up at t and at every triple of S: TripleGap fails
+  column EG | SAT = same with HT-up at t and every edge meet of S: EdgeGap fails
+  column M1 | SAT = same with HT-up at t only (mutant)
+  column M1x | SAT = M1 with meet(S) = t exactly (mutant at depth 2)
+  column M2 | SAT = same with HT-up at the edge meets only (mutant)
+  #0 n=18 H=6 w=4 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #1 n=25 H=5 w=8 TG:unsat EG:unsat M1:SAT(cycle=[11, 12, 14] lam=[22, 16, 18] meet=6 h=1 base=[0]) M1x:SAT(cycle=[10, 11, 12, 14] lam=[22, 22, 16, 18] meet=0 h=0 base=[0]) M2:unsat 2s
+  #2 n=24 H=5 w=7 TG:unsat EG:unsat M1:SAT(cycle=[5, 7, 9] lam=[12, 15, 13] meet=2 h=1 base=[0]) M1x:SAT(cycle=[5, 6, 7, 9] lam=[12, 12, 15, 13] meet=0 h=0 base=[0]) M2:SAT(cycle=[6, 7, 8, 9] lam=[14, 12, 13, 15] meet=0 h=0 base=[0]) 2s
+  #3 n=24 H=6 w=6 TG:unsat EG:unsat M1:SAT(cycle=[6, 7, 10] lam=[14, 11, 15] meet=4 h=1 base=[0]) M1x:SAT(cycle=[5, 6, 7, 10] lam=[16, 14, 11, 15] meet=0 h=0 base=[0]) M2:unsat 3s
+  #4 n=29 H=5 w=11 TG:unsat EG:unsat M1:SAT(cycle=[10, 15, 16, 17] lam=[21, 23, 21, 24] meet=0 h=0 base=[0]) M1x:SAT(cycle=[10, 15, 16, 17] lam=[21, 23, 21, 24] meet=0 h=0 base=[0]) M2:SAT(cycle=[10, 12, 16, 17] lam=[20, 23, 21, 24] meet=0 h=0 base=[0]) 5s
+  #5 n=24 H=5 w=8 TG:unsat EG:unsat M1:SAT(cycle=[7, 8, 10] lam=[15, 17, 16] meet=1 h=1 base=[0]) M1x:SAT(cycle=[7, 8, 10, 11] lam=[15, 17, 16, 17] meet=0 h=0 base=[0]) M2:unsat 1s
+  #6 n=28 H=6 w=8 TG:unsat EG:unsat M1:SAT(cycle=[8, 9, 10, 11, 12] lam=[14, 17, 17, 16, 19] meet=0 h=0 base=[0]) M1x:SAT(cycle=[8, 9, 10, 11] lam=[14, 17, 17, 16] meet=0 h=0 base=[0]) M2:unsat 5s
+  #7 n=24 H=6 w=7 TG:unsat EG:unsat M1:SAT(cycle=[6, 7, 10, 11, 12] lam=[14, 13, 15, 15, 17] meet=0 h=0 base=[0]) M1x:SAT(cycle=[6, 7, 10, 11] lam=[14, 13, 15, 15] meet=0 h=0 base=[0]) M2:unsat 1s
+  #8 n=16 H=4 w=6 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #9 n=19 H=5 w=6 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #10 n=26 H=6 w=8 TG:unsat EG:unsat M1:SAT(cycle=[10, 11, 13] lam=[18, 15, 19] meet=5 h=1 base=[0]) M1x:SAT(cycle=[8, 10, 11, 13] lam=[19, 18, 15, 19] meet=0 h=0 base=[0]) M2:SAT(cycle=[6, 7, 11, 13] lam=[14, 18, 15, 19] meet=0 h=0 base=[0]) 5s
+  #11 n=16 H=6 w=4 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #12 n=38 H=6 w=12 TG:unsat EG:unsat M1:SAT(cycle=[9, 14, 17] lam=[22, 28, 25] meet=4 h=1 base=[0]) M1x:SAT(cycle=[9, 14, 17, 18] lam=[22, 28, 25, 28] meet=0 h=0 base=[0]) M2:SAT(cycle=[9, 11, 15, 16] lam=[25, 20, 23, 26] meet=0 h=0 base=[0]) 36s
+  #13 n=23 H=5 w=7 TG:unsat EG:unsat M1:SAT(cycle=[9, 10, 11, 12] lam=[18, 16, 17, 19] meet=5 h=1 base=[0]) M1x:SAT(cycle=[6, 7, 9, 10, 12] lam=[13, 16, 15, 16, 18] meet=0 h=0 base=[0]) M2:unsat 1s
+  #14 n=22 H=5 w=7 TG:unsat EG:unsat M1:SAT(cycle=[5, 6, 7, 11] lam=[16, 13, 13, 17] meet=0 h=0 base=[0]) M1x:SAT(cycle=[5, 6, 7, 11] lam=[16, 13, 13, 17] meet=0 h=0 base=[0]) M2:unsat 1s
+  #15 n=30 H=5 w=12 TG:unsat EG:unsat M1:SAT(cycle=[7, 8, 13] lam=[19, 23, 22] meet=1 h=1 base=[0]) M1x:SAT(cycle=[7, 8, 12, 13] lam=[19, 23, 20, 22] meet=0 h=0 base=[0]) M2:unsat 5s
+  #16 n=22 H=4 w=10 TG:unsat EG:unsat M1:SAT(cycle=[13, 14, 16] lam=[18, 20, 19] meet=6 h=1 base=[0]) M1x:SAT(cycle=[10, 13, 14, 16] lam=[19, 18, 20, 19] meet=0 h=0 base=[0]) M2:SAT(cycle=[10, 11, 13, 14] lam=[19, 17, 18, 20] meet=0 h=0 base=[0]) 0s
+  #17 n=27 H=6 w=7 TG:unsat EG:unsat M1:SAT(cycle=[6, 8, 10, 11] lam=[13, 18, 15, 17] meet=0 h=0 base=[0]) M1x:SAT(cycle=[6, 8, 10, 11] lam=[13, 18, 15, 17] meet=0 h=0 base=[0]) M2:unsat 4s
+  #18 n=22 H=6 w=6 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #19 n=24 H=6 w=7 TG:unsat EG:unsat M1:SAT(cycle=[10, 11, 12] lam=[14, 18, 17] meet=5 h=1 base=[0]) M1x:SAT(cycle=[7, 10, 11, 12] lam=[13, 14, 18, 17] meet=0 h=0 base=[0]) M2:unsat 2s
+  #20 n=17 H=4 w=6 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #21 n=29 H=5 w=10 TG:unsat EG:unsat M1:SAT(cycle=[14, 15, 16] lam=[20, 23, 22] meet=6 h=1 base=[0]) M1x:SAT(cycle=[7, 14, 15, 16] lam=[21, 20, 23, 22] meet=0 h=0 base=[0]) M2:SAT(cycle=[7, 10, 11, 12, 14, 15] lam=[17, 19, 23, 18, 21, 20] meet=0 h=0 base=[0]) 5s
+  #22 n=22 H=5 w=8 TG:unsat EG:unsat M1:SAT(cycle=[7, 8, 13] lam=[16, 14, 18] meet=1 h=1 base=[0]) M1x:SAT(cycle=[7, 8, 13, 17] lam=[16, 14, 18, 18] meet=0 h=0 base=[0]) M2:unsat 1s
+  #23 n=24 H=5 w=8 TG:unsat EG:unsat M1:SAT(cycle=[8, 10, 11, 12, 13, 14] lam=[18, 20, 16, 19, 18, 20] meet=0 h=0 base=[0]) M1x:SAT(cycle=[8, 11, 12, 13, 14] lam=[18, 16, 19, 18, 20] meet=0 h=0 base=[0]) M2:unsat 1s
+  #24 n=29 H=5 w=11 TG:unsat EG:unsat M1:SAT(cycle=[9, 10, 12, 13] lam=[24, 22, 24, 21] meet=0 h=0 base=[0]) M1x:SAT(cycle=[9, 10, 12, 13] lam=[24, 22, 24, 21] meet=0 h=0 base=[0]) M2:SAT(cycle=[7, 9, 10, 16, 17] lam=[24, 21, 24, 23, 22] meet=0 h=0 base=[0]) 6s
+  #25 n=21 H=5 w=7 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #26 n=21 H=5 w=8 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #27 n=17 H=4 w=6 TG:unsat EG:unsat M1:SAT(cycle=[7, 9, 10] lam=[12, 15, 13] meet=6 h=1 base=[0]) M1x:SAT(cycle=[7, 9, 10, 11] lam=[12, 15, 13, 15] meet=0 h=0 base=[0]) M2:unsat 0s
+  #28 n=22 H=5 w=7 TG:unsat EG:unsat M1:SAT(cycle=[8, 9, 13] lam=[15, 18, 17] meet=5 h=1 base=[0]) M1x:SAT(cycle=[8, 9, 12, 13] lam=[15, 18, 18, 17] meet=0 h=0 base=[0]) M2:unsat 1s
+  #29 n=19 H=5 w=6 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #30 n=26 H=5 w=9 TG:unsat EG:unsat M1:SAT(cycle=[10, 11, 14] lam=[19, 21, 20] meet=4 h=1 base=[0]) M1x:SAT(cycle=[6, 8, 9, 10, 11, 14] lam=[15, 21, 15, 19, 21, 20] meet=0 h=0 base=[0]) M2:SAT(cycle=[7, 10, 12, 14] lam=[16, 19, 17, 18] meet=0 h=0 base=[0]) 4s
+  #31 n=30 H=6 w=9 TG:unsat EG:unsat M1:SAT(cycle=[5, 8, 10] lam=[16, 20, 17] meet=1 h=1 base=[0]) M1x:SAT(cycle=[5, 8, 10, 12] lam=[16, 20, 17, 20] meet=0 h=0 base=[0]) M2:unsat 10s
+  #32 n=26 H=5 w=9 TG:unsat EG:unsat M1:SAT(cycle=[7, 8, 11, 13] lam=[15, 20, 19, 19] meet=0 h=0 base=[0]) M1x:SAT(cycle=[7, 8, 11, 13] lam=[15, 20, 19, 19] meet=0 h=0 base=[0]) M2:SAT(cycle=[7, 8, 11, 12] lam=[15, 20, 19, 18] meet=0 h=0 base=[0]) 4s
+  #33 n=17 H=5 w=6 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #34 n=21 H=4 w=8 TG:unsat EG:unsat M1:SAT(cycle=[6, 8, 10, 11] lam=[19, 14, 14, 16] meet=0 h=0 base=[0]) M1x:SAT(cycle=[6, 8, 11, 12] lam=[19, 14, 16, 15] meet=0 h=0 base=[0]) M2:SAT(cycle=[6, 9, 10, 11, 12] lam=[14, 17, 18, 19, 15] meet=0 h=0 base=[0]) 0s
+  #35 n=21 H=6 w=5 TG:unsat EG:unsat M1:SAT(cycle=[5, 7, 9] lam=[10, 13, 12] meet=2 h=1 base=[0]) M1x:SAT(cycle=[5, 7, 8, 9] lam=[10, 13, 11, 12] meet=0 h=0 base=[0]) M2:unsat 1s
+  #36 n=20 H=5 w=7 TG:unsat EG:unsat M1:SAT(cycle=[6, 7, 8, 9, 10] lam=[12, 12, 14, 13, 14] meet=0 h=0 base=[0]) M1x:SAT(cycle=[6, 7, 8, 9] lam=[12, 12, 14, 13] meet=0 h=0 base=[0]) M2:unsat 0s
+  #37 n=19 H=5 w=6 TG:unsat EG:unsat M1:SAT(cycle=[6, 7, 12] lam=[10, 15, 14] meet=3 h=1 base=[0]) M1x:SAT(cycle=[4, 6, 7, 12] lam=[9, 10, 15, 14] meet=0 h=0 base=[0]) M2:unsat 0s
+  #38 n=19 H=6 w=5 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+  #39 n=21 H=6 w=6 TG:unsat EG:unsat M1:unsat M1x:unsat M2:unsat 0s
+TOTAL {('TG', 'unsat'): 40, ('EG', 'unsat'): 40, ('M1', 'unsat'): 12, ('M1x', 'unsat'): 12, ('M2', 'unsat'): 30, ('M1', 'SAT'): 28, ('M1x', 'SAT'): 28, ('M2', 'SAT'): 10}

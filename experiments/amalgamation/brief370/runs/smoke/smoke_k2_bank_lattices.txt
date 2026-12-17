@@ -1,0 +1,8 @@
+k 2 cols ['TG', 'EG', 'M1', 'M2'] corpus ['file', '../../bank/s359_mcc_k2_h6.json', '../../bank/s355_polygon_girth5_k2.json']  [] part None WORLD FLAGS PARSED [] noworld
+  column TG | SAT = succ-closed S above a gap-2 base t with HT-up at t and at every triple of S: TripleGap fails
+  column EG | SAT = same with HT-up at t and every edge meet of S: EdgeGap fails
+  column M1 | SAT = same with HT-up at t only (mutant)
+  column M2 | SAT = same with HT-up at the edge meets only (mutant)
+  #0 n=26 H=6 w=8 TG:unsat EG:unsat M1:SAT(cycle=[10, 11, 13] lam=[18, 15, 19] meet=5 h=1 base=[0]) M2:SAT(cycle=[6, 8, 10, 12, 13] lam=[15, 14, 18, 20, 19] meet=0 h=0 base=[0]) 5s
+  #1 n=24 H=6 w=6 TG:unsat EG:unsat M1:SAT(cycle=[6, 7, 10] lam=[14, 11, 15] meet=4 h=1 base=[0]) M2:unsat 2s
+TOTAL {('TG', 'unsat'): 2, ('EG', 'unsat'): 2, ('M1', 'SAT'): 2, ('M2', 'SAT'): 1, ('M2', 'unsat'): 1}

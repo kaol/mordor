@@ -1,0 +1,2 @@
+k 3 cols ['JJ5', 'JM5'] world none corpus ['closure', '7', '14', '13', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  [stopped: EndJoin refuted at k = 2 in §34.3z³⁷¹, run moot]

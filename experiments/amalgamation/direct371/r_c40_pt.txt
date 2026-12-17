@@ -1,0 +1,9 @@
+k 2 cols ['PT5', 'PT6', 'PM5', 'PM6'] world none corpus ['closure', '6', '12', '9', '40'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+   replay ([7, 8, 11, 12, 10], 0, [3, 2, 5, 5, 1])
+  #10 n=26 H=6 PT5:unsat PT6:unsat PM5:SAT(rows=[6, 7, 8, 10, 11, 12, 13]) PM6:unsat 53s
+   replay ([9, 11, 16, 18, 14], 0, [4, 3, 6, 5, 4])
+   replay ([7, 8, 13, 18, 17, 11], 0, [3, 3, 5, 6, 4, 3])
+   replay ([9, 11, 16, 18, 14], 0, [4, 3, 6, 5, 4])
+   replay ([7, 8, 13, 18, 17, 11], 0, [3, 3, 5, 6, 4, 3])
+  #12 n=38 H=6 PT5:SAT(rows=[7, 9, 11, 14, 15, 16, 17, 18]) PT6:SAT(rows=[7, 8, 9, 11, 13, 15, 16, 17, 18]) PM5:SAT(rows=[9, 11, 12, 14, 15, 16, 17, 18]) PM6:SAT(rows=[7, 8, 9, 11, 13, 14, 15, 16, 17, 18]) 507s
+TOTAL {('PT5', 'unsat'): 1, ('PT6', 'unsat'): 1, ('PM5', 'SAT'): 2, ('PM6', 'unsat'): 1, ('PT5', 'SAT'): 1, ('PT6', 'SAT'): 1, ('PM6', 'SAT'): 1}

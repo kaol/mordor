@@ -1,0 +1,4 @@
+k 2 cols ['BJ5', 'BK5', 'BJ6', 'BK6'] corpus ['closure', '6', '12', '9', '40']  [] part None
+  #10 n=26 H=6 w=8 BJ5:unsat BK5:SAT(cycle=[8, 11, 12, 10, 7] lam=[19, 17, 16, 18, 14] meet=0 h=0) BJ6:unsat BK6:unsat 10s
+  #12 n=38 H=6 w=12 BJ5:unsat BK5:SAT(cycle=[9, 11, 16, 18, 14] lam=[20, 26, 27, 28, 22] meet=0 h=0) BJ6:unsat BK6:SAT(cycle=[8, 13, 18, 17, 15, 7] lam=[21, 27, 28, 25, 23, 19] meet=0 h=0) 80s
+TOTAL {('BJ5', 'unsat'): 2, ('BK5', 'SAT'): 2, ('BJ6', 'unsat'): 2, ('BK6', 'unsat'): 1, ('BK6', 'SAT'): 1}

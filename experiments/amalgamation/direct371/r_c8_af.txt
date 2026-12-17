@@ -1,0 +1,10 @@
+k 2 cols ['AF4', 'AF5', 'AN4', 'AN5'] world none corpus ['closure', '6', '12', '9', '8'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #0 n=18 H=6 AF4:unsat AF5:unsat AN4:unsat AN5:unsat 0s
+  #1 n=25 H=5 AF4:unsat AF5:unsat AN4:unsat AN5:unsat 29s
+  #2 n=24 H=5 AF4:unsat AF5:unsat AN4:unsat AN5:unsat 27s
+  #3 n=24 H=6 AF4:unsat AF5:unsat AN4:unsat AN5:unsat 25s
+  #4 n=29 H=5 AF4:unsat AF5:unsat AN4:unsat AN5:unsat 72s
+  #5 n=24 H=5 AF4:unsat AF5:unsat AN4:unsat AN5:unsat 20s
+  #6 n=28 H=6 AF4:unsat AF5:unsat AN4:unsat AN5:unsat 84s
+  #7 n=24 H=6 AF4:unsat AF5:unsat AN4:unsat AN5:unsat 23s
+TOTAL {('AF4', 'unsat'): 8, ('AF5', 'unsat'): 8, ('AN4', 'unsat'): 8, ('AN5', 'unsat'): 8}

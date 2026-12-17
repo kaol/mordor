@@ -1,0 +1,9 @@
+k 2 cols ['BJ5', 'BK5', 'BJ6', 'BK6'] corpus ['closure', '7', '14', '10', '20']  [] part None
+  #0 n=45 H=6 w=13 BJ5:unsat BK5:SAT(cycle=[17, 15, 13, 8, 11] lam=[28, 24, 23, 21, 27] meet=0 h=0) BJ6:SAT(cycle=[17, 14, 8, 18, 9, 16] lam=[27, 23, 30, 31, 26, 29] meet=0 h=0) BK6:SAT(cycle=[16, 17, 14, 8, 18, 9] lam=[29, 27, 23, 30, 31, 26] meet=0 h=0) 133s
+  #1 n=34 H=6 w=11 BJ5:unsat BK5:SAT(cycle=[10, 12, 18, 14, 16] lam=[20, 25, 26, 23, 22] meet=0 h=0) BJ6:unsat BK6:unsat 24s
+  #2 n=45 H=6 w=15 BJ5:unsat BK5:SAT(cycle=[21, 20, 10, 18, 11] lam=[31, 33, 28, 30, 34] meet=0 h=0) BJ6:unsat BK6:SAT(cycle=[21, 9, 17, 18, 10, 8] lam=[32, 27, 30, 28, 23, 31] meet=0 h=0) 76s
+  #3 n=40 H=7 w=13 BJ5:unsat BK5:SAT(cycle=[9, 19, 18, 12, 13] lam=[27, 28, 29, 23, 22] meet=0 h=0) BJ6:unsat BK6:unsat 47s
+  #5 n=42 H=6 w=14 BJ5:unsat BK5:unsat BJ6:unsat BK6:unsat 55s
+  #11 n=52 H=6 w=16 BJ5:SAT(cycle=[10, 14, 19, 23, 20] lam=[26, 32, 38, 37, 33] meet=0 h=0) BK5:SAT(cycle=[10, 11, 16, 13, 15] lam=[39, 30, 31, 25, 26] meet=0 h=0) BJ6:SAT(cycle=[21, 20, 23, 19, 13, 15] lam=[33, 37, 38, 31, 25, 36] meet=0 h=0) BK6:SAT(cycle=[19, 13, 15, 21, 20, 23] lam=[31, 25, 36, 33, 37, 38] meet=0 h=0) 248s
+  #17 n=46 H=6 w=14 BJ5:unsat BK5:unsat BJ6:unsat BK6:SAT(cycle=[13, 8, 17, 20, 11, 9] lam=[23, 27, 29, 30, 22, 24] meet=0 h=0) 155s
+TOTAL {('BJ5', 'unsat'): 6, ('BK5', 'SAT'): 5, ('BJ6', 'SAT'): 2, ('BK6', 'SAT'): 4, ('BJ6', 'unsat'): 5, ('BK6', 'unsat'): 3, ('BK5', 'unsat'): 2, ('BJ5', 'SAT'): 1}

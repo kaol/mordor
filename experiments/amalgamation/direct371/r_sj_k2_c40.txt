@@ -1,0 +1,4 @@
+k 2 cols ['SJ5', 'SK5', 'SJ6', 'SK6'] corpus ['closure', '6', '12', '9', '40']  [] part None
+  #10 n=26 H=6 w=8 SJ5:SAT(cycle=[12, 11, 8, 7, 10] lam=[17, 19, 14, 18, 16] meet=0 h=0) SK5:SAT(cycle=[12, 11, 8, 7, 10] lam=[17, 19, 14, 18, 16] meet=0 h=0) SJ6:unsat SK6:unsat 4s
+  #12 n=38 H=6 w=12 SJ5:SAT(cycle=[14, 9, 11, 16, 18] lam=[22, 20, 26, 27, 28] meet=0 h=0) SK5:SAT(cycle=[9, 14, 18, 16, 15] lam=[22, 28, 27, 23, 25] meet=0 h=0) SJ6:SAT(cycle=[18, 17, 15, 7, 8, 13] lam=[28, 25, 23, 19, 21, 27] meet=0 h=0) SK6:SAT(cycle=[18, 17, 15, 7, 8, 13] lam=[28, 25, 23, 19, 21, 27] meet=0 h=0) 39s
+TOTAL {('SJ5', 'SAT'): 2, ('SK5', 'SAT'): 2, ('SJ6', 'unsat'): 1, ('SK6', 'unsat'): 1, ('SJ6', 'SAT'): 1, ('SK6', 'SAT'): 1}

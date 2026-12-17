@@ -1,0 +1,23 @@
+§34.3z³⁷¹ direct round on FlatTriple. Two testers, both over an induced (chordless) m-cycle of height-k exit-up rows whose
+meet t has height exactly k-2:
+  tg2.py (cc lineage, = verdict370/tg.py + columns AF/AN, TE/TN, FE/FN, PT/PM, JJ/JM)
+  ej2.py (ORDER lineage, = verdict357/ex5.py + columns EJ/EK, SJ/SK, BJ/BK, TX/TY; selector `only`)
+SAT = counterexample to the named statement (first letter pair) / mutant model (second). Every SAT replayed inside the
+tester; counterexamples re-checked by verify371.py and ejcheck.py (brute force from the statements).
+
+AllFlat   (AF; mutant AN = no HT at t). closure 6 12 9 8: AF, AN 0/8 (silent: no depth-2 cycle with HT at t).
+          closure 6 12 9 40 #10, #12: AF5 SAT both, AF6 SAT #12 -> REFUTED (s371_allflat_k2_c10).
+NoFree    (FE; FN = no HT). c8 0/8 and c40 #10,#12 0/2 for both -> silent.
+TripleExists (TE / TX; mutants TN / TY = no HT at t):
+  tg2: c8 TE 0/8, TN4 SAT #2 #4; c40 #10,#12 TE 0/2, TN5 SAT #12; k=3 #11 TE5 unsat, TN5 SAT (3364 s).
+  ej2: c40 #10,#12 TX 0/2, TY5 SAT #12; closure 7 14 10 20 (k=2, lengths 4-6) TX 0 on 19/20 (#18 stopped),
+       TY SAT on #0 #1 #2 #5 #8 #10 #11 #17; k=3 #11 and #18 TX 0 (lengths 4-6), TY4/TY5 SAT on both.
+  -> holds with power in two encodings at k = 2 (c40 #12) and k = 3 (#11); ej2 alone on c7 and #18.
+PenultTriple (PT; PM = any edge meet): c40 #10 PT unsat, PM5 SAT; #12 PT5, PT6 SAT -> REFUTED (s371_penulttriple_k2_c12).
+EndJoin   (JJ/EJ; JM/EK = run of length 1): tg2 c40 #10,#12 JJ 0, JM SAT; ej2 c40 same; ej2 k=3 #11 #18 EJ 0, EK SAT;
+          ej2 c7: EJ5 SAT #11, EJ6 SAT #0 #8 #11 -> REFUTED (s371_endjoin_k2_c7_11).
+StartJoin (SJ; SK): ej2 c40 SJ5 SAT #10 #12 -> REFUTED (s371_startjoin_k2_c10).
+EitherJoin (BJ; BK): ej2 c40 0/2 (BK SAT); c7 BJ5 SAT #11, BJ6 SAT #0 #11 -> REFUTED (s371_eitherjoin_k2_c7_11).
+r_k3_jj11 (tg2 JJ5 at k=3) stopped once EndJoin was refuted at k = 2.
+Samples (wit371.py, trip371.py, 13 triples in 8 models): HT witnesses at triples are adjacent-line joins at run ends,
+but the exact runs above refute every single-witness form.

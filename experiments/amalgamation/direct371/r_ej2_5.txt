@@ -1,0 +1,4 @@
+k 2 cols ['EJ5', 'EK5', 'TX5', 'TY5'] corpus ['closure', '6', '12', '9', '40']  [] part None
+  #10 n=26 H=6 w=8 EJ5:unsat EK5:SAT(cycle=[11, 8, 7, 10, 12] lam=[19, 14, 18, 16, 17] meet=0 h=0) TX5:unsat TY5:unsat 4s
+  #12 n=38 H=6 w=12 EJ5:unsat EK5:SAT(cycle=[16, 15, 9, 14, 18] lam=[23, 25, 22, 28, 27] meet=0 h=0) TX5:unsat TY5:SAT(cycle=[16, 18, 14, 9, 7] lam=[27, 28, 22, 20, 23] meet=0 h=0) 35s
+TOTAL {('EJ5', 'unsat'): 2, ('EK5', 'SAT'): 2, ('TX5', 'unsat'): 2, ('TY5', 'unsat'): 1, ('TY5', 'SAT'): 1}

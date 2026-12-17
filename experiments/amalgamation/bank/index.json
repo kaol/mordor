@@ -1468,5 +1468,40 @@
   "source": "verdict370/tg.py M35 on closure 7 14 10 20 #18; verify370w.py",
   "statement": "M3 (HT-up at t and at every non-triple edge meet excludes depth-2 chordless cycles): FALSE (mutant). 5-cycle [30,31,40,41,39], t = atom 6, triple 23 where HT-up fails",
   "world": "none, k = 3"
+ },
+ {
+  "file": "s371_allflat_k2_c10.json",
+  "section": "§371",
+  "source": "direct371/tg_AF5_AF6_AN5_AN6_2_none_closure_6_12_9_40.json AF5 on closure 6 12 9 40 #10; brute force (verify371.py / ejcheck.py)",
+  "statement": "AllFlat (HT-up at t forces every line of a depth-2 chordless cycle flat over t): FALSE. 5-cycle [7,10,12,11,8], t=⊥, F(⊥, λ_12) ≰ ⊥",
+  "world": "none, k = 2"
+ },
+ {
+  "file": "s371_penulttriple_k2_c12.json",
+  "section": "§371",
+  "source": "direct371/tg_PT5_PT6_PM5_PM6_2_none_closure_6_12_9_40.json PT5 on closure 6 12 9 40 #12; brute force (verify371.py / ejcheck.py)",
+  "statement": "PenultTriple (at a triple x, F(x, d_b) <= x for the middle row b and its last high descent point d_b): FALSE. 5-cycle [9,11,16,18,14], triple 4, b = 9, d_b = 36, F(4,36) = 9",
+  "world": "none, k = 2"
+ },
+ {
+  "file": "s371_endjoin_k2_c7_11.json",
+  "section": "§371",
+  "source": "direct371/ex5_EJ4_EK4_TX4_2_closure_7_14_10_20_p1.json EJ5 on closure 7 14 10 20 #11; brute force (verify371.py / ejcheck.py)",
+  "statement": "EndJoin (at the end row of a run of length >= 2, F(x, λ_{end-1} ⊔ λ_end) <= x): FALSE. 5-cycle [10,21,22,19,14], run 5 ending at 14, join 49",
+  "world": "none, k = 2"
+ },
+ {
+  "file": "s371_startjoin_k2_c10.json",
+  "section": "§371",
+  "source": "direct371/ex5_SJ5_SK5_SJ6_2_closure_6_12_9_40.json SJ5 on closure 6 12 9 40 #10; brute force (verify371.py / ejcheck.py)",
+  "statement": "StartJoin (at the start row of a run of length >= 2, F(x, λ_prev ⊔ λ_start) <= x): FALSE. 5-cycle [7,10,12,11,8], run 5 starting at 10, join 24",
+  "world": "none, k = 2"
+ },
+ {
+  "file": "s371_eitherjoin_k2_c7_11.json",
+  "section": "§371",
+  "source": "direct371/ex5_BJ5_BK5_BJ6_2_closure_7_14_10_20.json BJ5 on closure 7 14 10 20 #11; brute force (verify371.py / ejcheck.py)",
+  "statement": "EitherJoin (at a run of length 2, the start join or the end join is an HT witness): FALSE. 5-cycle [10,14,19,23,20], run 2 (start 20, end 14), joins 50, 49 both fail; HT still fails at 2",
+  "world": "none, k = 2"
  }
 ]

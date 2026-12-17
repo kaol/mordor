@@ -1,16 +1,16 @@
-# Frontier — kaol/mordor @ §34.3z³⁷⁰
+# Frontier — kaol/mordor @ §34.3z³⁷¹
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷⁰, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷¹, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(210 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(215 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
 
-- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1504
-  jobs as of §34.3z³⁷⁰). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
+- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1505
+  jobs as of §34.3z³⁷¹). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
 - Trust: every file in this lineage (EnvViolProof, LineDipLine, DiagBackGood, PhiBase, LateCover, LevelKCut, LevelKTransfer,
-  CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon) uses only `propext`,
+  CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon, TripleCell) uses only `propext`,
   `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Older generated certificate files (Height4/5,
   CutHeight4/5, OHHeight4, OHHeight4R, OHCube4*) use `bv_decide`, which adds `Lean.ofReduceBool`. The log reports
   standard axioms for every lineage theorem. The lineage takes its lower heights from `ohAt_lt_four` (FeederStage.lean)
@@ -178,6 +178,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **RelUpBand(3)**: a cycle of height-3 exit rows above atom t is excluded by HT at x ≥ t, h x ≤ 2, high y ≥ x (nothing else); implies MaxDepth(3) | two encodings: ex49 unsat on #11 (114 s) and #18 (234 s); cc7 unsat on #11 (1610 s), #18 (2746 s); mutant RU1 (HT at t only) SAT on both in both (`s369_ru1_mutant_k3_h6`) | §34.3z³⁶⁹ |
 | CycleBridge(3) | ex367 and cc5 unsat on #11 and #18 (cc5 #18 3178 s, §34.3z³⁶⁹); mutant (height k+1) SAT on #11 in both (`s367_cbm_mutant_k3_h6`); on #18 the cc5 mutant HU_1 is SAT (`s369_cbm_hu1_k3_h7`) | §34.3z³⁶⁷, ³⁶⁹ |
 | **TripleGap(k)**: no chordless exit-up cycle with meet t (h t = k − 2), HT-up at t and at every triple (x = z_i ⊓ z_{i+1} = z_{i+1} ⊓ z_{i+2}) | two encodings with power: k = 2 closure 6 12 9 40 0/40 (brief ex370; tg.py lengths 4–6), mutant M3 (HT at t and the non-triple edge meets) SAT at depth 2 on #10, #12 (tg.py); k = 3 #11 and #18 0 (ex370; tg.py lengths 4–5), mutants M1/M2 (ex370) and M3 (tg.py) SAT at depth 2 on both. Decisive open step FlatTriple | §34.3z³⁷⁰ |
+| **TripleExists(k)**: a depth-2 chordless cycle with HT-up at t has a triple (= TripleGap on triple-free cycles; FlatTriple's all-runs-length-1 case) | two encodings with power: tg2 and ej2 on closure 6 12 9 40 #12 (k = 2) and #11 (k = 3); ej2 also closure 7 14 10 20 0/19 (mutant 8/20) and #18. Mutant: no HT at t | §34.3z³⁷¹ |
 | GapTwo(k): a cycle of height-k rows above t (h t = k − 2) is excluded by HT-up on [t, ⊤] at heights ≤ k − 1 | implied by TripleGap (paper); covers UpBandC1(2), RelUpBand(3), MaxDepth at depth 2 | §34.3z³⁷⁰ |
 | UpBandC1(2) | two encodings: hu.py 39/39 open configurations unsat, meet-only mutant 39/39 SAT; ex44 0/40 on closure 6 12 9 40, mutant 28/40 | §34.3z³⁶² |
 | EdgeMCcK, depth ≤ 2 | k = 2: two encodings (brief edge.py 89/89; em.py EM unsat 39/39, meet-only mutant 39/39 SAT, edge-only mutant 19/39 SAT). k = 3, depth 2: one encoding (22/22, closure 7 14 10 20). Open steps TF and TripleReduction | §34.3z³⁶⁰ |
@@ -230,6 +231,7 @@ superseded by D1′ and then D1″.
 ### 2d. Unverified [U]
 
 - **AbsGapTwo(2)** (closed prefixed lines, HU_1, no landing structure): brief hu370 only, 0/11 open configurations, mutant 11/11 (§34.3z³⁷⁰).
+- Samples (§34.3z³⁷¹): HT witnesses at triples are adjacent-line joins at run ends; every single-witness form is refuted exactly (AllFlat, PenultTriple, EndJoin, StartJoin, EitherJoin).
 - **EdgeFull(3)** (under HU_2 every chordless meet-⊥ cycle has all edge meets of height 2): replay of 11 stored cycles only; one exact run owed (§34.3z³⁷⁰).
 - Anatomy, samples only (§34.3z³⁷⁰, `verdict370/flat370.py`, five depth-2 M3 models at k = 2, 3): no free edge; runs of length 1 plus one or two of length 2; HT fails exactly at the triples; **every cycle line is flat over t** (F(t, λ_c) = ⊥). Suggests AllFlat and TripleExists.
 
@@ -297,6 +299,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                            depth 2 (any k) ⟸ GapTwo(k) with t := the meet  [p §³⁷⁰; LevelTransfer not needed]
                              GapTwo(k) ⟸ EdgeGap(k) (HT at t and every edge meet) ⟸ TripleGap(k)   [O, 2 enc k=2, 3]
                                TripleGap ⟸ PolygonGap [P noRunPolygon, noEdgePolygonL; glue p] ∧ FlatTriple(k) [O]
+                               TripleGap ⟺ TripleExists(k) [O, 2 enc k=2,3] ∧ TripleFail(k) (cycles with a triple) [O]
+                                 at a triple x: F x λ_mid ≤ x, height k+1 [P tripleCell]
                                (WideBase(t), HT at t alone: R s353_polygon_tight1_k2, s364_topstage_k3_h6)
                            depth d < k ⟸ level-d cycle in ρ-form on [t, ⊤] under F ⊔ t
                              [p LevelTransfer; P steps iter_sup_eq, sup_cell_iff] (needed only for d ≥ 3)
@@ -306,7 +310,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                    k=2: TopBandH(2) = UpBandC1(2) [P th_zero] ⟸ GapTwo(2) at t = ⊥              [O, 2 enc]
 ```
 
-Current open rungs, from the bottom up: **FlatTriple(k)** (gives TripleGap ⟹ GapTwo ⟹ UpBandC1(2), RelUpBand(3)
+Current open rungs, from the bottom up: **TripleExists(k)** and **TripleFail(k)** (together TripleGap), i.e. **FlatTriple(k)** (gives TripleGap ⟹ GapTwo ⟹ UpBandC1(2), RelUpBand(3)
 and depth 2 at every k, given the chordless-cycle glue to `noRunPolygon`), **BotCycleH(3)** (meet-⊥ cycles under
 HU_2 ∧ TH_1, equivalently via bridges), then SinkCell and C2. EdgeMCcK (`EdgeCycle.lean`) is the full-HT form; its
 HU form at depth 2 is EdgeGap. The k = 2 hinge lemmas
@@ -337,6 +341,8 @@ One line per route, in order. Banked reasons are in §2c.
 - An exit row on a second line (XSecondLine, §34.3z³⁶¹).
 - HT at the base t alone (WideBase(t); `s353_polygon_tight1_k2`, `s364_topstage_k3_h6`), and HT at t plus the non-triple
   edge meets (M3; `s370_m3_triple_*`) (§34.3z³⁷⁰).
+- One named HT witness at a triple: AllFlat, PenultTriple (d_b), EndJoin, StartJoin, EitherJoin (§34.3z³⁷¹, `s371_*`).
+  The failure signature again, at the triple.
 
 **Failure signature (as stated in the log).** The base form is "one canonical element, argued from", or "name one cut,
 argue from it" (§34.3z³⁴¹–³⁴²). It recurs as:
@@ -434,7 +440,8 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   - rg2 (verdict344), rg3 (direct345), rg4 (brief346), rg5 (direct347), rg6 (brief348).
   - ex2 (verdict353, exit-up columns NCC/SK), then ex3 (direct354, +HTj/TKj/AHj), ex4 (direct355, +SKr/SKf/NCCn/NCCc with
     rank functions), ex5 (verdict357, +MCc with fixed-length one-hot positions; used in §34.3z³⁵⁸, ³⁵⁹, ³⁶¹), ex6
-    (direct361, +XSL).
+    (direct361, +XSL), **ej2** (direct371 = ex5 + EJ/EK, SJ/SK, BJ/BK, TX/TY over chordless depth-2 cycles, `only` selector;
+    seconds to minutes where tg2 takes an hour).
   - ex44 (brief362/probes, +HUj/NBj and NCCr/NCCrH/NCCrA), ex45 (direct364, +TOj), **ex46** (direct365,
     +TAj/TLj/THj/TBj), ex47 (direct366, +LFj/LG0/BH0/BK0/BJ0/BL0; §34.3z³⁶⁶), ex367 (brief367, +NCCd/CBy/CBm/HX; prints parsed flags).
 - **One-hot lineage** (`amalg_sat.Enc`):
@@ -447,27 +454,30 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   - cc2 (direct356, CycCover).
   - **cc3** (direct364, +TKj/TOj/HUj, selector `only i`).
   - **cc4** (direct366 = cc3 + THj/TLj/BJ0; §34.3z³⁶⁶), **cc5** (verdict367 = cc4 + CYd/CYb/CYm; §34.3z³⁶⁷), cc367 (brief367, unused).
+  - **tg2.py** (direct371 = tg + AF/AN, TE/TN, FE/FN, PT/PM, JJ/JM).
   - cc6 (direct368, +AB0), cc7 (direct369, +RUj), **tg.py** (verdict370 = cc7 + TGm/EGm/M3m/M1m/M0m: induced m-cycle by one-hot positions, t forced to be the exact meet at height k − 2; k = 3 runs take 1–1.7 h per column pair).
   - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
 - **Abstractions:** absmcc/abs2/abs3 (direct359), em.py (verdict360, from abs3), hu.py (verdict362, from em), and the
   brief's sc/sc2 (one-hot on cc2) and edge.py.
-- **Brute-force re-checkers:** verify344 … verify370w.py, one per round with refutations. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
+- **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, one per round with refutations. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁷⁰ (direct round)
+## 8. NEXT — after §34.3z³⁷¹ (direct round)
 
-- §34.3z³⁷⁰ (brief run 46): GapTwo(k) unifies UpBandC1(2), RelUpBand(3) and depth 2 at every k. TripleGap(k) (HT at
-  t and at the triples suffices) holds with power in two encodings at k = 2 (closure 6 12 9 40) and k = 3 (#11, #18).
-  PolygonGap is proved (`noRunPolygon`), so TripleGap ⟺ FlatTriple given the glue.
-- **Direct round §34.3z³⁷¹ on FlatTriple.** In all five depth-2 mutant models every cycle line is flat over t and HT
-  fails exactly at a run of length 2 (samples only). Probe, each with a mutant, in two encodings:
-  - **AllFlat(k)**: in a depth-2 chordless cycle with HT-up at t (high band), every line λ_c satisfies F(t, λ_c) ≤ t.
-  - **TripleExists(k)**: such a cycle has a run of length ≥ 2.
-  - the length-1-run case of FlatTriple (a flat line above the end row of a length-1 run forces HT failure at a triple).
-- Lean: the glue from a chordless cycle with meet t and no free edge to `noRunPolygon`'s hypotheses (runs, `meet_lines`,
-  `land_capture_row`), so PolygonGap becomes a stated theorem about cycles.
-- **Owed:** EdgeFull(3)'s exact run (Programme D); a second encoding of AbsGapTwo(2); TripleGap at length 6 on #18; a
-  k = 4 corpus with room under HU_3; tall 10 4 #6–#7 and k = 4 #3–#7 for PhiCert, CKox, CellFix (§34.3z³⁴⁷); the HTTa
-  probe (§34.3z³⁶⁰); second encodings of FullLand(3) and BridgeLand(3).
+- §34.3z³⁷⁰–³⁷¹: TripleGap holds with power in two encodings at k = 2, 3; PolygonGap proved. TripleExists (the triple-
+  free case) holds with power in two encodings at k = 2, 3. Every single named HT witness at a triple is refuted.
+  `tripleCell`: F x λ_mid ≤ x at every triple (height k + 1).
+- **Direct round §34.3z³⁷²** (one direct round since brief run 46 added a rung: TripleExists, tripleCell):
+  - Lean attempt at **TripleExists**: in a triple-free cycle every row is a junction row, every edge meet differs
+    from its neighbours; PolygonGap leaves only free edges and flat columns of height k + 1 above rows. Probe first
+    (ej2, fast): in triple-free depth-2 cycles with HT-up at t only over the band ≥ k + 1 at columns above rows
+    (PolygonGap's hypothesis), versus over ≥ k + 2: which flat columns occur.
+  - **TripleFail** via `tripleCell`: lift the height-(k + 1) cell at the middle line into the band without naming one
+    witness (the refuted single-witness forms are in §4).
+  - The chordless-cycle glue to `noRunPolygon` in Lean.
+- If that adds no rung: brief run 47, subject TripleFail / TripleExists, failure signature "name one witness".
+- **Owed:** EdgeFull(3)'s exact run; a second encoding of AbsGapTwo(2); TripleGap at length 6 on #18; closure 7 14 10 20
+  #18 for TripleExists (stopped); a k = 4 corpus with room under HU_3; tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷);
+  HTTa (§34.3z³⁶⁰); second encodings of FullLand(3) and BridgeLand(3).
 
 ## 9. Source caveats found while rebuilding
 

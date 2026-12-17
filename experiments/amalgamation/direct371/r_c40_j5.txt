@@ -1,0 +1,6 @@
+k 2 cols ['JJ5', 'JM5'] world none corpus ['closure', '6', '12', '9', '40'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+   replay ([7, 10, 12, 11, 8], 0, [1, 5, 5, 2, 3])
+  #10 n=26 H=6 JJ5:unsat JM5:SAT(rows=[7, 8, 10, 11, 12, 13]) 23s
+   replay ([9, 11, 16, 18, 14], 0, [4, 3, 6, 5, 4])
+  #12 n=38 H=6 JJ5:unsat JM5:SAT(rows=[7, 9, 11, 14, 16, 17, 18]) 311s
+TOTAL {('JJ5', 'unsat'): 2, ('JM5', 'SAT'): 2}

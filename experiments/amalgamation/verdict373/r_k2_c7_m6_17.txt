@@ -1,0 +1,4 @@
+k 2 cols ['KS6', 'KM6'] world none corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+   replay ([8, 13, 9, 11, 20, 17], 0, [2, 2, 2, 4, 7, 1], (2, 1, [False, False, True, False, False, False]))
+  #17 n=46 H=6 KS6:unsat KM6:SAT(rows=[8, 9, 10, 11, 13, 14, 17, 20]) 1046s
+TOTAL {('KS6', 'unsat'): 1, ('KM6', 'SAT'): 1}

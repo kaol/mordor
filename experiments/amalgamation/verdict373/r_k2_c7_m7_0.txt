@@ -1,0 +1,3 @@
+k 2 cols ['KS7', 'KM7'] world none corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #0 n=45 H=6 KS7:unsat KM7:unsat 1035s
+TOTAL {('KS7', 'unsat'): 1, ('KM7', 'unsat'): 1}

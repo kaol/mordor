@@ -1,16 +1,16 @@
-# Frontier — kaol/mordor @ §34.3z³⁷²
+# Frontier — kaol/mordor @ §34.3z³⁷³
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷², rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷³, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(218 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(223 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
 
-- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1505
-  jobs as of §34.3z³⁷¹). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
+- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1569
+  jobs as of §34.3z³⁷³; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
 - Trust: every file in this lineage (EnvViolProof, LineDipLine, DiagBackGood, PhiBase, LateCover, LevelKCut, LevelKTransfer,
-  CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon, TripleCell) uses only `propext`,
+  CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon, TripleCell, PointerCycle) uses only `propext`,
   `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Older generated certificate files (Height4/5,
   CutHeight4/5, OHHeight4, OHHeight4R, OHCube4*) use `bv_decide`, which adds `Lean.ofReduceBool`. The log reports
   standard axioms for every lineage theorem. The lineage takes its lower heights from `ohAt_lt_four` (FeederStage.lean)
@@ -22,7 +22,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 - Tags: [P] proved in Lean · [p] paper only · [O] open · [R] refuted (exact, banked) · [U] unverified (one encoding or
   samples) · [V] vacuous or untestable here · [N] normal form or restatement (proved equivalent, so no progress in itself).
 - Protocol: after two direct rounds in a row with no new rung, the next round is a brief (§34.3z³⁵², §34.3z³⁵⁶). Brief runs
-  37–46 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰, ³⁶², ³⁶⁷ and ³⁷⁰. The next brief is run 47 (§34.3z³⁷³).
+  37–47 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰, ³⁶², ³⁶⁷, ³⁷⁰ and ³⁷³. The next brief is run 48.
 
 ## 1. Definitions (as in the log)
 
@@ -145,6 +145,13 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
   - Payoffs, each from a conjecture to C1 in the world on a finite L: `noCycleK_world_of_meetCycle` (§34.3z³⁵⁷),
     `meetCycle_of_mcc` and `noCycleK_world_of_mcc` (§34.3z³⁵⁸), `lmcc_of_mcc` and `noCycleK_world_of_lmcc` (§34.3z³⁵⁹),
     `noCycleK_world_of_edge` from EdgeMCcK ∧ DepthBound (§34.3z³⁶⁰).
+  - **Pointer form (§34.3z³⁷³, PointerCycle.lean).** φ = F t, T least φ-prefixed above the cycle lines, D = φ T ⊔ t,
+    "z dominated by z′" = z ≤ φ T ⊔ z′. `closing_at` (the closing of `noClosedCycleK_upI` at ANY closed c ≤ T),
+    `le_of_two_points`, `edge_le_of_nonflat` (a non-flat line puts its edge meet below D), `arrow_of_psi`, `row_pointer`
+    (a non-D row with no triple is dominated by a neighbour), `hingeK_gen_w`, `cycle_pointer`, `all_dom_fwd`,
+    `pointer_closing`; the assembly **`pointerForm`** (for every closed c, t ≤ c ≤ T, T ≰ c, a peak: adjacent rows not
+    dominated by c dominating each other), **`twoPeaks`** (two peaks on disjoint row pairs, rows not below D) and
+    **`lineGap_of_onePeak`** (overlapping peaks only ⟹ no triple-free LH cycle).
   - Tools: `closed_sInf`, `closed_point`, `lineStep`, `tallCap_world` (MeetCycle.lean; caps have h ≥ k + 3), `splitClose_collapse`,
     `exists_pendantK`, `line_image_le_edge`.
 - **Stage versions (§34.3z³⁶²–³⁶³).**
@@ -179,7 +186,9 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | CycleBridge(3) | ex367 and cc5 unsat on #11 and #18 (cc5 #18 3178 s, §34.3z³⁶⁹); mutant (height k+1) SAT on #11 in both (`s367_cbm_mutant_k3_h6`); on #18 the cc5 mutant HU_1 is SAT (`s369_cbm_hu1_k3_h7`) | §34.3z³⁶⁷, ³⁶⁹ |
 | **TripleGap(k)**: no chordless exit-up cycle with meet t (h t = k − 2), HT-up at t and at every triple (x = z_i ⊓ z_{i+1} = z_{i+1} ⊓ z_{i+2}) | two encodings with power: k = 2 closure 6 12 9 40 0/40 (brief ex370; tg.py lengths 4–6), mutant M3 (HT at t and the non-triple edge meets) SAT at depth 2 on #10, #12 (tg.py); k = 3 #11 and #18 0 (ex370; tg.py lengths 4–5), mutants M1/M2 (ex370) and M3 (tg.py) SAT at depth 2 on both. Decisive open step FlatTriple | §34.3z³⁷⁰ |
 | **TripleExists(k)**: a depth-2 chordless cycle with HT-up at t has a triple (= TripleGap on triple-free cycles; FlatTriple's all-runs-length-1 case) | two encodings with power: tg2 and ej2 on closure 6 12 9 40 #12 (k = 2) and #11 (k = 3); ej2 also closure 7 14 10 20 0/19 (mutant 8/20) and #18. Mutant: no HT at t | §34.3z³⁷¹ |
-| **LineGap(k)**: HT-up at t ONLY at columns of height ≥ k + 2 above a cycle line λ(z_i) excludes triple-free depth-2 chordless cycles (exactly `hingeK`'s hypothesis at s = t). Implies TripleExists | two encodings with power at k = 2: ej3 TB on closure 6 12 9 40 #10, #12 and closure 7 14 10 20 (8 lattices with room), tg3 LB on closure 6 12 9 40 (0/40, mutant SAT #2 #4 #12); at k = 3 #11 both ej3 TB and tg3 LB5 (2311 s) unsat, mutant SAT in both lineages. Also holding (ej3 only): HT only above a row (TA), only at height k + 2 (TD), chords allowed (TC) | §34.3z³⁷² |
+| **LineGap(k)**: HT-up at t ONLY at columns of height ≥ k + 2 above a cycle line λ(z_i) excludes triple-free depth-2 chordless cycles (exactly `hingeK`'s hypothesis at s = t). Implies TripleExists | two encodings with power at k = 2: ej3 TB on closure 6 12 9 40 #10, #12 and closure 7 14 10 20 (8 lattices with room), tg3 LB on closure 6 12 9 40 (0/40, mutant SAT #2 #4 #12); at k = 3 #11 both ej3 TB and tg3 LB5 (2311 s) unsat, mutant SAT in both lineages. Also holding (ej3 only): HT only above a row (TA), only at height k + 2 (TD), chords allowed (TC). k = 3 #18: one encoding (brief373 ej373 TB4, TB5 unsat, TY SAT). Normal form [P `lineGap_of_onePeak`]: LineGap ⟸ no triple-free LH cycle has two disjoint peaks (TwoPeak) | §34.3z³⁷², ³⁷³ |
+| **PeakSink(k)**: in an LH chordless depth-2 cycle (triples allowed), #PEAK ≤ #SINK + 1 (PEAK: adjacent non-D rows, no hinge column of either hits their edge meet; SINK: non-D triple-middle row whose hinge point is its triple point). Implies LineGap (paper, via `twoPeaks`); with SomeSinkWitness implies TripleGap (paper) | k = 2: two encodings with power (brief ej373 lengths 5–6 on closure 6 12 9 40 and closure 7 14 10 20; tg4 KS5 on c40 #10, #12, KS6 on c7 #0, #17, mutant KM SAT on all four). Length 7: silent (tg4 KM7 unsat on c40 #12, c7 #0). k = 3: tg4 KS5 runs on #11, #18 in progress | §34.3z³⁷³ |
+| SomeSinkWitness(k): an LH cycle with a SINK has a SINK whose triple point fails HT-up | samples only (both SinkWitness counterexamples); exact run owed | §34.3z³⁷³ |
 | GapTwo(k): a cycle of height-k rows above t (h t = k − 2) is excluded by HT-up on [t, ⊤] at heights ≤ k − 1 | implied by TripleGap (paper); covers UpBandC1(2), RelUpBand(3), MaxDepth at depth 2 | §34.3z³⁷⁰ |
 | UpBandC1(2) | two encodings: hu.py 39/39 open configurations unsat, meet-only mutant 39/39 SAT; ex44 0/40 on closure 6 12 9 40, mutant 28/40 | §34.3z³⁶² |
 | EdgeMCcK, depth ≤ 2 | k = 2: two encodings (brief edge.py 89/89; em.py EM unsat 39/39, meet-only mutant 39/39 SAT, edge-only mutant 19/39 SAT). k = 3, depth 2: one encoding (22/22, closure 7 14 10 20). Open steps TF and TripleReduction | §34.3z³⁶⁰ |
@@ -225,16 +234,24 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | HU_2 ∧ TB_1; HU_2 ∧ TL_1 | the b-side and the low rows are not the mechanism | `s365_hutb_k3_h6`, `s365_hutl_k3_h6` §34.3z³⁶⁵ |
 | HU_2 ∧ no height-(k+1) bridge; HU_2 ∧ no full landing in R_1 | height-k+1 bridges and stage-restricted full landings are not the channel | `s366_hubk_k3_h6`, `s366_hulf_k3_h6` §34.3z³⁶⁶ |
 
+| SinkWitness(2): under LH every SINK fails HT-up at its triple point | length 6: two sinks, HT-up holds at one triple point (brief373 ej373 SW6; re-checked by dom373) | `s373_sinkwitness_k2_c7_0`, `_11` §34.3z³⁷³ |
+| PeakDominator(2): under LH some closed c (t ≤ c ≤ T, below a line) dominates every row of every PEAK | no closed dominator in two LH models with two sinks (verdict373/dom373.py); on triple-free cycles it contradicts `pointerForm` | `s373_sinkwitness_k2_c7_11`, `s370_m3_triple_k2_c12_m36` §34.3z³⁷³ |
+| #PEAK ≤ #SINK; ValleyWitness (mutants of PeakSink, SinkWitness) | brief373 ej373 PM5, SV5/SV6; re-checked by dom373 | `s373_peakLeSink_k2_c40_10`, `s373_valleywitness_k2_c40_12`, `_m6` §34.3z³⁷³ |
+| NoPeak, PX, EdgeD; "some row ≤ D" as the open step | bank replay (10/10 LH cycles have two peaks, no D-row); not needed by `closing_at` | samples, §34.3z³⁷³ |
 Moot because their only payoff is proved (§34.3z³⁴⁴): FeedChain, bq, S, MinLevelW(k ≥ 2), EntryCert, D1, A3, DLGood,
 ExactlyOne, DPartner, DepthExchange. BlockedLine (§34.3z³⁵⁷) was MCc's decisive step, and MCc is refuted. D1 (§34.3z³⁶²) is
 superseded by D1′ and then D1″.
 
 ### 2d. Unverified [U]
 
+- PeakSink anatomy, samples only (§34.3z³⁷³, `verdict373/dom373.py` on 29 stored LH cycle instances, lengths 5–6): exactly
+  two PEAKs in every cycle, domination peaks = PEAKs, #SINK ≥ 1; the two peaks share one third point p and D = p where
+  printed (brief). D-rows occur in exact models (closure 7 14 10 20 #0, length 6), so "no row lies below D" (§34.3z³⁷²,
+  psi372) is false in general. "The same hinge point in both orientations" is a theorem for non-D rows (`le_of_two_points`).
 - **AbsGapTwo(2)** (closed prefixed lines, HU_1, no landing structure): brief hu370 only, 0/11 open configurations, mutant 11/11 (§34.3z³⁷⁰).
 - Samples (§34.3z³⁷¹): HT witnesses at triples are adjacent-line joins at run ends; every single-witness form is refuted exactly (AllFlat, PenultTriple, EndJoin, StartJoin, EitherJoin).
 - **EdgeFull(3)** (under HU_2 every chordless meet-⊥ cycle has all edge meets of height 2): replay of 11 stored cycles only; one exact run owed (§34.3z³⁷⁰).
-- Anatomy, samples only (§34.3z³⁷⁰, `verdict370/flat370.py`, five depth-2 M3 models at k = 2, 3): no free edge; runs of length 1 plus one or two of length 2; HT fails exactly at the triples; **every cycle line is flat over t** (F(t, λ_c) = ⊥). Suggests AllFlat and TripleExists.
+- Anatomy, samples only (§34.3z³⁷⁰, `verdict370/flat370.py`, five depth-2 M3 models at k = 2, 3): no free edge; runs of length 1 plus one or two of length 2; HT fails exactly at the triples; **every cycle line is flat over t** (F(t, λ_c) ≤ t; the log says = t, §34.3z³⁷³ correction). Suggests AllFlat and TripleExists.
 
 - **BridgeLand(3)**, **FullLand(3)**: one encoding (ex47) on #11 and #18 (§34.3z³⁶⁶).
 - Bridge anatomy, samples only (§34.3z³⁶⁶): bridges below landings sit under landings of cycle rows; F(c, r) is ⊥ or an atom for cycle rows c with r ≤ λ_c; no cycle descent passes through a bridge.
@@ -303,6 +320,11 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                                TripleGap ⟺ TripleExists(k) [O, 2 enc k=2,3] ∧ TripleFail(k) (cycles with a triple) [O]
                                  TripleExists ⟸ LineGap(k): HT at t only above cycle lines [O, 2 enc k=2,3; trivial placement]
                                    (JoinGap, SingleJoin, LineGap2: R s372_*)
+                                   LineGap ⟸ OnePeak(k): no triple-free LH cycle has two disjoint domination peaks
+                                     [P lineGap_of_onePeak; twoPeaks: every such cycle has two]   [N; open step TwoPeak]
+                                   LineGap ⟸ PeakSink(k): #PEAK ≤ #SINK + 1 under LH, triples allowed  [p; O, 2 enc k=2]
+                                   (PeakDominator: R s373_sinkwitness_k2_c7_11 in the triple world, restatement on triple-free cycles)
+                                 TripleGap ⟸ PeakSink ∧ SomeSinkWitness(k)  [p §³⁷³; SomeSinkWitness U; SinkWitness R s373_sinkwitness_*]
                                  at a triple x: F x λ_mid ≤ x, height k+1 [P tripleCell]
                                (WideBase(t), HT at t alone: R s353_polygon_tight1_k2, s364_topstage_k3_h6)
                            depth d < k ⟸ level-d cycle in ρ-form on [t, ⊤] under F ⊔ t
@@ -313,7 +335,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                    k=2: TopBandH(2) = UpBandC1(2) [P th_zero] ⟸ GapTwo(2) at t = ⊥              [O, 2 enc]
 ```
 
-Current open rungs, from the bottom up: **TripleExists(k)** and **TripleFail(k)** (together TripleGap), i.e. **FlatTriple(k)** (gives TripleGap ⟹ GapTwo ⟹ UpBandC1(2), RelUpBand(3)
+Current open rungs, from the bottom up: **TwoPeak** (= OnePeak, the normal form of LineGap), **PeakSink(k)** and **SomeSinkWitness(k)**, **TripleExists(k)** and **TripleFail(k)** (together TripleGap), i.e. **FlatTriple(k)** (gives TripleGap ⟹ GapTwo ⟹ UpBandC1(2), RelUpBand(3)
 and depth 2 at every k, given the chordless-cycle glue to `noRunPolygon`), **BotCycleH(3)** (meet-⊥ cycles under
 HU_2 ∧ TH_1, equivalently via bridges), then SinkCell and C2. EdgeMCcK (`EdgeCycle.lean`) is the full-HT form; its
 HU form at depth 2 is EdgeGap. The k = 2 hinge lemmas
@@ -349,6 +371,9 @@ One line per route, in order. Banked reasons are in §2c.
 - Named column sets for TripleExists (§34.3z³⁷²): HT at t only at the consecutive joins λ_i ⊔ λ_{i+1} (JoinGap,
   `s372_joingap_k2_c7_11`: all four joins are one non-flat element), at one join (SingleJoin, `s372_singlejoin_k2_c12`),
   or above a line at height exactly k + 2 (LineGap2, `s372_linegap2_k2_c7_1`: the flat column is a join of height k + 3).
+- Where the HT failure sits at a triple, per sink (SinkWitness, `s373_sinkwitness_*`); one closed element dominating
+  the peak rows (PeakDominator, refuted in the triple world, LineGap restated on triple-free cycles); "a row below D"
+  as the open step (not needed: `closing_at` closes at any closed c ≤ T) (§34.3z³⁷³).
 
 **Failure signature (as stated in the log).** The base form is "one canonical element, argued from", or "name one cut,
 argue from it" (§34.3z³⁴¹–³⁴²). It recurs as:
@@ -463,40 +488,33 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   - **cc4** (direct366 = cc3 + THj/TLj/BJ0; §34.3z³⁶⁶), **cc5** (verdict367 = cc4 + CYd/CYb/CYm; §34.3z³⁶⁷), cc367 (brief367, unused).
   - **tg2.py** (direct371 = tg + AF/AN, TE/TN, FE/FN, PT/PM, JJ/JM).
   - **tg3.py** (direct372 = tg2 + JG/JH/LB: HT at t only at consecutive joins / joins of height k+2 / columns above a cycle line).
+  - **tg4.py** (verdict373 = tg3 + KH/KS/KM: PeakSink over LH cycles with T, U_i one-hot by leastness clauses, Ω± by element,
+    exact unary counters; k = 2 length 6 about 15–18 min per lattice; JSON dump names include the `only` selector).
   - cc6 (direct368, +AB0), cc7 (direct369, +RUj), **tg.py** (verdict370 = cc7 + TGm/EGm/M3m/M1m/M0m: induced m-cycle by one-hot positions, t forced to be the exact meet at height k − 2; k = 3 runs take 1–1.7 h per column pair).
   - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
 - **Abstractions:** absmcc/abs2/abs3 (direct359), em.py (verdict360, from abs3), hu.py (verdict362, from em), and the
   brief's sc/sc2 (one-hot on cc2) and edge.py.
-- **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, one per round with refutations. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
+- **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), one per round with refutations. Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁷² (direct round)
+## 8. NEXT — after §34.3z³⁷³ (verdict on brief run 47)
 
-- §34.3z³⁷²: ablations of TripleExists (ej3, tg3). What it uses is HT at t over the high columns above the cycle
-  LINES (LineGap, two encodings at k = 2 and 3), which is exactly `hingeK_gen`'s hypothesis at s = t. Every named smaller
-  column set is refuted (JoinGap, SingleJoin, LineGap2). Samples (`psi372.py`): the level-k hinge at s = t returns at
-  each row a point ψ that is one of the row's two edge meets; no row lies below F t T ⊔ t.
-- **Brief run 47** (two direct rounds since brief 46; the failure signature recurred as named column sets):
-  subject LineGap / TripleExists and TripleFail; the hinge at s = t (`hingeK_gen`) gives ψ ∈ (t, z_{i+1}] below
-  F t T ⊔ t at every row; the missing step is how the absence of a triple turns these ψ into a row below F t T ⊔ t
-  (then `noClosedCycleK_upI`'s closing argument applies).
-
-## (superseded) NEXT — after §34.3z³⁷¹ (direct round)
-
-- §34.3z³⁷⁰–³⁷¹: TripleGap holds with power in two encodings at k = 2, 3; PolygonGap proved. TripleExists (the triple-
-  free case) holds with power in two encodings at k = 2, 3. Every single named HT witness at a triple is refuted.
-  `tripleCell`: F x λ_mid ≤ x at every triple (height k + 1).
-- **Direct round §34.3z³⁷²** (one direct round since brief run 46 added a rung: TripleExists, tripleCell):
-  - Lean attempt at **TripleExists**: in a triple-free cycle every row is a junction row, every edge meet differs
-    from its neighbours; PolygonGap leaves only free edges and flat columns of height k + 1 above rows. Probe first
-    (ej2, fast): in triple-free depth-2 cycles with HT-up at t only over the band ≥ k + 1 at columns above rows
-    (PolygonGap's hypothesis), versus over ≥ k + 2: which flat columns occur.
-  - **TripleFail** via `tripleCell`: lift the height-(k + 1) cell at the middle line into the band without naming one
-    witness (the refuted single-witness forms are in §4).
-  - The chordless-cycle glue to `noRunPolygon` in Lean.
-- If that adds no rung: brief run 47, subject TripleFail / TripleExists, failure signature "name one witness".
-- **Owed:** EdgeFull(3)'s exact run; a second encoding of AbsGapTwo(2); TripleGap at length 6 on #18; closure 7 14 10 20
-  #18 for TripleExists (stopped); a k = 4 corpus with room under HU_3; tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷);
-  HTTa (§34.3z³⁶⁰); second encodings of FullLand(3) and BridgeLand(3).
+- §34.3z³⁷³: brief run 47's pointer propagation is in Lean (PointerCycle.lean) with the assembly: every triple-free LH
+  cycle has two disjoint domination peaks (`twoPeaks`), so LineGap ⟸ OnePeak (`lineGap_of_onePeak`). PeakSink holds
+  with power in two encodings at k = 2 (ej373, tg4). SinkWitness and PeakDominator are refuted.
+- **Direct round §34.3z³⁷⁴** (the verdict added a rung: PointerForm [P], PeakSink [O, 2 enc]):
+  - **TwoPeak** in Lean. First the hinge-form variant of `pointerForm` (pointers read from hinge points, so its peaks
+    are the brief's PEAKs; a domination peak need not be one). Then the brief's unused facts at a PEAK λ_l: flatness (`edge_le_of_nonflat` +
+    `le_of_two_points` give φ λ_l ≤ t), the third point p = ψ(z_l) ⊔ ψ(z_{l+1}) of height k with λ_l ≤ φ T ⊔ p, and
+    w⁺ ⊓ w⁻ = λ_l for hinge columns of the two rows. Target: two disjoint peaks force a closed c ≤ T, T ≰ c, dominating
+    the rows of both (then `pointerForm` with that c contradicts), first candidate c = p.
+  - Exact, tg4: "≥ 3 PEAKs" under LH with triples (samples show exactly two); SomeSinkWitness (all SINKs have HT-up and
+    one SINK exists; mutant: some SINK with HT-up); PeakSink at length 7 with the hypothesis column KH7 (room for one
+    sink with three peaks).
+- If that adds no rung: brief run 48 on TwoPeak / TripleFail.
+- **Owed:** PeakSink at k = 3 in a second encoding where not finished; LineGap(3) on #18 in a second encoding; EdgeFull(3)'s
+  exact run; a second encoding of AbsGapTwo(2); TripleGap at length 6 on #18; closure 7 14 10 20 #8 (ej373 stalled) and
+  #18 for TripleExists; a k = 4 corpus with room under HU_3; tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷); HTTa
+  (§34.3z³⁶⁰); second encodings of FullLand(3) and BridgeLand(3).
 
 ## 9. Source caveats found while rebuilding
 
@@ -504,7 +522,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   appears only in a LateCover.lean comment. Both add `Lean.ofReduceBool`.
 - §34.3z³⁶³ says "OHAt is a theorem at heights ≤ 4". With standard axioms only H < 4 is proved (`ohAt_lt_four`). H = 4
   needs `bv_decide` (`ohAt_4'`). `nb_le_four` covers h u ≤ 3 only.
-- `noClosedCycleK_up` uses HT only at columns above a line; the narrower statement is `noClosedCycleK_upL` (brief run 46).
+- `noClosedCycleK_up` (StageHinge.lean) assumes HT at high columns ≥ s; only its proof is confined to columns above a line, which `noClosedCycleK_upL` (EdgePolygon.lean) states (brief runs 46, 47).
 - TopBandW, TopBandH, UpBandC1, RelUpBand, MaxDepth, CycleBridge, BotCycleH, GapTwo, TripleGap, FlatTriple are paper names
   with no Lean `def` (brief run 46).
 - §34.3z³⁶²'s "39 open configurations" span three corpora: closure 6 12 9 40 has 5, tall 8 4 1 24 has 6, closure 7 14 10 20 has 28.

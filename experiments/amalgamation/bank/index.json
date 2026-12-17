@@ -1452,7 +1452,7 @@
   "file": "s370_m3_triple_k2_c12_m36.json",
   "section": "§370",
   "source": "verdict370/tg.py M36 on closure 6 12 9 40 #12; verify370w.py",
-  "statement": "M3 (HT-up at t and at every non-triple edge meet excludes depth-2 chordless cycles): FALSE (mutant). 6-cycle [7,8,13,18,17,15], t=⊥, triples 3 and 6, HT-up fails at both",
+  "statement": "M3 (HT-up at t and at every non-triple edge meet excludes depth-2 chordless cycles): FALSE (mutant). 6-cycle [7,8,13,18,17,15], t=⊥, triples 3 and 6, HT-up fails at both | §373: also refutes PeakDominator(2) under LH (peaks 2, 5; sinks 1, 4; no closed dominator; verdict373/dom373.py)",
   "world": "none, k = 2"
  },
  {
@@ -1524,5 +1524,40 @@
   "source": "direct372/ej3.py column TF5 (re-checked by direct372/verify372.py)",
   "statement": "LineGap2(2): HT-up at t only at columns of height exactly k+2 above a cycle line excludes chordless triple-free depth-2 cycles — REFUTED",
   "world": "closure 7 14 10 20 #1, k = 2: 5-cycle [10, 11, 18, 15, 13], lines [19, 25, 26, 21, 22], t = ⊥, em [5, 3, 4, 6, 1]; the only flat high columns above lines are 31 = λ(15) ⊔ λ(13) (h 5) and none of height 4 above a line; LineGap (all heights) holds"
+ },
+ {
+  "file": "s373_sinkwitness_k2_c7_0.json",
+  "section": "§373",
+  "source": "brief373/probes/ej373.py SW6 (run 3); re-checked by probes/verify373.py and probes/pointer373.py; re-checked independently by verdict373/dom373.py",
+  "statement": "SinkWitness(2): in a chordless depth-2 cycle under LH (HT-up at t above every cycle line), every SINK (non-D triple-middle row whose hinge point is its triple point x) has HT-up failing at x — REFUTED",
+  "world": "closure 7 14 10 20 #0, k = 2, noworld: 6-cycle [8, 14, 17, 16, 9, 18], t = 0, em [2, 6, 6, 4, 1, 1], triples at 6 and 1, sinks 17 (x = 6) and 18 (x = 1); HT-up holds at 6, fails at 1 (columns 39, 43), so TripleGap is untouched; peaks (8,14), (16,9), common third point 13 = D"
+ },
+ {
+  "file": "s373_sinkwitness_k2_c7_11.json",
+  "section": "§373",
+  "source": "brief373/probes/ej373.py SW6 (run 3); re-checked by probes/verify373.py; re-checked independently by verdict373/dom373.py",
+  "statement": "SinkWitness(2) — REFUTED (second model); also refutes PeakDominator(2) (no closed c, t ≤ c ≤ T, below a line, dominating the rows of both PEAKs; verdict373/dom373.py)",
+  "world": "closure 7 14 10 20 #11, k = 2: 6-cycle [10, 15, 13, 19, 17, 20], t = 0, em [3, 5, 5, 6, 2, 2], sinks 13 (x = 5, HT-up holds) and 20 (x = 2, HT-up fails at 43, 45); D = 14"
+ },
+ {
+  "file": "s373_peakLeSink_k2_c40_10.json",
+  "section": "§373",
+  "source": "brief373/probes/ej373.py PM5 (run 2); re-checked by probes/verify373.py; re-checked independently by verdict373/dom373.py",
+  "statement": "#PEAK <= #SINK (calibrated mutant of PeakSink) — REFUTED",
+  "world": "closure 6 12 9 40 #10, k = 2: 5-cycle [7, 8, 11, 12, 10], em [3, 2, 5, 5, 1], peaks (8,11), (10,7), sink 12, valley (7,8); D = 13 = common third point"
+ },
+ {
+  "file": "s373_valleywitness_k2_c40_12.json",
+  "section": "§373",
+  "source": "brief373/probes/ej373.py SV5 (run 2); re-checked by probes/verify373.py; re-checked independently by verdict373/dom373.py",
+  "statement": "ValleyWitness (mutant of SinkWitness: HT-up fails at every valley edge meet) — REFUTED",
+  "world": "closure 6 12 9 40 #12, k = 2: 5-cycle [9, 15, 16, 18, 14], valley (14, 9) at em 4 with HT-up"
+ },
+ {
+  "file": "s373_valleywitness_k2_c40_12_m6.json",
+  "section": "§373",
+  "source": "brief373/probes/ej373.py SV6 (run 2); re-checked by probes/verify373.py; re-checked independently by verdict373/dom373.py",
+  "statement": "ValleyWitness — REFUTED (length 6)",
+  "world": "closure 6 12 9 40 #12, k = 2: 6-cycle [7, 8, 13, 18, 17, 11], two sinks, valley (18, 17)"
  }
 ]

@@ -1433,5 +1433,33 @@
   "source": "direct369/cc5_CYb_3_HU1_closure_7_14_10_20.json",
   "statement": "CycleBridge(3) under HU_1: every cycle has a height-k bridge below a landing of its rows: FALSE (mutant)",
   "world": "HU_1, k = 3, closure 7 14 10 20 #18"
+ },
+ {
+  "file": "s370_m3_triple_k2_c10.json",
+  "section": "§370",
+  "source": "verdict370/tg.py M35 on closure 6 12 9 40 #10; verify370w.py",
+  "statement": "M3 (HT-up at t and at every non-triple edge meet excludes depth-2 chordless cycles): FALSE (mutant). 5-cycle [7,8,11,12,10], t=⊥, triple 5 where HT-up fails",
+  "world": "none, k = 2"
+ },
+ {
+  "file": "s370_m3_triple_k2_c12_m35.json",
+  "section": "§370",
+  "source": "verdict370/tg.py M35 on closure 6 12 9 40 #12; verify370w.py",
+  "statement": "M3 (HT-up at t and at every non-triple edge meet excludes depth-2 chordless cycles): FALSE (mutant). 5-cycle [9,14,18,16,15], t=⊥, triple 6 where HT-up fails",
+  "world": "none, k = 2"
+ },
+ {
+  "file": "s370_m3_triple_k2_c12_m36.json",
+  "section": "§370",
+  "source": "verdict370/tg.py M36 on closure 6 12 9 40 #12; verify370w.py",
+  "statement": "M3 (HT-up at t and at every non-triple edge meet excludes depth-2 chordless cycles): FALSE (mutant). 6-cycle [7,8,13,18,17,15], t=⊥, triples 3 and 6, HT-up fails at both",
+  "world": "none, k = 2"
+ },
+ {
+  "file": "s370_m3_triple_k3_h6.json",
+  "section": "§370",
+  "source": "verdict370/tg.py M35 on closure 7 14 13 20 #11; verify370w.py",
+  "statement": "M3 (HT-up at t and at every non-triple edge meet excludes depth-2 chordless cycles): FALSE (mutant). 5-cycle [26,33,34,29,27], t = atom 4, triple 11 where HT-up fails",
+  "world": "none, k = 3"
  }
 ]

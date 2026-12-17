@@ -5,3 +5,10 @@ k 2 cols ['TG4', 'TG5', 'TG6', 'M34', 'M35', 'M36'] world none corpus ['closure'
    replay ([9, 14, 18, 16, 15], 0, [4, 5, 6, 6, 1])
    replay ([7, 8, 13, 18, 17, 15], 0, [3, 3, 5, 6, 6, 1])
   #12 n=38 H=6 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:SAT(rows=[9, 11, 14, 15, 16, 17, 18]) M36:SAT(rows=[7, 8, 9, 11, 13, 15, 17, 18]) 801s
+  #16 n=22 H=4 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 11s
+  #20 n=17 H=4 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 3s
+  #24 n=29 H=5 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 145s
+  #28 n=22 H=5 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 22s
+  #32 n=26 H=5 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 64s
+  #36 n=20 H=5 TG4:unsat TG5:unsat TG6:unsat M34:unsat M35:unsat M36:unsat 15s
+TOTAL {('TG4', 'unsat'): 10, ('TG5', 'unsat'): 10, ('TG6', 'unsat'): 10, ('M34', 'unsat'): 10, ('M35', 'unsat'): 9, ('M36', 'unsat'): 9, ('M35', 'SAT'): 1, ('M36', 'SAT'): 1}

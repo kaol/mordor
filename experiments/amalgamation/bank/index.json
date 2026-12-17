@@ -1566,5 +1566,12 @@
   "source": "direct374/ej4.py TQ6 on closure 7 14 10 20 #18 (k=2); re-checked by direct374/verify374.py and verdict373/dom373.py",
   "statement": "LineGap(2) refuted: triple-free chordless depth-2 6-cycle Z=[8,9,17,18,21,20], t=0, all six lines flat, no high y above a cycle line with F(t,y)<=t (LH holds). Also refutes FlatLineGap(2), PeakSink(2) (3 PEAKs, 0 SINKs) and \"at most two PEAKs\". Full HT-up at t fails only at y=43,44,49 (height 4), each above exactly one cycle row and no line, so TripleExists/TripleGap are not refuted.",
   "world": "noworld; HT-up at t above cycle lines only"
+ },
+ {
+  "file": "s374_tripleexists_k2_c7_18.json",
+  "section": "§374",
+  "source": "direct374/ej4.py TX6 (also TA6, TD6) on closure 7 14 10 20 #18 (k=2); re-checked by brute force (verify374.run plus full HT-up scan)",
+  "statement": "TripleExists(2) and TripleGap(2) refuted at length 6: triple-free chordless depth-2 6-cycle Z=[8,9,17,18,21,20], t=0, edge meets [1,3,6,4,7,2], all lines flat, FULL HT-up at t (no high y with F(0,y)<=0). HT fails at the edge meets 1, 6, 7 (atoms), so EdgeGap(2) and GapTwo(2) are not refuted. TX5 unsat on the same lattice.",
+  "world": "noworld; HT-up at t only"
  }
 ]

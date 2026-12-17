@@ -1,1 +1,3 @@
 k 2 cols ['TX6', 'TA6', 'TD6', 'TX5'] corpus ['closure', '7', '14', '10', '20']  [] part None
+  #18 n=63 H=7 w=18 TX6:SAT(cycle=[18, 21, 20, 8, 9, 17] lam=[41, 37, 35, 24, 31, 33] meet=0 h=0) TA6:SAT(cycle=[8, 9, 17, 18, 21, 20] lam=[24, 31, 33, 41, 37, 35] meet=0 h=0) TD6:SAT(cycle=[9, 8, 20, 21, 18, 17] lam=[24, 35, 37, 41, 33, 31] meet=0 h=0) TX5:unsat 1204s
+TOTAL {('TX6', 'SAT'): 1, ('TA6', 'SAT'): 1, ('TD6', 'SAT'): 1, ('TX5', 'unsat'): 1}

@@ -187,8 +187,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **MaxDepth(3)**: under HU_2 every cycle of height-3 rows has meet ⊥ | two encodings with power: ex367 and cc5 unsat on #11 (cc5 1743 s) and #18 (cc5 2577 s); mutant HU_1 SAT on both (cc5; `s367_hu1_depth_mutant_k3_h6/h7`), HT at {0, 2} SAT on #11 (`s367_hx02_depth2_mutant_k3_h6`) | §34.3z³⁶⁷ |
 | **RelUpBand(3)**: a cycle of height-3 exit rows above atom t is excluded by HT at x ≥ t, h x ≤ 2, high y ≥ x (nothing else); implies MaxDepth(3) | two encodings: ex49 unsat on #11 (114 s) and #18 (234 s); cc7 unsat on #11 (1610 s), #18 (2746 s); mutant RU1 (HT at t only) SAT on both in both (`s369_ru1_mutant_k3_h6`) | §34.3z³⁶⁹ |
 | CycleBridge(3) | ex367 and cc5 unsat on #11 and #18 (cc5 #18 3178 s, §34.3z³⁶⁹); mutant (height k+1) SAT on #11 in both (`s367_cbm_mutant_k3_h6`); on #18 the cc5 mutant HU_1 is SAT (`s369_cbm_hu1_k3_h7`) | §34.3z³⁶⁷, ³⁶⁹ |
-| **TripleGap(k)**: no chordless exit-up cycle with meet t (h t = k − 2), HT-up at t and at every triple (x = z_i ⊓ z_{i+1} = z_{i+1} ⊓ z_{i+2}) | two encodings with power: k = 2 closure 6 12 9 40 0/40 (brief ex370; tg.py lengths 4–6), mutant M3 (HT at t and the non-triple edge meets) SAT at depth 2 on #10, #12 (tg.py); k = 3 #11 and #18 0 (ex370; tg.py lengths 4–5), mutants M1/M2 (ex370) and M3 (tg.py) SAT at depth 2 on both. Decisive open step FlatTriple | §34.3z³⁷⁰ |
-| **TripleExists(k)**: a depth-2 chordless cycle with HT-up at t has a triple (= TripleGap on triple-free cycles; FlatTriple's all-runs-length-1 case) | two encodings with power: tg2 and ej2 on closure 6 12 9 40 #12 (k = 2) and #11 (k = 3); ej2 also closure 7 14 10 20 0/19 (mutant 8/20) and #18. Mutant: no HT at t. Length 6 on c7 #18 owed; there LineGap fails (`s374_linegap_k2_c7_18`) and the model violates HT only above single rows | §34.3z³⁷¹ |
+| **EdgeGap(k)** (= EdgeMCcK at depth 2): no chordless exit-up cycle with meet t (h t = k − 2), HT-up at t and at every edge meet z_i ⊓ z_{i+1}. Lowest surviving rung under GapTwo | k = 2: two encodings (brief edge.py 89/89; em.py 39/39, meet-only mutant 39/39 SAT); k = 3 depth 2 one encoding (22/22). Length 6 on closure 7 14 10 20 #18 running (direct375 tg.py EG6, mutant TG6). Sharpness witness: `s374_tripleexists_k2_c7_18` (HT at t holds, fails at three edge meets) | §34.3z³⁶⁰, ³⁷⁴ |
 | **FlatLineGap(3)**: HT-up at t only above FLAT cycle lines excludes triple-free depth-2 cycles (all Lean needs: `lineColumn`, `twoFlatPeaks`) | one encoding: ej4 TQ4,5 unsat on #11 (112 s), #18 (191 s), mutant TR SAT on both. Refuted at k = 2 (`s374_linegap_k2_c7_18`, length 6) | §34.3z³⁷⁴ |
 | SomeSinkWitness(k): an LH cycle with a SINK has a SINK whose triple point fails HT-up | samples only (both SinkWitness counterexamples); exact run owed | §34.3z³⁷³ |
 | GapTwo(k): a cycle of height-k rows above t (h t = k − 2) is excluded by HT-up on [t, ⊤] at heights ≤ k − 1 | implied by TripleGap (paper); covers UpBandC1(2), RelUpBand(3), MaxDepth at depth 2 | §34.3z³⁷⁰ |
@@ -236,6 +235,7 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | HU_2 ∧ TB_1; HU_2 ∧ TL_1 | the b-side and the low rows are not the mechanism | `s365_hutb_k3_h6`, `s365_hutl_k3_h6` §34.3z³⁶⁵ |
 | HU_2 ∧ no height-(k+1) bridge; HU_2 ∧ no full landing in R_1 | height-k+1 bridges and stage-restricted full landings are not the channel | `s366_hubk_k3_h6`, `s366_hulf_k3_h6` §34.3z³⁶⁶ |
 
+| **TripleGap(2)**, **TripleExists(2)**, FlatTriple(2) | closure 7 14 10 20 #18, length 6: triple-free chordless 6-cycle, meet 0, all lines flat, FULL HT-up at t (ej4 TX6/TA6/TD6 SAT 1204 s, TX5 unsat; brute-force re-check). HT fails at edge meets 1, 6, 7. Earlier support (two encodings, lengths ≤ 6 on narrower lattices, k = 3 lengths ≤ 5) did not reach width 18 | `s374_tripleexists_k2_c7_18` §34.3z³⁷⁴ |
 | **LineGap(2)**, FlatLineGap(2), PeakSink(2), TwoPeak/OnePeak(2), "≤ 2 PEAKs" | closure 7 14 10 20 #18, length 6: triple-free chordless 6-cycle, meet 0, all six lines flat, LH holds, 3 PEAKs, 0 SINKs (direct374 ej4 TQ6; re-checked by verify374 and dom373). Full HT-up at t fails only at y = 43, 44, 49, each above one row and no line, so TripleExists stands. Earlier support (27 lattices, m ≤ 6) needed width 18 to fail | `s374_linegap_k2_c7_18` §34.3z³⁷⁴ |
 | SinkWitness(2): under LH every SINK fails HT-up at its triple point | length 6: two sinks, HT-up holds at one triple point (brief373 ej373 SW6; re-checked by dom373) | `s373_sinkwitness_k2_c7_0`, `_11` §34.3z³⁷³ |
 | PeakDominator(2): under LH some closed c (t ≤ c ≤ T, below a line) dominates every row of every PEAK | no closed dominator in two LH models with two sinks (verdict373/dom373.py); on triple-free cycles it contradicts `pointerForm` | `s373_sinkwitness_k2_c7_11`, `s370_m3_triple_k2_c12_m36` §34.3z³⁷³ |
@@ -319,15 +319,15 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                            ⟹ AB(k): a cycle forces a ⊥ = ⊥  [P cycle_above_aBot; vacuous in the residue: a_bot_of_diagFree]
                            depth 2 (any k) ⟸ GapTwo(k) with t := the meet  [p §³⁷⁰; LevelTransfer not needed]
                              GapTwo(k) ⟸ EdgeGap(k) (HT at t and every edge meet) ⟸ TripleGap(k)   [O, 2 enc k=2, 3]
-                               TripleGap ⟸ PolygonGap [P noRunPolygon, noEdgePolygonL; glue p] ∧ FlatTriple(k) [O]
-                               TripleGap ⟺ TripleExists(k) [O, 2 enc k=2,3] ∧ TripleFail(k) (cycles with a triple) [O]
+                               TripleGap [R at k=2: s374_tripleexists_k2_c7_18] ⟸ PolygonGap [P] ∧ FlatTriple(k) [R with it]
+                               TripleGap ⟺ TripleExists(k) [R k=2, s374] ∧ TripleFail(k) (cycles with a triple) [O, moot]
                                  TripleExists ⟸ LineGap(k) ⟸ FlatLineGap(k): HT at t only above (flat) cycle lines
                                    [R at k=2: s374_linegap_k2_c7_18, length 6; FlatLineGap(3) O, 1 enc]
                                    (JoinGap, SingleJoin, LineGap2: R s372_*; PeakSink, OnePeak, ≤ 2 PEAKs: R s374)
                                    normal forms kept: LineGap ⟸ OnePeak [P lineGap_of_onePeak]; two disjoint flat PEAKs
                                      [P twoFlatPeaks], needing HT only above flat lines [P lineColumn]
-                                   TripleExists needs HT above columns over a single row (y ≥ z_i, y ≱ any line): the
-                                     #18 model fails HT-up at t only there (y = 43, 44, 49)
+                                   (TripleExists itself is R at k=2, s374_tripleexists_k2_c7_18: full HT at t, HT fails
+                                     only at edge meets; the LineGap model's failures over single rows were incidental)
                                  (TripleGap ⟸ PeakSink ∧ SomeSinkWitness: moot, PeakSink R s374)
                                  at a triple x: F x λ_mid ≤ x, height k+1 [P tripleCell]
                                (WideBase(t), HT at t alone: R s353_polygon_tight1_k2, s364_topstage_k3_h6)
@@ -339,7 +339,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                    k=2: TopBandH(2) = UpBandC1(2) [P th_zero] ⟸ GapTwo(2) at t = ⊥              [O, 2 enc]
 ```
 
-Current open rungs, from the bottom up: **TripleExists(k)** (LineGap, TwoPeak and PeakSink are refuted at k = 2, §34.3z³⁷⁴; the needed HT sits above single rows) and **TripleFail(k)** (together TripleGap), i.e. **FlatTriple(k)** (gives TripleGap ⟹ GapTwo ⟹ UpBandC1(2), RelUpBand(3)
+Current open rungs, from the bottom up: **EdgeGap(k)** (TripleExists, TripleGap, LineGap, TwoPeak and PeakSink are refuted at k = 2, §34.3z³⁷⁴; the HT that excludes the #18 cycle sits at edge meets) and **TripleFail(k)** (together TripleGap), i.e. **FlatTriple(k)** (gives TripleGap ⟹ GapTwo ⟹ UpBandC1(2), RelUpBand(3)
 and depth 2 at every k, given the chordless-cycle glue to `noRunPolygon`), **BotCycleH(3)** (meet-⊥ cycles under
 HU_2 ∧ TH_1, equivalently via bridges), then SinkCell and C2. EdgeMCcK (`EdgeCycle.lean`) is the full-HT form; its
 HU form at depth 2 is EdgeGap. The k = 2 hinge lemmas
@@ -511,13 +511,16 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   generalised). Exact search then refuted LineGap(2), FlatLineGap(2), PeakSink(2) and OnePeak/TwoPeak(2) with one model
   (`s374_linegap_k2_c7_18`, closure 7 14 10 20 #18, length 6, three PEAKs). TripleExists(2) survives: in that model HT-up
   at t fails only at columns above one row and no line.
-- **Brief run 48** (the direct round returned to a named column set and saw it refuted; the failure signature recurred):
-  subject TripleExists(k) and TripleFail(k) (together TripleGap). Mission: use HT at columns above a single cycle row
-  (y ≥ z_i, y ≱ λ_j for all j), which no hinge argument sees. Sharpness witness: `s374_linegap_k2_c7_18` (LH holds,
-  triple-free; full HT fails exactly at y = 43, 44, 49). Reusable: `lineColumn`, `twoFlatPeaks` (two disjoint flat PEAKs
-  under flat-line HT), `tripleCell`, PolygonGap (`noRunPolygon`, `noEdgePolygonL`), `closing_at`. Room to fail: k = 2,
-  length 6, closure 7 14 10 20 #18 (width 18); length ≤ 5 and the other 27 lattices are silent for line-restricted forms.
-- **Owed:** TripleExists at length 6 on #18 (ej4 TX6/TA6/TD6 launched in §34.3z³⁷⁴, `direct374/r_tx_c7_18.txt`);
+- Late run: TripleExists(2) and TripleGap(2) are refuted too (`s374_tripleexists_k2_c7_18`: same 6-cycle shape, full
+  HT-up at t, HT failing at the edge meets 1, 6, 7). EdgeGap(2) and GapTwo(2) survive.
+- **Brief run 48** (the direct round refuted its own rungs down to TripleGap; the failure signature recurred):
+  subject **EdgeGap(k)** (HT at t and at every edge meet excludes chordless depth-2 cycles), and GapTwo(k) above it.
+  Mission: an argument that uses HT at the edge meets themselves, not at one named element or column set derived
+  from lines or triples. Sharpness witnesses: `s374_tripleexists_k2_c7_18` (HT at t holds; fails exactly at edge meets
+  and above them), `s374_linegap_k2_c7_18`. Reusable: `lineColumn`, `twoFlatPeaks`, `tripleCell`, PolygonGap
+  (`noRunPolygon`, `noEdgePolygonL`), `closing_at`, `EdgeCycle.lean`. Room to fail: k = 2, length 6, closure 7 14 10 20
+  #18 (width 18); length ≤ 5 and narrower lattices were silent for TripleExists.
+- **Owed:** EdgeGap at length 6 on #18 (direct375 tg.py EG6/TG6, `direct375/r_eg6_18.txt`);
   FlatLineGap(3) in a second encoding (tg5 FB5 on #11 gave no output before turn end); a k = 3 corpus with length-6 room;
   EdgeFull(3)'s exact run; a second encoding of AbsGapTwo(2); TripleGap at length 6 on #18; closure 7 14 10 20 #8 for
   TripleExists; a k = 4 corpus with room under HU_3; tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷); HTTa (§34.3z³⁶⁰);

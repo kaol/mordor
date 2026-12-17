@@ -23,3 +23,7 @@ The #18 TQ6 model (bank s374_linegap_k2_c7_18): verify374 -> all six lines flat,
 LineGap(2) hypothesis holds: LineGap(2) refuted at length 6. dom373 -> PEAKs [1,3,5], SINKs [] : PeakSink(2) refuted,
 ">= 3 PEAKs" occurs. Full HT-up at t=0 fails only at y = 43, 44, 49 (height 4), each above exactly one cycle row
 (8, 9, 18 resp.) and above no cycle line: TripleExists / TripleGap are not refuted by it.
+
+Late result: ej4 TX6,TA6,TD6,TX5 on closure 7 14 10 20 #18 (k=2): TX6 SAT, TA6 SAT, TD6 SAT, TX5 unsat (1204 s).
+  TX6 model (bank s374_tripleexists_k2_c7_18): same 6-cycle shape, t=0, all lines flat, FULL HT-up at t holds (brute force);
+  HT fails at atoms 1, 6, 7 = edge meets. TripleExists(2), TripleGap(2) refuted; EdgeGap(2) not.

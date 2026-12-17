@@ -1,0 +1,3 @@
+k 2 cols ['HY4', 'PS4', 'PM4', 'SW4', 'SV4', 'HY5', 'PS5', 'PM5', 'SW5', 'SV5', 'HY6', 'PS6', 'PM6', 'SW6', 'SV6'] corpus ['closure', '7', '14', '10', '20']  [] part None
+exit 143
+stopped by briefer after ~47 CPU-min with no instance output (manual stop, before the 6000 s timeout)

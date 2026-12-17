@@ -1,0 +1,4 @@
+k 3 cols ['HY4', 'PS4', 'PM4', 'SW4', 'SV4', 'HY6', 'PS6', 'PM6', 'SW6', 'SV6'] corpus ['closure', '7', '14', '13', '20']  [] part None
+  #11 n=61 H=6 w=17 HY4:unsat PS4:unsat PM4:unsat SW4:unsat SV4:unsat HY6:unsat PS6:unsat PM6:unsat SW6:unsat SV6:unsat 491s
+TOTAL {('HY4', 'unsat'): 1, ('PS4', 'unsat'): 1, ('PM4', 'unsat'): 1, ('SW4', 'unsat'): 1, ('SV4', 'unsat'): 1, ('HY6', 'unsat'): 1, ('PS6', 'unsat'): 1, ('PM6', 'unsat'): 1, ('SW6', 'unsat'): 1, ('SV6', 'unsat'): 1}
+exit 0

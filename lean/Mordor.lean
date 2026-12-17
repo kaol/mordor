@@ -198,3 +198,4 @@ import Mordor.StageNB
 import Mordor.HUCycle
 import Mordor.EdgePolygon
 import Mordor.TripleCell
+import Mordor.PointerCycle

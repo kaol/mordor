@@ -1,0 +1,7 @@
+k 3 cols ['HY5', 'PS5', 'PM5', 'SW5', 'SV5'] corpus ['closure', '7', '14', '13', '20']  [] part None
+    replay HY5 Z [26, 27, 29, 34, 33] em [12, 11, 11, 22, 10] triples [1] peaks [(26, 27), (34, 33)] sinks [29] valleys [(33, 26)] third {0: {'p': 25, 'hp': 3, 'lam_le_phiT_em': True, 'free': False}, 3: {'p': 25, 'hp': 3, 'lam_le_phiT_em': True, 'free': False}} Drow [False, False, False, False, False]
+    replay PM5 Z [27, 29, 28, 32, 34] em [11, 14, 8, 20, 11] triples [4] peaks [(29, 28), (32, 34)] sinks [27] valleys [(28, 32)] third {1: {'p': 25, 'hp': 3, 'lam_le_phiT_em': True, 'free': False}, 3: {'p': 25, 'hp': 3, 'lam_le_phiT_em': True, 'free': False}} Drow [False, False, False, False, False]
+    replay SV5 Z [26, 27, 29, 34, 33] em [12, 11, 11, 22, 10] triples [1] peaks [(26, 27), (34, 33)] sinks [29] valleys [(33, 26)] third {0: {'p': 25, 'hp': 3, 'lam_le_phiT_em': True, 'free': False}, 3: {'p': 25, 'hp': 3, 'lam_le_phiT_em': True, 'free': False}} Drow [False, False, False, False, False]
+  #11 n=61 H=6 w=17 HY5:SAT(cycle=[29, 34, 33, 26, 27] lam=[51, 47, 48, 41, 43] meet=4 h=1) PS5:unsat PM5:SAT(cycle=[29, 28, 32, 34, 27] lam=[42, 50, 47, 49, 43] meet=2 h=1) SW5:unsat SV5:SAT(cycle=[29, 34, 33, 26, 27] lam=[51, 47, 48, 41, 43] meet=4 h=1) 266s
+TOTAL {('HY5', 'SAT'): 1, ('PS5', 'unsat'): 1, ('PM5', 'SAT'): 1, ('SW5', 'unsat'): 1, ('SV5', 'SAT'): 1}
+exit 0

@@ -1,0 +1,21 @@
+§34.3z³⁷⁸ direct round — EdgeJoinBridge(2)
+
+Encodings:
+- cc17.py = verdict377/cc13.py + EJB (SAT = a successor-closed S of height-2 rows q < λ_q with no S-edge c -> e having a
+  bridge below λ_c ⊔ λ_e; forbid-for-all over S's edges) and EJL (mutant, single line: no row of S has a bridge below λ_c).
+- cc18.py = cc17.py + EJBc (EJB plus CC's acyclicity certificate above every height-(k-1) element).
+- ej377e.py = verdict377/ej377j.py (brief lineage) + NCCe (= EJB) and NCCl (= EJL).
+- vrf378.py: worker brute force (greatest successor-closed set under line-bridge-free rows / join-bridge-free edges).
+- anat378.py, anat378b.py, anat378c.py: sample anatomy on the 13 banked k = 2 HU_1 cycle models (samples only).
+
+Smoke (closure 6 12 9 8, no world): EJB SAT 7/8, EJL SAT 7/8, EJBc SAT 2/8; ej NCCe/NCCl SAT on #6, #7 (HU0).
+
+closure 7 14 10 20 #18, k = 2:
+  HU1 EJB  : cc17 unsat 4319 s | ej377e NCCe unsat 3924 s
+  HU1 EJL  : cc17 SAT 2225 s   | ej377e NCCl SAT 2216 s   (both checked by vrf378: cycle with no line-bridge; EJB holds)
+  -> EdgeJoinBridge(2) holds with power on #18 in two encodings.
+  HU0 EJBc : cc18 SAT 1688 s (5-cycle [15,19,21,20,16], meet ⊥, no cycle above any atom, HT fails at atoms 6, 7;
+             banked s378_edgejoinbridge_hu0_k2_c7_18) -> EJB needs HT at the atoms beyond excluding depth-1 cycles.
+
+closure 7 18 10 20 #14 (w 21): EJB (cc17), EJL (cc17), NCCe (ej377e) were killed by a worker restart before finishing
+(r_*_c718_14_killed1.txt). Owed.

@@ -1,1 +1,3 @@
 k 2 cols ['EJBc'] world HU0 corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #18 n=63 H=7 EJBc:SAT(rows=[8, 15, 16, 18, 19, 20, 21]) 1688s
+TOTAL {('EJBc', 'SAT'): 1}

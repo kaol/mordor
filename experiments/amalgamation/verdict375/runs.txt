@@ -3,3 +3,4 @@ column CY (SAT = the height-k rows q < λ_q carry a cycle under the world flags)
 HU1+TO1 (mutant TopBand(2))   SAT 2052 s  (cc8_CY_2_HU1+TO1_*.json; vrf375: HU_1, st(⊤) = 2, 6-cycle meet ⊥)
 TK1     (mutant StageC1(2))   SAT 1294 s  (cc8_CY_2_TK1_*.json; vrf375: TK_1, st(⊤) = 2, 6-cycle meet ⊥)
 HU1+TO2, TK2, HU1+BR2, HU1+BR3: first attempts killed by a worker restart (~1.5 h, ~0.3 h for BR3), *_killed1.txt.
+HU1+TO2 (TopBandK(2))        unsat 4718 s (second attempt)

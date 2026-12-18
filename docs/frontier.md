@@ -1,14 +1,14 @@
-# Frontier — kaol/mordor @ §34.3z³⁷⁴ (late runs included)
+# Frontier — kaol/mordor @ §34.3z³⁷⁵
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷⁴, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷⁵, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(227 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(230 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
 
-- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1569
-  jobs as of §34.3z³⁷³; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
+- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1570
+  jobs as of §34.3z³⁷⁵; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
 - Trust: every file in this lineage (EnvViolProof, LineDipLine, DiagBackGood, PhiBase, LateCover, LevelKCut, LevelKTransfer,
   CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon, TripleCell, PointerCycle) uses only `propext`,
   `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Older generated certificate files (Height4/5,
@@ -169,6 +169,16 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
   - **`hu_topOut_of_tk`**: TK_{k−1}, OHAt below k and h ⊤ ≥ k + 2 give HU_{k−1} ∧ ⊤ ∉ R_{k−1}. So TopBand ⟹ StageC1.
   - **`th_of_topOut`**: ⊤ ∉ R_{j+1} ⟹ TH_j, so TopBandH ⟹ TopBand.
   - `th_zero`: TH_0 holds for k ≥ 1.
+- **HUCycle.lean extras (§34.3z³⁶⁷).** `top_mem_of_flatFull` (a diagonal-prefixed s of height ≤ k − 1 with a point
+  flat over it and full puts ⊤ into R_{k+1}); `hu_iff_bcol` (normal form of HU).
+- **TopEntry.lean (§34.3z³⁷⁵, brief run 48).**
+  - **`tight_succ_iff`**: R_{k+1} tight ⟺ (R_k of height ≤ k + 1) ∧ AH_k ∧ TK_k. Two entry clauses and one HT clause.
+  - `top_mem_succ_iff_of_tk`, `top_not_mem_iff_noFull_of_tk`: under TK_j, ⊤ ∈ R_{j+1} ⟺ some full r ∈ R_j.
+  - `top_mem_two_of_bridge`, `noBridge_of_top_not_mem`: a bridge puts ⊤ into R_2.
+  - Placements: `topBandK_hyp_of_world`, `topBand_hyp_of_topBandK_hyp`, `topBandK_hyp_of_topBandW_hyp`,
+    `topBandK_hyp_of_topStageK_hyp`, `topStageK_hyp_of_tk`, `noBridge_of_topBandK_hyp`, `c1World_of_topBandK`.
+  - Payoff of MeetFlatFull: `top_mem_of_meetFlatFull` (⊤ ∈ R_{h t + 2}), `line_prefixed`, `noMeetFlatFull_world`,
+    `top_mem_k_of_meetFlatFull`, **`noFlatFull_cycle_world`** (in the world no point flat over a cycle's meet is full).
 
 ### 2b. Open [O]
 
@@ -178,8 +188,12 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | C2 SinkCert | two encodings with power (brief pc8, ex2); "some source good" fails | §34.3z³⁵³ |
 | SinkCell | must stay a disjunction: SKr (no sink rises) and SKf (no sink is fed) are each SAT on 24/24 lattices (ex4, one encoding) | §34.3z³⁵⁵ |
 | C1 in the world | k = 2: two encodings. k = 3: #11 full world unsat (ex5), #18 full world hit the time cap. Implied on both by StageC1(3) | §34.3z³⁵³, ³⁶¹ |
+| **TopBandK(k)**: HU_{k−1} ∧ ⊤ ∉ R_k exclude cycles | k = 2, closure 7 14 10 20 #18: two encodings with power (ej375 unsat 5162 s, cc8 unsat 4718 s; mutant TopBand(2) SAT in both). Push: closure 7 18 10 20 #14 (w 21) has room (mutant SAT 955 s, ej375) | §34.3z³⁷⁵ |
+| **Bridge(2) at height 3**: HU_1 ∧ no bridge of height ≥ 3 exclude cycles (implies BridgeAny(2) = MeetFlatFull(2)) | #18: two encodings (ej375 unsat 4546 s, cc8 unsat 4830 s); height-2 form CycleBridgeK(2) refuted (`s375_cyclebridgek_k2_c7_18`) | §34.3z³⁷⁵ |
+| StageC1⁺(k): TK_k excludes cycles | #18: two encodings with power (ej375 5013 s, cc8 4865 s; mutant TK_1 SAT in both). Collapses onto TopStageK ⟸ TopBandK | §34.3z³⁷⁵ |
+| C1 in W⁺(2) (tightness at height k + 2) | #18 one encoding (ej375 unsat 5773 s); implied by TopBandK where TopBandK holds | §34.3z³⁷⁵ |
 | **StageC1(k)** beyond depth 1 and triangles | k = 2: TK1 unsat 8/8, mutant TK0 SAT 7/8 (cc3; ex3 earlier). k = 3: TK2 unsat on #11 and #18 in two encodings (ex5 §34.3z³⁶¹; cc3 3510 s, 4732 s); TK1 mutant SAT | §34.3z³⁶¹, ³⁶⁴ |
-| **TopBand(k)** (= D1′) | **refuted at k = 2** (`s374_edgegap_hu1_k2_c7_18`, length 6). k = 3: unsat on #11 in two encodings (ex45 249 s, cc3 3054 s) and on #18 in one (ex45 557 s). Each half alone gives a cycle. k = 2 is UpBandC1(2) | §34.3z³⁶⁴ |
+| **TopBand(k)** (= D1′) | **refuted at k = 2** (`s374_edgegap_hu1_k2_c7_18`, length 6). k = 3: unsat on #11 in two encodings (ex45 249 s, cc3 3054 s) and on #18 in one (ex45 557 s). Each half alone gives a cycle. k = 2 is UpBandC1(2) plus ⊤ ∉ R_1 (TopBandH(2) is UpBandC1(2); correction §34.3z³⁷⁵) | §34.3z³⁶⁴ |
 | **TopBandH(k)** (= D1″) | **refuted at k = 2** (`s374_edgegap_hu1_k2_c7_18`; TH_0 is free). k = 3: two encodings on #11 and #18 (ex46 371 s / 794 s; cc4 3553 s / 5094 s). Mutants TL1 (both encodings), TB1 SAT on #11; on #18 power comes from HU2-alone SAT. k = 2 is UpBandC1(2) (`th_zero`) | §34.3z³⁶⁵–³⁶⁶ |
 | **Bridge(3)**: HU_2 and no height-k bridge (F(⊥,r) = ⊥, F(r,⊤) = ⊤, h r = k) exclude cycles | ex47 unsat on #11 and #18; cc4 unsat on #11 (2318 s) and #18 (3366 s). Mutant (forbid only height-k+1 bridges) SAT on #11 (`s366_hubk_k3_h6`). Placed above TopBandH(3) by `noBridge_of_th` | §34.3z³⁶⁶ |
 | **BridgeLand(3)**: the same with only bridges r ≤ λ_q for some height-k q < λ_q forbidden | one encoding (ex47 #11 272 s, #18 582 s); implies Bridge(3) | §34.3z³⁶⁶ |
@@ -189,9 +203,9 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | CycleBridge(3) | ex367 and cc5 unsat on #11 and #18 (cc5 #18 3178 s, §34.3z³⁶⁹); mutant (height k+1) SAT on #11 in both (`s367_cbm_mutant_k3_h6`); on #18 the cc5 mutant HU_1 is SAT (`s369_cbm_hu1_k3_h7`) | §34.3z³⁶⁷, ³⁶⁹ |
 | **FlatLineGap(3)**: HT-up at t only above FLAT cycle lines excludes triple-free depth-2 cycles (all Lean needs: `lineColumn`, `twoFlatPeaks`) | ej4 TQ4,5 unsat on #11 (112 s), #18 (191 s), mutant TR SAT on both; tg5 FB5 unsat on #11 (3263 s), FR5 SAT: two encodings on #11 at length ≤ 5. Silent beyond length 5 (k = 2 needed length 6). Refuted at k = 2 (`s374_linegap_k2_c7_18`, length 6) | §34.3z³⁷⁴ |
 | SomeSinkWitness(k): an LH cycle with a SINK has a SINK whose triple point fails HT-up | samples only (both SinkWitness counterexamples); exact run owed | §34.3z³⁷³ |
-| EdgeMCcK, depth ≤ 2 | k = 2: two encodings (brief edge.py 89/89; em.py EM unsat 39/39, meet-only mutant 39/39 SAT, edge-only mutant 19/39 SAT). k = 3, depth 2: one encoding (22/22, closure 7 14 10 20). Open steps TF and TripleReduction | §34.3z³⁶⁰ |
+| EdgeMCcK, depth ≤ 2 | **refuted at k = 2** (`s374_stagec1_k2_c7_18`, §3); the earlier k = 2 runs were on narrower lattices. k = 2 had: two encodings (brief edge.py 89/89; em.py EM unsat 39/39, meet-only mutant 39/39 SAT, edge-only mutant 19/39 SAT). k = 3, depth 2: one encoding (22/22, closure 7 14 10 20). Open steps TF and TripleReduction | §34.3z³⁶⁰ |
 | DepthBound | HT-only forms refuted at depth 3. HTTa (HT and Ta at every element of height ≤ k) unprobed. StageC1 took its role (§34.3z³⁶¹) | §34.3z³⁶⁰ |
-| LMCcK at k = 2 | holds with power in two forms: ex5 with global HT₁ unsat 40/40, mutant 2/40; abs3 LH1/LH2 unsat on 39/39 configurations | §34.3z³⁵⁹ |
+| LMCcK at k = 2 | **refuted** (`s374_stagec1_k2_c7_18`: every element below a cycle row lies in R_1, where TK_1 holds). Earlier, on narrower lattices, it held in two forms: ex5 with global HT₁ unsat 40/40, mutant 2/40; abs3 LH1/LH2 unsat on 39/39 configurations | §34.3z³⁵⁹ |
 | CycCover at k = 2 | two encodings (ex4 rank functions, cc2 strict orders) under HT at ⊥ | §34.3z³⁵⁵–³⁵⁶ |
 | CKox (= CKmox) | two encodings (rg3, pc2), but CertAtomK = CellK plus an unused row, so it asks for more than the target | §34.3z³⁴⁵–³⁴⁶ |
 
@@ -300,7 +314,19 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
            ⟸ CycCover + noCycleK_world (HT read locally)  [p §³⁵⁵/³⁵⁷; CycCover O k=2, R k=3 HT-only]
            ⟸ StageC1(k)               [p: the world gives HT on R_k ⊇ R_{k−1} (tbK)]          [R k=2 s374_stagec1_k2_c7_18; O k=3]
                depth 1, triangles      [P noCycleK_cover_stage_ohBelow, noTriangleK_stage_ohBelow; NB = D2 P nb_of_ohBelow]
+           ⟸ StageTight(k): R_{k+1} tight ⟹ no cycle   [trivial]   (= the three clauses of tight_succ_iff)
+               ⟸ StageC1⁺(k): TK_k ⟹ no cycle  [P tight_succ_iff]   [O, k=2 2 enc #18]
+                   ⟸ TopStageK(k): TK_{k−1} ∧ ⊤ ∉ R_k  [P topStageK_hyp_of_tk]
+                       ⟸ TopBandK(k)  [P topBandK_hyp_of_topStageK_hyp]
            ⟸ TopBandW(k): HU_{k−1} ∧ ⊤ ∉ R_{k+1} ⟹ no cycle  [P hu_of_world]   [O; the k=2 counterexample has ⊤ ∈ R_2]
+               ⟸ TopBandK(k): HU_{k−1} ∧ ⊤ ∉ R_k ⟹ no cycle  [P topBandK_hyp_of_topBandW_hyp]   [O, k=2 2 enc #18 (§³⁷⁵)]
+                   ⟸ MeetFlatFull(k): every minimal HU_{k−1} cycle has r flat over its meet t and full
+                       [P top_mem_k_of_meetFlatFull (depth ≥ 2 from noCycleK_cover_hu); ⟹ C1(world) directly by
+                        noFlatFull_cycle_world]   open step: BridgeExtraction
+                       k=2: = BridgeAny(2) (HU_1 ∧ no bridge) [P noBridge_of_topBandK_hyp places BridgeAny ⟹ TopBandK]
+                         ⟸ HU_1 ∧ no bridge of height ≥ 3 excludes cycles  [O, 2 enc #18]
+                         CycleBridgeK(2) (a height-k bridge below a line)  [R s375_cyclebridgek_k2_c7_18]
+                       k=3 on meet-⊥ cycles: ⟸ Bridge(3) ∧ MaxDepth(3)
                ⟸ TopBand(k) = D1′     [P hu_topOut_of_tk (⟹ StageC1), topOut_succ_mono (⟹ TopBandW)]   [R k=2 s374_edgegap_hu1; O k=3]
                    ⟸ TopBandH(k) = D1″ [P th_of_topOut]                                        [R k=2; O k=3, 2 enc, length ≤ 5]
                        ⟸ Bridge(3)       [P noBridge_of_th, bridge_mem_one]                      [O, 2 enc]   
@@ -337,12 +363,15 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                    k=2: TopBandH(2) = UpBandC1(2) [P th_zero] ⟸ GapTwo(2) at t = ⊥              [R s374_edgegap_hu1_k2_c7_18]
 ```
 
-Current open rungs (§34.3z³⁷⁴): every HU-form (HT only at columns above the element) is refuted at k = 2 by one length-6
+Current open rungs (§34.3z³⁷⁵): every rung that allows ⊤ ∈ R_k is refuted at k = 2 (all four s374 models have
+R_2 = L); every rung that forbids it (TopBandK, StageC1⁺, the height-3 bridge form) holds with power in two encodings on
+#18. The lead is MeetFlatFull with open step BridgeExtraction. Earlier note (§34.3z³⁷⁴): every HU-form (HT only at columns above the element) is refuted at k = 2 by one length-6
 model on closure 7 14 10 20 #18, and so are the full-HT forms StageC1(2), EdgeMCcK(2) and LMCcK(2) with global HT_1
 (`s374_stagec1_k2_c7_18`: HT on all of R_1, ⊤ ∈ R_2). Left: **TopBandW(k)** and **C1 in the world**, which use
 ⊤ ∉ R_{k+1}.
-The k = 3 HU-forms (MaxDepth, RelUpBand, TopBandH(3), Bridge(3), CycleBridge) hold only at lengths ≤ 5, where their k = 2
-analogues also held. Then SinkCell and C2. EdgeMCcK (`EdgeCycle.lean`) is the full-HT form; its HU form at depth 2
+The k = 3 HU-forms (MaxDepth, RelUpBand, TopBandH(3), Bridge(3), CycleBridge) were run length-unbounded (the banked k = 3
+HU_2 cycles have length 6–7, §34.3z³⁷⁵ correction); what k = 3 lacks is width. RelUpBand(3)'s gap-2 explanation is gone
+(its base UpBandC1(2) is refuted). Then SinkCell and C2. EdgeMCcK (`EdgeCycle.lean`) is the full-HT form; its HU form at depth 2
 (EdgeGap) is refuted. The k = 2 hinge lemmas
 (`meet_lines`, `line_eq_sup`) use only `height_strictMono` and `eq_of_le_of_height_ge`, so they hold for any strictly
 monotone ρ. Two facts constrain the route. Non-tightness of R_k is used by no proved rung, and can only enter through
@@ -409,6 +438,10 @@ full row of R_{k−2} (§34.3z³⁶⁵).
   from the tightness of R_{k+1} (§34.3z³⁴⁴).
 - Residue statements do not lift along the stage lift, so each level is probed separately (§34.3z³⁴⁴).
 - Do not anchor at a top. A transfer through a modified map must keep R_{k+1} tight (§34.3z³⁴⁶).
+- A C1 proof must use an entry clause of `tight_succ_iff` (R_k low, or a(R_k) low): every C1 rung that allows ⊤ ∈ R_k
+  is refuted at k = 2, and its HT clause alone is what every refuted route used (§34.3z³⁷⁵). A mutant of C1(world) must
+  let ⊤ into R_k; dropping DiagFree or the non-tightness of R_k cannot fail where TopBandK holds
+  (`topBandK_hyp_of_world` uses neither).
 
 ## 5. Set-aside choices
 
@@ -514,32 +547,21 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁷⁴ (direct round; LineGap refuted)
+## 8. NEXT — after §34.3z³⁷⁵ (verdict on brief run 48)
 
-- §34.3z³⁷⁴: the Lean pointer route needs HT only above FLAT lines (`lineColumn`; `pointerFormHinge`, `twoFlatPeaks`
-  generalised). Exact search then refuted LineGap(2), FlatLineGap(2), PeakSink(2) and OnePeak/TwoPeak(2) with one model
-  (`s374_linegap_k2_c7_18`, closure 7 14 10 20 #18, length 6, three PEAKs). TripleExists(2) survives: in that model HT-up
-  at t fails only at columns above one row and no line.
-- Late run: TripleExists(2) and TripleGap(2) are refuted too (`s374_tripleexists_k2_c7_18`: same 6-cycle shape, full
-  HT-up at t, HT failing at the edge meets 1, 6, 7). EdgeGap(2) and GapTwo(2) survive.
-- Later still: ej5 EG6 (EdgeGap, HT at t and every edge meet) is SAT on #18, and the model satisfies all of HU_1 with
-  ⊤ ∉ R_1 (`s374_edgegap_hu1_k2_c7_18`): UpBandC1(2), GapTwo(2), EdgeGap(2), TopBandH(2), TopBand(2) are refuted. The
-  full-HT forms (StageC1, EdgeMCcK, LMCcK(2)) and TopBandW stand; StageC1(2) on #18 is running (`direct375/r_stage_18.txt`,
-  ej5 with world TK1 alone, columns EG6 and NCCr).
-- Then StageC1(2) fell as well (`s374_stagec1_k2_c7_18`: TK_1 holds, ⊤ ∈ R_2), with EdgeMCcK(2) and LMCcK(2).
-- C1 in the world holds on #18 (k = 2): ej5 NCCr under W(2) ∧ DiagFree unsat in 6017 s (`direct375/r_notop_18.txt`;
-  the `noTop` flag drops only the explicit ⊤ ∉ R_3 clause, which the height clause re-imposes, so it is not a mutant).
-- **Brief run 48**: subject **C1 in the world** and **TopBandW(k)** (HU_{k−1} ∧ ⊤ ∉ R_{k+1}). Mission: every HT-only
-  rung is refuted at k = 2 (`s374_linegap_*`, `s374_tripleexists_*`, `s374_edgegap_hu1_*`, `s374_stagec1_*`, all on
-  closure 7 14 10 20 #18, length 6), while C1 in the world holds there. So a proof must use the tightness of R_{k+1}
-  (what puts ⊤, or high elements, into R_2 in `s374_stagec1_k2_c7_18`), not HT. Sharpness witness:
-  `s374_stagec1_k2_c7_18` (TK_1 holds, ⊤ ∈ R_2). A real mutant for C1-in-world (W(k) with R_{k+1} tightness weakened,
-  e.g. heights ≤ k + 3) is owed. Reusable: `hu_of_world`, `topOut_succ_mono`, `tbK`, `noCycleK_world`, the stage lemmas.
-- **Owed:** tg.py EG6/TG6 on #18 (second encoding of the EdgeGap result, `direct375/r_eg6_18.txt`); StageC1(2) on #18;
-  a k = 3 corpus with length-6 room;
-  EdgeFull(3)'s exact run; a second encoding of AbsGapTwo(2); TripleGap at length 6 on #18; closure 7 14 10 20 #8 for
-  TripleExists; a k = 4 corpus with room under HU_3; tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷); HTTa (§34.3z³⁶⁰);
-  second encodings of FullLand(3) and BridgeLand(3); SomeSinkWitness (moot unless TripleFail needs it).
+- §34.3z³⁷⁵: `TopEntry.lean` (17 theorems) decomposes tightness (`tight_succ_iff`) and places TopBandK, TopStageK,
+  StageC1⁺, StageTight and MeetFlatFull below C1(world). TopBandK(2), StageC1⁺(2) and "HU_1 ∧ no bridge of height ≥ 3"
+  hold with power in two encodings on closure 7 14 10 20 #18 (ej375 order lineage, cc8 one-hot lineage). CycleBridgeK(2)
+  is refuted (`s375_cyclebridgek_k2_c7_18`).
+- **Next round (direct):** BridgeExtraction in its smallest case. At k = 2 under HU_1 every minimal cycle has meet ⊥ and
+  length ≥ 4 (`noCycleK_cover_hu`, `noTriangleK_hu`); the target is a bridge (F(⊥,r) = ⊥, F(r,⊤) = ⊤). First the anatomy of
+  which height-3 bridges are forced on #18 (exact: which bridge sets can all be forbidden at once; the bridges in
+  `s375_cyclebridgek_k2_c7_18` include the cycle's six lines), then a Lean attempt via the closure argument the brief
+  suggests (no full point in Φ_⊥ ⟹ the hinge columns close up).
+- **Owed:** width pushes for TopBandK(2) (closure 7 18 10 20 #14 has room; closure 7 20 10 20 #15 mutant pending, see
+  `verdict375/runs.txt`); height 8 at k = 2; a wider k = 3 corpus; the older items: tg.py EG6 on #18, EdgeFull(3),
+  AbsGapTwo(2), a k = 4 corpus with room, tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷), HTTa (§34.3z³⁶⁰), second encodings
+  of FullLand(3) and BridgeLand(3).
 
 ## 9. Source caveats found while rebuilding
 

@@ -1,0 +1,9 @@
+§34.3z³⁷⁶ direct round (BridgeExtraction at k = 2). cc9/cc10/cc11 = verdict375/cc8.py + cycle-set columns; closure 7 14 10 20 #18,
+k = 2, world HU1 (HT at ⊥ and every atom at columns above it, h B >= 4). S = nonempty successor-closed set of height-2
+rows q < λ_q. SAT = a model of HU_1 with such S meeting the column's condition.
+CYL (no line of S is a bridge)          SAT 2817 s  -> LineBridge(2) refuted (lines: 3 flat, 3 full, none both; bridge 19 below one line)
+CYZ (no line of S flat over ⊥)          SAT 3000 s  -> LineFlat(2) refuted; the same model has NO bridge below any line of S
+                                                       -> BridgeBelowLine(2) refuted (CYA run stopped as moot)
+CYF (no line of S full)                 running
+CYN (some line of S neither flat nor full)  running (FlatOrFull)
+CYR (no bridge above any row of S)      running (RowBridge)

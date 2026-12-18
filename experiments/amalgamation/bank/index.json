@@ -1636,5 +1636,12 @@
   "source": "direct376/cc11_CYR_2_HU1_closure_7_14_10_20.json, replayed by cc9/cc11 and verdict375/vrf375.py",
   "statement": "RowBridge(2) (some bridge above a cycle row): no bridge lies above any row of the cycle set.",
   "world": "HU_1 (k = 2)"
+ },
+ {
+  "file": "s376_flatorfull_k2_c7_18.json",
+  "section": "§376",
+  "source": "direct376/cc12_CYQ_2_HU1_closure_7_14_10_20.json, replayed by cc12 (row 17 on a cycle) and verdict375/vrf375.py",
+  "statement": "FlatOrFull(2): under HU_1 every line of a cycle row is flat over ⊥ or full. Refuted: row 17 on the chordless 6-cycle [11,21,23,17,15,14] has line 31 with F(⊥,31) = 6 ≠ ⊥ and F(31,⊤) = 57 ≠ ⊤.",
+  "world": "HU_1 (k = 2)"
  }
 ]

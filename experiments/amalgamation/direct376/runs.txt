@@ -10,4 +10,4 @@ CYN (some row of S with line neither flat nor full)  SAT 3030 s, but that row (1
 CYR (no bridge above any row of S)      SAT 3752 s  -> RowBridge(2) refuted
 CYN with no world                        SAT 246 s (same flaw; superseded by CYQ)
 ej376 NCCN (order lineage): same flaw as CYN (q only in S); stopped
-CYQ (a row ON A CYCLE with line neither flat nor full; rank certificate), HU1 and none  running
+CYQ (a row ON A CYCLE whose line is neither flat nor full; rank certificate): HU1 SAT 3590 s (row 17 on the shortest 6-cycle, line 31) -> FlatOrFull(2) refuted; none (mutant) SAT 1701 s

@@ -241,3 +241,4 @@
 | s376_lineflat_k2_c7_18.json | LineFlat(2) (some line flat over ⊥) and BridgeBelowLine(2) (some bridge below a line): all six lines full, none flat; no bridge below any line of the cycle. | §376 | HU_1 (k = 2) | 63 | 7 | 19 | 1 | g | 1 fixed | 16 |
 | s376_linefull_k2_c7_18.json | LineFull(2) (some line full): all six lines flat over ⊥, none full. | §376 | HU_1 (k = 2) | 63 | 7 | 19 | 1 | g | 1 fixed | 16 |
 | s376_rowbridge_k2_c7_18.json | RowBridge(2) (some bridge above a cycle row): no bridge lies above any row of the cycle set. | §376 | HU_1 (k = 2) | 63 | 7 | 19 | 1 | g | 1 fixed | 16 |
+| s376_flatorfull_k2_c7_18.json | FlatOrFull(2): under HU_1 every line of a cycle row is flat over ⊥ or full. Refuted: row 17 on the chordless 6-cycle [11,21,23,17,15,14] has line 31 with F(⊥,31) = 6 ≠ ⊥ and F(31,⊤) = 57 ≠ ⊤. | §376 | HU_1 (k = 2) | 63 | 7 | 19 | 1 | g | 1 fixed | 16 |

@@ -188,7 +188,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | C2 SinkCert | two encodings with power (brief pc8, ex2); "some source good" fails | §34.3z³⁵³ |
 | SinkCell | must stay a disjunction: SKr (no sink rises) and SKf (no sink is fed) are each SAT on 24/24 lattices (ex4, one encoding) | §34.3z³⁵⁵ |
 | C1 in the world | k = 2: two encodings. k = 3: #11 full world unsat (ex5), #18 full world hit the time cap. Implied on both by StageC1(3) | §34.3z³⁵³, ³⁶¹ |
-| **TopBandK(k)**: HU_{k−1} ∧ ⊤ ∉ R_k exclude cycles | k = 2, closure 7 14 10 20 #18: two encodings with power (ej375 unsat 5162 s, cc8 unsat 4718 s; mutant TopBand(2) SAT in both). Push: closure 7 18 10 20 #14 (w 21) has room (mutant SAT 955 s, ej375) | §34.3z³⁷⁵ |
+| **TopBandK(k)**: HU_{k−1} ∧ ⊤ ∉ R_k exclude cycles | k = 2, closure 7 14 10 20 #18: two encodings with power (ej375 unsat 5162 s, cc8 unsat 4718 s; mutant TopBand(2) SAT in both). Push: closure 7 18 10 20 #14 (w 21): mutant SAT 955 s, TopBandK(2) unsat 7542 s (ej375, one encoding) | §34.3z³⁷⁵ |
 | **Bridge(2) at height 3**: HU_1 ∧ no bridge of height ≥ 3 exclude cycles (implies BridgeAny(2) = MeetFlatFull(2)) | #18: two encodings (ej375 unsat 4546 s, cc8 unsat 4830 s); height-2 form CycleBridgeK(2) refuted (`s375_cyclebridgek_k2_c7_18`) | §34.3z³⁷⁵ |
 | StageC1⁺(k): TK_k excludes cycles | #18: two encodings with power (ej375 5013 s, cc8 4865 s; mutant TK_1 SAT in both). Collapses onto TopStageK ⟸ TopBandK | §34.3z³⁷⁵ |
 | C1 in W⁺(2) (tightness at height k + 2) | #18 one encoding (ej375 unsat 5773 s); implied by TopBandK where TopBandK holds | §34.3z³⁷⁵ |
@@ -558,8 +558,8 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   which height-3 bridges are forced on #18 (exact: which bridge sets can all be forbidden at once; the bridges in
   `s375_cyclebridgek_k2_c7_18` include the cycle's six lines), then a Lean attempt via the closure argument the brief
   suggests (no full point in Φ_⊥ ⟹ the hinge columns close up).
-- **Owed:** width pushes for TopBandK(2) (closure 7 18 10 20 #14 has room; closure 7 20 10 20 #15 mutant pending, see
-  `verdict375/runs.txt`); height 8 at k = 2; a wider k = 3 corpus; the older items: tg.py EG6 on #18, EdgeFull(3),
+- **Owed:** a second encoding of TopBandK(2) on closure 7 18 10 20 #14 (w 21; holds there in ej375); the
+  closure 7 20 10 20 #15 push (see `verdict375/runs.txt`); height 8 at k = 2; a wider k = 3 corpus; the older items: tg.py EG6 on #18, EdgeFull(3),
   AbsGapTwo(2), a k = 4 corpus with room, tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷), HTTa (§34.3z³⁶⁰), second encodings
   of FullLand(3) and BridgeLand(3).
 

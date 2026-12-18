@@ -6,3 +6,7 @@ HU1+TO2, TK2, HU1+BR2, HU1+BR3: first attempts killed by a worker restart (~1.5 
 HU1+TO2 (TopBandK(2))        unsat 4718 s (second attempt)
 HU1+BR3 (Bridge(2) at height 3: HU_1 and no bridge of height >= 3) unsat 4830 s
 TK2 (StageC1⁺(2))             unsat 4865 s
+HU1+BJ0 (mutant: no bridge of height 2 only) SAT 1756 s (vrf375 replays it)
+Width push (ej375, brief's encoding), closure 7 18 10 20 #14 (n 68, H 7, w 21):
+  M = HU1+TO1 (TopBand(2)) SAT 955 s (vrf375: HU_1, st(⊤) = 2, 6-cycle meet ⊥) -> the lattice has room
+  V = HU1+TO2 (TopBandK(2)) unsat 7542 s -> holds with power on a second lattice (one encoding there)

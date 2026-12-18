@@ -242,3 +242,8 @@
 | s376_linefull_k2_c7_18.json | LineFull(2) (some line full): all six lines flat over ⊥, none full. | §376 | HU_1 (k = 2) | 63 | 7 | 19 | 1 | g | 1 fixed | 16 |
 | s376_rowbridge_k2_c7_18.json | RowBridge(2) (some bridge above a cycle row): no bridge lies above any row of the cycle set. | §376 | HU_1 (k = 2) | 63 | 7 | 19 | 1 | g | 1 fixed | 16 |
 | s376_flatorfull_k2_c7_18.json | FlatOrFull(2): under HU_1 every line of a cycle row is flat over ⊥ or full. Refuted: row 17 on the chordless 6-cycle [11,21,23,17,15,14] has line 31 with F(⊥,31) = 6 ≠ ⊥ and F(31,⊤) = 57 ≠ ⊤. | §376 | HU_1 (k = 2) | 63 | 7 | 19 | 1 | g | 1 fixed | 16 |
+| s377_limitwitness_k2_c7_18.json | LimitWitness(2) refuted: cycle (length 7, meet ⊥) under HU_1 with a⊥=⊥, b⊤=⊤; row ⊥ descent ⊤→38→6→⊥, p=6 not full; dual (u=38 flat) also fails | §377 | HU_1 + cycle, k = 2 | 63 | 7 | 19 | 2 | b | 3 no landing | 16 |
+| s377_chaingap_k2.json | HU_1 ∧ a⊥=⊥ ∧ b⊤=⊤ does not give a bridge without a cycle (limit of the bi-fixed world) | §377 | HU_1, TK_0..2, no cycle, k = 2 | 6 | 5 | 1 | 4 | g | 2 fixed | 0 |
+| s377_dualab_bcn_k2_c7_18.json | DualAB mutant: cycle under HU_1 with a coatom w, b w ≠ ⊤ (every-coatom form of DualAB false) | §377 | HU_1 + cycle, k = 2 | 63 | 7 | 19 | 1 | g | 1 fixed | 16 |
+| s377_dualab_bcn_k2_c718_14.json | DualAB mutant: cycle under HU_1 with a coatom w, b w ≠ ⊤ | §377 | HU_1 + cycle, k = 2 | 68 | 7 | 21 | 1 | g | 1 fixed | 17 |
+| s377_dualab_bcn_k3_o11.json | DualAB mutant: cycle under HU_2 with coatoms w, b w ≠ ⊤ | §377 | HU_2 + cycle, k = 3 | 61 | 6 | 17 | 1 | a | 2 cycle | 17 |

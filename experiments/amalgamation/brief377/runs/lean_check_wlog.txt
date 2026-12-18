@@ -1,0 +1,5 @@
+'Mordor.OrbitHeight.mem_of_cut_diagPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.cutMaps_of_bTop_restr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.restr_post_bTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.backGood1At_all_of_diagFree_bTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.cutMaps_all_of_diagFree_bTop' depends on axioms: [propext, Classical.choice, Quot.sound]

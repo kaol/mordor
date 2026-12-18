@@ -1,0 +1,1 @@
+b377_chain_gap_k2.json   {'n': 6, 'k': 2, 'H': 5, 'coatoms': 1, 'HU': [True, True], 'TK': [True, True, True], 'st_top': 3, 'R': [1, 2, 3, 6, 6], 'aBot': 0, 'bTop': 5, 'bTop_is_top': True, 'b_coatoms': [(4, 3)], 'bridges': [], 'botdesc': [5, 4, 3, 2, 1, 0], 'p': 1, 'p_full': False, 'p_above_core_row': False, 'core': [], 'shortest': None, 'meet': None, 'lines': None}

@@ -200,3 +200,5 @@ import Mordor.EdgePolygon
 import Mordor.TripleCell
 import Mordor.PointerCycle
 import Mordor.TopEntry
+import Mordor.BTopWlog
+import Mordor.BiFixed

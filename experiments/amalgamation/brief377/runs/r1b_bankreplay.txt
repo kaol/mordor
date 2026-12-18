@@ -1,0 +1,29 @@
+s360_lmcc_k3_h6.json k 3 {'core': 6, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 25, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 60, 'coat': 6}
+s362_upband_k3_h6.json k 3 {'core': 7, 'HU': True, 'aBot': 0, 'G1': True, 'G2': False, 'p': 8, 'hp': 2, 'G3': False, 'BR': True, 'BYY': False, 'btop': 60, 'coat': 6}
+s362_upband_k3_h7.json k 3 {'core': 7, 'HU': True, 'aBot': 0, 'G1': True, 'G2': False, 'p': 15, 'hp': 2, 'G3': False, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s364_hutk_k3_h7.json k 3 {'core': 10, 'HU': True, 'aBot': 0, 'G1': True, 'G2': False, 'p': 15, 'hp': 2, 'G3': False, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s365_hutb_k3_h6.json k 3 {'core': 8, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 25, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 60, 'coat': 6}
+s365_hutl_k3_h6.json k 3 {'core': 8, 'HU': True, 'aBot': 0, 'G1': True, 'G2': False, 'p': 11, 'hp': 2, 'G3': False, 'BR': True, 'BYY': False, 'btop': 60, 'coat': 6}
+s366_hubk_k3_h6.json k 3 {'core': 9, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 25, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 60, 'coat': 6}
+s366_hulf_k3_h6.json k 3 {'core': 9, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 25, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 60, 'coat': 6}
+s367_cbm_mutant_k3_h6.json k 3 {'core': 9, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 25, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 60, 'coat': 6}
+s374_edgegap_hu1_k2_c7_18.json k 2 {'core': 11, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 38, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s374_stagec1_k2_c7_18.json k 2 {'core': 7, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 32, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s375_cyclebridgek_k2_c7_18.json k 2 {'core': 7, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 38, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s375_stagec1_mutant_k2_c7_18.json k 2 {'core': 8, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 38, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s375_topband_mutant_k2_c7_18.json k 2 {'core': 9, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 32, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s376_flatorfull_k2_c7_18.json k 2 {'core': 6, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 32, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s376_linebridge_k2_c7_18.json k 2 {'core': 8, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 32, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s376_lineflat_k2_c7_18.json k 2 {'core': 8, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 32, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s376_linefull_k2_c7_18.json k 2 {'core': 11, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 38, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+s376_rowbridge_k2_c7_18.json k 2 {'core': 6, 'HU': True, 'aBot': 0, 'G1': True, 'G2': True, 'p': 38, 'hp': 3, 'G3': True, 'BR': True, 'BYY': False, 'btop': 62, 'coat': 6}
+k=2 G1: holds 10/10
+k=3 G1: holds 9/9
+k=2 G2: holds 10/10
+k=3 G2: holds 5/9
+k=2 G3: holds 10/10
+k=3 G3: holds 5/9
+k=2 BR: holds 10/10
+k=3 BR: holds 9/9
+k=2 BYY: holds 0/10
+k=3 BYY: holds 0/9

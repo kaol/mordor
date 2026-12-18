@@ -1,0 +1,5 @@
+k 2 cols ['vac', 'NCCr'] corpus ['closure', '7', '14', '10', '20']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+  [P=HU1+AB0+PNF] #18 n=63 H=7 w=18 vac:SAT NCCr:SAT(X=[] sinks=[] good=[12, 15, 17, 19, 22, 23]) 3751s
+STOPPED by briefer at Fri Dec 18 15:42:11 UTC 2026: P refuted (SAT 3751 s), mutant Q no longer needed

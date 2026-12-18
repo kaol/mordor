@@ -1643,5 +1643,40 @@
   "source": "direct376/cc12_CYQ_2_HU1_closure_7_14_10_20.json, replayed by cc12 (row 17 on a cycle) and verdict375/vrf375.py",
   "statement": "FlatOrFull(2): under HU_1 every line of a cycle row is flat over ⊥ or full. Refuted: row 17 on the chordless 6-cycle [11,21,23,17,15,14] has line 31 with F(⊥,31) = 6 ≠ ⊥ and F(31,⊤) = 57 ≠ ⊤.",
   "world": "HU_1 (k = 2)"
+ },
+ {
+  "file": "s377_limitwitness_k2_c7_18.json",
+  "section": "§377",
+  "source": "brief run 49 r3 (ej377 HU1+AB0+PNF, closure 7 14 10 20 #18)",
+  "statement": "LimitWitness(2) refuted: cycle (length 7, meet ⊥) under HU_1 with a⊥=⊥, b⊤=⊤; row ⊥ descent ⊤→38→6→⊥, p=6 not full; dual (u=38 flat) also fails",
+  "world": "HU_1 + cycle, k = 2"
+ },
+ {
+  "file": "s377_chaingap_k2.json",
+  "section": "§377",
+  "source": "brief run 49 (6-element chain)",
+  "statement": "HU_1 ∧ a⊥=⊥ ∧ b⊤=⊤ does not give a bridge without a cycle (limit of the bi-fixed world)",
+  "world": "HU_1, TK_0..2, no cycle, k = 2"
+ },
+ {
+  "file": "s377_dualab_bcn_k2_c7_18.json",
+  "section": "§377",
+  "source": "brief run 49 r2m (ej377 HU1+BCN, closure 7 14 10 20 #18)",
+  "statement": "DualAB mutant: cycle under HU_1 with a coatom w, b w ≠ ⊤ (every-coatom form of DualAB false)",
+  "world": "HU_1 + cycle, k = 2"
+ },
+ {
+  "file": "s377_dualab_bcn_k2_c718_14.json",
+  "section": "§377",
+  "source": "brief run 49 r5m (ej377 HU1+BCN, closure 7 18 10 20 #14)",
+  "statement": "DualAB mutant: cycle under HU_1 with a coatom w, b w ≠ ⊤",
+  "world": "HU_1 + cycle, k = 2"
+ },
+ {
+  "file": "s377_dualab_bcn_k3_o11.json",
+  "section": "§377",
+  "source": "brief run 49 r4m (ej377 HU2+BCN, closure 7 14 13 20 #11)",
+  "statement": "DualAB mutant: cycle under HU_2 with coatoms w, b w ≠ ⊤",
+  "world": "HU_2 + cycle, k = 3"
  }
 ]

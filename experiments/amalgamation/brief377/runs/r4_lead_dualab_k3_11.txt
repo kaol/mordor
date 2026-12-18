@@ -1,0 +1,6 @@
+k 3 cols ['vac', 'NCCr'] corpus ['closure', '7', '14', '13', '20']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+  [M=HU2+BCN] #11 n=61 H=6 w=17 vac:SAT NCCr:SAT(X=[] sinks=[] good=[25, 26, 27, 30, 39, 40]) 133s
+  [V=HU2+BTN] #11 n=61 H=6 w=17 vac:SAT NCCr:unsat 384s
+TOTAL {('M', 'vac', 'SAT'): 1, ('M', 'NCCr', 'SAT'): 1, ('V', 'vac', 'SAT'): 1, ('V', 'NCCr', 'unsat'): 1}

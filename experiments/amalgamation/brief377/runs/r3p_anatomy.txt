@@ -1,0 +1,10 @@
+row bot descent [62, 38, 6, 0] heights [7, 3, 1, 0]
+ point 62 h 7 flat F(bot,x)= 38 full F(x,top)= 62 is_full True
+ point 38 h 3 flat F(bot,x)= 6 full F(x,top)= 62 is_full True
+ point 6 h 1 flat F(bot,x)= 0 full F(x,top)= 52 is_full False
+ point 0 h 0 flat F(bot,x)= 0 full F(x,top)= 38 is_full False
+column top ascent [0, 38, 62] heights [0, 3, 7]
+ point 0 h 0 F(bot,x)= 0 flat True
+ point 38 h 3 F(bot,x)= 6 flat False
+ point 62 h 7 F(bot,x)= 38 flat False
+F(bot,top)= 38

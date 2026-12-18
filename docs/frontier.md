@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁷⁵
+# Frontier — kaol/mordor @ §34.3z³⁷⁶
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷⁵, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷⁶, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(230 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(235 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -326,6 +326,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                        k=2: = BridgeAny(2) (HU_1 ∧ no bridge) [P noBridge_of_topBandK_hyp places BridgeAny ⟹ TopBandK]
                          ⟸ HU_1 ∧ no bridge of height ≥ 3 excludes cycles  [O, 2 enc #18]
                          CycleBridgeK(2) (a height-k bridge below a line)  [R s375_cyclebridgek_k2_c7_18]
+                         named places, all R (§³⁷⁶, s376_*): a line is a bridge / flat / full; every line flat or full;
+                           a bridge below a line; a bridge above a cycle row
                        k=3 on meet-⊥ cycles: ⟸ Bridge(3) ∧ MaxDepth(3)
                ⟸ TopBand(k) = D1′     [P hu_topOut_of_tk (⟹ StageC1), topOut_succ_mono (⟹ TopBandW)]   [R k=2 s374_edgegap_hu1; O k=3]
                    ⟸ TopBandH(k) = D1″ [P th_of_topOut]                                        [R k=2; O k=3, 2 enc, length ≤ 5]
@@ -389,6 +391,7 @@ One line per route, in order. Banked reasons are in §2c.
 - Restriction to a cut F ⊓ w (§34.3z³⁴⁸–³⁵⁰): the no-cut world is the main case, because the base rows of R_{k−1} join
   to ⊤.
 - Collapse at q, the virtual top row, a raise of non-base rows (§34.3z³⁵¹).
+- Name the place of the forced bridge at k = 2 (a line, below a line, above a row; lines flat or full), §34.3z³⁷⁶.
 - An extremal landing (min, max, exiting) carries the cell (§34.3z³⁵²).
 - EverySinkGood (§34.3z³⁵³). GoodIsSink (§34.3z³⁵⁷).
 - C1 from one lower row's HT:
@@ -547,21 +550,21 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁷⁵ (verdict on brief run 48)
+## 8. NEXT — after §34.3z³⁷⁶ (direct round; no named place for the bridge)
 
-- §34.3z³⁷⁵: `TopEntry.lean` (17 theorems) decomposes tightness (`tight_succ_iff`) and places TopBandK, TopStageK,
-  StageC1⁺, StageTight and MeetFlatFull below C1(world). TopBandK(2), StageC1⁺(2) and "HU_1 ∧ no bridge of height ≥ 3"
-  hold with power in two encodings on closure 7 14 10 20 #18 (ej375 order lineage, cc8 one-hot lineage). CycleBridgeK(2)
-  is refuted (`s375_cyclebridgek_k2_c7_18`).
-- **Next round (direct):** BridgeExtraction in its smallest case. At k = 2 under HU_1 every minimal cycle has meet ⊥ and
-  length ≥ 4 (`noCycleK_cover_hu`, `noTriangleK_hu`); the target is a bridge (F(⊥,r) = ⊥, F(r,⊤) = ⊤). First the anatomy of
-  which height-3 bridges are forced on #18 (exact: which bridge sets can all be forbidden at once; the bridges in
-  `s375_cyclebridgek_k2_c7_18` include the cycle's six lines), then a Lean attempt via the closure argument the brief
-  suggests (no full point in Φ_⊥ ⟹ the hinge columns close up).
-- **Owed:** a second encoding of TopBandK(2) on closure 7 18 10 20 #14 (w 21; holds there in ej375); the
-  closure 7 20 10 20 #15 push (see `verdict375/runs.txt`); height 8 at k = 2; a wider k = 3 corpus; the older items: tg.py EG6 on #18, EdgeFull(3),
-  AbsGapTwo(2), a k = 4 corpus with room, tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷), HTTa (§34.3z³⁶⁰), second encodings
-  of FullLand(3) and BridgeLand(3).
+- §34.3z³⁷⁵: `TopEntry.lean`; TopBandK(2), StageC1⁺(2), "HU_1 ∧ no bridge of height ≥ 3" hold with power in two
+  encodings on closure 7 14 10 20 #18; TopBandK(2) also on closure 7 18 10 20 #14 (w 21, one encoding).
+- §34.3z³⁷⁶: every named place for the forced bridge is refuted (`s376_*`): it is not a line, not below a line, not above
+  a cycle row, and lines need not be flat or full.
+- **Brief run 49**: subject **BridgeExtraction** (a minimal cycle under HU_{k−1} produces r with F(t,r) ≤ t and
+  F(r,⊤) = ⊤, t the meet), equivalently TopBandK. Failure signature to break: naming one witness (an element, a line, a
+  place relative to the cycle). At k = 2 the cycle forces a ⊥ = ⊥ (`cycle_above_aBot`, meet ⊥), so R_1 = ↓Φ_⊥ (Φ_⊥ the
+  flat set) and ⊤ ∈ R_2 ⟺ Φ_⊥ has a full point or b ⊤ ∈ Φ_⊥ (`mem_succ_iff`; check at source). Sharpness witnesses:
+  `s375_cyclebridgek_k2_c7_18` (no height-2 bridge), the `s376_*` models, `s374_edgegap_hu1_k2_c7_18` (⊤ ∉ R_1 is not
+  enough).
+- **Owed:** a second encoding of TopBandK(2) on closure 7 18 10 20 #14; the closure 7 20 10 20 #15 push; height 8 at k = 2;
+  a wider k = 3 corpus; the older items: tg.py EG6 on #18, EdgeFull(3), AbsGapTwo(2), a k = 4 corpus with room, tall 10 4
+  #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷), HTTa (§34.3z³⁶⁰), second encodings of FullLand(3) and BridgeLand(3).
 
 ## 9. Source caveats found while rebuilding
 

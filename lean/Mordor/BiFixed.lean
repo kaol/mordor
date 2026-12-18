@@ -247,4 +247,33 @@ theorem prefixed_bTop {t : α} (ht : t ≤ b F (⊤ : α)) : F t (b F (⊤ : α)
 theorem prefixed_topDesc_sup (t J : α) : F t (F t (⊤ : α) ⊔ J) ≤ F t (⊤ : α) ⊔ J :=
   ((F t).mono le_top).trans le_sup_left
 
+/-- **TopBandK ⟹ TopBandA's hypotheses, unconditionally** (§34.3z³⁷⁷): a full row `r ∈ R_j` has `a r = ⊤`, so `⊤ ∈ R_{j+1}`.
+Hence TopBandA(k) ("HU_{k−1} ∧ no full row in R_{k−1} ⟹ no cycle") implies TopBandK(k). -/
+theorem noFull_of_top_not_mem {j : ℕ} (h : (⊤ : α) ∉ Rk F (j + 1)) : ∀ r ∈ Rk F j, F r (⊤ : α) ≠ ⊤ := by
+  intro r hr hfull
+  exact h (mem_succ_iff.2 (Or.inr (Or.inl ⟨r, hr, by rw [a_eq_top_iff.2 hfull]⟩)))
+
+/-- Under `b ⊤ = ⊤`, "no full row in R_j" gives `⊤ ∉ R_{j+1}` (the converse of `noFull_of_top_not_mem`). -/
+theorem top_not_mem_of_noFull (hbT : b F (⊤ : α) = ⊤) (htop0 : (⊤ : α) ≠ ⊥) {j : ℕ}
+    (h : ∀ r ∈ Rk F j, F r (⊤ : α) ≠ ⊤) : (⊤ : α) ∉ Rk F (j + 1) := by
+  intro hm
+  obtain ⟨r, hr, hf⟩ := (top_mem_iff_full_of_bTop hbT htop0 j).1 hm
+  exact h r hr hf
+
+/-- **The world gives TopBandA's hypotheses** (§34.3z³⁷⁷): `HU_{k−1}` and no full row in `R_{k−1}`. Needs no `b ⊤ = ⊤`:
+`topBandK_hyp_of_world` gives `⊤ ∉ R_k`, and `noFull_of_top_not_mem` turns it into no full row. -/
+theorem topBandA_hyp_of_world {H k : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : NoChain α (H + 1)) (hk : 1 ≤ k)
+    (hk1 : ∀ z ∈ Rk F (k + 1), height H z ≤ k + 1) (htop : (⊤ : α) ∉ Rk F (k + 1)) :
+    HU F H k (k - 1) ∧ ∀ r ∈ Rk F (k - 1), F r (⊤ : α) ≠ ⊤ := by
+  obtain ⟨hu, hk'⟩ := topBandK_hyp_of_world IH hn hk hk1 htop
+  refine ⟨hu, noFull_of_top_not_mem ?_⟩
+  rwa [Nat.sub_add_cancel hk]
+
+/-- C1 in the world from TopBandA (§34.3z³⁷⁷). -/
+theorem c1World_of_topBandA {H k : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : NoChain α (H + 1)) (hk : 1 ≤ k)
+    (Cyc : Prop) (hTBA : HU F H k (k - 1) → (∀ r ∈ Rk F (k - 1), F r (⊤ : α) ≠ ⊤) → ¬ Cyc)
+    (hk1 : ∀ z ∈ Rk F (k + 1), height H z ≤ k + 1) (htop : (⊤ : α) ∉ Rk F (k + 1)) : ¬ Cyc :=
+  let h := topBandA_hyp_of_world IH hn hk hk1 htop
+  hTBA h.1 h.2
+
 end Mordor.OrbitHeight

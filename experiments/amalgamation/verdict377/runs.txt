@@ -1,0 +1,26 @@
+§34.3z³⁷⁷ verdict on brief run 49 — worker runs (cc lineage, independent of brief377/probes/ej377.py)
+
+Encodings (all one-hot, world flags replayed on every SAT model; see the docstrings):
+- cc13.py = cc8.py + world flags BTN (b ⊤ ≠ ⊤: some x ≠ ⊤ with F(x,⊤) ≤ x) and BCN (some coatom w with b w ≠ ⊤).
+  Column CY: SAT = some successor-closed set of height-k rows q < λ_q (a cycle exists).
+- cc14.py = cc13.py + PT / PTm (PrefixTop at k = 2; PTm drops the prefixed condition).
+- cc15.py = cc14.py + PTb (PTm with S of meet ⊥).
+- cc16.py = cc15.py + PTc (PTm in a model with no cycle above any height-(k−1) element).
+Every SAT model below was also replayed by verdict375/vrf375.py plus a b/a/coatom check (worker brute force).
+
+Smoke tests (closure 6 12 9 8, k = 2): HU1+BTN and HU1+BCN unsat 8/8 (no HU_1 cycles there); BTN and BCN alone
+SAT 7/8. PT/PTm under HU1 unsat 8/8 (silent); with no world PT SAT 6/8, PTm 6/8, PTb 6/8, PTc 2/8.
+
+DualAB (HU_{k−1} and a cycle force b ⊤ = ⊤); mutant BCN:
+  closure 7 14 10 20 #18, k=2: HU1+BTN CY unsat 4932 s | HU1+BCN CY SAT 2074 s (cycle [8,15,17,23,21,19], coatom 56)
+  closure 7 14 13 20 #11, k=3: HU2+BTN CY unsat 3239 s | HU2+BCN CY SAT 1641 s (cycle [32,33,26,27,29,28], coatoms 54,56,58)
+  closure 7 18 10 20 #14, k=2: HU1+BCN CY SAT 2260 s (cycle [11,14,15,17,13,22], coatom 64) | HU1+BTN: BTN14_RESULT
+  -> with the brief's ej377 (unsat 5380 s / 384 s / 6699 s; mutants SAT): holds with power in two encodings on #18
+     and #11; #14 BTN14_STATUS.
+
+PrefixTop(2) / JoinTop(2) on closure 7 14 10 20 #18:
+  PTm HU1: unsat 3007 s  => JoinTop(2): under HU_1 the lines of every cycle set join to ⊤ (implies PrefixTop(2)).
+  PT HU1: stopped (implied by PTm unsat; r_PT_HU1_18_stopped.txt).
+  Mutants: PTm HU0 SAT 127 s (bounded set is a triangle above atom 4: depth 1, excluded under HU_1 anyway);
+           PTb HU0 SAT 276 s (S has meet ⊥ but contains the triangle [11,14,15] above atom 1: still depth 1);
+           PTc HU0 (no cycle above any atom): PTC_RESULT

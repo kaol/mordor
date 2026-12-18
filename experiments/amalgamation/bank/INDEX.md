@@ -247,3 +247,4 @@
 | s377_dualab_bcn_k2_c7_18.json | DualAB mutant: cycle under HU_1 with a coatom w, b w ≠ ⊤ (every-coatom form of DualAB false) | §377 | HU_1 + cycle, k = 2 | 63 | 7 | 19 | 1 | g | 1 fixed | 16 |
 | s377_dualab_bcn_k2_c718_14.json | DualAB mutant: cycle under HU_1 with a coatom w, b w ≠ ⊤ | §377 | HU_1 + cycle, k = 2 | 68 | 7 | 21 | 1 | g | 1 fixed | 17 |
 | s377_dualab_bcn_k3_o11.json | DualAB mutant: cycle under HU_2 with coatoms w, b w ≠ ⊤ | §377 | HU_2 + cycle, k = 3 | 61 | 6 | 17 | 1 | a | 2 cycle | 17 |
+| s377_jointop_hu0_k2_c7_18.json | JoinTop(2)/PrefixTop(2) mutant: under HU_0 with no cycle above any atom, the 5-cycle [15,19,20,21,18] (meet ⊥) lies in a cycle set whose lines are all below the coatom 61, and F(⊥,61) ≤ 61. HT fails at atoms 1, 6, 7. | §377 | HU_0, no depth-1 cycle (k = 2) | 63 | 7 | 19 | 2 | b | 4 cycle | 16 |

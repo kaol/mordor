@@ -1678,5 +1678,12 @@
   "source": "brief run 49 r4m (ej377 HU2+BCN, closure 7 14 13 20 #11)",
   "statement": "DualAB mutant: cycle under HU_2 with coatoms w, b w ≠ ⊤",
   "world": "HU_2 + cycle, k = 3"
+ },
+ {
+  "file": "s377_jointop_hu0_k2_c7_18.json",
+  "section": "§377",
+  "source": "verdict377/cc16_PTc_2_HU0_closure_7_14_10_20.json (closure 7 14 10 20 #18), replayed by cc16 and verdict375/vrf375.py",
+  "statement": "JoinTop(2)/PrefixTop(2) mutant: under HU_0 with no cycle above any atom, the 5-cycle [15,19,20,21,18] (meet ⊥) lies in a cycle set whose lines are all below the coatom 61, and F(⊥,61) ≤ 61. HT fails at atoms 1, 6, 7.",
+  "world": "HU_0, no depth-1 cycle (k = 2)"
  }
 ]

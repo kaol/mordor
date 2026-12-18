@@ -1,0 +1,3 @@
+k 2 cols ['PTb'] world HU0 corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #18 n=63 H=7 PTb:SAT(rows=[11, 14, 15, 18, 19]) 276s
+TOTAL {('PTb', 'SAT'): 1}

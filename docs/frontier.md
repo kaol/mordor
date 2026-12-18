@@ -1,4 +1,4 @@
-# Frontier — kaol/mordor @ §34.3z³⁷⁶
+# Frontier — kaol/mordor @ §34.3z³⁷⁷
 
 Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷⁶, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
@@ -179,6 +179,16 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
     `topBandK_hyp_of_topStageK_hyp`, `topStageK_hyp_of_tk`, `noBridge_of_topBandK_hyp`, `c1World_of_topBandK`.
   - Payoff of MeetFlatFull: `top_mem_of_meetFlatFull` (⊤ ∈ R_{h t + 2}), `line_prefixed`, `noMeetFlatFull_world`,
     `top_mem_k_of_meetFlatFull`, **`noFlatFull_cycle_world`** (in the world no point flat over a cycle's meet is full).
+- §34.3z³⁷⁷ (`BTopWlog.lean`, `BiFixed.lean`; brief run 49 plus four worker lemmas):
+  - **b ⊤ = ⊤ is free on the CutMaps chain**: `cutMaps_all_of_diagFree_bTop` (induction on edge-height; if b ⊤ ≠ ⊤, Cut
+    on [⊥, b ⊤] gives Cut for F, `cutMaps_of_bTop_restr`), with `restr_post_bTop`, `mem_of_cut_diagPre`,
+    `backGood1At_all_of_diagFree_bTop`. With `a_bot_of_diagFree` the residue is the bi-fixed world a ⊥ = ⊥ ∧ b ⊤ = ⊤.
+  - `aBot_eq_bot_of_cycle_hu2` (k = 2: HU_1 and a cycle force a ⊥ = ⊥), `aBot_height_of_cycle_hu`, `rows_above_aBot`.
+  - `mem_one_iff_flat_of_aBot` (R_1 = Φ_⊥), `top_mem_two_iff_of_aBot` (⊤ ∈ R_2 ⟺ F ⊥ ⊤ = ⊥ ∨ ∃ bridge ∨ F(⊥, b ⊤) = ⊥).
+  - `top_mem_succ_iff_of_bTop`, `top_mem_iff_full_of_bTop`, `top_mem_two_iff_bridge`, `topBandK2_iff_bridge`.
+  - `noFull_of_top_not_mem`, `top_not_mem_of_noFull`, `topBandA_hyp_of_world`, `c1World_of_topBandA` (TopBandA rung).
+  - Tools: `desc_le_bTop`, `edge_below_bTop`, `prefixed_bTop`, `row_meets_topDesc`, `prefixed_topDesc_sup`,
+    `top_mem_two_of_botDescFull`, `exists_le_height_eq`, `eq_bot_of_height_zero`, `b_eq_bot_iff`, `a_eq_top_iff`.
 
 ### 2b. Open [O]
 
@@ -189,6 +199,9 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | SinkCell | must stay a disjunction: SKr (no sink rises) and SKf (no sink is fed) are each SAT on 24/24 lattices (ex4, one encoding) | §34.3z³⁵⁵ |
 | C1 in the world | k = 2: two encodings. k = 3: #11 full world unsat (ex5), #18 full world hit the time cap. Implied on both by StageC1(3) | §34.3z³⁵³, ³⁶¹ |
 | **TopBandK(k)**: HU_{k−1} ∧ ⊤ ∉ R_k exclude cycles | k = 2, closure 7 14 10 20 #18: two encodings with power (ej375 unsat 5162 s, cc8 unsat 4718 s; mutant TopBand(2) SAT in both). Push: closure 7 18 10 20 #14 (w 21): mutant SAT 955 s, TopBandK(2) unsat 7542 s (ej375, one encoding) | §34.3z³⁷⁵ |
+| **TopBandA(k)**: HU_{k−1} ∧ no full row in R_{k−1} exclude cycles (⟹ TopBandK; ⟺ under b ⊤ = ⊤) | k = 2 on #18: follows from TopBandK(2) and DualAB(2), each in two encodings on #18 (with a cycle, b ⊤ = ⊤, so no full row in R_1 gives ⊤ ∉ R_2) | §34.3z³⁷⁷ |
+| **DualAB(k)**: HU_{k−1} and a cycle force b ⊤ = ⊤ (not needed on the main line: b ⊤ = ⊤ is free) | two encodings with power: #18 k = 2 (ej377 unsat 5380 s, cc13 unsat 4932 s), #11 k = 3 (ej377 384 s, cc13 3239 s); #14 w 21 k = 2 (ej377 6699 s; cc13 BTN14_STATUS); mutant BCN (every coatom has b w = ⊤) SAT in both encodings everywhere | §34.3z³⁷⁷ |
+| **JoinTop(2)**: under HU_1 the lines of every cycle set join to ⊤ (⟹ PrefixTop(2), which kills DualAB's inside case) | #18: cc14 PTm unsat 3007 s; ej377j NCCj EJJ_STATUS. Calibrated mutant (HU_0, no cycle above an atom) SAT: cc16 1676 s (`s377_jointop_hu0_k2_c7_18`), ej377j NCCk EJK_STATUS | §34.3z³⁷⁷ |
 | **Bridge(2) at height 3**: HU_1 ∧ no bridge of height ≥ 3 exclude cycles (implies BridgeAny(2) = MeetFlatFull(2)) | #18: two encodings (ej375 unsat 4546 s, cc8 unsat 4830 s); height-2 form CycleBridgeK(2) refuted (`s375_cyclebridgek_k2_c7_18`) | §34.3z³⁷⁵ |
 | StageC1⁺(k): TK_k excludes cycles | #18: two encodings with power (ej375 5013 s, cc8 4865 s; mutant TK_1 SAT in both). Collapses onto TopStageK ⟸ TopBandK | §34.3z³⁷⁵ |
 | C1 in W⁺(2) (tightness at height k + 2) | #18 one encoding (ej375 unsat 5773 s); implied by TopBandK where TopBandK holds | §34.3z³⁷⁵ |
@@ -253,11 +266,18 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | PeakDominator(2): under LH some closed c (t ≤ c ≤ T, below a line) dominates every row of every PEAK | no closed dominator in two LH models with two sinks (verdict373/dom373.py); on triple-free cycles it contradicts `pointerForm` | `s373_sinkwitness_k2_c7_11`, `s370_m3_triple_k2_c12_m36` §34.3z³⁷³ |
 | #PEAK ≤ #SINK; ValleyWitness (mutants of PeakSink, SinkWitness) | brief373 ej373 PM5, SV5/SV6; re-checked by dom373 | `s373_peakLeSink_k2_c40_10`, `s373_valleywitness_k2_c40_12`, `_m6` §34.3z³⁷³ |
 | NoPeak, PX, EdgeD; "some row ≤ D" as the open step | bank replay (10/10 LH cycles have two peaks, no D-row); not needed by `closing_at` | samples, §34.3z³⁷³ |
+| LimitWitness(2) (p, last nonzero point of row ⊥'s descent, is full), its dual (u flat), F(⊥, ⊤) a bridge | brief377 ej377 r3 (HU1+AB0+PNF, 3751 s); re-checked by vrf375 | `s377_limitwitness_k2_c7_18` §34.3z³⁷⁷ |
+| HU_1 ∧ a ⊥ = ⊥ ∧ b ⊤ = ⊤ ⟹ bridge (no cycle) | 6-element chain | `s377_chaingap_k2` §34.3z³⁷⁷ |
+| BCN: every coatom w has b w = ⊤ in an HU cycle model (DualAB's mutant) | ej377 and cc13 on #18, #14, #11 | `s377_dualab_bcn_*` §34.3z³⁷⁷ |
 Moot because their only payoff is proved (§34.3z³⁴⁴): FeedChain, bq, S, MinLevelW(k ≥ 2), EntryCert, D1, A3, DLGood,
 ExactlyOne, DPartner, DepthExchange. BlockedLine (§34.3z³⁵⁷) was MCc's decisive step, and MCc is refuted. D1 (§34.3z³⁶²) is
 superseded by D1′ and then D1″.
 
 ### 2d. Unverified [U]
+
+- Bi-fixed anatomy, samples only (§34.3z³⁷⁷, brief377 bankreplay377 on the 19 banked HU cycle models): b ⊤ = ⊤ in all;
+  row ⊥'s descent has length 2 in all (exact search on #18 reaches 3, s377_limitwitness); the least F_t-prefixed
+  element above the lines is ⊤ in all (PrefixTop, silent); meet ⊥; at k = 3, F(⊥, ⊤) not full in 4/9.
 
 - PeakSink anatomy, samples only (§34.3z³⁷³, `verdict373/dom373.py` on 29 stored LH cycle instances, lengths 5–6): exactly
   two PEAKs in every sampled cycle (false in general: `s374_linegap_k2_c7_18` has three), domination peaks = PEAKs, #SINK ≥ 1; the two peaks share one third point p and D = p where
@@ -293,6 +313,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
  ⟸ RestartGood ∀k              [P cutMaps_of_restartGood]
  ⟸ BackGood1 ∀k                [P restartGood_of_backGood1]   (k=0,1: P backGood1At_zero, backGood1_one_all)
  ⟸ ResGood(k) ∀k≥2, residue    [P backGood1_all_of_diagFree, cutMaps_all_of_diagFree]          [O, 2 enc §³⁴⁴]
+     (bi-fixed world: the residue may assume b ⊤ = ⊤ [P cutMaps_all_of_diagFree_bTop, §³⁷⁷] and a ⊥ = ⊥
+      [P a_bot_of_diagFree]; so every rung below may be proved there)
      ResGood ⟺ CellK [P isGood_iff_cellK] ⟺ ExitCell [P isGood_iff_exitCell]
              ⟺ PhiCert [P good_of_phiCert + phiCert_of_resGood_ohBelow/_le_four]
              ⟺ rise ∨ b(λ_q)=q [P isGood_iff_feeder_ohBelow] ⟺ raise cell [P isGood_iff_raiseCell]   [N]
@@ -320,10 +342,18 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                        ⟸ TopBandK(k)  [P topBandK_hyp_of_topStageK_hyp]
            ⟸ TopBandW(k): HU_{k−1} ∧ ⊤ ∉ R_{k+1} ⟹ no cycle  [P hu_of_world]   [O; the k=2 counterexample has ⊤ ∈ R_2]
                ⟸ TopBandK(k): HU_{k−1} ∧ ⊤ ∉ R_k ⟹ no cycle  [P topBandK_hyp_of_topBandW_hyp]   [O, k=2 2 enc #18 (§³⁷⁵)]
+                 ⟸ TopBandA(k): HU_{k−1} ∧ no full row (F r ⊤ = ⊤) in R_{k−1} ⟹ no cycle  [P noFull_of_top_not_mem;
+                    ⟺ TopBandK under b ⊤ = ⊤: top_not_mem_of_noFull, top_mem_iff_full_of_bTop; world gives its
+                    hypotheses with no WLOG: topBandA_hyp_of_world (§³⁷⁷)]
                    ⟸ MeetFlatFull(k): every minimal HU_{k−1} cycle has r flat over its meet t and full
                        [P top_mem_k_of_meetFlatFull (depth ≥ 2 from noCycleK_cover_hu); ⟹ C1(world) directly by
                         noFlatFull_cycle_world]   open step: BridgeExtraction
-                       k=2: = BridgeAny(2) (HU_1 ∧ no bridge) [P noBridge_of_topBandK_hyp places BridgeAny ⟹ TopBandK]
+                       k=2: BridgeAny(2) (HU_1 ∧ no bridge) ⟹ TopBandK(2) [P noBridge_of_topBandK_hyp]; equality only
+                         with b ⊤ = ⊤ [P topBandK2_iff_bridge, top_mem_two_iff_bridge] (free: cutMaps_all_of_diagFree_bTop);
+                         without it the b-route b ⊤ ∈ Φ_⊥ is a gap (exact: top_mem_two_iff_of_aBot)
+                         LimitWitness(2) (p, last nonzero point of row ⊥'s descent, is full) [P payoff
+                           top_mem_two_of_botDescFull]  [R s377_limitwitness_k2_c7_18; dual u flat and "F ⊥ ⊤ bridge" R too]
+                         "HU_1 ∧ a ⊥ = ⊥ ∧ b ⊤ = ⊤ ⟹ bridge" without a cycle  [R s377_chaingap_k2]
                          ⟸ HU_1 ∧ no bridge of height ≥ 3 excludes cycles  [O, 2 enc #18]
                          CycleBridgeK(2) (a height-k bridge below a line)  [R s375_cyclebridgek_k2_c7_18]
                          named places, all R (§³⁷⁶, s376_*): a line is a bridge / flat / full; every line flat or full;
@@ -342,7 +372,9 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                               (= UpBand at gap 2 on [t,⊤]; at t = ⊥, gap 3, it is UpBandC1(3): R s362)
                            ⟹ row ⊥ reaches ⊥ before the cycle's slowest landing [P cycle_above_botDesc, botDesc_lowStep]
                            ⟺ LandMeet(k): every cycle's landings meet in ⊥  [N landBound_bot_of_rowBound, rowBound_bot_of_landBound]
-                           ⟹ AB(k): a cycle forces a ⊥ = ⊥  [P cycle_above_aBot; vacuous in the residue: a_bot_of_diagFree]
+                           ⟹ AB(k): a cycle forces a ⊥ = ⊥  [P cycle_above_aBot; automatic in the residue: a_bot_of_diagFree;
+                              at k = 2 a theorem under HU_1 with no MaxDepth: aBot_eq_bot_of_cycle_hu2; in general
+                              h(a ⊥) + 2 ≤ k: aBot_height_of_cycle_hu (§³⁷⁷)]
                            depth 2 (any k) ⟸ GapTwo(k) with t := the meet  [p §³⁷⁰; LevelTransfer not needed]
                              GapTwo(k) ⟸ EdgeGap(k) (HT at t and every edge meet) ⟸ TripleGap(k)   [all R at k=2: s374_edgegap_hu1, s374_tripleexists]
                                TripleGap [R at k=2: s374_tripleexists_k2_c7_18] ⟸ PolygonGap [P] ∧ FlatTriple(k) [R with it]
@@ -460,7 +492,7 @@ full row of R_{k−2} (§34.3z³⁶⁵).
 | weakening C1 to "a sink exists" | gains nothing: the girth-5 model has no sink under HT at ⊥; needs finite L anyway | §34.3z³⁵⁷ |
 | per-edge lower rows / one T for all F s | collapse onto `noCycleK_cover` (`splitClose_collapse`) | §34.3z³⁵⁷ |
 | HT-band routes and DepthBound via HTTa | replaced by the stage version StageC1 | §34.3z³⁶¹ |
-| NB as a separate rung | it is OHAt below k (`nb_of_ohBelow`) | §34.3z³⁶³ |
+| NB as a separate rung | it is OHAt below k (`nb_of_ohBelow`). NB at ⊤ is different: it is the WLOG b ⊤ = ⊤, now on the CutMaps chain (`cutMaps_all_of_diagFree_bTop`, §34.3z³⁷⁷) | §34.3z³⁶³, ³⁷⁷ |
 
 ## 6. Vacuity and untestability map
 
@@ -475,6 +507,9 @@ full row of R_{k−2} (§34.3z³⁶⁵).
   closure 6 12 9 8 #2, #4 without HT); at k = 3 on #11 and #18, length 5. Length-4 mutant runs were unsat everywhere.
 - **TH_0** holds outright (`th_zero`). So TopBandH, the TL/TH split and D1″ have content only at k ≥ 3.
 - **DepthBound** is automatic at k = 2. At k = 2 the local and global HT readings agree (§34.3z³⁵⁷, ³⁶⁰).
+- **Room dimensions added §34.3z³⁷⁷**: the length of row ⊥'s descent (2 in every banked HU cycle model; exact search on
+  #18 reaches 3, `s377_limitwitness_k2_c7_18`) and the number of lower covers of ⊤ (#18: 6 coatoms, heights 5 and 6;
+  #11: 6). Any statement naming a point on row ⊥'s descent must be run with that length free.
 - **k = 3 on the tall 9 x 1 8 corpora** had "no room (no open shapes)" (§34.3z³⁶⁰). At k = 3 MCc was silent on every
   corpus (§34.3z³⁵⁷), so k = 3 C1, CycCover and HTPoly runs there are weak. The one exception is the MC/MCc separation on
   tall 9 6 #5 (§34.3z³⁵⁸). Open k = 3 shapes live only on closure 7 14 13 20 #11 and
@@ -550,21 +585,26 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁷⁶ (direct round; no named place for the bridge)
+## 8. NEXT — after §34.3z³⁷⁷ (verdict on brief run 49: the bi-fixed world)
 
-- §34.3z³⁷⁵: `TopEntry.lean`; TopBandK(2), StageC1⁺(2), "HU_1 ∧ no bridge of height ≥ 3" hold with power in two
-  encodings on closure 7 14 10 20 #18; TopBandK(2) also on closure 7 18 10 20 #14 (w 21, one encoding).
-- §34.3z³⁷⁶: every named place for the forced bridge is refuted (`s376_*`): it is not a line, not below a line, not above
-  a cycle row, and lines need not be flat or full.
-- **Brief run 49**: subject **BridgeExtraction** (a minimal cycle under HU_{k−1} produces r with F(t,r) ≤ t and
-  F(r,⊤) = ⊤, t the meet), equivalently TopBandK. Failure signature to break: naming one witness (an element, a line, a
-  place relative to the cycle). At k = 2 the cycle forces a ⊥ = ⊥ (`cycle_above_aBot`, meet ⊥), so R_1 = ↓Φ_⊥ (Φ_⊥ the
-  flat set) and ⊤ ∈ R_2 ⟺ Φ_⊥ has a full point or b ⊤ ∈ Φ_⊥ (`mem_succ_iff`; check at source). Sharpness witnesses:
-  `s375_cyclebridgek_k2_c7_18` (no height-2 bridge), the `s376_*` models, `s374_edgegap_hu1_k2_c7_18` (⊤ ∉ R_1 is not
-  enough).
+- §34.3z³⁷⁶: every named place for the forced bridge is refuted (`s376_*`).
+- §34.3z³⁷⁷: b ⊤ = ⊤ is free on the CutMaps chain (`cutMaps_all_of_diagFree_bTop`), so the residue is the bi-fixed world
+  a ⊥ = ⊥ ∧ b ⊤ = ⊤. There ⊤ ∈ R_k ⟺ some full row lies in R_{k−1} (TopBandK ⟺ TopBandA), and at k = 2 TopBandK(2) ⟺
+  BridgeAny(2). DualAB (a cycle under HU forces b ⊤ = ⊤) holds in two encodings on #18 and #11. LimitWitness(2) is
+  refuted (row ⊥'s descent of length 3). JoinTop(2) (a cycle's lines join to ⊤) holds with power on #18.
+- **Next: direct round** on BridgeExtraction in the bi-fixed world. At k = 2: HU_1 ∧ a ⊥ = ⊥ ∧ b ⊤ = ⊤ ∧ a cycle ⟹
+  Φ_⊥ ∩ a⁻¹(⊤) ≠ ∅. Two routes on file, neither probed: a closure contrapositive (if Φ_⊥ has no full point, Φ_⊥ ∪
+  {non-full points} closes up to a set excluding the cycle's lines) and a count over the down-set and the up-set.
+  JoinTop(2) is new input: the cycle's lines join to ⊤, so a full point need not sit below any one line, but the lines
+  together reach ⊤. Try: is the bridge forced below the join of two lines? (forbid-for-all form; every named place so
+  far is refuted, so state it as an existence over pairs, with a mutant). The sharpness witness for anything using
+  HT at atoms is `s377_jointop_hu0_k2_c7_18`.
+- Lean owed: JoinTop ⟹ PrefixTop ⟹ no inside case for DualAB (`prefixed_bTop`, `edge_below_bTop`); thread b ⊤ = ⊤
+  into `noFlatFull_cycle_world`.
 - **Owed:** a second encoding of TopBandK(2) on closure 7 18 10 20 #14; the closure 7 20 10 20 #15 push; height 8 at k = 2;
-  a wider k = 3 corpus; the older items: tg.py EG6 on #18, EdgeFull(3), AbsGapTwo(2), a k = 4 corpus with room, tall 10 4
-  #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷), HTTa (§34.3z³⁶⁰), second encodings of FullLand(3) and BridgeLand(3).
+  a wider k = 3 corpus; DualAB at height 8 and k = 3 on #18; JoinTop at k = 3 and on #14; the older items: tg.py EG6 on
+  #18, EdgeFull(3), AbsGapTwo(2), a k = 4 corpus with room, tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷), HTTa
+  (§34.3z³⁶⁰), second encodings of FullLand(3) and BridgeLand(3).
 
 ## 9. Source caveats found while rebuilding
 

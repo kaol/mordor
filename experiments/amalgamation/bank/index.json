@@ -1608,5 +1608,33 @@
   "source": "brief run 48 (brief375/cex), re-checked by verdict375/vrf375.py",
   "statement": "TopBand(2) (HU_1 ∧ ⊤ ∉ R_1 excludes cycles), refuted again by search (calibration mutant of TopBandK(2)); ⊤ ∈ R_2.",
   "world": "HU_1 ∧ ⊤ ∉ R_1"
+ },
+ {
+  "file": "s376_linebridge_k2_c7_18.json",
+  "section": "§376",
+  "source": "direct376/cc9_CYL_2_HU1_closure_7_14_10_20.json, replayed by cc9/cc11 and verdict375/vrf375.py",
+  "statement": "LineBridge(2): under HU_1 some line of every cycle is a bridge. Refuted: chordless 6-cycle, meet ⊥, three lines flat over ⊥ and three full, none both.",
+  "world": "HU_1 (k = 2)"
+ },
+ {
+  "file": "s376_lineflat_k2_c7_18.json",
+  "section": "§376",
+  "source": "direct376/cc9_CYZ_2_HU1_closure_7_14_10_20.json, replayed by cc9/cc11 and verdict375/vrf375.py",
+  "statement": "LineFlat(2) (some line flat over ⊥) and BridgeBelowLine(2) (some bridge below a line): all six lines full, none flat; no bridge below any line of the cycle.",
+  "world": "HU_1 (k = 2)"
+ },
+ {
+  "file": "s376_linefull_k2_c7_18.json",
+  "section": "§376",
+  "source": "direct376/cc9_CYF_2_HU1_closure_7_14_10_20.json, replayed by cc9/cc11 and verdict375/vrf375.py",
+  "statement": "LineFull(2) (some line full): all six lines flat over ⊥, none full.",
+  "world": "HU_1 (k = 2)"
+ },
+ {
+  "file": "s376_rowbridge_k2_c7_18.json",
+  "section": "§376",
+  "source": "direct376/cc11_CYR_2_HU1_closure_7_14_10_20.json, replayed by cc9/cc11 and verdict375/vrf375.py",
+  "statement": "RowBridge(2) (some bridge above a cycle row): no bridge lies above any row of the cycle set.",
+  "world": "HU_1 (k = 2)"
  }
 ]

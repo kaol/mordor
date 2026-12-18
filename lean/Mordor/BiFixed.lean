@@ -276,4 +276,28 @@ theorem c1World_of_topBandA {H k : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : NoC
   let h := topBandA_hyp_of_world IH hn hk hk1 htop
   hTBA h.1 h.2
 
+/-- **JoinTop kills DualAB's inside case** (§34.3z³⁷⁷). Let `S` be a successor-closed set of rows with landing indices
+`idx c ≥ 1` (edge `c → e` when `e ≤ λ_c`). If the lines of every nonempty successor-closed subset of `S` join to `⊤`
+(JoinTop), then any row of `S` below `b ⊤` forces `b ⊤ = ⊤`: the rows of `S` below `b ⊤` are successor-closed
+(`edge_below_bTop`) and their lines lie below `b ⊤` (`desc_le_bTop`). -/
+theorem bTop_eq_top_of_joinTop (idx : α → ℕ) (S : Set α) (hidx : ∀ c ∈ S, 1 ≤ idx c)
+    (hsucc : ∀ c ∈ S, ∃ e ∈ S, e ≤ (F c)^[idx c] (⊤ : α))
+    (hJ : ∀ T ⊆ S, T.Nonempty → (∀ c ∈ T, ∃ e ∈ T, e ≤ (F c)^[idx c] (⊤ : α)) →
+      (⨆ c ∈ T, (F c)^[idx c] (⊤ : α)) = ⊤)
+    {c₀ : α} (hc₀ : c₀ ∈ S) (hc₀v : c₀ ≤ b F (⊤ : α)) : b F (⊤ : α) = ⊤ := by
+  set T : Set α := {c | c ∈ S ∧ c ≤ b F (⊤ : α)} with hT
+  have hTS : T ⊆ S := fun c hc => hc.1
+  have hline : ∀ c ∈ T, (F c)^[idx c] (⊤ : α) ≤ b F (⊤ : α) := by
+    intro c hc
+    obtain ⟨j, hj⟩ : ∃ j, idx c = j + 1 := ⟨idx c - 1, by have := hidx c hc.1; omega⟩
+    rw [hj]; exact desc_le_bTop hc.2 j
+  have hTsucc : ∀ c ∈ T, ∃ e ∈ T, e ≤ (F c)^[idx c] (⊤ : α) := by
+    intro c hc
+    obtain ⟨e, heS, he⟩ := hsucc c hc.1
+    exact ⟨e, ⟨heS, edge_below_bTop hc.2 (hidx c hc.1) he⟩, he⟩
+  have hJT := hJ T hTS ⟨c₀, hc₀, hc₀v⟩ hTsucc
+  have hle : (⨆ c ∈ T, (F c)^[idx c] (⊤ : α)) ≤ b F (⊤ : α) := iSup₂_le hline
+  rw [hJT] at hle
+  exact top_le_iff.1 hle
+
 end Mordor.OrbitHeight

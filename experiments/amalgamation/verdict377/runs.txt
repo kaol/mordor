@@ -14,13 +14,18 @@ SAT 7/8. PT/PTm under HU1 unsat 8/8 (silent); with no world PT SAT 6/8, PTm 6/8,
 DualAB (HU_{k−1} and a cycle force b ⊤ = ⊤); mutant BCN:
   closure 7 14 10 20 #18, k=2: HU1+BTN CY unsat 4932 s | HU1+BCN CY SAT 2074 s (cycle [8,15,17,23,21,19], coatom 56)
   closure 7 14 13 20 #11, k=3: HU2+BTN CY unsat 3239 s | HU2+BCN CY SAT 1641 s (cycle [32,33,26,27,29,28], coatoms 54,56,58)
-  closure 7 18 10 20 #14, k=2: HU1+BCN CY SAT 2260 s (cycle [11,14,15,17,13,22], coatom 64) | HU1+BTN: BTN14_RESULT
+  closure 7 18 10 20 #14, k=2: HU1+BCN CY SAT 2260 s (cycle [11,14,15,17,13,22], coatom 64) | HU1+BTN: CY unsat 6354 s
   -> with the brief's ej377 (unsat 5380 s / 384 s / 6699 s; mutants SAT): holds with power in two encodings on #18
-     and #11; #14 BTN14_STATUS.
+     and #11; #14 too (pushed in width).
 
 PrefixTop(2) / JoinTop(2) on closure 7 14 10 20 #18:
   PTm HU1: unsat 3007 s  => JoinTop(2): under HU_1 the lines of every cycle set join to ⊤ (implies PrefixTop(2)).
   PT HU1: stopped (implied by PTm unsat; r_PT_HU1_18_stopped.txt).
   Mutants: PTm HU0 SAT 127 s (bounded set is a triangle above atom 4: depth 1, excluded under HU_1 anyway);
            PTb HU0 SAT 276 s (S has meet ⊥ but contains the triangle [11,14,15] above atom 1: still depth 1);
-           PTc HU0 (no cycle above any atom): PTC_RESULT
+           PTc HU0 (no cycle above any atom): SAT 1676 s: 5-cycle [15,19,20,21,18], meet ⊥, no cycle above any atom, lines below coatom 61, F(⊥,61) ≤ 61
+           (banked s377_jointop_hu0_k2_c7_18). -> JoinTop(2) holds with power on #18 (cc lineage).
+
+Second encoding of JoinTop(2) (ej377j.py = brief's ej377 + NCCj/NCCk; ej lineage, independent of cc):
+  M=HU0 NCCk (no cycle above any height-(k-1) element): SAT 205 s, 5-cycle [8,9,17,23,16], meet ⊥, bounded by coatom 59
+  V=HU1 NCCj: unsat 3228 s -> JoinTop(2) holds with power on #18 in two encodings (cc14 PTm, ej377j NCCj).

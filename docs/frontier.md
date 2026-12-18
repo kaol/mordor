@@ -186,7 +186,8 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
   - `aBot_eq_bot_of_cycle_hu2` (k = 2: HU_1 and a cycle force a ⊥ = ⊥), `aBot_height_of_cycle_hu`, `rows_above_aBot`.
   - `mem_one_iff_flat_of_aBot` (R_1 = Φ_⊥), `top_mem_two_iff_of_aBot` (⊤ ∈ R_2 ⟺ F ⊥ ⊤ = ⊥ ∨ ∃ bridge ∨ F(⊥, b ⊤) = ⊥).
   - `top_mem_succ_iff_of_bTop`, `top_mem_iff_full_of_bTop`, `top_mem_two_iff_bridge`, `topBandK2_iff_bridge`.
-  - `noFull_of_top_not_mem`, `top_not_mem_of_noFull`, `topBandA_hyp_of_world`, `c1World_of_topBandA` (TopBandA rung).
+  - `noFull_of_top_not_mem`, `top_not_mem_of_noFull`, `topBandA_hyp_of_world`, `c1World_of_topBandA` (TopBandA rung),
+    `bTop_eq_top_of_joinTop` (JoinTop ⟹ a cycle meeting ↓b ⊤ forces b ⊤ = ⊤).
   - Tools: `desc_le_bTop`, `edge_below_bTop`, `prefixed_bTop`, `row_meets_topDesc`, `prefixed_topDesc_sup`,
     `top_mem_two_of_botDescFull`, `exists_le_height_eq`, `eq_bot_of_height_zero`, `b_eq_bot_iff`, `a_eq_top_iff`.
 
@@ -200,8 +201,8 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | C1 in the world | k = 2: two encodings. k = 3: #11 full world unsat (ex5), #18 full world hit the time cap. Implied on both by StageC1(3) | §34.3z³⁵³, ³⁶¹ |
 | **TopBandK(k)**: HU_{k−1} ∧ ⊤ ∉ R_k exclude cycles | k = 2, closure 7 14 10 20 #18: two encodings with power (ej375 unsat 5162 s, cc8 unsat 4718 s; mutant TopBand(2) SAT in both). Push: closure 7 18 10 20 #14 (w 21): mutant SAT 955 s, TopBandK(2) unsat 7542 s (ej375, one encoding) | §34.3z³⁷⁵ |
 | **TopBandA(k)**: HU_{k−1} ∧ no full row in R_{k−1} exclude cycles (⟹ TopBandK; ⟺ under b ⊤ = ⊤) | k = 2 on #18: follows from TopBandK(2) and DualAB(2), each in two encodings on #18 (with a cycle, b ⊤ = ⊤, so no full row in R_1 gives ⊤ ∉ R_2) | §34.3z³⁷⁷ |
-| **DualAB(k)**: HU_{k−1} and a cycle force b ⊤ = ⊤ (not needed on the main line: b ⊤ = ⊤ is free) | two encodings with power: #18 k = 2 (ej377 unsat 5380 s, cc13 unsat 4932 s), #11 k = 3 (ej377 384 s, cc13 3239 s); #14 w 21 k = 2 (ej377 6699 s; cc13 BTN14_STATUS); mutant BCN (every coatom has b w = ⊤) SAT in both encodings everywhere | §34.3z³⁷⁷ |
-| **JoinTop(2)**: under HU_1 the lines of every cycle set join to ⊤ (⟹ PrefixTop(2), which kills DualAB's inside case) | #18: cc14 PTm unsat 3007 s; ej377j NCCj EJJ_STATUS. Calibrated mutant (HU_0, no cycle above an atom) SAT: cc16 1676 s (`s377_jointop_hu0_k2_c7_18`), ej377j NCCk EJK_STATUS | §34.3z³⁷⁷ |
+| **DualAB(k)**: HU_{k−1} and a cycle force b ⊤ = ⊤ (not needed on the main line: b ⊤ = ⊤ is free) | two encodings with power: #18 k = 2 (ej377 unsat 5380 s, cc13 unsat 4932 s), #11 k = 3 (ej377 384 s, cc13 3239 s); #14 w 21 k = 2 (ej377 6699 s; cc13 unsat 6354 s); mutant BCN (every coatom has b w = ⊤) SAT in both encodings everywhere | §34.3z³⁷⁷ |
+| **JoinTop(2)**: under HU_1 the lines of every cycle set join to ⊤ (⟹ PrefixTop(2), which kills DualAB's inside case) | #18: cc14 PTm unsat 3007 s; ej377j NCCj unsat 3228 s (two encodings with power). Calibrated mutant (HU_0, no cycle above an atom) SAT: cc16 1676 s (`s377_jointop_hu0_k2_c7_18`), ej377j NCCk SAT 205 s (a different 5-cycle, meet ⊥) | §34.3z³⁷⁷ |
 | **Bridge(2) at height 3**: HU_1 ∧ no bridge of height ≥ 3 exclude cycles (implies BridgeAny(2) = MeetFlatFull(2)) | #18: two encodings (ej375 unsat 4546 s, cc8 unsat 4830 s); height-2 form CycleBridgeK(2) refuted (`s375_cyclebridgek_k2_c7_18`) | §34.3z³⁷⁵ |
 | StageC1⁺(k): TK_k excludes cycles | #18: two encodings with power (ej375 5013 s, cc8 4865 s; mutant TK_1 SAT in both). Collapses onto TopStageK ⟸ TopBandK | §34.3z³⁷⁵ |
 | C1 in W⁺(2) (tightness at height k + 2) | #18 one encoding (ej375 unsat 5773 s); implied by TopBandK where TopBandK holds | §34.3z³⁷⁵ |
@@ -345,6 +346,9 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                  ⟸ TopBandA(k): HU_{k−1} ∧ no full row (F r ⊤ = ⊤) in R_{k−1} ⟹ no cycle  [P noFull_of_top_not_mem;
                     ⟺ TopBandK under b ⊤ = ⊤: top_not_mem_of_noFull, top_mem_iff_full_of_bTop; world gives its
                     hypotheses with no WLOG: topBandA_hyp_of_world (§³⁷⁷)]
+                   side results (§³⁷⁷): DualAB(k): HU_{k−1} ∧ a cycle ⟹ b ⊤ = ⊤  [O, 2 enc #18 #14 k=2, #11 k=3]
+                     ⟸ inside case: JoinTop(k) (a cycle's lines join to ⊤) [P bTop_eq_top_of_joinTop]; JoinTop(2) [O, 2 enc #18]
+                     mutant "every coatom has b w = ⊤" [R s377_dualab_bcn_*]
                    ⟸ MeetFlatFull(k): every minimal HU_{k−1} cycle has r flat over its meet t and full
                        [P top_mem_k_of_meetFlatFull (depth ≥ 2 from noCycleK_cover_hu); ⟹ C1(world) directly by
                         noFlatFull_cycle_world]   open step: BridgeExtraction
@@ -599,8 +603,8 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   together reach ⊤. Try: is the bridge forced below the join of two lines? (forbid-for-all form; every named place so
   far is refuted, so state it as an existence over pairs, with a mutant). The sharpness witness for anything using
   HT at atoms is `s377_jointop_hu0_k2_c7_18`.
-- Lean owed: JoinTop ⟹ PrefixTop ⟹ no inside case for DualAB (`prefixed_bTop`, `edge_below_bTop`); thread b ⊤ = ⊤
-  into `noFlatFull_cycle_world`.
+- Lean owed: thread b ⊤ = ⊤ into `noFlatFull_cycle_world` (JoinTop ⟹ no inside case of DualAB is proved,
+  `bTop_eq_top_of_joinTop`).
 - **Owed:** a second encoding of TopBandK(2) on closure 7 18 10 20 #14; the closure 7 20 10 20 #15 push; height 8 at k = 2;
   a wider k = 3 corpus; DualAB at height 8 and k = 3 on #18; JoinTop at k = 3 and on #14; the older items: tg.py EG6 on
   #18, EdgeFull(3), AbsGapTwo(2), a k = 4 corpus with room, tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷), HTTa

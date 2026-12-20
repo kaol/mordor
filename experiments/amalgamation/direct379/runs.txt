@@ -1,0 +1,9 @@
+§34.3z³⁷⁹ direct round: runs (exact; every SAT model replayed by brute force inside the tester).
+cc19.py = cc17 + EJF / EJFl.  EJF: SAT = some successor-closed S of height-k rows q < λ_q with no edge c -> e in S
+  having a full row (F(r,⊤) = ⊤) of R_{k-1} below λ_c ⊔ λ_e  (refutes EdgeJoinFull(k)).  EJFl (mutant): no row of S
+  has a full row of R_{k-1} below its own line.  Stage variables over-approximate the true stages (sound here).
+cc20.py = cc19 + EJFs / EJFls: the same with full rows of R_{k-2} (weaker mutants at k = 3).
+
+smoke: cc19 2 EJF,EJFl none closure 6 12 9 8: SAT 7/8 both (replays pass).
+k=3, HU2, closure 7 14 13 20 #11 (n=61):  EJF unsat 5807 s | EJFl unsat 6112 s   -> silent (mutant does not fail)
+k=2, HU1, closure 7 14 10 20 #18 (n=63):  EJF unsat 6759 s  (= EJB, since R_1 = Φ_⊥ under a⊥ = ⊥; consistency)

@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁷⁸
+# Frontier — kaol/mordor @ §34.3z³⁷⁹
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷⁶, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁷⁹, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(235 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(243 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -202,7 +202,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **TopBandK(k)**: HU_{k−1} ∧ ⊤ ∉ R_k exclude cycles | k = 2, closure 7 14 10 20 #18: two encodings with power (ej375 unsat 5162 s, cc8 unsat 4718 s; mutant TopBand(2) SAT in both). Push: closure 7 18 10 20 #14 (w 21): mutant SAT 955 s, TopBandK(2) unsat 7542 s (ej375, one encoding) | §34.3z³⁷⁵ |
 | **TopBandA(k)**: HU_{k−1} ∧ no full row in R_{k−1} exclude cycles (⟹ TopBandK; ⟺ under b ⊤ = ⊤) | k = 2 on #18: follows from TopBandK(2) and DualAB(2), each in two encodings on #18 (with a cycle, b ⊤ = ⊤, so no full row in R_1 gives ⊤ ∉ R_2) | §34.3z³⁷⁷ |
 | **DualAB(k)**: HU_{k−1} and a cycle force b ⊤ = ⊤ (not needed on the main line: b ⊤ = ⊤ is free) | two encodings with power: #18 k = 2 (ej377 unsat 5380 s, cc13 unsat 4932 s), #11 k = 3 (ej377 384 s, cc13 3239 s); #14 w 21 k = 2 (ej377 6699 s; cc13 unsat 6354 s); mutant BCN (every coatom has b w = ⊤) SAT in both encodings everywhere | §34.3z³⁷⁷ |
-| **EdgeJoinBridge(2)**: under HU_1 every cycle has an edge c → e with a bridge below λ_c ⊔ λ_e (⟹ BridgeAny(2) ⟹ TopBandK(2)) | #18: cc17 unsat 4319 s, ej377e unsat 3924 s; mutant (single line) SAT 2225 s / 2216 s, checked by vrf378. Ablation: SAT under HU_0 with no cycle above an atom (`s378_edgejoinbridge_hu0_k2_c7_18`). #14 push killed by a restart, owed | §34.3z³⁷⁸ |
+| **EdgeJoinBridge(2)**: under HU_1 every cycle has an edge c → e with a bridge below λ_c ⊔ λ_e (⟹ BridgeAny(2) ⟹ TopBandK(2)) | #18: cc17 unsat 4319 s, ej377e unsat 3924 s; mutant (single line) SAT 2225 s / 2216 s, checked by vrf378. Ablation: SAT under HU_0 with no cycle above an atom (`s378_edgejoinbridge_hu0_k2_c7_18`). #14 (width 21): cc17 unsat 8591 s, ej377e unsat 10771 s, mutant EJL SAT 8427 s (`s379_edgejoinline_hu1_k2_c718_14`) §34.3z³⁷⁹ | §34.3z³⁷⁸ |
 | **JoinTop(2)**: under HU_1 the lines of every cycle set join to ⊤ (⟹ PrefixTop(2), which kills DualAB's inside case) | #18: cc14 PTm unsat 3007 s; ej377j NCCj unsat 3228 s (two encodings with power). Calibrated mutant (HU_0, no cycle above an atom) SAT: cc16 1676 s (`s377_jointop_hu0_k2_c7_18`), ej377j NCCk SAT 205 s (a different 5-cycle, meet ⊥) | §34.3z³⁷⁷ |
 | **Bridge(2) at height 3**: HU_1 ∧ no bridge of height ≥ 3 exclude cycles (implies BridgeAny(2) = MeetFlatFull(2)) | #18: two encodings (ej375 unsat 4546 s, cc8 unsat 4830 s); height-2 form CycleBridgeK(2) refuted (`s375_cyclebridgek_k2_c7_18`) | §34.3z³⁷⁵ |
 | StageC1⁺(k): TK_k excludes cycles | #18: two encodings with power (ej375 5013 s, cc8 4865 s; mutant TK_1 SAT in both). Collapses onto TopStageK ⟸ TopBandK | §34.3z³⁷⁵ |
@@ -365,9 +365,12 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                            top_mem_two_of_botDescFull]  [R s377_limitwitness_k2_c7_18; dual u flat and "F ⊥ ⊤ bridge" R too]
                          "HU_1 ∧ a ⊥ = ⊥ ∧ b ⊤ = ⊤ ⟹ bridge" without a cycle  [R s377_chaingap_k2]
                          ⟸ EdgeJoinBridge(2): every HU_1 cycle has an edge c → e with a bridge below λ_c ⊔ λ_e
-                           [O, 2 enc #18 (§³⁷⁸); needs HT at atoms: R under HU_0 with no depth-1 cycle,
+                           [O, 2 enc #18 (§³⁷⁸) and #14 (§³⁷⁹); needs HT at atoms: R under HU_0 with no depth-1 cycle,
                             s378_edgejoinbridge_hu0_k2_c7_18]; every-edge form [R banked models, §³⁷⁸];
                             single-line form [R §³⁷⁶]
+                           general k: EdgeJoinFull(k) (a full row of R_{k−1} below some edge's join) ⟹ TopBandA(k)
+                           [P topBandA_of_edgeJoinFull, c1World_of_edgeJoinFull]; = EJB at k = 2 under a ⊥ = ⊥;
+                           silent at k = 3 (#11: even the single-line form with R_1 holds there) §³⁷⁹
                          ⟸ HU_1 ∧ no bridge of height ≥ 3 excludes cycles  [O, 2 enc #18]
                          CycleBridgeK(2) (a height-k bridge below a line)  [R s375_cyclebridgek_k2_c7_18]
                          named places, all R (§³⁷⁶, s376_*): a line is a bridge / flat / full; every line flat or full;
@@ -599,24 +602,24 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁷⁸ (direct round: EdgeJoinBridge(2))
+## 8. NEXT — after §34.3z³⁷⁹ (direct round: EdgeJoinBridge(2) width push, EdgeJoinFull(k))
 
 - §34.3z³⁷⁷: the bi-fixed world (b ⊤ = ⊤ free); TopBandK ⟺ TopBandA there, and at k = 2 ⟺ BridgeAny(2); DualAB and
   JoinTop(2) hold in two encodings; LimitWitness(2) refuted.
-- §34.3z³⁷⁸: **EdgeJoinBridge(2)** holds with power on #18 in two encodings: every HU_1 cycle has an edge whose two
-  lines' join lies above a bridge. Not every edge (banked models), not one line (§34.3z³⁷⁶). It needs HT at the atoms
-  beyond excluding depth-1 cycles (`s378_edgejoinbridge_hu0_k2_c7_18`), like JoinTop.
-- Paper route checked: `hingeK_gen_w` at an edge (s = ⊥, T = ⊤) yields a flat point below the target row e, but full
-  points never lie below a cycle row, so fullness must come from the pair (the join), not from either line.
-- **Next: one more direct round.** (1) A Lean attempt at EdgeJoinBridge(2) from HT at the atoms below e: the edge's two
-  lines meet in e (`meet_lines`), and HU_1 at the atoms ψ ≤ e (from the hinge) at the high column J = λ_c ⊔ λ_e gives
-  F(ψ, J) ≰ ψ; ask what that forces about F(·, ⊤) below J. (2) Which edge: exact column "the bridge lies below the join of
-  an edge whose target row is a sink/peak" (forbid-for-all form, with a mutant). (3) The #14 push. If no rung, brief
-  run 50 on EdgeJoinBridge.
-- **Owed:** EdgeJoinBridge(2) on closure 7 18 10 20 #14 (killed); a k = 3 form of EdgeJoinBridge; a second encoding of
-  TopBandK(2) on #14; the closure 7 20 10 20 #15 push; height 8 at k = 2; a wider k = 3 corpus; DualAB at height 8 and
-  k = 3 on #18; JoinTop at k = 3 and on #14; the older items: tg.py EG6 on #18, EdgeFull(3), AbsGapTwo(2), a k = 4 corpus
-  with room, tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷), HTTa (§34.3z³⁶⁰), second encodings of FullLand(3) and
+- §34.3z³⁷⁸–³⁷⁹: **EdgeJoinBridge(2)** holds with power on #18 and #14 (width 21) in two encodings: every HU_1 cycle has
+  an edge whose two lines' join lies above a bridge. Not every edge (banked models), not one line (§34.3z³⁷⁶,
+  `s379_edgejoinline_hu1_k2_c718_14`). It needs HT at the atoms beyond excluding depth-1 cycles.
+- §34.3z³⁷⁹: EdgeJoinFull(k) placed in Lean above TopBandA; all k = 3 runs on #11 silent (the corpus cannot separate
+  join from line). Samples: edges without a join-bridge have a height-4 join with exactly three height-3 points below it.
+- Paper route checked (§³⁷⁸): the hinge at an edge gives a flat point below the target row e, but full points never lie
+  below a cycle row, so fullness must come from the join.
+- **Next: brief run 50** on EdgeJoinBridge(2) / EdgeJoinFull(k). Two direct rounds (§³⁷⁸, §³⁷⁹) have added evidence and
+  placements but no step of proof. Failure signature to break: naming one witness place; EJB is a pair-place, and the
+  open step is producing fullness from the join of two flat lines using HT at the atoms.
+- **Owed:** a k = 3 corpus wide enough to separate EdgeJoinFull from its single-line form; NCCl (ej lineage mutant) on
+  #14; a second encoding of TopBandK(2) on #14; the closure 7 20 10 20 #15 push; height 8 at k = 2; DualAB at height 8
+  and k = 3 on #18; JoinTop at k = 3 and on #14; the older items: tg.py EG6 on #18, EdgeFull(3), AbsGapTwo(2), a k = 4
+  corpus with room, tall 10 4 #6–#7 and k = 4 #3–#7 (§34.3z³⁴⁷), HTTa (§34.3z³⁶⁰), second encodings of FullLand(3) and
   BridgeLand(3).
 
 ## 9. Source caveats found while rebuilding

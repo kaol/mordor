@@ -1692,5 +1692,12 @@
   "source": "direct378/cc18_EJBc_2_HU0_closure_7_14_10_20.json (closure 7 14 10 20 #18), replayed by cc18 and direct378/vrf378.py",
   "statement": "EdgeJoinBridge(2) mutant: under HU_0 with no cycle above any atom, a cycle set exists in which no edge c -> e has a bridge below λ_c ⊔ λ_e (HT at atoms is needed beyond excluding depth-1 cycles).",
   "world": "HU_0, no depth-1 cycle (k = 2)"
+ },
+ {
+  "file": "s379_edgejoinline_hu1_k2_c718_14.json",
+  "section": "§379",
+  "source": "direct378/cc17_EJL_2_HU1_closure_7_18_10_20.json (closure 7 18 10 20 #14, width 21), replayed by cc17 and direct378/vrf378.py",
+  "statement": "EdgeJoinBridge(2) single-line mutant on the width-21 lattice: under HU_1 an 8-row cycle exists with no bridge below any row's own line (every cycle still has an edge with a bridge below λ_c ⊔ λ_e).",
+  "world": "HU_1 (k = 2)"
  }
 ]

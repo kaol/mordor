@@ -300,4 +300,23 @@ theorem bTop_eq_top_of_joinTop (idx : α → ℕ) (S : Set α) (hidx : ∀ c ∈
   rw [hJT] at hle
   exact top_le_iff.1 hle
 
+/-- **EdgeJoinFull(k) ⟹ TopBandA(k)** (§34.3z³⁷⁹). `IsCyc S` is any cycle predicate, `Edge` any edge relation and
+`J c e` any element attached to an edge (in the probes: `λ_c ⊔ λ_e`). If under `HU_{k−1}` every cycle has an edge
+whose `J` lies above a full row of `R_{k−1}`, then `HU_{k−1}` with no full row in `R_{k−1}` excludes every cycle. -/
+theorem topBandA_of_edgeJoinFull {H k : ℕ} (IsCyc : Set α → Prop) (Edge : α → α → Prop) (J : α → α → α)
+    (hEJF : HU F H k (k - 1) → ∀ S, IsCyc S →
+      ∃ c ∈ S, ∃ e ∈ S, Edge c e ∧ ∃ r ∈ Rk F (k - 1), F r (⊤ : α) = ⊤ ∧ r ≤ J c e) :
+    HU F H k (k - 1) → (∀ r ∈ Rk F (k - 1), F r (⊤ : α) ≠ ⊤) → ¬ ∃ S, IsCyc S := by
+  rintro hu hnf ⟨S, hS⟩
+  obtain ⟨-, -, -, -, -, r, hr, hf, -⟩ := hEJF hu S hS
+  exact hnf r hr hf
+
+/-- **C1 in the world from EdgeJoinFull** (§34.3z³⁷⁹): the ladder placement C1(world) ⟸ TopBandA ⟸ EdgeJoinFull. -/
+theorem c1World_of_edgeJoinFull {H k : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : NoChain α (H + 1)) (hk : 1 ≤ k)
+    (IsCyc : Set α → Prop) (Edge : α → α → Prop) (J : α → α → α)
+    (hEJF : HU F H k (k - 1) → ∀ S, IsCyc S →
+      ∃ c ∈ S, ∃ e ∈ S, Edge c e ∧ ∃ r ∈ Rk F (k - 1), F r (⊤ : α) = ⊤ ∧ r ≤ J c e)
+    (hk1 : ∀ z ∈ Rk F (k + 1), height H z ≤ k + 1) (htop : (⊤ : α) ∉ Rk F (k + 1)) : ¬ ∃ S, IsCyc S :=
+  c1World_of_topBandA IH hn hk _ (topBandA_of_edgeJoinFull IsCyc Edge J hEJF) hk1 htop
+
 end Mordor.OrbitHeight

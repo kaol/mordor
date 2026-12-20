@@ -7,3 +7,9 @@ cc20.py = cc19 + EJFs / EJFls: the same with full rows of R_{k-2} (weaker mutant
 smoke: cc19 2 EJF,EJFl none closure 6 12 9 8: SAT 7/8 both (replays pass).
 k=3, HU2, closure 7 14 13 20 #11 (n=61):  EJF unsat 5807 s | EJFl unsat 6112 s   -> silent (mutant does not fail)
 k=2, HU1, closure 7 14 10 20 #18 (n=63):  EJF unsat 6759 s  (= EJB, since R_1 = Φ_⊥ under a⊥ = ⊥; consistency)
+k=3, HU2, #11, weaker mutants (cc20, full rows of R_1):  EJFs unsat 2920 s | EJFls unsat 3037 s  -> still silent:
+  on #11 every HU_2 cycle has a row with a full row of R_1 below its own line, so this lattice cannot separate
+  join from line (as at k = 2 on lattices narrower than #18).
+#14 (closure 7 18 10 20, n=68, width 21), HU1, k=2 (runs in direct378/, detached from timeout at 8434 s):
+  cc17 EJB unsat 8591 s | ej377e NCCe unsat 10771 s | cc17 EJL (mutant) SAT 8427 s, checked by vrf378
+  (8-row cycle, no bridge below any line; ejbfree = []) -> banked s379_edgejoinline_hu1_k2_c718_14.

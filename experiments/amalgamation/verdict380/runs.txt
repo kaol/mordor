@@ -1,0 +1,29 @@
+§34.3z³⁸⁰ verdict on brief run 50 (worker runs; k = 2 unless stated; world HU0 = HT at ⊥ at every high column,
+plus CC's order certificate: no cycle among the rows above any atom). Testers: cc21.py / cc22.py (one-hot lineage,
+chosen-edge permutation), ej380.py (order lineage). Brute-force checks: vrf380w.py (independent of brief380/probes),
+anat380w.py / anat380x.py (anatomy of fixed models, samples only).
+
+Brief models re-checked by vrf380w.py: b380_bareisolation (BI on [9,14,15,24,18,13]), b380_talljoin (bare edge 22->11,
+join height 5), b380_highfull (43 not full); HU_1 in all; EJB holds in all.
+
+AtomPin replay on s378_edgejoinbridge_hu0_k2_c7_18: 5-cycle [15,19,21,20,16], pinned atoms at 4/5 edges (a = F(⊥,J)).
+
+closure 7 14 10 20 #18 (n 63, w 18):
+  cc21 EXB (all-bare cycle exists)            SAT 4230 s   all-bare 6-cycle [15,17,18,21,20,19], pins 1,0,1,0,1,1
+  cc21 APM (all-bare, some edge unpinned)     SAT 3396 s   5-cycle [8,16,23,21,19], pins 1,1,0,1,1
+  cc21 APX (all-bare, no edge pinned)         SAT 4211 s   5-cycle [8,9,13,18,15]  -> AtomPin(2) REFUTED (vrf380w)
+  cc22 IPX (all-bare, no pin in [λ_c, J])     unsat 4254 s
+  ej380 NCCx / NCCi                           stopped unfinished (superseded)
+closure 7 18 10 20 #14 (n 68, w 21):
+  cc21 EXB / APX / APM                        APX killed by the OOM killer; EXB, APM stopped once #18 settled AtomPin
+  cc22 IPX                                    SAT 5167 s   all-bare 7-cycle [8,16,24,19,14,11,9] -> IntervalPin(2) REFUTED
+                                              (vrf380w, anat380x: no pin in any [λ_c,J]; pins in [λ_e,J] at 19->14, 11->9)
+k = 3, HU2 (direct379/cc19.py):
+  closure 8 12 10 20 #16 (n 59, H 7)  EJFl unsat 1805 s; CY unsat 1455 s  -> no HU_2 cycle: vacuous
+  cc22 IPE (no pin in [λ_e, J], TargetPin) #18 unsat 4420 s; #14 unsat 5436 s
+  ej380 NCCp (TargetPin, order lineage)    #18 unsat 6800 s; #14 unsat 7453 s (both detached from their 9000 s timeout)
+  cc22 IPU (union) #14                      stopped (implied by IPE)
+k = 3, HU2: closure 8 14 10 20 #18 (n 81, w 24) CY unsat 13077 s (detached) -> no HU_2 cycle: vacuous
+Samples (not evidence): anat380x.py / anat380h.py on the five HU_0 all-bare models: every pin has a = F(⊥,B); every
+target pin sits at a hinge column w (λ_e <= w <= J, h w >= 4, F(⊥,w) <= λ_e), and F(⊥,w) is an atom below e there.
+  cc23 IPH (HingePin)  #18 unsat 4088 s; #14 unsat 5327 s

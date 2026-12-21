@@ -8,6 +8,7 @@ every element of height k-1 (no cycle above an atom). Run under HU0.
         (rank certificate RT), so some all-bare cycle has an unpinned edge.   SAT refutes every-edge AtomPin.
   NCCi  good edges also carry no pin in the interval: no atom a, column B with a <= B, h B >= k+2, λ_c <= B <= J,
         F(a,B) <= a.   SAT refutes IntervalPin(2).
+  NCCp  the same with λ_e <= B <= J (target line).   SAT refutes TargetPin(2).
 Replay: brute force over all simple cycles of the model.
 §34.3z³⁷⁸ direct378/ej377e.py = verdict377/ej377j.py + columns NCCe, NCCl (second encoding of EdgeJoinBridge(2)).
 NCCe: NCCr plus: for every edge c -> e with c, e in S, no bridge (F(⊥,r) = ⊥, F(r,⊤) = ⊤) lies below λ_c ⊔ λ_e.
@@ -315,7 +316,7 @@ def run(L):
     for col in COLS:
         s = v('sel', col); sels[col] = s
         if col == 'vac': continue
-        assert col[:2] in ('EJ', 'EK', 'TX', 'TY', 'SJ', 'SK', 'BJ', 'BK', 'TA', 'TB', 'TD', 'TC', 'TJ', 'TL', 'TO', 'TE', 'TF', 'TQ', 'TR', 'EG') or col[:3] in ('MCc', 'MCh', 'MCn') or col in ('NCC', 'NCCm', 'NCCa', 'NCCr', 'NCCn', 'NCCc', 'NCCt', 'NCCj', 'NCCk', 'NCCe', 'NCCl', 'NCCx', 'NCCw', 'NCCi', 'SK', 'SKm', 'SKs', 'SKr', 'SKf'), ('unknown column', col)
+        assert col[:2] in ('EJ', 'EK', 'TX', 'TY', 'SJ', 'SK', 'BJ', 'BK', 'TA', 'TB', 'TD', 'TC', 'TJ', 'TL', 'TO', 'TE', 'TF', 'TQ', 'TR', 'EG') or col[:3] in ('MCc', 'MCh', 'MCn') or col in ('NCC', 'NCCm', 'NCCa', 'NCCr', 'NCCn', 'NCCc', 'NCCt', 'NCCj', 'NCCk', 'NCCe', 'NCCl', 'NCCx', 'NCCw', 'NCCi', 'NCCp', 'SK', 'SKm', 'SKs', 'SKr', 'SKf'), ('unknown column', col)
         NEWC = col[:2] in ('EJ', 'EK', 'TX', 'TY', 'SJ', 'SK', 'BJ', 'BK', 'TA', 'TB', 'TD', 'TC', 'TJ', 'TL', 'TO', 'TE', 'TF', 'TQ', 'TR', 'EG')
         if NEWC or col[:3] in ('MCc', 'MCh', 'MCn'):
             M = int(col[2:]) if NEWC else int(col[3:]); chordless = (NEWC and col[:2] != 'TC') or col[:3] in ('MCc', 'MCn')
@@ -452,8 +453,8 @@ def run(L):
                                         add([-g, LDP(i - 1, z1)]); add([-g, LDP(i, z2)]); add([-g, -pre(x, jn[z1][z2])])
                     add([-s] + ws)
             continue
-        if col in ('NCC', 'NCCm', 'NCCa', 'NCCr', 'NCCn', 'NCCc', 'NCCt', 'NCCj', 'NCCk', 'NCCe', 'NCCl', 'NCCx', 'NCCw', 'NCCi'):
-            mut = {'NCCx': 'r', 'NCCw': 'r', 'NCCi': 'r', 'NCC': False, 'NCCm': True, 'NCCa': 'a', 'NCCr': 'r', 'NCCn': 'r', 'NCCc': 'r', 'NCCt': False, 'NCCj': 'r', 'NCCk': 'r', 'NCCe': 'r', 'NCCl': 'r'}[col]; Sm = lambda q: v('S', col, q)
+        if col in ('NCC', 'NCCm', 'NCCa', 'NCCr', 'NCCn', 'NCCc', 'NCCt', 'NCCj', 'NCCk', 'NCCe', 'NCCl', 'NCCx', 'NCCw', 'NCCi', 'NCCp'):
+            mut = {'NCCx': 'r', 'NCCw': 'r', 'NCCi': 'r', 'NCCp': 'r', 'NCC': False, 'NCCm': True, 'NCCa': 'a', 'NCCr': 'r', 'NCCn': 'r', 'NCCc': 'r', 'NCCt': False, 'NCCj': 'r', 'NCCk': 'r', 'NCCe': 'r', 'NCCl': 'r'}[col]; Sm = lambda q: v('S', col, q)
             add([-s] + [Sm(q) for q in on])
             if col in ('NCCe', 'NCCl'):
                 for r in range(n):
@@ -473,7 +474,7 @@ def run(L):
                                 for z2 in lz:
                                     if le[e][z2] and z2 != e:
                                         add([-s, -Sm(c), -Sm(e), -ED(c, e, 'r'), -v('LD', c, z1), -v('LD', e, z2), -v('BZ', col, jn[z1][z2])])
-            if col in ('NCCx', 'NCCw', 'NCCi'):
+            if col in ('NCCx', 'NCCw', 'NCCi', 'NCCp'):
                 for r in range(n):
                     for z in range(n):
                         if le[r][z]: add([-pre(0, r), -P(r, top, top), v('BZ', col, z)])
@@ -491,9 +492,9 @@ def run(L):
                                 if not le[e][z2] or z2 == e: continue
                                 J = jn[z1][z2]; base = [-s, -v('LD', c, z1), -v('LD', e, z2)]
                                 add(base + [-G(c, e), -v('BZ', col, J)])
-                                if col == 'NCCi':
+                                if col in ('NCCi', 'NCCp'):
                                     for B in range(n):
-                                        if h[B] >= k + 2 and le[z1][B] and le[B][J]:
+                                        if h[B] >= k + 2 and le[z1 if col == 'NCCi' else z2][B] and le[B][J]:
                                             for a0 in atoms:
                                                 if le[a0][B]: add(base + [-G(c, e), -pre(a0, B)])
                                     continue
@@ -518,7 +519,7 @@ def run(L):
                     for q in on:
                         for z in range(n):
                             if h[z] <= k + 1 and not le[z][x]: add([-s, -v('JX', col, x), -Sm(q), -v('LD', q, z)])
-            if col in ('NCCc', 'NCCk', 'NCCx', 'NCCw', 'NCCi'):
+            if col in ('NCCc', 'NCCk', 'NCCx', 'NCCw', 'NCCi', 'NCCp'):
                 Rr = len(on)
                 for s0 in range(n):
                     if h[s0] != k - 1: continue
@@ -610,7 +611,7 @@ def run(L):
                     if Tx == Vx: break
                     Vx = Tx
                 assert Vx, 'NCCe replay'
-        if col in ('NCCx', 'NCCw', 'NCCi'):
+        if col in ('NCCx', 'NCCw', 'NCCi', 'NCCp'):
             base = [q for q in on if lam(q) != top and le[q][lam(q)] and lam(q) != q]
             br = [r for r in range(n) if F[0][r] == 0 and F[r][top] == top]
             for s0 in range(n):
@@ -631,6 +632,9 @@ def run(L):
             ipin = lambda c, e: any(h[B] >= k + 2 and le[lam(c)][B] and le[B][jl(c, e)] and h[a0] == 1 and le[a0][B]
                                     and le[F[a0][B]][a0] for B in range(n) for a0 in range(n))
             if col == 'NCCi': assert any(not any(ipin(*pq) for pq in ed(cy)) for cy in ab), 'NCCi replay'
+            tpin = lambda c, e: any(h[B] >= k + 2 and le[lam(e)][B] and le[B][jl(c, e)] and h[a0] == 1 and le[a0][B]
+                                    and le[F[a0][B]][a0] for B in range(n) for a0 in range(n))
+            if col == 'NCCp': assert any(not any(tpin(*pq) for pq in ed(cy)) for cy in ab), 'NCCp replay'
             if col == 'NCCx': assert any(not any(pinned(*pq) for pq in ed(cy)) for cy in ab), 'NCCx replay'
             else: assert any(any(not pinned(*pq) for pq in ed(cy)) for cy in ab), 'NCCw replay'
             print('    all-bare cycles', [(cy, [int(pinned(*pq)) for pq in ed(cy)]) for cy in ab[:4]], flush=True)

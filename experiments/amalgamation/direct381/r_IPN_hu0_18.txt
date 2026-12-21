@@ -1,0 +1,4 @@
+k 2 cols ['IPN'] world HU0 corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+    all-bare cycles [([20, 23, 21], [0, 0, 0])]
+  #18 n=63 H=7 IPN:SAT(rows=[19, 20, 21, 23]) 2399s
+TOTAL {('IPN', 'SAT'): 1}

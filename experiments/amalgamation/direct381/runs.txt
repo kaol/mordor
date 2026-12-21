@@ -1,0 +1,25 @@
+§34.3z³⁸¹ direct round on TargetPin(2) / HingePin(2) (k = 2). Every run exact, one lattice each.
+
+Scripts
+- ej381.py  = verdict380/ej380.py + NCCh (HingePin, order lineage). Replay else-branch bug of ej380 fixed (elif NCCw).
+- ej381u.py = ej381.py + NCCu (SidePin: no pin at B <= J with λ_c <= B or λ_e <= B; SAT refutes SidePin(2)).
+- cc24.py   = verdict380/cc23.py + IPN, IHN (IPE / IPH without the no-cycle-above-an-atom certificate; ablation).
+- vrf381.py : brute-force replay (no code shared with the testers): per simple cycle, all-bare?, meet height, atoms
+              below the meet, target pin?, hinge pin?
+- anat381.py: samples only; hinge-column kinds per edge of all-bare meet-⊥ cycles.
+- runs with verdict380/cc22.py (IPE, IPX, IPU, EXB), direct378/cc17.py (EJB, EJL), direct378/ej377e.py (NCCe).
+
+Results (world HU0 + no cycle above an atom unless stated; UNSAT = statement holds on that lattice)
+closure 7 18 10 20 #14 (w 21):
+  HingePin  ej381 NCCh unsat 7103 s   (cc23 IPH unsat 5327 s, §380)  -> HingePin two encodings on #14
+closure 7 14 10 20 #18:
+  HingePin  ej381 NCCh stopped at ~2 h (moot after the c722 refutation)
+  ablation  cc24 IPN (TargetPin, HU0 only, no CC certificate) SAT 2399 s: all-bare 3-cycle [20,23,21] above atom 7,
+            no target pin (vrf381, vrf380w). Banked s381_targetpin_cc_hu0_k2_c7_18. TargetPin uses "no cycle above an
+            atom" (which HU_1 supplies: noCycleK_cover_hu).
+closure 7 22 11 20 #18 (n 69, width 23):
+  vacuity   cc22 EXB SAT 6259 s (all-bare 5-cycle [8,19,21,16,12], meet ⊥)
+  TargetPin cc22 IPE SAT 7610 s: all-bare 6-cycle [8,19,18,20,16,15], meet ⊥, no depth-1 cycle, no target pin, no hinge
+            pin (vrf381; vrf380w HU = [True, False]). HT fails only at (3, 52), (4, 59); 52 in [λ_c, J] of edge 8->19.
+            Banked s381_targetpin_hu0_k2_c722_18.  -> TargetPin(2), HingePin(2) refuted.
+  stopped   cc22 IPX c722 #18, cc22 IPE/EXB closure 7 26 10 20 #19 (moot after the refutation).

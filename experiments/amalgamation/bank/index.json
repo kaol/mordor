@@ -1741,5 +1741,19 @@
   "source": "verdict380/cc22_IPX_2_HU0_closure_7_18_10_20.json (closure 7 18 10 20 #14), replayed by cc22, verdict380/vrf380w.py and anat380x.py",
   "statement": "IntervalPin(2) refuted: under HU_0 with no cycle above an atom, the all-bare simple 7-cycle [8,16,24,19,14,11,9] has no atom a and column B with a <= B, h B >= 4, λ_c <= B <= λ_c ⊔ λ_e and F(a,B) <= a at any edge. HT fails only at atom 1 (columns 46-53); pins in the target interval [λ_e, J] at edges 19->14 and 11->9.",
   "world": "HU_0, no depth-1 cycle (k = 2)"
+ },
+ {
+  "file": "s381_targetpin_cc_hu0_k2_c7_18.json",
+  "section": "§381",
+  "source": "direct381/cc24_IPN_2_HU0_closure_7_14_10_20.json (closure 7 14 10 20 #18), replayed by cc24, verdict380/vrf380w.py and direct381/vrf381.py",
+  "statement": "TargetPin(2) needs the no-cycle-above-an-atom hypothesis: under HU_0 alone, the all-bare simple 3-cycle [20,23,21] lies above atom 7 (meet of its rows has height 1) and has no atom a and column B with a <= B, h B >= 4, λ_e <= B <= λ_c ⊔ λ_e, F(a,B) <= a at any edge. HU_1 fails (as noCycleK_cover_hu requires).",
+  "world": "HU_0 only (k = 2); a depth-1 cycle exists"
+ },
+ {
+  "file": "s381_targetpin_hu0_k2_c722_18.json",
+  "section": "§381",
+  "source": "direct381/cc22_IPE_2_HU0_closure_7_22_11_20.json (closure 7 22 11 20 #18, width 23), replayed by cc22, verdict380/vrf380w.py and direct381/vrf381.py",
+  "statement": "TargetPin(2) and HingePin(2) refuted: under HU_0 with no cycle above an atom, the all-bare simple 6-cycle [8,19,18,20,16,15] (meet ⊥) has no atom a and column B with a <= B, h B >= 4, λ_e <= B <= λ_c ⊔ λ_e, F(a,B) <= a at any edge. HT fails only at (atom 3, column 52) and (atom 4, column 59); column 52 lies in [λ_c, J] of edge 8 -> 19 (J = 62, h 5, F(⊥,J) = 19 = e), so SidePin holds here.",
+  "world": "HU_0, no depth-1 cycle (k = 2)"
  }
 ]

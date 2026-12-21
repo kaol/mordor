@@ -1,1 +1,4 @@
 k 2 cols ['IPX'] world HU0 corpus ['closure', '7', '18', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+    all-bare cycles [([8, 16, 24, 19, 14, 11, 9], [0, 0, 0, 0, 0, 0, 0])]
+  #14 n=68 H=7 IPX:SAT(rows=[8, 9, 10, 11, 13, 14, 16, 18, 19, 22, 24]) 5167s
+TOTAL {('IPX', 'SAT'): 1}

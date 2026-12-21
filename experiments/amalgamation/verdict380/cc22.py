@@ -2,6 +2,7 @@
   IPX : EXB + at every chosen edge c -> e, no atom a and column B with a <= B, h B >= k+2, λ_c <= B <= J = λ_c ⊔ λ_e
         and F(a,B) <= a.   SAT refutes IntervalPin(2). (Its stronger sibling AtomPin, B = J, is refuted on #18.)
   IPU : the same with B in [λ_c, J] or [λ_e, J].   SAT refutes IntervalPin2(2).
+  IPE : the same with B in [λ_e, J] only (target line).   SAT refutes TargetPin(2).
 cc21.py = direct378/cc18.py + exact chosen-cycle columns (verdict on brief run 50, AtomPin(2)).
 Chosen cycle: each row q ∈ S picks exactly one out-edge Ch(q,e) (e ∈ S, edge q -> e) and has at least one chosen
 in-edge, so the chosen edges form a permutation of S: disjoint simple cycles, and every chosen edge is a cycle edge.
@@ -188,7 +189,7 @@ def solve(L, col):
     Sm = lambda q: v('S', q)
     add([Sm(q) for q in rowsk])
     for q in rowsk:
-        if col in ('EXB', 'APX', 'APM', 'IPX', 'IPU'):
+        if col in ('EXB', 'APX', 'APM', 'IPX', 'IPU', 'IPE'):
             Ch = lambda a, b: v('Ch', a, b)
             add([-Sm(q)] + [Ch(q, e) for e in rowsk if e != q])
             add([-Sm(q)] + [Ch(p, q) for p in rowsk if p != q])
@@ -224,7 +225,7 @@ def solve(L, col):
                     for z2 in lows:
                         if not le[e][z2] or z2 == e or not le[e][z1]: continue
                         add([-Sm(c), -Sm(e), -ce, -LAND(c, z1), -LAND(e, z2), -v('Bz', L.join[z1][z2])])
-    if col in ('EXB', 'APX', 'APM', 'IPX', 'IPU'):
+    if col in ('EXB', 'APX', 'APM', 'IPX', 'IPU', 'IPE'):
         for r in range(n):
             for z in range(n):
                 if le[r][z]: add([-f(0, r, 0), -f(r, top, top), v('Bz', z)])
@@ -245,9 +246,9 @@ def solve(L, col):
                         J = L.join[z1][z2]
                         base = [-ch, -Sm(c), -LAND(c, z1), -LAND(e, z2)]
                         add(base + [-v('Bz', J)])
-                        if col in ('IPX', 'IPU'):
+                        if col in ('IPX', 'IPU', 'IPE'):
                             for B in range(n):
-                                if h[B] < k + 2 or not le[B][J] or not (le[z1][B] or (col == 'IPU' and le[z2][B])): continue
+                                if h[B] < k + 2 or not le[B][J] or not ((col != 'IPE' and le[z1][B]) or (col != 'IPX' and le[z2][B])): continue
                                 for a0 in atoms:
                                     if le[a0][B]: add(base + [-PIN(a0, B)])
                         if col == 'APX':
@@ -275,7 +276,7 @@ def solve(L, col):
                 if not le[q][z] or z == q: continue
                 for r in range(n):
                     if h[r] == hb and le[r][z]: add([-Sm(q), -LAND(q, z), -f(0, r, 0), -f(r, top, top)])
-    if col in ('CC', 'CCt', 'EJBc', 'EXB', 'APX', 'APM', 'IPX', 'IPU'):
+    if col in ('CC', 'CCt', 'EJBc', 'EXB', 'APX', 'APM', 'IPX', 'IPU', 'IPE'):
         for s0 in range(n):
             if h[s0] != k - 1: continue
             A = [q for q in rowsk if le[s0][q]]
@@ -368,7 +369,7 @@ def replay(L, F, col):
             if T == V: break
             V = T
         assert V, 'EJB: no cycle avoiding join-bridges'
-    if col in ('EXB', 'APX', 'APM', 'IPX', 'IPU'):
+    if col in ('EXB', 'APX', 'APM', 'IPX', 'IPU', 'IPE'):
         for s0 in range(n):
             if h[s0] == k - 1: assert not core([q for q in Xs if le[s0][q]]), ('acyclic above', s0)
         br = [r for r in range(n) if F[0][r] == 0 and F[r][top] == top]
@@ -385,12 +386,12 @@ def replay(L, F, col):
         ed = lambda cy: [(cy[i], cy[(i + 1) % len(cy)]) for i in range(len(cy))]
         ab = [cy for cy in cyc if all(bare(*p) for p in ed(cy))]
         assert ab, 'EXB: no all-bare simple cycle'
-        def ipin(c, e, both):
+        def ipin(c, e, mode):
             J = jl(c, e)
-            return any(h[B] >= k + 2 and le[B][J] and (le[lam(c)][B] or (both and le[lam(e)][B])) and h[a0] == 1 and le[a0][B]
+            return any(h[B] >= k + 2 and le[B][J] and ((mode != 'IPE' and le[lam(c)][B]) or (mode != 'IPX' and le[lam(e)][B])) and h[a0] == 1 and le[a0][B]
                        and le[F[a0][B]][a0] for B in range(n) for a0 in range(n))
-        if col in ('IPX', 'IPU'):
-            assert any(not any(ipin(*p, col == 'IPU') for p in ed(cy)) for cy in ab), col + ' replay'
+        if col in ('IPX', 'IPU', 'IPE'):
+            assert any(not any(ipin(*p, col) for p in ed(cy)) for cy in ab), col + ' replay'
         if col == 'APX': assert any(not any(pinned(*p) for p in ed(cy)) for cy in ab), 'APX: every all-bare cycle pinned'
         if col == 'APM': assert any(any(not pinned(*p) for p in ed(cy)) for cy in ab), 'APM'
         print('    all-bare cycles', [(cy, [int(pinned(*p)) for p in ed(cy)]) for cy in ab[:4]], flush=True)

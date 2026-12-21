@@ -1734,5 +1734,12 @@
   "source": "verdict380/cc21_EXB_2_HU0_closure_7_14_10_20.json (closure 7 14 10 20 #18), replayed by cc21 and verdict380/vrf380w.py",
   "statement": "All-bare cycle of length 6 in the AtomPin relaxation: under HU_0 with no cycle above an atom, the simple 6-cycle [15,17,18,21,20,19] has every edge bare (4 bridges in the model); pinned atoms at 4 of its 6 edge joins (vacuity model of the relaxation; s378 had length 5).",
   "world": "HU_0, no depth-1 cycle (k = 2)"
+ },
+ {
+  "file": "s380_intervalpin_hu0_k2_c718_14.json",
+  "section": "§380",
+  "source": "verdict380/cc22_IPX_2_HU0_closure_7_18_10_20.json (closure 7 18 10 20 #14), replayed by cc22, verdict380/vrf380w.py and anat380x.py",
+  "statement": "IntervalPin(2) refuted: under HU_0 with no cycle above an atom, the all-bare simple 7-cycle [8,16,24,19,14,11,9] has no atom a and column B with a <= B, h B >= 4, λ_c <= B <= λ_c ⊔ λ_e and F(a,B) <= a at any edge. HT fails only at atom 1 (columns 46-53); pins in the target interval [λ_e, J] at edges 19->14 and 11->9.",
+  "world": "HU_0, no depth-1 cycle (k = 2)"
  }
 ]

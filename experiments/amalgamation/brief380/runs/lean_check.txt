@@ -1,0 +1,15 @@
+'Mordor.OrbitHeight.exists_nonbare_of_isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.bridge_of_bareIsolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.top_mem_two_of_bareIsolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.join_height_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.tightJoin_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.tightJoin_le_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.joinFull_of_highFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.edgeJoinFull_top_iff' depends on axioms: [propext, Quot.sound]
+'Mordor.OrbitHeight.middle_le_edgeMeet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.edgeJoinBridge_or_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.atomPin_contra' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m3.285s
+user	0m3.022s
+sys	0m0.667s

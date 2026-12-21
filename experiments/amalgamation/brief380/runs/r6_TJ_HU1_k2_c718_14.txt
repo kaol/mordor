@@ -1,0 +1,5 @@
+k 2 cols ['TJ'] world HU1 corpus ['closure', '7', '18', '10', '20'] part None only {14}
+  column TJ : SAT = a simple cycle with an edge whose join has height >= k+3 and no bridge below it: refutes TallJoinBridge(2)
+    replay TJ cycle [11, 14, 15, 17, 13, 22] bare [0, 0, 0, 0, 0, 1]
+  #14 n=68 H=7 TJ:SAT(rows=[9, 11, 12, 13, 14, 15, 17, 18, 21, 22, 24]) 5394s
+TOTAL {('TJ', 'SAT'): 1}

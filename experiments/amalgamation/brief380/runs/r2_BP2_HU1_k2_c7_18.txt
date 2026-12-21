@@ -1,0 +1,3 @@
+k 2 cols ['BP2'] world HU1 corpus ['closure', '7', '14', '10', '20'] part None only {18}
+  column BP2 : SAT = a simple cycle with two consecutive bare edges (no bridge below either join): refutes BareIsolation(2)
+R2 stopped by briefer at Mon Dec 21 07:20:14 UTC 2026 after ~2700 s without result: question settled by R5 (BareIsolation refuted on #14)

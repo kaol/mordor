@@ -1,0 +1,14 @@
+s374_edgegap_hu1_k2_c7_18.json       φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=2 flat-nonfull=5 nonflat=0
+s374_stagec1_k2_c7_18.json           φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=2 flat-nonfull=5 nonflat=0
+s375_cyclebridgek_k2_c7_18.json      φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=1 flat-nonfull=6 nonflat=0
+s375_stagec1_mutant_k2_c7_18.json    φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=3 flat-nonfull=4 nonflat=0
+s375_topband_mutant_k2_c7_18.json    φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=1 flat-nonfull=6 nonflat=0
+s376_linebridge_k2_c7_18.json        φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=1 flat-nonfull=6 nonflat=0
+s376_lineflat_k2_c7_18.json          φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=1 flat-nonfull=6 nonflat=0
+s376_linefull_k2_c7_18.json          φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=1 flat-nonfull=6 nonflat=0
+s376_rowbridge_k2_c7_18.json         φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=1 flat-nonfull=6 nonflat=0
+s376_flatorfull_k2_c7_18.json        φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=2 flat-nonfull=5 nonflat=0
+s377_limitwitness_k2_c7_18.json      φ(high) values h=[1, 1, 1, 2, 2, 3] bridges among them=1 flat-nonfull=4 nonflat=1
+s377_dualab_bcn_k2_c7_18.json        φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=1 flat-nonfull=6 nonflat=0
+s377_dualab_bcn_k2_c718_14.json      φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=1 flat-nonfull=6 nonflat=0
+s379_edgejoinline_hu1_k2_c718_14.jso φ(high) values h=[1, 1, 1, 2, 2, 2, 3] bridges among them=1 flat-nonfull=6 nonflat=0

@@ -1699,5 +1699,26 @@
   "source": "direct378/cc17_EJL_2_HU1_closure_7_18_10_20.json (closure 7 18 10 20 #14, width 21), replayed by cc17 and direct378/vrf378.py",
   "statement": "EdgeJoinBridge(2) single-line mutant on the width-21 lattice: under HU_1 an 8-row cycle exists with no bridge below any row's own line (every cycle still has an edge with a bridge below λ_c ⊔ λ_e).",
   "world": "HU_1 (k = 2)"
+ },
+ {
+  "file": "s380_bareisolation_k2_c718_14.json",
+  "section": "§380",
+  "source": "brief380/cex/b380_bareisolation_k2_c718_14.json (closure 7 18 10 20 #14), brief380/probes/cc380.py; re-checked by brief380/probes/vrf380.py and verdict380/vrf380w.py",
+  "statement": "BareIsolation(2) refuted: under HU_1 a simple 6-cycle [9,14,15,24,18,13] has two consecutive bare edges 9→14 (J=52, non-prefixed) and 14→15 (J=59); EJB still holds.",
+  "world": "HU_1 (k = 2), a cycle"
+ },
+ {
+  "file": "s380_talljoin_k2_c718_14.json",
+  "section": "§380",
+  "source": "brief380/cex/b380_talljoin_k2_c718_14.json (closure 7 18 10 20 #14), brief380/probes/cc380.py; re-checked by brief380/probes/vrf380.py and verdict380/vrf380w.py",
+  "statement": "TallJoinBridge(2) refuted: under HU_1 the simple 6-cycle [11,14,15,17,13,22] has edge 22→11 with join 63 of height 5 (prefixed, both lines full) and no bridge below; EJB still holds.",
+  "world": "HU_1 (k = 2), a cycle"
+ },
+ {
+  "file": "s380_highfull_k2_c7_18.json",
+  "section": "§380",
+  "source": "brief380/cex/b380_highfull_k2_c7_18.json (closure 7 14 10 20 #18), brief380/probes/cc380.py; re-checked by brief380/probes/vrf380.py and verdict380/vrf380w.py",
+  "statement": "HighFull(2) refuted: an HU_1 model with a cycle in which element 43 (height 4) is not full (F(43,⊤)=61).",
+  "world": "HU_1 (k = 2), a cycle"
  }
 ]

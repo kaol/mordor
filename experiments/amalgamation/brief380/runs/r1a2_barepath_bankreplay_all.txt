@@ -1,0 +1,30 @@
+s371_penulttriple_k2_c12.json          cycles=   2 max consecutive bare=0 max bare on a cycle=0
+s371_endjoin_k2_c7_11.json             cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s371_startjoin_k2_c10.json             cycles=   3 max consecutive bare=0 max bare on a cycle=0
+s371_eitherjoin_k2_c7_11.json          cycles=   3 max consecutive bare=0 max bare on a cycle=0
+s372_joingap_k2_c7_11.json             cycles=   3 max consecutive bare=0 max bare on a cycle=0
+s372_singlejoin_k2_c12.json            cycles=   2 max consecutive bare=0 max bare on a cycle=0
+s372_linegap2_k2_c7_1.json             cycles=   2 max consecutive bare=0 max bare on a cycle=0
+s373_sinkwitness_k2_c7_0.json          cycles=   2 max consecutive bare=0 max bare on a cycle=0
+s373_sinkwitness_k2_c7_11.json         cycles=   2 max consecutive bare=0 max bare on a cycle=0
+s373_peakLeSink_k2_c40_10.json         cycles=   2 max consecutive bare=0 max bare on a cycle=0
+s373_valleywitness_k2_c40_12.json      cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s373_valleywitness_k2_c40_12_m6.json   cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s374_linegap_k2_c7_18.json             cycles=   4 max consecutive bare=0 max bare on a cycle=0
+s374_tripleexists_k2_c7_18.json        cycles=   3 max consecutive bare=0 max bare on a cycle=0
+s374_edgegap_hu1_k2_c7_18.json         cycles=   2 max consecutive bare=0 max bare on a cycle=0
+s374_stagec1_k2_c7_18.json             cycles=   2 max consecutive bare=1 max bare on a cycle=1 e.g. [9, 14, 11, 21, 23, 17] bare=[0, 0, 0, 0, 0, 1]
+s375_cyclebridgek_k2_c7_18.json        cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s375_stagec1_mutant_k2_c7_18.json      cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s375_topband_mutant_k2_c7_18.json      cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s376_linebridge_k2_c7_18.json          cycles=   2 max consecutive bare=1 max bare on a cycle=1 e.g. [11, 21, 18, 17, 15, 14] bare=[0, 1, 0, 0, 0, 0]
+s376_lineflat_k2_c7_18.json            cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s376_linefull_k2_c7_18.json            cycles=   1 max consecutive bare=1 max bare on a cycle=1 e.g. [8, 15, 17, 23, 21, 19] bare=[1, 0, 0, 0, 0, 0]
+s376_rowbridge_k2_c7_18.json           cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s376_flatorfull_k2_c7_18.json          cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s377_limitwitness_k2_c7_18.json        cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s377_dualab_bcn_k2_c7_18.json          cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s377_dualab_bcn_k2_c718_14.json        cycles=   2 max consecutive bare=0 max bare on a cycle=0
+s377_jointop_hu0_k2_c7_18.json         cycles=   1 max consecutive bare=0 max bare on a cycle=0
+s378_edgejoinbridge_hu0_k2_c7_18.json  cycles=   1 max consecutive bare=5 max bare on a cycle=5 e.g. [15, 19, 21, 20, 16] bare=[1, 1, 1, 1, 1]
+s379_edgejoinline_hu1_k2_c718_14.json  cycles=   1 max consecutive bare=1 max bare on a cycle=2 e.g. [11, 13, 17, 24, 19, 14] bare=[0, 1, 0, 1, 0, 0]

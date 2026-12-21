@@ -1,0 +1,5 @@
+k 2 cols ['BP2'] world HU1 corpus ['closure', '7', '18', '10', '20'] part None only {14}
+  column BP2 : SAT = a simple cycle with two consecutive bare edges (no bridge below either join): refutes BareIsolation(2)
+    replay BP2 cycle [9, 14, 15, 24, 18, 13] bare [1, 1, 0, 0, 0, 0]
+  #14 n=68 H=7 BP2:SAT(rows=[8, 9, 11, 13, 14, 15, 16, 17, 18, 21, 22, 24]) 2368s
+TOTAL {('BP2', 'SAT'): 1}

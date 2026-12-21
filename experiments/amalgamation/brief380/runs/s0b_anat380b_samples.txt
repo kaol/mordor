@@ -1,0 +1,14 @@
+s374_edgegap_hu1_k2_c7_18.json       HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:3/12 FcJ:4/12 FeJ:6/12 FJlc:0/12 FlcJ:0/12 FleJ:2/12 Jm_u1:7/12 bLc:0/12 FJe:0/12
+s374_stagec1_k2_c7_18.json           HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/8 FcJ:3/8 FeJ:3/8 FJlc:0/8 FlcJ:0/8 FleJ:0/8 Jm_u1:3/8 bLc:0/8 FJe:0/8
+s375_cyclebridgek_k2_c7_18.json      HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/7 FcJ:1/7 FeJ:6/7 FJlc:1/7 FlcJ:0/7 FleJ:0/7 Jm_u1:2/7 bLc:0/7 FJe:1/7
+s375_stagec1_mutant_k2_c7_18.json    HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/8 FcJ:4/8 FeJ:5/8 FJlc:0/8 FlcJ:0/8 FleJ:0/8 Jm_u1:5/8 bLc:0/8 FJe:0/8
+s375_topband_mutant_k2_c7_18.json    HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/9 FcJ:6/9 FeJ:8/9 FJlc:0/9 FlcJ:0/9 FleJ:0/9 Jm_u1:4/9 bLc:0/9 FJe:3/9
+s376_linebridge_k2_c7_18.json        HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/9 FcJ:0/9 FeJ:0/9 FJlc:0/9 FlcJ:0/9 FleJ:0/9 Jm_u1:3/9 bLc:0/9 FJe:0/9
+s376_lineflat_k2_c7_18.json          HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/8 FcJ:0/8 FeJ:0/8 FJlc:0/8 FlcJ:0/8 FleJ:0/8 Jm_u1:4/8 bLc:0/8 FJe:0/8
+s376_linefull_k2_c7_18.json          HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/12 FcJ:2/12 FeJ:1/12 FJlc:0/12 FlcJ:0/12 FleJ:0/12 Jm_u1:4/12 bLc:0/12 FJe:0/12
+s376_rowbridge_k2_c7_18.json         HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/6 FcJ:1/6 FeJ:0/6 FJlc:0/6 FlcJ:0/6 FleJ:0/6 Jm_u1:1/6 bLc:0/6 FJe:0/6
+s376_flatorfull_k2_c7_18.json        HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/6 FcJ:1/6 FeJ:3/6 FJlc:0/6 FlcJ:0/6 FleJ:0/6 Jm_u1:3/6 bLc:0/6 FJe:0/6
+s377_limitwitness_k2_c7_18.json      HighFull=1 u1 bridge=0 lines⊆R2=1 rows⊆R2=1 bJ:0/9 FcJ:8/9 FeJ:8/9 FJlc:0/9 FlcJ:0/9 FleJ:0/9 Jm_u1:4/9 bLc:0/9 FJe:0/9
+s377_dualab_bcn_k2_c7_18.json        HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/8 FcJ:6/8 FeJ:8/8 FJlc:0/8 FlcJ:0/8 FleJ:0/8 Jm_u1:5/8 bLc:0/8 FJe:1/8
+s377_dualab_bcn_k2_c718_14.json      HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/16 FcJ:7/16 FeJ:12/16 FJlc:0/16 FlcJ:0/16 FleJ:0/16 Jm_u1:9/16 bLc:0/16 FJe:0/16
+s379_edgejoinline_hu1_k2_c718_14.jso HighFull=1 u1 bridge=1 lines⊆R2=1 rows⊆R2=1 bJ:0/8 FcJ:0/8 FeJ:0/8 FJlc:0/8 FlcJ:0/8 FleJ:0/8 Jm_u1:3/8 bLc:0/8 FJe:0/8

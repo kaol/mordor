@@ -1,0 +1,4 @@
+k 3 cols ['EJFl'] world HU2 corpus ['closure', '7', '14', '10', '20'] part None only {18}
+  column EJFl : SAT = succ-closed S, no line above a full row of R_{k-1}: refutes the single-line form (mutant)
+  #18 n=63 H=7 EJFl:unsat 5567s
+TOTAL {('EJFl', 'unsat'): 1}

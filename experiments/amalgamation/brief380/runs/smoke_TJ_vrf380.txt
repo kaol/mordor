@@ -1,0 +1,12 @@
+TJ 1 TJfails True everyedge_fails True cycles 1
+BP1 1 TJfails False everyedge_fails True cycles 1
+BP1 2 TJfails False everyedge_fails True cycles 1
+TJ 3 TJfails True everyedge_fails True cycles 1
+BP1 3 TJfails False everyedge_fails True cycles 1
+BP1 4 TJfails False everyedge_fails True cycles 3
+TJ 5 TJfails True everyedge_fails True cycles 1
+BP1 5 TJfails True everyedge_fails True cycles 1
+TJ 6 TJfails True everyedge_fails True cycles 1
+BP1 6 TJfails False everyedge_fails True cycles 1
+TJ 7 TJfails True everyedge_fails True cycles 1
+BP1 7 TJfails False everyedge_fails True cycles 1

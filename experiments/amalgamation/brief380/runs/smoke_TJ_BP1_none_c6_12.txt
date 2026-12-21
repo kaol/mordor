@@ -1,0 +1,28 @@
+k 2 cols ['TJ', 'BP1'] world none corpus ['closure', '6', '12', '9', '8'] part None only None
+  column TJ : SAT = a simple cycle with an edge whose join has height >= k+3 and no bridge below it: refutes TallJoinBridge(2)
+  column BP1 : SAT = a simple cycle with one bare edge: refutes every-edge EdgeJoinBridge (mutant)
+  #0 n=18 H=6 TJ:unsat BP1:unsat 2s
+    replay TJ cycle [11, 14, 13, 12] bare [1, 1, 1, 1]
+    replay BP1 cycle [11, 14, 13, 12] bare [0, 0, 1, 0]
+  #1 n=25 H=5 TJ:SAT(rows=[10, 11, 12, 13, 14]) BP1:SAT(rows=[8, 10, 11, 12, 13, 14]) 14s
+    replay BP1 cycle [8, 10, 9] bare [1, 1, 1]
+  #2 n=24 H=5 TJ:unsat BP1:SAT(rows=[7, 8, 9, 10, 11]) 11s
+    replay TJ cycle [6, 10, 9, 8] bare [1, 0, 0, 0]
+    replay BP1 cycle [6, 7, 10, 9, 8] bare [1, 0, 0, 0, 0]
+  #3 n=24 H=6 TJ:SAT(rows=[6, 8, 9, 10]) BP1:SAT(rows=[6, 7, 8, 9, 10]) 6s
+    replay BP1 cycle [10, 12, 15] bare [1, 1, 1]
+  #4 n=29 H=5 TJ:unsat BP1:SAT(rows=[7, 9, 10, 11, 12, 13, 15, 16, 17]) 31s
+    replay TJ cycle [7, 8, 10] bare [1, 1, 1]
+    replay BP1 cycle [7, 8, 10] bare [1, 1, 1]
+  #5 n=24 H=5 TJ:SAT(rows=[7, 8, 10, 11]) BP1:SAT(rows=[7, 8, 10]) 10s
+    replay TJ cycle [8, 12, 11, 9] bare [1, 1, 1, 1]
+    replay BP1 cycle [8, 9, 11] bare [1, 1, 1]
+  #6 n=28 H=6 TJ:SAT(rows=[6, 8, 9, 11, 12, 13]) BP1:SAT(rows=[8, 9, 11, 12, 13]) 29s
+    replay TJ cycle [6, 11, 7] bare [1, 1, 1]
+    replay BP1 cycle [10, 12, 11] bare [1, 1, 1]
+  #7 n=24 H=6 TJ:SAT(rows=[6, 7, 10, 11]) BP1:SAT(rows=[6, 7, 9, 10, 11, 12]) 14s
+TOTAL {('TJ', 'unsat'): 3, ('BP1', 'unsat'): 1, ('TJ', 'SAT'): 5, ('BP1', 'SAT'): 7}
+
+real	1m57.865s
+user	1m56.861s
+sys	0m0.371s

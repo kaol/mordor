@@ -1,0 +1,61 @@
+s353_polygon_tight1_k2.json              k=2 HU_{k-1}=0 cycles=  1 shortest=3 bTop=⊤:1 maxConsecBare=3 BI_fails=1 everyEdge_fails=1 EJB_fails=1 HighFull_fails=0 HF1_fails=0 EJF_fails=1 EJFl_fails=1
+s355_polygon_girth5_k2.json              k=2 HU_{k-1}=0 cycles=  1 shortest=5 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s355_cyccover_noworld_k2.json            k=2 HU_{k-1}=0 cycles=  1 shortest=4 bTop=⊤:0 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s357_meetcycle_k2_h8_w8.json             k=2 HU_{k-1}=0 cycles=  2 shortest=3 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s357_meetcycle_closedset_k2_h8.json      k=2 HU_{k-1}=0 cycles=  1 shortest=3 bTop=⊤:0 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s358_meetcycle_k3_h9.json                k=3 HU_{k-1}=0 cycles=  2 shortest=3 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s359_mcc_k2_h6.json                      k=2 HU_{k-1}=0 cycles=  1 shortest=5 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s360_lmcc_k3_h6.json                     k=3 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s360_edgemcc_k3_h7.json                  k=3 HU_{k-1}=0 cycles=  1 shortest=6 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s360_edgeonly_k2_h6.json                 k=2 HU_{k-1}=0 cycles=  1 shortest=6 bTop=⊤:0 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s362_upband_k3_h6.json                   k=3 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s362_upband_k3_h7.json                   k=3 HU_{k-1}=1 cycles=  1 shortest=7 bTop=⊤:1 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s364_hutk_k3_h7.json                     k=3 HU_{k-1}=1 cycles=  1 shortest=7 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s364_topstage_k3_h6.json                 k=3 HU_{k-1}=0 cycles=  1 shortest=3 bTop=⊤:0 HighFull_fails=1 HF1_fails=1 EJF_fails=1 EJFl_fails=1
+s365_hutb_k3_h6.json                     k=3 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s365_hutl_k3_h6.json                     k=3 HU_{k-1}=1 cycles=  2 shortest=6 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s366_hubk_k3_h6.json                     k=3 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s366_hulf_k3_h6.json                     k=3 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s367_hu1_depth_mutant_k3_h6.json         k=3 HU_{k-1}=0 cycles=  1 shortest=3 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s367_hx02_depth2_mutant_k3_h6.json       k=3 HU_{k-1}=0 cycles=  1 shortest=4 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s367_cbm_mutant_k3_h6.json               k=3 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s367_hu1_depth_mutant_k3_h7.json         k=3 HU_{k-1}=0 cycles=  1 shortest=3 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s369_ru1_mutant_k3_h6.json               k=3 HU_{k-1}=0 cycles=  1 shortest=3 bTop=⊤:0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s369_cbm_hu1_k3_h7.json                  k=3 HU_{k-1}=0 cycles=  1 shortest=3 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s370_m3_triple_k2_c10.json               k=2 HU_{k-1}=0 cycles=  2 shortest=4 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s370_m3_triple_k2_c12_m35.json           k=2 HU_{k-1}=0 cycles=  3 shortest=3 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s370_m3_triple_k2_c12_m36.json           k=2 HU_{k-1}=0 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s370_m3_triple_k3_h6.json                k=3 HU_{k-1}=0 cycles=  1 shortest=5 bTop=⊤:0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s370_m3_triple_k3_h7.json                k=3 HU_{k-1}=0 cycles=  1 shortest=5 bTop=⊤:0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s371_allflat_k2_c10.json                 k=2 HU_{k-1}=0 cycles=  2 shortest=4 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s371_penulttriple_k2_c12.json            k=2 HU_{k-1}=0 cycles=  2 shortest=4 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s371_endjoin_k2_c7_11.json               k=2 HU_{k-1}=0 cycles=  1 shortest=5 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s371_startjoin_k2_c10.json               k=2 HU_{k-1}=0 cycles=  3 shortest=3 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s371_eitherjoin_k2_c7_11.json            k=2 HU_{k-1}=0 cycles=  3 shortest=4 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s372_joingap_k2_c7_11.json               k=2 HU_{k-1}=0 cycles=  3 shortest=3 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s372_singlejoin_k2_c12.json              k=2 HU_{k-1}=0 cycles=  2 shortest=3 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s372_linegap2_k2_c7_1.json               k=2 HU_{k-1}=0 cycles=  2 shortest=5 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s373_sinkwitness_k2_c7_0.json            k=2 HU_{k-1}=0 cycles=  2 shortest=4 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s373_sinkwitness_k2_c7_11.json           k=2 HU_{k-1}=0 cycles=  2 shortest=4 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s373_peakLeSink_k2_c40_10.json           k=2 HU_{k-1}=0 cycles=  2 shortest=4 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s373_valleywitness_k2_c40_12.json        k=2 HU_{k-1}=0 cycles=  1 shortest=5 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s373_valleywitness_k2_c40_12_m6.json     k=2 HU_{k-1}=0 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s374_linegap_k2_c7_18.json               k=2 HU_{k-1}=0 cycles=  4 shortest=3 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s374_tripleexists_k2_c7_18.json          k=2 HU_{k-1}=0 cycles=  3 shortest=3 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s374_edgegap_hu1_k2_c7_18.json           k=2 HU_{k-1}=1 cycles=  2 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s374_stagec1_k2_c7_18.json               k=2 HU_{k-1}=1 cycles=  2 shortest=6 bTop=⊤:1 maxConsecBare=1 BI_fails=0 everyEdge_fails=1 EJB_fails=0 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s375_cyclebridgek_k2_c7_18.json          k=2 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s375_stagec1_mutant_k2_c7_18.json        k=2 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s375_topband_mutant_k2_c7_18.json        k=2 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s376_linebridge_k2_c7_18.json            k=2 HU_{k-1}=1 cycles=  2 shortest=6 bTop=⊤:1 maxConsecBare=1 BI_fails=0 everyEdge_fails=1 EJB_fails=0 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s376_lineflat_k2_c7_18.json              k=2 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=1
+s376_linefull_k2_c7_18.json              k=2 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=1 BI_fails=0 everyEdge_fails=1 EJB_fails=0 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=1
+s376_rowbridge_k2_c7_18.json             k=2 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s376_flatorfull_k2_c7_18.json            k=2 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=0
+s377_limitwitness_k2_c7_18.json          k=2 HU_{k-1}=1 cycles=  1 shortest=7 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s377_dualab_bcn_k2_c7_18.json            k=2 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s377_dualab_bcn_k2_c718_14.json          k=2 HU_{k-1}=1 cycles=  2 shortest=6 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s377_dualab_bcn_k3_o11.json              k=3 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s377_jointop_hu0_k2_c7_18.json           k=2 HU_{k-1}=0 cycles=  1 shortest=5 bTop=⊤:1 maxConsecBare=0 BI_fails=0 everyEdge_fails=0 EJB_fails=0 HighFull_fails=0 HF1_fails=0 EJF_fails=0 EJFl_fails=0
+s378_edgejoinbridge_hu0_k2_c7_18.json    k=2 HU_{k-1}=0 cycles=  1 shortest=5 bTop=⊤:1 maxConsecBare=5 BI_fails=1 everyEdge_fails=1 EJB_fails=1 HighFull_fails=0 HF1_fails=1 EJF_fails=1 EJFl_fails=1
+s379_edgejoinline_hu1_k2_c718_14.json    k=2 HU_{k-1}=1 cycles=  1 shortest=6 bTop=⊤:1 maxConsecBare=1 BI_fails=0 everyEdge_fails=1 EJB_fails=0 HighFull_fails=0 HF1_fails=1 EJF_fails=0 EJFl_fails=1

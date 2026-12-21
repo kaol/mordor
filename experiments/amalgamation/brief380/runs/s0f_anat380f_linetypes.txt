@@ -1,0 +1,17 @@
+s374_edgegap_hu1_k2_c7_18.json               cycrows= 7 linetypes=BBBBBBB dichotomy=True bare(src,tgt)={}
+s374_stagec1_k2_c7_18.json                   cycrows= 7 linetypes=LUBLLBB dichotomy=True bare(src,tgt)={'LL': 2}
+s375_cyclebridgek_k2_c7_18.json              cycrows= 6 linetypes=BBBBBB dichotomy=True bare(src,tgt)={}
+s375_stagec1_mutant_k2_c7_18.json            cycrows= 6 linetypes=BBBBLB dichotomy=True bare(src,tgt)={}
+s375_topband_mutant_k2_c7_18.json            cycrows= 6 linetypes=BBBBBB dichotomy=True bare(src,tgt)={}
+s376_linebridge_k2_c7_18.json                cycrows= 7 linetypes=ULUULLU dichotomy=True bare(src,tgt)={'LL': 1, 'LU': 1}
+s376_lineflat_k2_c7_18.json                  cycrows= 6 linetypes=UUUUUU dichotomy=True bare(src,tgt)={}
+s376_linefull_k2_c7_18.json                  cycrows= 6 linetypes=LLLLLL dichotomy=True bare(src,tgt)={'LL': 1}
+s376_rowbridge_k2_c7_18.json                 cycrows= 6 linetypes=ULULLL dichotomy=True bare(src,tgt)={}
+s376_flatorfull_k2_c7_18.json                cycrows= 6 linetypes=LLBNBB dichotomy=False bare(src,tgt)={}
+s377_limitwitness_k2_c7_18.json              cycrows= 7 linetypes=BBBBBBB dichotomy=True bare(src,tgt)={}
+s377_dualab_bcn_k2_c7_18.json                cycrows= 6 linetypes=BBBBBB dichotomy=True bare(src,tgt)={}
+s377_dualab_bcn_k2_c718_14.json              cycrows= 7 linetypes=BBBBBBB dichotomy=True bare(src,tgt)={}
+s379_edgejoinline_hu1_k2_c718_14.json        cycrows= 6 linetypes=ULLLLL dichotomy=True bare(src,tgt)={'LL': 2}
+b380_bareisolation_k2_c718_14.json           cycrows= 7 linetypes=UBLLUBB dichotomy=True bare(src,tgt)={'UL': 1, 'LU': 2}
+b380_highfull_k2_c7_18.json                  cycrows= 7 linetypes=BLBBBBB dichotomy=True bare(src,tgt)={}
+TOTAL bare edge line-type pairs (edge counted once per simple cycle): {'LL': 6, 'LU': 3, 'UL': 1}

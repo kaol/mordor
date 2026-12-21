@@ -1,1 +1,4 @@
 k 2 cols ['APM'] world HU0 corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+    all-bare cycles [([8, 16, 23, 21, 19], [1, 1, 0, 1, 1])]
+  #18 n=63 H=7 APM:SAT(rows=[8, 9, 16, 19, 21, 23]) 3396s
+TOTAL {('APM', 'SAT'): 1}

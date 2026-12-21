@@ -1,1 +1,4 @@
 k 2 cols ['APX'] world HU0 corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+    all-bare cycles [([8, 9, 13, 18, 15], [0, 0, 0, 0, 0])]
+  #18 n=63 H=7 APX:SAT(rows=[8, 9, 11, 13, 14, 15, 17, 18, 19, 21, 23]) 4211s
+TOTAL {('APX', 'SAT'): 1}

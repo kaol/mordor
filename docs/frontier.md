@@ -208,7 +208,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **TopBandA(k)**: HU_{k−1} ∧ no full row in R_{k−1} exclude cycles (⟹ TopBandK; ⟺ under b ⊤ = ⊤) | k = 2 on #18: follows from TopBandK(2) and DualAB(2), each in two encodings on #18 (with a cycle, b ⊤ = ⊤, so no full row in R_1 gives ⊤ ∉ R_2) | §34.3z³⁷⁷ |
 | **DualAB(k)**: HU_{k−1} and a cycle force b ⊤ = ⊤ (not needed on the main line: b ⊤ = ⊤ is free) | two encodings with power: #18 k = 2 (ej377 unsat 5380 s, cc13 unsat 4932 s), #11 k = 3 (ej377 384 s, cc13 3239 s); #14 w 21 k = 2 (ej377 6699 s; cc13 unsat 6354 s); mutant BCN (every coatom has b w = ⊤) SAT in both encodings everywhere | §34.3z³⁷⁷ |
 | **EdgeJoinBridge(2)**: under HU_1 every cycle has an edge c → e with a bridge below λ_c ⊔ λ_e (⟹ BridgeAny(2) ⟹ TopBandK(2)) | #18: cc17 unsat 4319 s, ej377e unsat 3924 s; mutant (single line) SAT 2225 s / 2216 s, checked by vrf378. Ablation: SAT under HU_0 with no cycle above an atom (`s378_edgejoinbridge_hu0_k2_c7_18`). #14 (width 21): cc17 unsat 8591 s, ej377e unsat 10771 s, mutant EJL SAT 8427 s (`s379_edgejoinline_hu1_k2_c718_14`; on #14 the mutant was run in cc17 only) §34.3z³⁷⁹. Holds in all three brief run 50 models; no strengthening survives (§34.3z³⁸⁰). closure 7 22 11 20 #18 (w 23): cc17 unsat 9896 s, ej377e unsat 12356 s, but the line mutant EJL is unsat too (6366 s): silent there (§34.3z³⁸¹) | §34.3z³⁷⁸ |
-| **SidePin(2)**: under HU_0 with no cycle above an atom, every all-bare cycle (no bridge below any edge join) has an edge c → e, an atom a and a column B with a ≤ B, h B ≥ k+2, B ≤ J = λ_c ⊔ λ_e, λ_c ≤ B or λ_e ≤ B, and F(a,B) ≤ a (⟹ EJB: `sidePin_contra`) | closure 7 22 11 20 #18 (w 23): cc22 IPU unsat 4927 s, ej381u NCCu unsat 12743 s, mutant TargetPin SAT (`s381_targetpin_hu0_k2_c722_18`). #18 and #14: implied by TargetPin unsat there, two encodings each (§34.3z³⁸⁰); mutants AtomPin SAT #18, IntervalPin SAT #14. Uses "no cycle above an atom" (TargetPin form SAT without it, `s381_targetpin_cc_hu0_k2_c7_18`) | §34.3z³⁸¹ |
+| **SidePin(2)**: under HU_0 with no cycle above an atom, every all-bare cycle (no bridge below any edge join) has an edge c → e, an atom a and a column B with a ≤ B, h B ≥ k+2, B ≤ J = λ_c ⊔ λ_e, λ_c ≤ B or λ_e ≤ B, and F(a,B) ≤ a (⟹ EJB: `sidePin_contra`) | closure 7 22 11 20 #18 (w 23): cc22 IPU unsat 4927 s, ej381u NCCu unsat 12743 s, mutant TargetPin SAT (`s381_targetpin_hu0_k2_c722_18`). #18 and #14: implied by TargetPin unsat there, two encodings each (§34.3z³⁸⁰); mutants AtomPin SAT #18, IntervalPin SAT #14. Uses "no cycle above an atom" (SAT without it: `s381_targetpin_cc_hu0_k2_c7_18` has no side pin) | §34.3z³⁸¹ |
 | **HingeSide(2)**: the SidePin pin at a hinge column of either orientation of `hinge_both`: w ≤ J, h w ≥ k+2, λ_c ≤ w or λ_e ≤ w, a = F(⊥,w) an atom ≤ λ_c ⊓ λ_e, F(a,w) ≤ a (⟹ SidePin) | cc25 IHS unsat #18 4225 s, #14 4637 s, closure 7 22 11 20 #18 5417 s; ej381s NCCs unsat #18 5566 s, closure 7 22 11 20 #18 9564 s, #14 7915 s; closure 7 26 10 20 #19 (w 23): cc25 unsat 4336 s, all-bare cycles there (EXB SAT 3859 s), but silent: the one-sided mutants HingePin (4308 s) and IntervalPin (4382 s) hold there too; mutants: one orientation (HingePin) SAT on closure 7 22 11 20 #18, pin at J SAT on #18 (`s380_atompin`), λ_c-orientation alone SAT on #14 (`s380_intervalpin`) | §34.3z³⁸¹ |
 | **JoinTop(2)**: under HU_1 the lines of every cycle set join to ⊤ (⟹ PrefixTop(2), which kills DualAB's inside case) | #18: cc14 PTm unsat 3007 s; ej377j NCCj unsat 3228 s (two encodings with power). Calibrated mutant (HU_0, no cycle above an atom) SAT: cc16 1676 s (`s377_jointop_hu0_k2_c7_18`), ej377j NCCk SAT 205 s (a different 5-cycle, meet ⊥) | §34.3z³⁷⁷ |
 | **Bridge(2) at height 3**: HU_1 ∧ no bridge of height ≥ 3 exclude cycles (implies BridgeAny(2) = MeetFlatFull(2)) | #18: two encodings (ej375 unsat 4546 s, cc8 unsat 4830 s); height-2 form CycleBridgeK(2) refuted (`s375_cyclebridgek_k2_c7_18`) | §34.3z³⁷⁵ |
@@ -667,21 +667,21 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
 - §34.3z³⁷⁷: the bi-fixed world (b ⊤ = ⊤ free); TopBandK ⟺ TopBandA there, and at k = 2 ⟺ BridgeAny(2).
 - §34.3z³⁷⁸–³⁷⁹: **EdgeJoinBridge(2)** (EJB) holds with power on #18 and #14 in two encodings. It needs HT at the atoms.
   On closure 7 22 11 20 #18 (w 23) it holds in two encodings but silently (its line mutant holds too).
-- §34.3z³⁸⁰–³⁸¹: in the relaxation HU_0 ∧ no cycle above an atom (both hypotheses used: §34.3z³⁷⁸, §34.3z³⁸¹), every
+- §34.3z³⁸⁰–³⁸¹: in the relaxation HU_0 ∧ no cycle above an atom (the second is used, by SidePin and HingeSide too: §34.3z³⁸¹; HU_0 is not ablated), every
   single-place localisation of the forced pin is refuted: AtomPin (at J), IntervalPin ([λ_c, J]), TargetPin ([λ_e, J])
   and HingePin (hinge column, L₀ = λ_e); the last two on closure 7 22 11 20 #18, where the pin is a hinge pin of the
   other orientation. `hinge_both` (Lean) gives both hinge columns. **SidePin(2)** and **HingeSide(2)** hold in two
   encodings with power on #18, #14 and closure 7 22 11 20 #18.
 
-Next round: **brief run 51** (the failure signature "place the pin" has repeated: four localisations fell on the first
-wider lattice). Its subject: HingeSide(2) / SidePin(2) and, behind them, EJB(2). The decisive open step: from the
+Next round: **brief run 51** (the failure signature "place the pin" has repeated: AtomPin fell at width 18,
+IntervalPin at 21, TargetPin and HingePin at 23). Its subject: HingeSide(2) / SidePin(2) and, behind them, EJB(2). The decisive open step: from the
 bareness of every edge, show that at some edge one of the two hinge columns w of `hinge_both` has
 F(F(⊥,w), w) ≤ F(⊥,w), i.e. lfp F(·, w) = F(⊥, w). Since every one-orientation and one-interval form fails, a proof
 must choose the orientation from global data of the cycle (or argue by contradiction over all edges and both
 orientations at once).
 Owed:
 1. A wider lattice for HingeSide (closure 7 22 10 20 #5, #13; closure 7 24 11 20 #16; closure 7 26 10 20 #19 is silent:
-   its one-sided mutants hold) — every localisation so far fell at the first wider lattice; and a lattice wider than 23 that separates EJB from its line form.
+   its one-sided mutants hold) — three of the four refuted localisations held on a narrower lattice first; and a lattice wider than 23 that separates EJB from its line form.
 2. A k = 3 corpus that separates EJF(3) from its single-line form (#11, #18 cannot; closure 8 12 10 20 #16 and
    closure 8 14 10 20 #18 have no HU_2 cycle; remaining candidates closure 8 14 10 20 #12, closure 7 18 10 20 #15/#16,
    closure 7 20 10 20 #13); BareIsolation(2) on #18; the NCCl mutant on #14 in the second encoding; DualAB at height 8

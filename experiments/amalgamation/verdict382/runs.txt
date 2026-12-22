@@ -42,3 +42,12 @@ R9  ej382b NCCb HU0 closure 7 14 10 20 #18  SAT 479 s      FullEJB(2) REFUTED: a
                                                             6 -> 0; vrf382w agrees. Banked s382_fullejb_hu0_k2_c7_18.
     cc382x FEB HU0 #18 was stopped after R9 (moot; file r_cc_FEB_hu0_c7_18_stopped.txt).
     ej382f NCCg HU1 #14 first launch stopped at ~27 min to free the slot for R9 (r_ej_NCCg_hu1_c718_14_stopped.txt).
+R10 cc382w UFL HU1 closure 7 14 10 20 #18   UNSAT 6410 s   FullU(2), second encoding. -> FullU holds with power on #18 in two
+                                                            encodings (mutants: R6; relaxed stored #18 models s378_edgejoinbridge,
+                                                            s380_atompin, s380_allbare6 have u not full).
+R11 cc382w CY  HU1 closure 7 22 11 20 #18   UNSAT 6319 s   no HU_1 cycle on the width-23 lattice: every HU_1 statement is
+                                                            vacuous there (explains §34.3z³⁸¹'s unsat EJB and EJL runs).
+R12 cc382w UFL HU1 closure 7 18 10 20 #14   UNSAT 6654 s   FullU(2) on width 21
+R13 ej382f NCCg HU1 closure 7 18 10 20 #14  UNSAT 9460 s   FullU(2) on width 21, second encoding. Mutant on #14: the relaxed
+                                                            stored model s380_intervalpin_hu0_k2_c718_14 has u not full.
+                                                            -> FullU holds with power on #18 and #14 in two encodings.

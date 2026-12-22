@@ -1,1 +1,4 @@
 k 2 cols ['EXB'] world HU0 corpus ['closure', '7', '26', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+    all-bare cycles [([10, 19, 20, 12, 14], [0, 0, 1, 0, 1])]
+  #19 n=68 H=7 EXB:SAT(rows=[10, 12, 13, 14, 15, 19, 20, 25]) 3859s
+TOTAL {('EXB', 'SAT'): 1}

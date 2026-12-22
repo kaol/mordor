@@ -23,3 +23,13 @@ closure 7 22 11 20 #18 (n 69, width 23):
             pin (vrf381; vrf380w HU = [True, False]). HT fails only at (3, 52), (4, 59); 52 in [λ_c, J] of edge 8->19.
             Banked s381_targetpin_hu0_k2_c722_18.  -> TargetPin(2), HingePin(2) refuted.
   stopped   cc22 IPX c722 #18, cc22 IPE/EXB closure 7 26 10 20 #19 (moot after the refutation).
+  SidePin   cc22 IPU unsat 4927 s; ej381u NCCu unsat 12743 s (mutant: TargetPin SAT above). On #18 and #14 SidePin is implied
+            by TargetPin unsat there, two encodings each (§380).
+  HingeSide cc25 IHS unsat 5417 s; ej381s NCCs unsat 9564 s (mutant: HingePin SAT, same model as TargetPin).
+  EJB       cc17 EJB unsat 9896 s; ej377e NCCe unsat 12356 s; mutant cc17 EJL unsat 6366 s (first EJL run OOM-killed,
+            r_EJL_hu1_c722_18_oom1.txt) -> silent on this lattice.
+closure 7 14 10 20 #18:  HingeSide cc25 IHS unsat 4225 s; ej381s NCCs unsat 5566 s (mutant: pin at J, s380_atompin).
+closure 7 18 10 20 #14:  HingeSide cc25 IHS unsat 4637 s; ej381s NCCs unsat 7915 s (mutant: λ_c-orientation alone,
+                         s380_intervalpin).
+closure 7 26 10 20 #19 (n 68, width 23): EXB SAT 3859 s (all-bare 5-cycle [10,19,20,12,14], meet ⊥; vrf381);
+  HingeSide cc25 IHS unsat 4336 s; but mutants cc23 IPH unsat 4308 s and cc22 IPX unsat 4382 s -> silent.

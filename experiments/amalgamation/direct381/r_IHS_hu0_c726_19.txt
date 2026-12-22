@@ -1,0 +1,3 @@
+k 2 cols ['IHS'] world HU0 corpus ['closure', '7', '26', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #19 n=68 H=7 IHS:unsat 4336s
+TOTAL {('IHS', 'unsat'): 1}

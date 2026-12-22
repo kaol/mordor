@@ -1,0 +1,40 @@
+§34.3z³⁸³ direct round: FullU(2) ablation, TraceFull second encoding, BandBridge, ResLine(2).
+Encodings: cc = one-hot (cc383*.py, lineage verdict382/cc382w.py); ej = order (ej383*.py, lineage verdict382/ej382b.py).
+Every SAT model replayed by the tester and by vrf383.py (independent brute force).
+Corpora: closure 7 14 10 20 #18 (n 63, w 18); closure 7 18 10 20 #14 (n 68, w 21).
+
+TraceFullU(2) (FullU with HT only at the trace atoms: no cycle above an atom, HU_0, HT-up at every atom t <= u that lies
+below a row of the cycle set S ⟹ F(u,⊤) = ⊤):
+T1 ej383  NCCT Z=HU0 #18   UNSAT 4196 s
+T2 ej383  NCCT Z=HU0 #14   UNSAT 9154 s
+T3 cc383c UFT  HU0  #18    UNSAT 6334 s
+T4 cc383c UFT  HU0  #14    UNSAT 7359 s
+   mutant (trace HT dropped = relaxed world): stored exact models fail FullU on both lattices
+   (#18: s378_edgejoinbridge, s380_atompin, s380_allbare6; #14: s380_intervalpin). -> holds with power, two encodings, #18 #14.
+
+TraceFull(2) second encoding (traces c ⊓ u of a cycle set span u):
+T5 cc383  TRF HU1 #18      UNSAT 3307 s   (first encoding ej382f NCCf UNSAT 5636 s, §34.3z³⁸²)
+T6 cc383  TRF HU0 #18      SAT 299 s      mutant: rows [19,20,23], u = 41 (h 3), hull misses u. -> holds with power, two encodings, #18.
+
+BandBridge(2) (under HU_1 a cycle forces a bridge r with p = F(⊥,u) ≤ r ≤ F(p,⊤); at descent 2 this is HubBridge):
+T7 cc383b BND HU1 #18      SAT 3257 s     REFUTED: 7-cycle [8,9,17,18,21,20,16], u = 38 (h 3, full), descent 62 -> 38 -> 6 -> 0,
+                                          band [6, 52] bridge-free; bridges at lines 30,31,33,37,39. vrf383 agrees.
+                                          Banked s383_bandbridge_hu1_k2_c7_18.
+   ej383b NCCB HU1 #18 stopped at ~8 min once T7 refuted (r_ej_NCCB_hu1_c7_18_stopped.txt).
+
+ResLine(2) (under HU_1, if u = F(⊥,⊤) is not flat, some row of every cycle set has a bridge line):
+T8 cc383d RLB HU1 #18      UNSAT 5966 s
+   mutants on #18 (stored exact models, vrf383): HT at the atoms dropped -> s382_fullejb_hu0_k2_c7_18 (u not flat, lines
+   36,38,40,33,32, none a bridge); "u not flat" dropped -> s376_linebridge_k2_c7_18 (u flat, no bridge line).
+T9  ej383c NCCL H=HU1 #18  UNSAT 9426 s   -> ResLine holds with power on #18 in two encodings.
+T10 cc383e RLBc HU0 #14    SAT 3187 s     relaxed-world mutant on #14: 5-cycle [8,9,17,24,19], u = 55 (h 4) not flat, descent
+                                          67 -> 55 -> 6 -> 0, no bridge line; HT fails at atoms 1, 6, 7. vrf383 agrees.
+                                          Banked s383_resline_hu0_k2_c718_14. The "u not flat"-dropped mutant on #14 is the
+                                          stored HU_1 model s379_edgejoinline_hu1_k2_c718_14 (u flat, no bridge line).
+T11 cc383d RLB HU1 #14      UNSAT 7829 s   ResLine on width 21
+T12 cc383  TRF HU1 #14      UNSAT 6298 s   TraceFull on width 21 (one encoding there)
+T13 cc383  TRF HU0 #14      SAT 478 s      mutant on #14: rows [15,19,22,24], u = 66 (h 6), hull misses u. -> TraceFull holds with power on #14 (one encoding).
+T14 cc383f RLT HU0 #18      UNSAT 6126 s   TraceResLine: ResLine with HT only at the trace atoms (relaxed world otherwise). Mutant
+                                          (trace HT dropped) fails on #18: s382_fullejb_hu0_k2_c7_18 (its trace atoms 1,3,6,7 fail
+                                          HT). One encoding.
+    ej383c NCCL H=HU1 #14 stopped unfinished at ~5.4 h (r_ej_NCCL_hu1_c718_14_stopped.txt); owed.

@@ -1783,5 +1783,12 @@
   "source": "direct383/cc383b.py BND HU1 closure 7 14 10 20 #18 (SAT 3257 s); vrf383.py",
   "statement": "refutes BandBridge(2): under HU_1 a cycle forces a bridge r with p = F(⊥,F(⊥,⊤)) ≤ r ≤ F(p,⊤). 7-cycle [8,9,17,18,21,20,16], u = 38 (h 3, full), descent ⊤ → 38 → 6 → ⊥, band [6, 52] has no bridge; bridges at five of the seven lines",
   "world": "HU_1, k = 2"
+ },
+ {
+  "file": "s383_resline_hu0_k2_c718_14.json",
+  "section": "§34.3z³⁸³",
+  "source": "direct383/cc383e.py RLBc HU0 closure 7 18 10 20 #14 (SAT 3187 s); vrf383.py",
+  "statement": "ResLine(2) needs HT at the atoms: in the relaxed world (HU_0, no cycle above an atom) a 5-cycle [8,9,17,24,19] with u = 55 (h 4) not flat (descent ⊤ → 55 → 6 → ⊥) has no bridge line (lines 25,33,44,42,37); HT fails at atoms 1, 6, 7",
+  "world": "HU_0 and no cycle above an atom, k = 2"
  }
 ]

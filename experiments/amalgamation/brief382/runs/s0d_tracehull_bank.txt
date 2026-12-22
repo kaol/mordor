@@ -1,0 +1,54 @@
+s0d: tracehull382.py on every stored k = 2 model with a cycle, the R1 model and the R4 model (fixed models; samples for any holding line).
+s353_polygon_tight1_k2.json                  HU0 cyc-above-atom cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 1 UJoin fail 0
+s355_cyccover_noworld_k2.json                --- NCA cycles 1 h(v) set [0] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s355_polygon_girth5_k2.json                  HU0 cyc-above-atom cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s357_meetcycle_closedset_k2_h8.json          HU0 cyc-above-atom cycles 1 h(v) set [1] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s357_meetcycle_k2_h8_w8.json                 HU0 cyc-above-atom cycles 2 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s359_mcc_k2_h6.json                          HU0 NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s360_edgeonly_k2_h6.json                     --- NCA cycles 1 h(v) set [0] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s370_m3_triple_k2_c10.json                   HU0 cyc-above-atom cycles 2 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s370_m3_triple_k2_c12_m35.json               HU0 cyc-above-atom cycles 3 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s370_m3_triple_k2_c12_m36.json               HU0 NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s371_allflat_k2_c10.json                     HU0 cyc-above-atom cycles 2 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s371_eitherjoin_k2_c7_11.json                HU0 cyc-above-atom cycles 3 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s371_endjoin_k2_c7_11.json                   HU0 NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s371_penulttriple_k2_c12.json                HU0 cyc-above-atom cycles 2 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s371_startjoin_k2_c10.json                   HU0 cyc-above-atom cycles 3 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s372_joingap_k2_c7_11.json                   --- cyc-above-atom cycles 3 h(v) set [0, 1] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 2
+s372_linegap2_k2_c7_1.json                   --- NCA cycles 2 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s372_singlejoin_k2_c12.json                  --- cyc-above-atom cycles 2 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s373_peakLeSink_k2_c40_10.json               --- cyc-above-atom cycles 2 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s373_sinkwitness_k2_c7_0.json                HU0 cyc-above-atom cycles 2 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s373_sinkwitness_k2_c7_11.json               HU0 cyc-above-atom cycles 2 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s373_valleywitness_k2_c40_12.json            --- NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s373_valleywitness_k2_c40_12_m6.json         HU0 NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 0
+s374_edgegap_hu1_k2_c7_18.json               HU1 NCA cycles 2 h(v) set [3] VJoin fail 0 VLine fail 2 VJB fail 0 UJoin fail 0
+s374_linegap_k2_c7_18.json                   --- cyc-above-atom cycles 4 h(v) set [2, 3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 1
+s374_stagec1_k2_c7_18.json                   HU1 NCA cycles 2 h(v) set [3] VJoin fail 0 VLine fail 2 VJB fail 0 UJoin fail 0
+s374_tripleexists_k2_c7_18.json              HU0 cyc-above-atom cycles 3 h(v) set [2, 3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 1
+s375_cyclebridgek_k2_c7_18.json              HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s375_stagec1_mutant_k2_c7_18.json            HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s375_topband_mutant_k2_c7_18.json            HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s376_flatorfull_k2_c7_18.json                HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s376_linebridge_k2_c7_18.json                HU1 NCA cycles 2 h(v) set [3] VJoin fail 0 VLine fail 2 VJB fail 0 UJoin fail 0
+s376_lineflat_k2_c7_18.json                  HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s376_linefull_k2_c7_18.json                  HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s376_rowbridge_k2_c7_18.json                 HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s377_dualab_bcn_k2_c718_14.json              HU1 NCA cycles 2 h(v) set [3] VJoin fail 0 VLine fail 2 VJB fail 0 UJoin fail 0
+s377_dualab_bcn_k2_c7_18.json                HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s377_jointop_hu0_k2_c7_18.json               HU0 NCA cycles 1 h(v) set [4] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s377_limitwitness_k2_c7_18.json              HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s378_edgejoinbridge_hu0_k2_c7_18.json        HU0 NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 1 UJoin fail 0
+s379_edgejoinline_hu1_k2_c718_14.json        HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+s380_allbare6_hu0_k2_c7_18.json              HU0 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 0 VJB fail 1 UJoin fail 0
+s380_atompin_hu0_k2_c7_18.json               HU0 NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 1 UJoin fail 0
+s380_bareisolation_k2_c718_14.json           HU1 NCA cycles 2 h(v) set [3] VJoin fail 0 VLine fail 2 VJB fail 0 UJoin fail 0
+s380_highfull_k2_c7_18.json                  HU1 NCA cycles 2 h(v) set [3] VJoin fail 0 VLine fail 2 VJB fail 0 UJoin fail 0
+s380_intervalpin_hu0_k2_c718_14.json         HU0 NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 1 UJoin fail 0
+s380_talljoin_k2_c718_14.json                HU1 NCA cycles 2 h(v) set [3] VJoin fail 0 VLine fail 2 VJB fail 0 UJoin fail 0
+s381_targetpin_cc_hu0_k2_c7_18.json          HU0 cyc-above-atom cycles 1 h(v) set [1] VJoin fail 0 VLine fail 0 VJB fail 1 UJoin fail 1
+s381_targetpin_hu0_k2_c722_18.json           HU0 NCA cycles 2 h(v) set [3] VJoin fail 0 VLine fail 2 VJB fail 2 UJoin fail 0
+b382_hubbridge_hu1_k2_c7_18.json             HU1 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 1 VJB fail 0 UJoin fail 0
+cc382_UJN_2_HU0_closure_7_22_11_20.json      HU0 NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 0 UJoin fail 1
+cc22_EXB_2_HU0_closure_7_22_11_20.json       HU0 NCA cycles 1 h(v) set [3] VJoin fail 0 VLine fail 0 VJB fail 1 UJoin fail 0
+cc22_EXB_2_HU0_closure_7_26_10_20.json       HU0 NCA cycles 1 h(v) set [2] VJoin fail 0 VLine fail 0 VJB fail 1 UJoin fail 0

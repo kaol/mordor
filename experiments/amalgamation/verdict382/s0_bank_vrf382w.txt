@@ -1,0 +1,157 @@
+77 k=2 bank files
+s345_dgc_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 5, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [18, 5, 0], 'ncyc': 0}
+s345_edg_h6.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s345_cka_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 5, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [18, 5, 1, 0], 'ncyc': 0}
+s345_ckl_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 5, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [18, 5, 1, 0], 'ncyc': 0}
+s345_prediag_r2_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 9, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [22, 9, 3, 0], 'ncyc': 0}
+s346_goodbelowtoplanding_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 2, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [18, 2, 0], 'ncyc': 0}
+s346_phicertb_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 5, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [18, 5, 1, 0], 'ncyc': 0}
+s346_phicertbr_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 10, 'h_u': 3, 'bridges_le_u': [], 'botdesc': [18, 10, 2, 0], 'ncyc': 0}
+s346_phifix_h6.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 15, 'h_u': 4, 'bridges_le_u': [], 'botdesc': [17, 15, 6, 1, 0], 'ncyc': 0}
+s346_roundv1all_transfer_h6.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s346_roundv1on_world_h6.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s346_roundv2on_world_h6.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s346_topcovergood_h6.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s346_violk_direct_h6.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s347_fullbase_absent_h6.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 2, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 2, 0], 'ncyc': 0}
+s348_selfdip_k2_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 15, 'h_u': 5, 'bridges_le_u': [], 'botdesc': [18, 15, 12, 2, 0], 'ncyc': 0}
+s348_diporcut_k2_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 10, 'h_u': 3, 'bridges_le_u': [], 'botdesc': [18, 10, 2, 0], 'ncyc': 0}
+s348_nocutphicertb_k2_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 2, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [18, 2, 0], 'ncyc': 0}
+s349_cuttransfer_k2_h8.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 9, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [28, 9, 1, 0], 'ncyc': 0}
+s350_noRiseDipCut_k2_h6.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s351_commonlanding_k2.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s352_exitlanding_k2.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s352_maxlanding_k2.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 5, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [17, 5, 1, 0], 'ncyc': 0}
+s353_everysinkgood_k2.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 5, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [17, 5, 1, 0], 'ncyc': 0}
+s353_ncc_sharedlanding_k2.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 6, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [17, 6, 1, 0], 'ncyc': 0}
+s353_polygon_tight1_k2.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 8, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [23, 8, 1, 0], 'ncyc': 1}
+    {'cycle': (5, 8, 6), 'above_atom': True, 'traces': [1, 8, 1], 'v': 8, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': False, 'EJB': False, 'allbare_edges': True}
+s355_polygon_girth5_k2.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 9, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [23, 9, 0], 'ncyc': 1}
+    {'cycle': (6, 7, 10, 9, 8), 'above_atom': True, 'traces': [4, 4, 4, 9, 4], 'v': 9, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s355_cyccover_noworld_k2.json {'mono': True, 'HU0': False, 'HU1': False, 'u': 0, 'h_u': 0, 'bridges_le_u': [], 'botdesc': [23, 0], 'ncyc': 1}
+    {'cycle': (5, 9, 10, 6), 'above_atom': False, 'traces': [0, 0, 0, 0], 'v': 0, 'h_v': 0, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s357_meetcycle_k2_h8_w8.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 9, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [31, 9, 0], 'ncyc': 2}
+    {'cycle': (5, 7, 9), 'above_atom': True, 'traces': [2, 2, 9], 'v': 9, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (5, 7, 10, 8, 9), 'above_atom': False, 'traces': [2, 2, 4, 4, 9], 'v': 9, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s357_meetcycle_closedset_k2_h8.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 3, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [18, 3, 0], 'ncyc': 1}
+    {'cycle': (5, 7, 6), 'above_atom': True, 'traces': [3, 3, 3], 'v': 3, 'h_v': 1, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s357_goodissink_k2.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 4, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [17, 4, 1, 0], 'ncyc': 0}
+s359_mcc_k2_h6.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 13, 'h_u': 2, 'bridges_le_u': [13], 'botdesc': [25, 13, 0], 'ncyc': 1}
+    {'cycle': (7, 8, 11, 12, 10), 'above_atom': False, 'traces': [3, 3, 5, 5, 5], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s360_edgeonly_k2_h6.json {'mono': True, 'HU0': False, 'HU1': False, 'u': 0, 'h_u': 0, 'bridges_le_u': [], 'botdesc': [37, 0], 'ncyc': 1}
+    {'cycle': (7, 8, 13, 18, 17, 15), 'above_atom': False, 'traces': [0, 0, 0, 0, 0, 0], 'v': 0, 'h_v': 0, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s361_xsecondline_k2.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 1, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [17, 1, 0], 'ncyc': 0}
+s370_m3_triple_k2_c10.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 13, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [25, 13, 0], 'ncyc': 2}
+    {'cycle': (7, 8, 11, 12, 10), 'above_atom': False, 'traces': [3, 3, 5, 5, 5], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (10, 13, 11, 12), 'above_atom': True, 'traces': [5, 13, 5, 5], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s370_m3_triple_k2_c12_m35.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 17, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [37, 17, 0], 'ncyc': 3}
+    {'cycle': (9, 14, 17, 16, 15), 'above_atom': False, 'traces': [4, 4, 17, 6, 6], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (9, 14, 18, 16, 15), 'above_atom': False, 'traces': [4, 4, 6, 6, 6], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (15, 17, 16), 'above_atom': True, 'traces': [6, 17, 6], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s370_m3_triple_k2_c12_m36.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 16, 'h_u': 2, 'bridges_le_u': [16], 'botdesc': [37, 16, 0], 'ncyc': 1}
+    {'cycle': (7, 8, 13, 18, 17, 15), 'above_atom': False, 'traces': [3, 3, 3, 6, 6, 6], 'v': 16, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s371_allflat_k2_c10.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 13, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [25, 13, 0], 'ncyc': 2}
+    {'cycle': (7, 10, 12, 11, 8), 'above_atom': False, 'traces': [3, 5, 5, 5, 3], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (10, 12, 11, 13), 'above_atom': True, 'traces': [5, 5, 5, 13], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s371_penulttriple_k2_c12.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 17, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [37, 17, 0], 'ncyc': 2}
+    {'cycle': (9, 11, 16, 18, 14), 'above_atom': False, 'traces': [4, 4, 6, 6, 4], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (9, 11, 17, 14), 'above_atom': True, 'traces': [4, 4, 17, 4], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s371_endjoin_k2_c7_11.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 15, 'h_u': 2, 'bridges_le_u': [15], 'botdesc': [51, 15, 0], 'ncyc': 1}
+    {'cycle': (10, 21, 22, 19, 14), 'above_atom': False, 'traces': [3, 3, 5, 5, 5], 'v': 15, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s371_startjoin_k2_c10.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 13, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [25, 13, 0], 'ncyc': 3}
+    {'cycle': (7, 10, 12, 11, 8), 'above_atom': False, 'traces': [3, 5, 5, 5, 3], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (7, 13, 12, 11, 8), 'above_atom': False, 'traces': [3, 13, 5, 5, 3], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (11, 13, 12), 'above_atom': True, 'traces': [5, 13, 5], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s371_eitherjoin_k2_c7_11.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 17, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [51, 17, 0], 'ncyc': 3}
+    {'cycle': (8, 10, 14, 17), 'above_atom': True, 'traces': [2, 2, 2, 17], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (8, 10, 14, 19, 23, 17), 'above_atom': False, 'traces': [2, 2, 2, 6, 6, 17], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (10, 14, 19, 23, 20), 'above_atom': False, 'traces': [2, 2, 6, 6, 2], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s372_joingap_k2_c7_11.json {'mono': True, 'HU0': False, 'HU1': False, 'u': 3, 'h_u': 1, 'bridges_le_u': [], 'botdesc': [51, 3, 0], 'ncyc': 3}
+    {'cycle': (10, 15, 21), 'above_atom': True, 'traces': [3, 3, 3], 'v': 3, 'h_v': 1, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (17, 19, 22, 20), 'above_atom': False, 'traces': [0, 0, 0, 0], 'v': 0, 'h_v': 0, 'TraceFull': False, 'UJoin': False, 'VJoin': True, 'UJB': False, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (17, 19, 23), 'above_atom': True, 'traces': [0, 0, 0], 'v': 0, 'h_v': 0, 'TraceFull': False, 'UJoin': False, 'VJoin': True, 'UJB': False, 'EJB': True, 'allbare_edges': False}
+s372_singlejoin_k2_c12.json {'mono': True, 'HU0': False, 'HU1': False, 'u': 17, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [37, 17, 0], 'ncyc': 2}
+    {'cycle': (7, 15, 9), 'above_atom': True, 'traces': [0, 6, 4], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (7, 16, 18, 14, 9), 'above_atom': False, 'traces': [0, 6, 6, 4, 4], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s372_linegap2_k2_c7_1.json {'mono': True, 'HU0': False, 'HU1': False, 'u': 12, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [33, 12, 0], 'ncyc': 2}
+    {'cycle': (10, 11, 12, 15, 13), 'above_atom': False, 'traces': [5, 5, 12, 4, 0], 'v': 12, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (10, 11, 18, 15, 13), 'above_atom': False, 'traces': [5, 5, 4, 4, 0], 'v': 12, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s373_sinkwitness_k2_c7_0.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 13, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [44, 13, 0], 'ncyc': 2}
+    {'cycle': (8, 13, 9, 18), 'above_atom': True, 'traces': [1, 13, 1, 1], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (8, 14, 17, 16, 9, 18), 'above_atom': False, 'traces': [1, 6, 6, 6, 1, 1], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s373_sinkwitness_k2_c7_11.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 14, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [51, 14, 0], 'ncyc': 2}
+    {'cycle': (10, 14, 17, 20), 'above_atom': True, 'traces': [2, 14, 2, 2], 'v': 14, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (10, 15, 13, 19, 17, 20), 'above_atom': False, 'traces': [2, 5, 5, 5, 2, 2], 'v': 14, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s373_peakLeSink_k2_c40_10.json {'mono': True, 'HU0': False, 'HU1': False, 'u': 13, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [25, 13, 0], 'ncyc': 2}
+    {'cycle': (7, 8, 11, 12, 10), 'above_atom': False, 'traces': [3, 3, 5, 5, 5], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (10, 13, 11, 12), 'above_atom': True, 'traces': [5, 13, 5, 5], 'v': 13, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s373_valleywitness_k2_c40_12.json {'mono': True, 'HU0': False, 'HU1': False, 'u': 17, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [37, 17, 0], 'ncyc': 1}
+    {'cycle': (9, 15, 16, 18, 14), 'above_atom': False, 'traces': [4, 6, 6, 6, 4], 'v': 17, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s373_valleywitness_k2_c40_12_m6.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 16, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [37, 16, 0], 'ncyc': 1}
+    {'cycle': (7, 8, 13, 18, 17, 11), 'above_atom': False, 'traces': [3, 3, 3, 6, 6, 3], 'v': 16, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s374_linegap_k2_c7_18.json {'mono': True, 'HU0': False, 'HU1': False, 'u': 38, 'h_u': 3, 'bridges_le_u': [38], 'botdesc': [62, 38, 0], 'ncyc': 4}
+    {'cycle': (8, 9, 17, 18, 21, 20), 'above_atom': False, 'traces': [1, 1, 6, 6, 7, 7], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (15, 17, 18, 21, 20, 19), 'above_atom': False, 'traces': [15, 6, 6, 7, 7, 19], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (17, 18, 21, 20, 19, 23), 'above_atom': False, 'traces': [6, 6, 7, 7, 19, 23], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (17, 18, 23), 'above_atom': True, 'traces': [6, 6, 23], 'v': 23, 'h_v': 2, 'TraceFull': False, 'UJoin': False, 'VJoin': True, 'UJB': False, 'EJB': True, 'allbare_edges': False}
+s374_tripleexists_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 38, 'h_u': 3, 'bridges_le_u': [38], 'botdesc': [62, 38, 0], 'ncyc': 3}
+    {'cycle': (8, 9, 15), 'above_atom': True, 'traces': [1, 1, 15], 'v': 15, 'h_v': 2, 'TraceFull': False, 'UJoin': False, 'VJoin': True, 'UJB': False, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (8, 9, 17, 18, 21, 20), 'above_atom': False, 'traces': [1, 1, 6, 6, 7, 7], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (8, 9, 17, 18, 21, 20, 19, 15), 'above_atom': False, 'traces': [1, 1, 6, 6, 7, 7, 19, 15], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s374_edgegap_hu1_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 38, 'h_u': 3, 'bridges_le_u': [15, 38], 'botdesc': [62, 38, 0], 'ncyc': 2}
+    {'cycle': (8, 20, 21, 18, 17, 9), 'above_atom': False, 'traces': [1, 7, 7, 6, 6, 1], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (8, 20, 21, 23, 17, 9), 'above_atom': False, 'traces': [1, 7, 7, 23, 6, 1], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s374_stagec1_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 32, 'h_u': 3, 'bridges_le_u': [18, 32], 'botdesc': [62, 32, 0], 'ncyc': 2}
+    {'cycle': (9, 14, 11, 21, 23, 17), 'above_atom': False, 'traces': [1, 1, 11, 4, 6, 6], 'v': 32, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (11, 21, 23, 17, 15, 14), 'above_atom': False, 'traces': [11, 4, 6, 6, 15, 1], 'v': 32, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s375_cyclebridgek_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 38, 'h_u': 3, 'bridges_le_u': [38], 'botdesc': [62, 38, 0], 'ncyc': 1}
+    {'cycle': (8, 19, 21, 18, 17, 9), 'above_atom': False, 'traces': [1, 19, 7, 6, 6, 1], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s375_stagec1_mutant_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 38, 'h_u': 3, 'bridges_le_u': [19, 23, 38], 'botdesc': [62, 38, 0], 'ncyc': 1}
+    {'cycle': (8, 20, 21, 18, 17, 15), 'above_atom': False, 'traces': [1, 7, 7, 6, 6, 15], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s375_topband_mutant_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 32, 'h_u': 3, 'bridges_le_u': [32], 'botdesc': [62, 32, 0], 'ncyc': 1}
+    {'cycle': (11, 21, 18, 17, 15, 14), 'above_atom': False, 'traces': [11, 4, 18, 6, 15, 1], 'v': 32, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s376_linebridge_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 32, 'h_u': 3, 'bridges_le_u': [32], 'botdesc': [62, 32, 0], 'ncyc': 2}
+    {'cycle': (11, 21, 18, 17, 15, 14), 'above_atom': False, 'traces': [11, 4, 18, 6, 15, 1], 'v': 32, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (11, 21, 23, 17, 15, 14), 'above_atom': False, 'traces': [11, 4, 6, 6, 15, 1], 'v': 32, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s376_lineflat_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 32, 'h_u': 3, 'bridges_le_u': [32], 'botdesc': [62, 32, 0], 'ncyc': 1}
+    {'cycle': (11, 14, 15, 17, 18, 21), 'above_atom': False, 'traces': [11, 1, 15, 6, 18, 4], 'v': 32, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s376_linefull_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 38, 'h_u': 3, 'bridges_le_u': [38], 'botdesc': [62, 38, 0], 'ncyc': 1}
+    {'cycle': (8, 15, 17, 23, 21, 19), 'above_atom': False, 'traces': [1, 15, 6, 23, 7, 19], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s376_rowbridge_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 38, 'h_u': 3, 'bridges_le_u': [38], 'botdesc': [62, 38, 0], 'ncyc': 1}
+    {'cycle': (8, 9, 17, 18, 21, 20), 'above_atom': False, 'traces': [1, 1, 6, 6, 7, 7], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s376_flatorfull_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 32, 'h_u': 3, 'bridges_le_u': [18, 32], 'botdesc': [62, 32, 0], 'ncyc': 1}
+    {'cycle': (11, 21, 23, 17, 15, 14), 'above_atom': False, 'traces': [11, 4, 6, 6, 15, 1], 'v': 32, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s377_limitwitness_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 38, 'h_u': 3, 'bridges_le_u': [23], 'botdesc': [62, 38, 6, 0], 'ncyc': 1}
+    {'cycle': (8, 9, 17, 18, 21, 20, 16), 'above_atom': False, 'traces': [1, 1, 6, 6, 7, 7, 6], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s377_chaingap_k2.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 4, 'h_u': 4, 'bridges_le_u': [], 'botdesc': [5, 4, 3, 2, 1, 0], 'ncyc': 0}
+s377_dualab_bcn_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 38, 'h_u': 3, 'bridges_le_u': [38], 'botdesc': [62, 38, 0], 'ncyc': 1}
+    {'cycle': (8, 15, 17, 23, 21, 19), 'above_atom': False, 'traces': [1, 15, 6, 23, 7, 19], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s377_dualab_bcn_k2_c718_14.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 42, 'h_u': 3, 'bridges_le_u': [42], 'botdesc': [67, 42, 0], 'ncyc': 2}
+    {'cycle': (8, 15, 17, 24, 22, 11), 'above_atom': False, 'traces': [1, 15, 6, 24, 7, 1], 'v': 42, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (8, 15, 17, 24, 22, 19), 'above_atom': False, 'traces': [1, 15, 6, 24, 7, 19], 'v': 42, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s377_jointop_hu0_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 50, 'h_u': 4, 'bridges_le_u': [30, 35, 38, 39], 'botdesc': [62, 50, 7, 0], 'ncyc': 1}
+    {'cycle': (15, 19, 20, 21, 18), 'above_atom': False, 'traces': [15, 19, 20, 7, 6], 'v': 50, 'h_v': 4, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s378_edgejoinbridge_hu0_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 23, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [62, 23, 0], 'ncyc': 1}
+    {'cycle': (15, 19, 21, 20, 16), 'above_atom': False, 'traces': [6, 7, 7, 7, 6], 'v': 23, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': False, 'EJB': False, 'allbare_edges': True}
+s379_edgejoinline_hu1_k2_c718_14.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 34, 'h_u': 3, 'bridges_le_u': [34], 'botdesc': [67, 34, 0], 'ncyc': 1}
+    {'cycle': (11, 13, 17, 24, 19, 14), 'above_atom': False, 'traces': [11, 4, 6, 6, 1, 1], 'v': 34, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s380_bareisolation_k2_c718_14.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 34, 'h_u': 3, 'bridges_le_u': [34], 'botdesc': [67, 34, 0], 'ncyc': 2}
+    {'cycle': (9, 14, 15, 24, 18, 13), 'above_atom': False, 'traces': [1, 1, 15, 6, 18, 4], 'v': 34, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (11, 14, 15, 24, 18, 13), 'above_atom': False, 'traces': [11, 1, 15, 6, 18, 4], 'v': 34, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s380_talljoin_k2_c718_14.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 34, 'h_u': 3, 'bridges_le_u': [34], 'botdesc': [67, 34, 0], 'ncyc': 2}
+    {'cycle': (11, 14, 15, 17, 13, 22), 'above_atom': False, 'traces': [11, 1, 15, 6, 4, 4], 'v': 34, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (11, 14, 15, 17, 18, 22), 'above_atom': False, 'traces': [11, 1, 15, 6, 18, 4], 'v': 34, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s380_highfull_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': True, 'u': 32, 'h_u': 3, 'bridges_le_u': [32], 'botdesc': [62, 32, 0], 'ncyc': 2}
+    {'cycle': (11, 21, 18, 17, 15, 14), 'above_atom': False, 'traces': [11, 4, 18, 6, 15, 1], 'v': 32, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+    {'cycle': (11, 21, 23, 17, 15, 14), 'above_atom': False, 'traces': [11, 4, 6, 6, 15, 1], 'v': 32, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': True, 'EJB': True, 'allbare_edges': False}
+s380_atompin_hu0_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 11, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [62, 11, 0], 'ncyc': 1}
+    {'cycle': (8, 9, 13, 18, 15), 'above_atom': False, 'traces': [1, 1, 4, 4, 1], 'v': 11, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': False, 'EJB': False, 'allbare_edges': True}
+s380_allbare6_hu0_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 38, 'h_u': 3, 'bridges_le_u': [], 'botdesc': [62, 38, 0], 'ncyc': 1}
+    {'cycle': (15, 17, 18, 21, 20, 19), 'above_atom': False, 'traces': [15, 6, 6, 7, 7, 19], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': False, 'EJB': False, 'allbare_edges': True}
+s380_intervalpin_hu0_k2_c718_14.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 15, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [67, 15, 0], 'ncyc': 1}
+    {'cycle': (8, 16, 24, 19, 14, 11, 9), 'above_atom': False, 'traces': [1, 6, 6, 1, 1, 1, 1], 'v': 15, 'h_v': 2, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': False, 'EJB': False, 'allbare_edges': True}
+s381_targetpin_cc_hu0_k2_c7_18.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 19, 'h_u': 2, 'bridges_le_u': [], 'botdesc': [62, 19, 0], 'ncyc': 1}
+    {'cycle': (20, 23, 21), 'above_atom': True, 'traces': [7, 7, 7], 'v': 7, 'h_v': 1, 'TraceFull': False, 'UJoin': False, 'VJoin': True, 'UJB': False, 'EJB': False, 'allbare_edges': True}
+s381_targetpin_hu0_k2_c722_18.json {'mono': True, 'HU0': True, 'HU1': False, 'u': 38, 'h_u': 3, 'bridges_le_u': [], 'botdesc': [68, 38, 0], 'ncyc': 2}
+    {'cycle': (8, 19, 18, 20, 16, 12), 'above_atom': False, 'traces': [3, 19, 6, 20, 4, 12], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': False, 'EJB': False, 'allbare_edges': True}
+    {'cycle': (8, 19, 18, 20, 16, 15), 'above_atom': False, 'traces': [3, 19, 6, 20, 4, 3], 'v': 38, 'h_v': 3, 'TraceFull': True, 'UJoin': True, 'VJoin': True, 'UJB': False, 'EJB': False, 'allbare_edges': True}

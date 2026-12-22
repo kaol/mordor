@@ -1,0 +1,47 @@
+brief382 (brief run 51) runs. k = 2. Every run exact, one lattice each, tester probes/cc382.py (= direct381/cc25.py + HBU,
+HBS, UBR, UJN, ULN, UJB), from brief382/runs with
+PYTHONPATH=/home/user/mordor/experiments/amalgamation:/home/user/mordor/experiments/separation.
+Every SAT model was replayed by cc382's own brute-force assert and by the independent probes/vrf382.py.
+UNSAT = the statement holds on that lattice. Budget: five launches (R1-R5), at most four at once.
+
+R1  cc382.py 2 HBU HU1 closure 7 14 10 20 only 18           (n 63, width 18)        launched 05:01, SAT 3404 s
+    HubBridge(2) | closure 7 14 10 20 #18 (exact) | "HU_1 and a cycle => some bridge r <= u = F(⊥,⊤)"; SAT = a cycle and
+    no bridge below u
+      HU_1: hypothesis models yes (this model; 17 stored HU_1 cycle models on #18/#14) | candidate failures 1 | mutant: not
+      needed (candidate refuted) -> REFUTED.
+    Model: 7-cycle [8,16,20,21,18,17,9], u = 38 (h 3) full, not flat (F(⊥,38) = 6); row-⊥ descent 62 -> 38 -> 6 -> 0;
+    column-⊤ ascent 0 -> 38 -> 62; no bridge below u; EJB, UJoin and UJB all hold (lines 24,30,31,33,37,39,41 are bridges).
+    vrf382: HU1 true, no cycle above an atom, HubBridge false. Banked: cex/b382_hubbridge_hu1_k2_c7_18.json.
+
+R2  cc382.py 2 HBU HU1 closure 7 18 10 20 only 14            (n 68, width 21)        STOPPED at ~65 min CPU (moot after R1)
+R3  cc382.py 2 HBU HU1 closure 7 22 11 20 only 18            (n 69, width 23)        STOPPED at ~65 min CPU (moot after R1)
+    No result; neither counts as evidence for or against anything.
+
+R4  cc382.py 2 UJN HU0 closure 7 22 11 20 only 18            (n 69, width 23)        launched 05:03, SAT 6768 s
+    UJoin(2) | closure 7 22 11 20 #18 (exact) | relaxed world (HU_0 + CC certificate: no cycle above an atom), forbid-for-all
+    over S-edges; SAT = a successor-closed S with no S-edge join above u
+      relaxed: hypothesis models yes (stored s381_targetpin_hu0_k2_c722_18 and this) | candidate failures 1 | mutant ULine
+      (stored s381_targetpin_hu0_k2_c722_18, same corpus, found by exact search in §34.3z³⁸¹) -> REFUTED.
+    Model: 5-cycle [8,10,16,15,19], u = 29 (h 3) a bridge; traces 3,4,4,3,3 span only 3 ⊔ 4 (height 2); the trace hull
+    lies below the line λ_8 = 28 (traceHull_line); u lies below no edge join; HU_1 fails (HT fails at atoms 2,3,4 at 9
+    high columns); the cycle is not all-bare. vrf382: HU0 true, HU1 false, no cycle above an atom, UJoin fails.
+    Banked: cex/b382_ujoin_hu0_k2_c722_18.json.
+
+R5  cc382.py 2 UJB HU1 closure 7 14 10 20 only 18           (n 63, width 18)        launched 06:08, UNSAT 5786 s
+    UJB(2) | closure 7 14 10 20 #18 (exact) | HU_1, forbid-for-all over S-edges: no S-edge has both u <= J and a bridge
+    <= J; SAT = a successor-closed S in which every edge carrying u is bare
+      HU_1: hypothesis models yes (R1 model; 17 stored HU_1 cycle models, 13 of them on #18) | candidate failures 0 |
+      mutants on the same corpus: HubBridge SAT (R1, exact search); ULine-bridge ("some row c with u <= λ_c and a
+      bridge <= λ_c", implies UJB) fails on the stored #18 HU_1 models (ULine fails in all of them, e.g.
+      s374_edgegap_hu1_k2_c7_18) -> HOLDS WITH POWER on #18 (provisional: one encoding, one lattice).
+    Room reached on #18: width 18, cycle length 7 (R1 model, s377_limitwitness), row-⊥ descent 3, h(u) 3, column-⊤
+    ascent 2. Not reached: width 21, 23; column-⊤ ascent 3 under HU_1.
+
+Smoke (not counted): cc382.py 2 HBU,HBS,UBR,UJN,ULN none closure 6 12 9 8 (vrf382 agrees on every model);
+cc382.py 2 UJB none closure 6 12 9 8 (7 SAT, 1 unsat; replay asserts pass).
+
+Fixed-model replays (no search; a failing line refutes on that model, a holding line is not support):
+  s0_bankreplay382.txt   FullU / BareU / UBelowJ (= UJoin) / PinBelowU on every stored k = 2 model with a cycle.
+  s0b_vrf382_bank.txt    vrf382 on every stored model with a cycle + the R1 model (k = 3 lines are outside this brief).
+  s0c_hubedge_samples.txt prefixed / bare / bare-hub-edge counts per model (probes/hubedge382.py).
+  s0d_tracehull_bank.txt VJoin / VLine / VJB (trace hull) on every stored k = 2 model + R1 + R4 models.

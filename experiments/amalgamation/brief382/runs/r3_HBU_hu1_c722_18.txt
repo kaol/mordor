@@ -1,0 +1,2 @@
+k 2 cols ['HBU'] world HU1 corpus ['closure', '7', '22', '11', '20'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); CY = a cycle exists
+STOPPED by briefer at 06:04 (about 65 min CPU): moot after R1 refuted HubBridge(2) on closure 7 14 10 20 #18

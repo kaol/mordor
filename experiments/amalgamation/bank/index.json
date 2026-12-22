@@ -1755,5 +1755,19 @@
   "source": "direct381/cc22_IPE_2_HU0_closure_7_22_11_20.json (closure 7 22 11 20 #18, width 23), replayed by cc22, verdict380/vrf380w.py and direct381/vrf381.py",
   "statement": "TargetPin(2) and HingePin(2) refuted: under HU_0 with no cycle above an atom, the all-bare simple 6-cycle [8,19,18,20,16,15] (meet ⊥) has no atom a and column B with a <= B, h B >= 4, λ_e <= B <= λ_c ⊔ λ_e, F(a,B) <= a at any edge. HT fails only at (atom 3, column 52) and (atom 4, column 59); column 52 lies in [λ_c, J] of edge 8 -> 19 (J = 62, h 5, F(⊥,J) = 19 = e), so SidePin holds here.",
   "world": "HU_0, no depth-1 cycle (k = 2)"
+ },
+ {
+  "file": "s382_hubbridge_hu1_k2_c7_18.json",
+  "section": "§382",
+  "source": "brief382/runs/cc382_HBU_2_HU1_closure_7_14_10_20.json (closure 7 14 10 20 #18), brief run 51 R1; replayed by cc382, brief382/probes/vrf382.py and verdict382/vrf382w.py",
+  "statement": "HubBridge(2) refuted: under HU_1 the simple 7-cycle [8,16,20,21,18,17,9] exists and no bridge (F(⊥,r) = ⊥, F(r,⊤) = ⊤) lies below u = F(⊥,⊤) = 38 (h 3). u is full but not flat (F(⊥,38) = 6); row-⊥ descent 62 -> 38 -> 6 -> 0. Traces c ⊓ u = 1,6,7,7,6,6,1 span u (TraceFull holds); UJoin, UJB and EJB hold (bridges at the lines and joins).",
+  "world": "HU_1 (k = 2); a cycle exists; row-⊥ descent length 3"
+ },
+ {
+  "file": "s382_ujoin_hu0_k2_c722_18.json",
+  "section": "§382",
+  "source": "brief382/runs/cc382_UJN_2_HU0_closure_7_22_11_20.json (closure 7 22 11 20 #18, width 23), brief run 51 R4; replayed by cc382, brief382/probes/vrf382.py and verdict382/vrf382w.py",
+  "statement": "UJoin(2) and ULine(2) refuted in the relaxed world: the simple 5-cycle [8,10,16,15,19] (not above an atom) has no edge or chord whose join λ_c ⊔ λ_e lies above u = F(⊥,⊤) = 29 (h 3, a bridge). Traces 3,4,4,3,3 span v_C = 12 of height 2 < u (TraceFull fails), and v_C lies below the line λ_8 = 28 (traceHull_line). HU_1 fails (HT fails at atoms 2, 3, 4).",
+  "world": "HU_0, no depth-1 cycle (k = 2)"
  }
 ]

@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁸¹
+# Frontier — kaol/mordor @ §34.3z³⁸²
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁸¹, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁸², rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(251 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(254 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -10,7 +10,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 - Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1570
   jobs as of §34.3z³⁷⁵; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
 - Trust: every file in this lineage (EnvViolProof, LineDipLine, DiagBackGood, PhiBase, LateCover, LevelKCut, LevelKTransfer,
-  CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon, TripleCell, PointerCycle, TopEntry, BTopWlog, BiFixed, EdgeJoin) uses only `propext`,
+  CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon, TripleCell, PointerCycle, TopEntry, BTopWlog, BiFixed, EdgeJoin, HingeSide, Hub) uses only `propext`,
   `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Older generated certificate files (Height4/5,
   CutHeight4/5, OHHeight4, OHHeight4R, OHCube4*) use `bv_decide`, which adds `Lean.ofReduceBool`. The log reports
   standard axioms for every lineage theorem. The lineage takes its lower heights from `ohAt_lt_four` (FeederStage.lean)
@@ -22,7 +22,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 - Tags: [P] proved in Lean · [p] paper only · [O] open · [R] refuted (exact, banked) · [U] unverified (one encoding or
   samples) · [V] vacuous or untestable here · [N] normal form or restatement (proved equivalent, so no progress in itself).
 - Protocol: after two direct rounds in a row with no new rung, the next round is a brief (§34.3z³⁵², §34.3z³⁵⁶). Brief runs
-  37–50 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰, ³⁶², ³⁶⁷, ³⁷⁰, ³⁷³, ³⁷⁵, ³⁷⁷ and ³⁸⁰. The next brief is run 51.
+  37–51 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰, ³⁶², ³⁶⁷, ³⁷⁰, ³⁷³, ³⁷⁵, ³⁷⁷, ³⁸⁰ and ³⁸². The next brief is run 52.
 
 ## 1. Definitions (as in the log)
 
@@ -195,6 +195,13 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 - §34.3z³⁸¹ (`HingeSide.lean`): `hinge_both` (`hingeK_gen_w` in both orientations at an edge: hinge columns in
   [λ_e, T] and in [λ_c, T], each with ⊥ < F(⊥,w) ⊔ ⊥ ≤ e), `sidePin_contra` (HU_1 forbids a pin at any high column;
   places SidePin and HingeSide under EJB).
+- §34.3z³⁸² (`Hub.lean`, brief run 51): `hub_meet` (every edge target meets u = F(⊥,⊤) above ⊥; `row_meets_topDesc` at
+  t = ⊥, which is the one proved fact tying every cycle row to one global point), `pin_eq_botImage` and `pin_le_hub`
+  (under HT at ⊥ a pin (a, B) has F(⊥,B) = a ≤ u: HU_1 ⟺ HU_0 ∧ HT at the atoms below u), `hub_line` (k = 2
+  pigeonhole: rows all meeting a height-2 u and no sub-cycle above an atom ⟹ some line above u), `traceHull_line`
+  (VLine when the trace hull ⋁ (c ⊓ u) has height 2), `hub_line_hu`, `ejb_of_hubBridge2` (EJB(2) when u is a bridge
+  of height 2; no stored HU_1 model has h u = 2), `prefixed_of_hub_le`, `hub_edge_hinge` (at an edge whose join
+  contains u the hinge column lies in [λ_e, J] with ⊥ ≠ F(⊥,w) ≤ e).
 
 ### 2b. Open [O]
 
@@ -207,9 +214,11 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **TopBandK(k)**: HU_{k−1} ∧ ⊤ ∉ R_k exclude cycles | k = 2, closure 7 14 10 20 #18: two encodings with power (ej375 unsat 5162 s, cc8 unsat 4718 s; mutant TopBand(2) SAT in both). Push: closure 7 18 10 20 #14 (w 21): mutant SAT 955 s, TopBandK(2) unsat 7542 s (ej375, one encoding) | §34.3z³⁷⁵ |
 | **TopBandA(k)**: HU_{k−1} ∧ no full row in R_{k−1} exclude cycles (⟹ TopBandK; ⟺ under b ⊤ = ⊤) | k = 2 on #18: follows from TopBandK(2) and DualAB(2), each in two encodings on #18 (with a cycle, b ⊤ = ⊤, so no full row in R_1 gives ⊤ ∉ R_2) | §34.3z³⁷⁷ |
 | **DualAB(k)**: HU_{k−1} and a cycle force b ⊤ = ⊤ (not needed on the main line: b ⊤ = ⊤ is free) | two encodings with power: #18 k = 2 (ej377 unsat 5380 s, cc13 unsat 4932 s), #11 k = 3 (ej377 384 s, cc13 3239 s); #14 w 21 k = 2 (ej377 6699 s; cc13 unsat 6354 s); mutant BCN (every coatom has b w = ⊤) SAT in both encodings everywhere | §34.3z³⁷⁷ |
-| **EdgeJoinBridge(2)**: under HU_1 every cycle has an edge c → e with a bridge below λ_c ⊔ λ_e (⟹ BridgeAny(2) ⟹ TopBandK(2)) | #18: cc17 unsat 4319 s, ej377e unsat 3924 s; mutant (single line) SAT 2225 s / 2216 s, checked by vrf378. Ablation: SAT under HU_0 with no cycle above an atom (`s378_edgejoinbridge_hu0_k2_c7_18`). #14 (width 21): cc17 unsat 8591 s, ej377e unsat 10771 s, mutant EJL SAT 8427 s (`s379_edgejoinline_hu1_k2_c718_14`; on #14 the mutant was run in cc17 only) §34.3z³⁷⁹. Holds in all three brief run 50 models; no strengthening survives (§34.3z³⁸⁰). closure 7 22 11 20 #18 (w 23): cc17 unsat 9896 s, ej377e unsat 12356 s, but the line mutant EJL is unsat too (6366 s): silent there (§34.3z³⁸¹) | §34.3z³⁷⁸ |
+| **EdgeJoinBridge(2)**: under HU_1 every cycle has an edge c → e with a bridge below λ_c ⊔ λ_e (⟹ BridgeAny(2) ⟹ TopBandK(2)) | #18: cc17 unsat 4319 s, ej377e unsat 3924 s; mutant (single line) SAT 2225 s / 2216 s, checked by vrf378. Ablation: SAT under HU_0 with no cycle above an atom (`s378_edgejoinbridge_hu0_k2_c7_18`). #14 (width 21): cc17 unsat 8591 s, ej377e unsat 10771 s, mutant EJL SAT 8427 s (`s379_edgejoinline_hu1_k2_c718_14`; on #14 the mutant was run in cc17 only) §34.3z³⁷⁹. Holds in all three brief run 50 models; no strengthening survives (§34.3z³⁸⁰). closure 7 22 11 20 #18 (w 23): cc17 unsat 9896 s, ej377e unsat 12356 s, but the line mutant EJL is unsat too (6366 s): silent there (§34.3z³⁸¹); in fact vacuous: no HU_1 cycle exists on that lattice (cc382w CY unsat 6319 s, §34.3z³⁸², one encoding) | §34.3z³⁷⁸ |
+| **UJB(2)**: under HU_1 every cycle has an edge c → e with u = F(⊥,⊤) ≤ J = λ_c ⊔ λ_e and a bridge below J (⟹ EJB(2), trivially; = UJoin ∧ HEB on the selected edges) | #18: cc382 UJB unsat 5786 s (brief run 51), ej382 NCCo unsat 7214 s; mutant HubBridge SAT in both (`s382_hubbridge_hu1_k2_c7_18`). #14 (w 21): cc382 unsat 7241 s, ej382 unsat 10 538 s; mutant ULine-bridge fails on every stored #14 HU_1 model (no row has u ≤ λ_c). Two encodings with power on both | §34.3z³⁸² |
+| **FullU(2)**: under HU_1 a cycle forces F(u,⊤) = ⊤, u = F(⊥,⊤) (column-⊤ ascent ⊥ → u → ⊤; with u flat, u is then a bridge, so BridgeAny(2) holds when row ⊥'s descent has length 2) | #18: ej382f NCCg unsat 5162 s, cc382w UFL unsat 6410 s; mutants: HU_0 alone SAT (48 s, cycle above an atom), the relaxed world fails it on stored #18 models (`s378_edgejoinbridge_hu0_k2_c7_18`, `s380_atompin_hu0_k2_c7_18`). #14: @@FULLU14ROW@@. Its relaxed companion FullEJB is refuted (`s382_fullejb_hu0_k2_c7_18`) | §34.3z³⁸² |
 | **SidePin(2)**: under HU_0 with no cycle above an atom, every all-bare cycle (no bridge below any edge join) has an edge c → e, an atom a and a column B with a ≤ B, h B ≥ k+2, B ≤ J = λ_c ⊔ λ_e, λ_c ≤ B or λ_e ≤ B, and F(a,B) ≤ a (⟹ EJB: `sidePin_contra`) | closure 7 22 11 20 #18 (w 23): cc22 IPU unsat 4927 s, ej381u NCCu unsat 12743 s, mutant TargetPin SAT (`s381_targetpin_hu0_k2_c722_18`). #18 and #14: implied by TargetPin unsat there, two encodings each (§34.3z³⁸⁰); mutants AtomPin SAT #18, IntervalPin SAT #14. Uses "no cycle above an atom" (SAT without it: `s381_targetpin_cc_hu0_k2_c7_18` has no side pin) | §34.3z³⁸¹ |
-| **HingeSide(2)**: the SidePin pin at a hinge column of either orientation of `hinge_both`: w ≤ J, h w ≥ k+2, λ_c ≤ w or λ_e ≤ w, a = F(⊥,w) an atom ≤ λ_c ⊓ λ_e, F(a,w) ≤ a (⟹ SidePin) | cc25 IHS unsat #18 4225 s, #14 4637 s, closure 7 22 11 20 #18 5417 s; ej381s NCCs unsat #18 5566 s, closure 7 22 11 20 #18 9564 s, #14 7915 s; closure 7 26 10 20 #19 (w 23): cc25 unsat 4336 s, all-bare cycles there (EXB SAT 3859 s), but silent: the one-sided mutants HingePin (4308 s) and IntervalPin (4382 s) hold there too; mutants: one orientation (HingePin) SAT on closure 7 22 11 20 #18, pin at J SAT on #18 (`s380_atompin`), λ_c-orientation alone SAT on #14 (`s380_intervalpin`) | §34.3z³⁸¹ |
+| **HingeSide(2)**: the SidePin pin at a hinge column of either orientation of `hinge_both`: w ≤ J, h w ≥ k+2, λ_c ≤ w or λ_e ≤ w, a = F(⊥,w) an atom ≤ λ_c ⊓ λ_e, F(a,w) ≤ a (⟹ SidePin) | cc25 IHS unsat #18 4225 s, #14 4637 s, closure 7 22 11 20 #18 5417 s; ej381s NCCs unsat #18 5566 s, closure 7 22 11 20 #18 9564 s, #14 7915 s; closure 7 26 10 20 #19 (w 23): cc25 unsat 4336 s, all-bare cycles there (EXB SAT 3859 s), but silent: the one-sided mutants HingePin (4308 s) and IntervalPin (4382 s) hold there too; mutants: one orientation (HingePin) SAT on closure 7 22 11 20 #18, pin at J SAT on #18 (`s380_atompin`), λ_c-orientation alone SAT on #14 (`s380_intervalpin`). Correction §34.3z³⁸² (brief run 51): the #18 and #14 mutants are refuted relatives, not strengthenings (neither forces F(⊥,B) ≤ e), so HingeSide has power only on closure 7 22 11 20 #18; its clause a = F(⊥,w) is automatic (`pin_eq_botImage`) | §34.3z³⁸¹ |
 | **JoinTop(2)**: under HU_1 the lines of every cycle set join to ⊤ (⟹ PrefixTop(2), which kills DualAB's inside case) | #18: cc14 PTm unsat 3007 s; ej377j NCCj unsat 3228 s (two encodings with power). Calibrated mutant (HU_0, no cycle above an atom) SAT: cc16 1676 s (`s377_jointop_hu0_k2_c7_18`), ej377j NCCk SAT 205 s (a different 5-cycle, meet ⊥) | §34.3z³⁷⁷ |
 | **Bridge(2) at height 3**: HU_1 ∧ no bridge of height ≥ 3 exclude cycles (implies BridgeAny(2) = MeetFlatFull(2)) | #18: two encodings (ej375 unsat 4546 s, cc8 unsat 4830 s); height-2 form CycleBridgeK(2) refuted (`s375_cyclebridgek_k2_c7_18`) | §34.3z³⁷⁵ |
 | StageC1⁺(k): TK_k excludes cycles | #18: two encodings with power (ej375 5013 s, cc8 4865 s; mutant TK_1 SAT in both). Collapses onto TopStageK ⟸ TopBandK | §34.3z³⁷⁵ |
@@ -286,6 +295,10 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | IntervalPin(2): the same with a pin at a column B, λ_c ≤ B ≤ J | cc22 IPX SAT 5167 s on #14 (7-cycle; holds on #18, unsat 4254 s); vrf380w, anat380x | `s380_intervalpin_hu0_k2_c718_14` §34.3z³⁸⁰ |
 | TargetPin(2): the same with λ_e ≤ B ≤ J | cc22 IPE SAT 7610 s on closure 7 22 11 20 #18 (w 23; all-bare 6-cycle [8,19,18,20,16,15], meet ⊥; HT fails only at (3,52), (4,59); 52 ∈ [λ_c, J] of edge 8 → 19); vrf381, vrf380w. Held on #18 and #14 in two encodings | `s381_targetpin_hu0_k2_c722_18` §34.3z³⁸¹ |
 | HingePin(2): the TargetPin pin at a hinge column with L₀ = λ_e | the same model (no hinge pin of that orientation; the pin is a hinge pin with L₀ = λ_c) | `s381_targetpin_hu0_k2_c722_18` §34.3z³⁸¹ |
+| HubBridge(2): under HU_1 a cycle forces a bridge below u = F(⊥,⊤) (with it fall "u is a bridge" and "u full and flat") | cc382 HBU SAT 3404 s (brief run 51), ej382 NCCq SAT 3110 s: 7-cycle [8,16,20,21,18,17,9] on #18, u = 38 (h 3) full, not flat, row-⊥ descent 62 → 38 → 6 → 0; EJB, UJB hold (bridges at lines and joins); vrf382, vrf382w | `s382_hubbridge_hu1_k2_c7_18` §34.3z³⁸² |
+| UJoin(2), ULine(2) in the relaxed world: some edge join (line) lies above u | cc382 UJN SAT 6768 s on closure 7 22 11 20 #18: 5-cycle [8,10,16,15,19], traces 3,4,4,3,3 span v_C (h 2) < u (h 3); vrf382, vrf382w | `s382_ujoin_hu0_k2_c722_18` §34.3z³⁸² |
+| FullEJB(2): in the relaxed world, u full ⟹ some edge has a bridge below its join (true on every stored relaxed cycle) | ej382b NCCb SAT 479 s on #18: all-bare 5-cycle [11,19,23,17,18], u = 51 of height 4, full, not flat; vrf382w | `s382_fullejb_hu0_k2_c7_18` §34.3z³⁸² |
+| PrefixedJoinBridge(2) (every edge with an F_⊥-prefixed join is non-bare), ULine-bridge(2) (a row with u ≤ λ_c and a bridge below λ_c), TargetPin restricted to hub edges | fixed stored models (brief run 51): six HU_1 models with bare prefixed edges whose join misses u; ULine fails in every stored HU_1 model; `s381_targetpin_hu0_k2_c722_18` | §34.3z³⁸² |
 Moot because their only payoff is proved (§34.3z³⁴⁴): FeedChain, bq, S, MinLevelW(k ≥ 2), EntryCert, D1, A3, DLGood,
 ExactlyOne, DPartner, DepthExchange. BlockedLine (§34.3z³⁵⁷) was MCc's decisive step, and MCc is refuted. D1 (§34.3z³⁶²) is
 superseded by D1′ and then D1″.
@@ -296,12 +309,20 @@ superseded by D1′ and then D1″.
   §34.3z³⁸⁰'s): the maximal flat points and the minimal full points are mostly but not all bridges; edge joins have
   height 4–5 and are all full (JoinFull, no payoff). "Every element of height ≥ k + 2 is full" (HighFull) is refuted
   exactly on #18 (`s380_highfull_k2_c7_18`, §34.3z³⁸⁰). "F(⊥, ⊤) is a bridge" holds in every banked HU_1 model but
-  `s377_limitwitness_k2_c7_18`.
+  `s377_limitwitness_k2_c7_18` and `s382_hubbridge_hu1_k2_c7_18`; in both, u is full and not flat (§34.3z³⁷⁷'s "dual …
+  flat" means "u is flat" fails there; u full is FullU, now in 2b).
+- **TraceFull(2)** (§34.3z³⁸²): under HU_1 the traces c ⊓ u of every cycle span u. ej382f NCCf unsat on #18 (5636 s);
+  mutant HU_0 alone SAT (67 s). One encoding. With it, UJoin and VJoin coincide under HU_1.
+- Hub anatomy, samples only (brief run 51): h(u) = 3 and column-⊤ ascent 2 in every stored HU_1 model; in the stored
+  relaxed models u full went with EJB (refuted exactly: FullEJB, 2c); most bare joins in relaxed all-bare models are
+  prefixed (brief380's "bare edges … at non-prefixed joins" must not be read as "bare joins are non-prefixed"), and every
+  edge whose join contains u is prefixed (`prefixed_of_hub_le`).
 - HingePin(2) (§34.3z³⁸⁰) is refuted (§34.3z³⁸¹); its two-orientation form HingeSide(2) is in 2b.
 - Hinge anatomy, samples only (§34.3z³⁸¹, `direct381/anat381.py`): on all-bare meet-⊥ cycles F(⊥, w) = e at a hinge
   column occurs only at height-5 joins; at tight (height-4) joins the hinge value is always an atom.
-- Pin anatomy, samples only (§34.3z³⁸⁰, `verdict380/anat380h.py`, five HU_0 all-bare models): every pin (atom a,
-  column B, F(a,B) ≤ a) found on an all-bare cycle has a = F(⊥, B), and every target pin sits at a hinge column w of
+- Pin anatomy (§34.3z³⁸⁰, `verdict380/anat380h.py`, five HU_0 all-bare models): "every pin (atom a, column B,
+  F(a,B) ≤ a) has a = F(⊥, B)" and "a ≤ F(⊥,⊤)" are now theorems under HT at ⊥ (`pin_eq_botImage`, `pin_le_hub`,
+  §34.3z³⁸²). Samples only: every target pin sits at a hinge column w of
   `hingeK_gen_w` with L₀ = λ_e, s = ⊥ (λ_e ≤ w ≤ J, h w ≥ 4, F(⊥,w) ≤ λ_e); every such hinge column has F(⊥,w) an atom
   below e.
 
@@ -387,6 +408,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                        k=2: BridgeAny(2) (HU_1 ∧ no bridge) ⟹ TopBandK(2) [P noBridge_of_topBandK_hyp]; equality only
                          with b ⊤ = ⊤ [P topBandK2_iff_bridge, top_mem_two_iff_bridge] (free: cutMaps_all_of_diagFree_bTop);
                          without it the b-route b ⊤ ∈ Φ_⊥ is a gap (exact: top_mem_two_iff_of_aBot)
+                         ⟸ FullU(2) (HU_1 ∧ cycle ⟹ F(u,⊤) = ⊤) when u is flat (row-⊥ descent 2): u is a bridge
+                           [p, one line; FullU O, 2 enc #18, §³⁸²]; relaxed companion "u full ⟹ EJB" [R s382_fullejb_hu0_k2_c7_18]
                          LimitWitness(2) (p, last nonzero point of row ⊥'s descent, is full) [P payoff
                            top_mem_two_of_botDescFull]  [R s377_limitwitness_k2_c7_18; dual u flat and "F ⊥ ⊤ bridge" R too]
                          "HU_1 ∧ a ⊥ = ⊥ ∧ b ⊤ = ⊤ ⟹ bridge" without a cycle  [R s377_chaingap_k2]
@@ -394,7 +417,14 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                            [O, 2 enc #18 (§³⁷⁸) and #14 (§³⁷⁹); needs HT at atoms: R under HU_0 with no depth-1 cycle,
                             s378_edgejoinbridge_hu0_k2_c7_18]; every-edge form [R banked models, §³⁷⁸];
                             single-line form [R §³⁷⁶]; BareIsolation, TallJoinBridge [R s380_*]: no strengthening
-                            of EJB survives, so a proof must be global in the cycle (§³⁸⁰)
+                            of EJB survives, so a proof must be global in the cycle (§³⁸⁰); vacuous on closure 7 22 11 20
+                            #18 (no HU_1 cycle there, §³⁸²)
+                           ⟸ UJB(2): an edge with u = F(⊥,⊤) ≤ J and a bridge below J  [O, 2 enc #18, #14, §³⁸²]
+                             = UJoin(2) under HU_1 (an edge join above u) ∧ HEB(2) (every such edge has a bridge below
+                             its join)  [both O; UJoin in the relaxed world R s382_ujoin_hu0_k2_c722_18]
+                             UJoin ⟸ TraceFull(2) (traces span u) [U, 1 enc #18] ∧ VJoin(2) (an edge join above the
+                             trace hull v_C) [P at h(v_C) ≤ 2: traceHull_line; O at h(v_C) = 3, no exact run]
+                             HubBridge(2) (a bridge below u) would give BridgeAny without edges [R s382_hubbridge_hu1_k2_c7_18]
                            ⟸ (contrapositive, in the relaxation HU_0 ∧ no depth-1 cycle, where all-bare cycles exist)
                              a pin forced by an all-bare cycle; HU_1 forbids every pin [P atomPin_contra; HU_1 by def.]
                              AtomPin(2) (pin at the join J)            [R s380_atompin_hu0_k2_c7_18]
@@ -485,6 +515,9 @@ One line per route, in order. Banked reasons are in §2c.
   (TallJoinBridge); and, in the all-bare world under HU_0, place the pinned atom at the join (AtomPin), in the source
   interval [λ_c, J] (IntervalPin), in the target interval [λ_e, J] (TargetPin) or at a hinge column of one orientation
   (HingePin, §34.3z³⁸¹). Each fell the first time length or width had room; TargetPin and HingePin at width 23.
+- Name one global place for the bridge: below the hub u = F(⊥,⊤) (HubBridge, §34.3z³⁸², at row-⊥ descent 3, the
+  dimension that killed LimitWitness); and let fullness of u carry bareness in the relaxed world (FullEJB, §34.3z³⁸²,
+  at h(u) = 4). The edge-selector survives (UJB), the global places do not.
 - An extremal landing (min, max, exiting) carries the cell (§34.3z³⁵²).
 - EverySinkGood (§34.3z³⁵³). GoodIsSink (§34.3z³⁵⁷).
 - C1 from one lower row's HT:
@@ -564,6 +597,8 @@ full row of R_{k−2} (§34.3z³⁶⁵).
   They are tested in the relaxation HU_0 ∧ no cycle above an atom, where all-bare cycles of length 5–7 exist on #18 and
   #14 (§34.3z³⁸⁰; `s378_edgejoinbridge_hu0_k2_c7_18`, `s380_allbare6_hu0_k2_c7_18`). Room: length and width; each
   refuted localisation fell at length 7 or width 21.
+- **closure 7 22 11 20 #18 has no HU_1 cycle** at k = 2 (cc382w CY unsat 6319 s, §34.3z³⁸², one encoding): every HU_1
+  statement (EJB, UJB, FullU, TraceFull) is vacuous there; §34.3z³⁸¹'s silent EJB/EJL runs are this.
 - **ExitUpExists** is untestable while ResGood holds on the corpora (`exitRow_of_good`, §34.3z³⁵⁷, ³⁶⁰).
 - **Flat columns over ⊥** are exactly b⁻¹(⊥) ⊆ R_1 (`flat_bot_iff_b`, `flat_bot_mem_one`); "lines flat over ⊥" (§34.3z³⁶²)
   means lines in R_1. The gap-3 band at ⊥ fails exactly at height k: WB4 (HU_2 and HT at ⊥ over h ≥ 4) admits a cycle on
@@ -575,6 +610,10 @@ full row of R_{k−2} (§34.3z³⁶⁵).
 - **Room dimensions added §34.3z³⁷⁷**: the length of row ⊥'s descent (2 in every banked HU cycle model; exact search on
   #18 reaches 3, `s377_limitwitness_k2_c7_18`) and the number of lower covers of ⊤ (#18: 6 coatoms, heights 5 and 6;
   #11: 6). Any statement naming a point on row ⊥'s descent must be run with that length free.
+- **Room dimensions added §34.3z³⁸²** (brief run 51): the column-⊤ ascent length (2 in every stored HU_1 model: FullU),
+  h(F(⊥,⊤)) (3 in every HU_1 model; 4 in `s382_fullejb_hu0_k2_c7_18`, relaxed), and the trace-hull height h(v_C) (2 in
+  `s382_ujoin_hu0_k2_c722_18` against h u = 3). Row-⊥ descent 3 has refuted two statements on #18 (LimitWitness,
+  HubBridge).
 - **k = 3 on the tall 9 x 1 8 corpora** had "no room (no open shapes)" (§34.3z³⁶⁰). At k = 3 MCc was silent on every
   corpus (§34.3z³⁵⁷), so k = 3 C1, CycCover and HTPoly runs there are weak. The one exception is the MC/MCc separation on
   tall 9 6 #5 (§34.3z³⁵⁸). Open k = 3 shapes live only on closure 7 14 13 20 #11 and
@@ -612,7 +651,7 @@ full row of R_{k−2} (§34.3z³⁶⁵).
 | **closure 7 14 13 20 #11** | 61 elements, H 6, width 17 | **3, depth 3** | room for k = 3 cycles; the whole corpus (20) was used for NB at k = 3. Cannot separate EJF(3) from its single-line form: at H = 6 every k = 3 edge join is a coatom or ⊤ (brief run 50) |
 | **closure 7 14 10 20 #18** | 63 elements, H 7, width 18 | **2 (main), 3, depth 3** | room for k = 3 cycles; EJFl(3) unsat 5567 s, so silent for EJF(3) (brief run 50). k = 2 HU_0 all-bare cycles of length 5–6 (§34.3z³⁸⁰) |
 | **closure 7 18 10 20 #14** | 68 elements, H 7, width 21 | 2 | refuted BareIsolation, TallJoinBridge, IntervalPin (all-bare 7-cycle under HU_0) |
-| **closure 7 22 11 20 #18** | 69 elements, H 7, width 23 | 2 | widest k = 2 lattice used (§34.3z³⁸¹); all-bare cycles under HU_0 (EXB SAT 6259 s); refuted TargetPin, HingePin; cannot separate EJB from its line form (EJL unsat 6366 s). Other width-22/23 H = 7 lattices: closure 7 26 10 20 #19, #14; closure 7 22 10 20 #5, #13; closure 7 24 10 20 #6; closure 7 24 11 20 #16 |
+| **closure 7 22 11 20 #18** | 69 elements, H 7, width 23 | 2 (HU_0 only) | widest k = 2 lattice used (§34.3z³⁸¹); no HU_1 cycle (CY unsat 6319 s, §34.3z³⁸²); all-bare cycles under HU_0 (EXB SAT 6259 s); refuted TargetPin, HingePin; cannot separate EJB from its line form (EJL unsat 6366 s). Other width-22/23 H = 7 lattices: closure 7 26 10 20 #19, #14; closure 7 22 10 20 #5, #13; closure 7 24 10 20 #6; closure 7 24 11 20 #16 |
 | closure 8 12 10 20 #16 | 59 elements, H 7 | none at k = 3 | no HU_2 cycle at k = 3 (CY unsat 1455 s, §34.3z³⁸⁰), though brief run 50 listed it as a separation candidate |
 | closure 8 14 10 20 #18 | 81 elements, H 7, width 24 | none at k = 3 | no HU_2 cycle at k = 3 (CY unsat 13077 s, §34.3z³⁸⁰) |
 
@@ -655,6 +694,10 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
     direct381 + IHS = HingeSide). **ej381 / ej381u / ej381s** (direct381, order lineage: + NCCh = HingePin, + NCCu =
     SidePin, + NCCs = HingeSide; ej381 fixes ej380's replay else-branch). **vrf381.py** (direct381): brute-force replay of
     all-bare cycles, meet, target/hinge/side/hinge-side pins. A k = 2 width-23 run takes 1.4–3.5 h; ej is the slower lineage.
+    **cc382** (brief382 = cc25 + HBU, HBS, UBR, UJN, ULN, UJB), **cc382w / cc382x** (verdict382: + UFL = FullU, + FEB =
+    FullEJB). **ej382 / ej382f / ej382b** (verdict382, order lineage: + NCCo = UJB, NCCq = HubBridge, NCCg = FullU,
+    NCCf = TraceFull, NCCb = FullEJB). **vrf382w.py** (verdict382): brute force for u, h u, bridges below u, row-⊥
+    descent, traces, v_C, TraceFull, UJoin, VJoin, UJB, EJB per simple cycle; brief382's own **vrf382.py** is independent.
     cc8–cc20 (verdict375–direct379): world flags BRm, BTN/BCN, EJB/EJL, EJBc, EJF/EJFl (cc19, k-general), EJFs (cc20).
   - cc6 (direct368, +AB0), cc7 (direct369, +RUj), **tg.py** (verdict370 = cc7 + TGm/EGm/M3m/M1m/M0m: induced m-cycle by one-hot positions, t forced to be the exact meet at height k − 2; k = 3 runs take 1–1.7 h per column pair).
   - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
@@ -662,27 +705,31 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁸¹ (direct round: TargetPin and HingePin refuted at width 23; SidePin, HingeSide hold)
+## 8. NEXT — after §34.3z³⁸² (verdict round on brief run 51: UJB(2) and FullU(2) hold; HubBridge, UJoin, FullEJB refuted)
 
 - §34.3z³⁷⁷: the bi-fixed world (b ⊤ = ⊤ free); TopBandK ⟺ TopBandA there, and at k = 2 ⟺ BridgeAny(2).
-- §34.3z³⁷⁸–³⁷⁹: **EdgeJoinBridge(2)** (EJB) holds with power on #18 and #14 in two encodings. It needs HT at the atoms.
-  On closure 7 22 11 20 #18 (w 23) it holds in two encodings but silently (its line mutant holds too).
-- §34.3z³⁸⁰–³⁸¹: in the relaxation HU_0 ∧ no cycle above an atom (the second is used, by SidePin and HingeSide too: §34.3z³⁸¹; HU_0 is not ablated), every
-  single-place localisation of the forced pin is refuted: AtomPin (at J), IntervalPin ([λ_c, J]), TargetPin ([λ_e, J])
-  and HingePin (hinge column, L₀ = λ_e); the last two on closure 7 22 11 20 #18, where the pin is a hinge pin of the
-  other orientation. `hinge_both` (Lean) gives both hinge columns. **SidePin(2)** and **HingeSide(2)** hold in two
-  encodings with power on #18, #14 and closure 7 22 11 20 #18.
+- §34.3z³⁷⁸–³⁸¹: **EdgeJoinBridge(2)** (EJB) holds with power on #18 and #14 in two encodings and needs HT at the atoms.
+  Every per-edge localisation of the pin in the relaxation is refuted; SidePin(2) and HingeSide(2) survive (HingeSide
+  with power only on closure 7 22 11 20 #18, §34.3z³⁸² correction).
+- §34.3z³⁸²: the hub u = F(⊥,⊤) meets every cycle row and lies above every pin atom (`Hub.lean`). **UJB(2)** (some edge
+  whose join contains u has a bridge below it) holds in two encodings with power on #18 and #14. **FullU(2)** (under
+  HU_1 a cycle forces u full) holds in two encodings on #18; it gives BridgeAny(2) when u is flat (row-⊥ descent 2).
+  Refuted: a bridge below u (HubBridge), UJoin in the relaxed world, and "relaxed world and u full ⟹ EJB" (FullEJB, at
+  h u = 4). closure 7 22 11 20 #18 has no HU_1 cycle.
 
-Next round: **brief run 51** (the failure signature "place the pin" has repeated: AtomPin fell at width 18,
-IntervalPin at 21, TargetPin and HingePin at 23). Its subject: HingeSide(2) / SidePin(2) and, behind them, EJB(2). The decisive open step: from the
-bareness of every edge, show that at some edge one of the two hinge columns w of `hinge_both` has
-F(F(⊥,w), w) ≤ F(⊥,w), i.e. lfp F(·, w) = F(⊥, w). Since every one-orientation and one-interval form fails, a proof
-must choose the orientation from global data of the cycle (or argue by contradiction over all edges and both
-orientations at once).
+Next round: a **direct round** on FullU(2) and the residue it leaves.
+1. FullU(2): which atoms' HT does it use? HU_1 ⟺ HU_0 ∧ HT at the atoms below u (`pin_le_hub`); ablate to HT at the
+   trace atoms c ⊓ u of the cycle rows only, with the relaxed world as mutant. Then a Lean attempt: from F(u,⊤) < ⊤
+   and a cycle, a pin at an atom below u.
+2. The residue of BridgeAny(2) given FullU: HU_1 cycles with u full and not flat (row-⊥ descent ≥ 3; the HubBridge
+   model). Anatomy there by exact search, not samples; any named place for the bridge must be run with descent 3 free.
+3. HEB(2) with a designated hub edge (rank certificate putting the edge on a cycle; mutant PrefixedJoinBridge).
 Owed:
-1. A wider lattice for HingeSide (closure 7 22 10 20 #5, #13; closure 7 24 11 20 #16; closure 7 26 10 20 #19 is silent:
-   its one-sided mutants hold) — three of the four refuted localisations held on a narrower lattice first; and a lattice wider than 23 that separates EJB from its line form.
-2. A k = 3 corpus that separates EJF(3) from its single-line form (#11, #18 cannot; closure 8 12 10 20 #16 and
+1. FullU(2) on #14: @@FULLU14NEXT@@; TraceFull(2) in a second encoding; VJoin(2) exact (relaxed world, where
+   UJoin's model is the mutant) on closure 7 14 10 20 #18 and #14 (closure 7 22 11 20 #18 has relaxed cycles only).
+2. A lattice wider than 21 with HU_1 cycles (closure 7 22 11 20 #18 has none): closure 7 22 10 20 #5, #13; closure 7 24
+   11 20 #16; closure 7 26 10 20 #19 (vacuity run first).
+3. A k = 3 corpus that separates EJF(3) from its single-line form (#11, #18 cannot; closure 8 12 10 20 #16 and
    closure 8 14 10 20 #18 have no HU_2 cycle; remaining candidates closure 8 14 10 20 #12, closure 7 18 10 20 #15/#16,
    closure 7 20 10 20 #13); BareIsolation(2) on #18; the NCCl mutant on #14 in the second encoding; DualAB at height 8
    and k = 3 on #18; JoinTop at k = 3 and on #14.

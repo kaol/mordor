@@ -1,0 +1,44 @@
+verdict382 (§34.3z³⁸², verdict round on brief run 51 = experiments/amalgamation/brief382/). k = 2.
+Run from verdict382/ with PYTHONPATH=..:/home/user/mordor/experiments/separation. Every SAT model is replayed by the tester's own
+brute-force asserts and by vrf382w.py (worker brute force over all simple cycles, written from the statements, no code shared
+with cc382 / ej382 / the brief's vrf382). UNSAT = the statement holds on that lattice.
+
+Testers
+- ej382.py  = direct381/ej381s.py (order encoding: P(x,y,u) <=> u <= F(x,y)) + NCCo (UJB(2), worker's second encoding),
+              NCCq (HubBridge(2), the mutant). u <= J via UZ(z) forced by "no w ≰ z below F(⊥,⊤)"; bridges via BZ(z).
+- ej382f.py = ej382.py + NCCg (FullU(2): a cycle and F(u,⊤) ≠ ⊤) + NCCf (TraceFull(2): a successor-closed S with
+              ⋁ (c ⊓ u) < u, via a one-hot z with u ≰ z above every trace).
+- ej382b.py = ej382f.py + NCCb (FullEJB(2): relaxed world, an all-bare cycle, u full).
+- cc382.py  = brief382/probes/cc382.py (copied unchanged; one-hot encoding).
+- cc382w.py = cc382.py + UFL (FullU(2), second encoding).
+- cc382x.py = cc382w.py + FEB (FullEJB(2), second encoding).
+- vrf382w.py: brute force (monotone, HU_0, HU_1, u, h u, bridges below u, row-⊥ descent; per simple cycle: above an atom,
+  traces, v_C, TraceFull, UJoin, VJoin, UJB, EJB, all-bare edges).
+
+Fixed-model replays (no search)
+- s0_bank_vrf382w.txt: vrf382w on every k = 2 bank model. Under HU_1 (24 cycles): TraceFull, UJoin, VJoin, UJB, EJB hold on
+  all. Relaxed (25 cycles): UJoin, VJoin, TraceFull hold on all; UJB and EJB fail on the 6 all-bare ones.
+- FullU on bank models with a cycle: holds in all 17 HU_1 models; fails in 6 relaxed models (s373_valleywitness,
+  s378_edgejoinbridge, s380_atompin, s380_allbare6, s380_intervalpin, s381_targetpin_hu0_k2_c722_18) and in 20 others.
+  On every stored relaxed cycle, u full went with EJB (samples; refuted exactly below, R9).
+
+Runs (exact; corpus, time)
+R1  ej382 NCCo HU1 closure 7 14 10 20 #18   UNSAT 7214 s   UJB(2), second encoding (brief R5 cc382 UJB unsat 5786 s)
+R2  ej382 NCCq HU1 closure 7 14 10 20 #18   SAT 3110 s     HubBridge(2) refuted again (worker encoding): the brief's 7-cycle
+                                                            [8,16,20,21,18,17,9], u = 38 full not flat; vrf382w agrees
+R3  ej382 NCCo HU1 closure 7 18 10 20 #14   UNSAT 10538 s  UJB(2) on width 21, worker encoding
+R4  cc382 UJB  HU1 closure 7 18 10 20 #14   UNSAT 7241 s   UJB(2) on width 21, brief encoding
+    Mutant on #14: ULine-bridge (implies UJB) fails on every stored #14 HU_1 model (no row has u <= λ_c at all:
+    s379_edgejoinline, s380_bareisolation, s380_talljoin, s377_dualab_bcn). -> UJB(2) holds with power on #18 and #14 in
+    two encodings.
+R5  ej382f NCCg HU1 closure 7 14 10 20 #18  UNSAT 5162 s   FullU(2)
+R6  ej382f NCCg HU0 closure 7 14 10 20 #18  SAT 48 s       FullU mutant (HU_0 only): 3-cycle (15,23,16) above atom 6,
+                                                            u = 15 (h 2), F(u,⊤) = 51 (h 4); vrf382w agrees
+R7  ej382f NCCf HU1 closure 7 14 10 20 #18  UNSAT 5636 s   TraceFull(2)
+R8  ej382f NCCf HU0 closure 7 14 10 20 #18  SAT 67 s       TraceFull mutant (HU_0 only): 3-cycle (15,18,17) above an atom,
+                                                            v = 31 (h 3) < u = 51 (h 4); vrf382w agrees
+R9  ej382b NCCb HU0 closure 7 14 10 20 #18  SAT 479 s      FullEJB(2) REFUTED: all-bare 5-cycle [11,19,23,17,18], not above
+                                                            an atom, u = 51 (h 4) full, not flat, row-⊥ descent 62 -> 51 ->
+                                                            6 -> 0; vrf382w agrees. Banked s382_fullejb_hu0_k2_c7_18.
+    cc382x FEB HU0 #18 was stopped after R9 (moot; file r_cc_FEB_hu0_c7_18_stopped.txt).
+    ej382f NCCg HU1 #14 first launch stopped at ~27 min to free the slot for R9 (r_ej_NCCg_hu1_c718_14_stopped.txt).

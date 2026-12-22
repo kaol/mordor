@@ -1,1 +1,3 @@
 k 2 cols ['UJB'] world HU1 corpus ['closure', '7', '18', '10', '20'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists
+  #14 n=68 H=7 UJB:unsat 7241s
+TOTAL {('UJB', 'unsat'): 1}

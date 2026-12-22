@@ -1769,5 +1769,12 @@
   "source": "brief382/runs/cc382_UJN_2_HU0_closure_7_22_11_20.json (closure 7 22 11 20 #18, width 23), brief run 51 R4; replayed by cc382, brief382/probes/vrf382.py and verdict382/vrf382w.py",
   "statement": "UJoin(2) and ULine(2) refuted in the relaxed world: the simple 5-cycle [8,10,16,15,19] (not above an atom) has no edge or chord whose join λ_c ⊔ λ_e lies above u = F(⊥,⊤) = 29 (h 3, a bridge). Traces 3,4,4,3,3 span v_C = 12 of height 2 < u (TraceFull fails), and v_C lies below the line λ_8 = 28 (traceHull_line). HU_1 fails (HT fails at atoms 2, 3, 4).",
   "world": "HU_0, no depth-1 cycle (k = 2)"
+ },
+ {
+  "file": "s382_fullejb_hu0_k2_c7_18.json",
+  "section": "§382",
+  "source": "verdict382/ej382_NCCb_2_closure_7_14_10_20_Z_o18.json (closure 7 14 10 20 #18), replayed by ej382b and verdict382/vrf382w.py",
+  "statement": "FullEJB(2) refuted (\"relaxed world and u = F(⊥,⊤) full ⟹ some edge has a bridge below its join\"): under HU_0 the all-bare simple 5-cycle [11,19,23,17,18] (not above an atom) has u = 51 of height 4, full (F(51,⊤) = ⊤) and not flat; row-⊥ descent 62 -> 51 -> 6 -> 0; no bridge below u; traces 1,19,23,17,6 span u (TraceFull, UJoin hold); UJB and EJB fail. HU_1 fails. In every stored relaxed model, u full had implied EJB (samples).",
+  "world": "HU_0, no depth-1 cycle (k = 2); h(F(⊥,⊤)) = 4"
  }
 ]

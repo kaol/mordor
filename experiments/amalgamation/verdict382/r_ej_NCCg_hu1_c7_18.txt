@@ -1,0 +1,5 @@
+k 2 cols ['NCCg'] corpus ['closure', '7', '14', '10', '20']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+  [H=HU1] #18 n=63 H=7 w=18 NCCg:unsat 5162s
+TOTAL {('H', 'NCCg', 'unsat'): 1}

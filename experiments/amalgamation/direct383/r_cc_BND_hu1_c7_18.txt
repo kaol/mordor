@@ -1,0 +1,4 @@
+k 2 cols ['BND'] world HU1 corpus ['closure', '7', '14', '10', '20'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+    u=38 h(u)=3 p=6 h(p)=1 Q=F(p,top)=52 h(Q)=4 F(Q,top)=62 bridges=[5, 11, 14, 22, 27, 28, 30, 31, 33, 34, 36, 37]
+  #18 n=63 H=7 BND:SAT(rows=[8, 9, 10, 12, 16, 17, 18, 20, 21, 23]) 3257s
+TOTAL {('BND', 'SAT'): 1}

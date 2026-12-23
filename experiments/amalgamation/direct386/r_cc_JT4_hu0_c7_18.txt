@@ -1,0 +1,4 @@
+k 2 cols ['JT4'] world HU0 corpus ['closure', '7', '14', '10', '20'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+    u=50 h(u)=4 W=62 witness z, S = (61, [8, 11, 12, 15, 20, 21, 23]) lines=[35, 32, 37, 38, 37, 36, 39]
+  #18 n=63 H=7 JT4:SAT(rows=[8, 11, 12, 15, 17, 20, 21, 23]) 2106s
+TOTAL {('JT4', 'SAT'): 1}

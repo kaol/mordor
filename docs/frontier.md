@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁸⁵
+# Frontier — kaol/mordor @ §34.3z³⁸⁶
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁸⁵, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁸⁶, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(258 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(260 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -234,6 +234,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **SidePin(2)**: under HU_0 with no cycle above an atom, every all-bare cycle (no bridge below any edge join) has an edge c → e, an atom a and a column B with a ≤ B, h B ≥ k+2, B ≤ J = λ_c ⊔ λ_e, λ_c ≤ B or λ_e ≤ B, and F(a,B) ≤ a (⟹ EJB: `sidePin_contra`) | closure 7 22 11 20 #18 (w 23): cc22 IPU unsat 4927 s, ej381u NCCu unsat 12743 s, mutant TargetPin SAT (`s381_targetpin_hu0_k2_c722_18`). #18 and #14: implied by TargetPin unsat there, two encodings each (§34.3z³⁸⁰); mutants AtomPin SAT #18, IntervalPin SAT #14. Uses "no cycle above an atom" (SAT without it: `s381_targetpin_cc_hu0_k2_c7_18` has no side pin) | §34.3z³⁸¹ |
 | **HingeSide(2)**: the SidePin pin at a hinge column of either orientation of `hinge_both`: w ≤ J, h w ≥ k+2, λ_c ≤ w or λ_e ≤ w, a = F(⊥,w) an atom ≤ λ_c ⊓ λ_e, F(a,w) ≤ a (⟹ SidePin) | cc25 IHS unsat #18 4225 s, #14 4637 s, closure 7 22 11 20 #18 5417 s; ej381s NCCs unsat #18 5566 s, closure 7 22 11 20 #18 9564 s, #14 7915 s; closure 7 26 10 20 #19 (w 23): cc25 unsat 4336 s, all-bare cycles there (EXB SAT 3859 s), but silent: the one-sided mutants HingePin (4308 s) and IntervalPin (4382 s) hold there too; mutants: one orientation (HingePin) SAT on closure 7 22 11 20 #18, pin at J SAT on #18 (`s380_atompin`), λ_c-orientation alone SAT on #14 (`s380_intervalpin`). Correction §34.3z³⁸² (brief run 51): the #18 and #14 mutants are refuted relatives, not strengthenings (neither forces F(⊥,B) ≤ e), so HingeSide has power only on closure 7 22 11 20 #18; its clause a = F(⊥,w) is automatic (`pin_eq_botImage`) | §34.3z³⁸¹ |
 | **TraceJoinTop(2)**: relaxed world ∧ HT-up at the trace atoms ∧ a cycle set S ⟹ the lines of S join to ⊤ (⟹ JoinTop(2) and HubPrefixTop(2); with ChangeRowW(2) ⟹ TraceFullU(2): `fullU_of_certified`) | #18: brief cc385 unsat 4134 s, brief ej385 unsat 2263 s, worker cc386 unsat 3943 s. #14: brief cc385 unsat 5359 s, worker cc386 unsat 5355 s. Mutant (trace HT dropped) fails on s377_jointop, s378, s382_fullejb, s385_ufw (#18), s383_resline (#14). Width 23 (closure 7 22 11 20 #18): vacuous, the hypothesis has no model (cc386v TVC unsat 5803 s, one encoding). | §34.3z³⁸⁵ |
+| **TraceLineJoinTop(2)**: relaxed ∧ HT-up at each trace atom t only at columns above the line of a row of S containing t ⟹ the lines of S join to ⊤ (⟹ TraceJoinTop(2); its hypothesis is the per-row input of `edge_le_hubImage` and the hinge lemmas) | #18: ej388 NCCH unsat 2099 s, cc389 JTL unsat 3775 s. #14: cc389 unsat 4661 s (one encoding). Mutant JTJ (columns above the join J only) has counterexamples on #18 and #14 (stored models, vrf388) | §34.3z³⁸⁶ |
 | **TraceResChange(2)**: relaxed ∧ trace HT ∧ S ∧ u not flat ⟹ some edge c → e inside S with c ⊓ e ⊓ u = ⊥ has a full line (⟹ TraceResLine(2): `bridgeLine_of_changeLine_full`) | #18: brief cc385 unsat 5593 s, worker ej386 unsat 6219 s. #14: worker cc386 unsat 6475 s (one encoding). Mutants fail: trace HT dropped (s382_fullejb, s383_resline), u flat allowed (s376_linebridge, s379_edgejoinline) | §34.3z³⁸⁵ |
 | **JoinTop(2)**: under HU_1 the lines of every cycle set join to ⊤ (⟹ PrefixTop(2), which kills DualAB's inside case) | #18: cc14 PTm unsat 3007 s; ej377j NCCj unsat 3228 s (two encodings with power). Calibrated mutant (HU_0, no cycle above an atom) SAT: cc16 1676 s (`s377_jointop_hu0_k2_c7_18`), ej377j NCCk SAT 205 s (a different 5-cycle, meet ⊥) | §34.3z³⁷⁷ |
 | **Bridge(2) at height 3**: HU_1 ∧ no bridge of height ≥ 3 exclude cycles (implies BridgeAny(2) = MeetFlatFull(2)) | #18: two encodings (ej375 unsat 4546 s, cc8 unsat 4830 s); height-2 form CycleBridgeK(2) refuted (`s375_cyclebridgek_k2_c7_18`) | §34.3z³⁷⁵ |
@@ -315,6 +316,7 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | BandBridge(2): under HU_1 a cycle forces a bridge r with p = F(⊥,u) ≤ r ≤ F(p,⊤) (= HubBridge at row-⊥ descent 2, where FullU gives it) | cc383b BND SAT 3257 s on #18: 7-cycle [8,9,17,18,21,20,16], u = 38 full, descent ⊤ → 38 → 6 → ⊥, band [6, 52] bridge-free; bridges at five of the seven lines; vrf383 | `s383_bandbridge_hu1_k2_c7_18` §34.3z³⁸³ |
 | ResFlat(2): under HU_1, u not flat ⟹ every line of a successor- and predecessor-closed row set is flat (true in every banked model with u not flat, relaxed ones included) | cc384 RFL SAT 6396 s on #18: 7-cycle [8,9,17,18,21,20,16], u = 38, F(⊥,u) = 6, line 24 of row 8 not flat; the other six lines are bridges | `s384_resflat_hu1_k2_c7_18` §34.3z³⁸⁴ |
 | TraceFullU↓W(2): relaxed world with HT at the trace atoms only at columns between a line and W = F(u,⊤) ⟹ W = ⊤ (brief run 52, Programme B) | brief cc385 UFW SAT 2602 s on #18: 5-cycle [8,9,17,23,19], u = 38, W = 50; HT at the trace atoms fails only at (1,45), (7,52), (7,53), (7,58), none in [line, W]; brief vrf385 and worker brute force agree | `s385_ufw_hu0_k2_c7_18` §34.3z³⁸⁵ |
+| JT4 / JTE / JTX / JTLJ: TraceJoinTop(2) with HT at the trace atoms only at columns of height k+2 (JT4); above an edge join of S (JTE); equal to an edge join (JTX); above the line of a row containing the atom and below the join J of all lines (JTLJ) | JT4: cc387 SAT 2106 s on #18, set [8,11,12,15,20,21,23], lines join to 61, the only trace-HT failure is (7,58) with h 58 = 5. JTE/JTX/JTLJ: ej387 NCCE SAT 880 s on #18, S = [11,13,14,15,17,18], J = 57, u = 9 (h 2); failures (1,42), (1,45), (1,47), (1,50), (3,51), (3,54), none above an edge join, those above an own line incomparable with J. Brute force agrees on both | `s386_jt4_hu0_k2_c7_18`, `s386_jte_hu0_k2_c7_18` §34.3z³⁸⁶ |
 | UJoin(2), ULine(2) in the relaxed world: some edge join (line) lies above u | cc382 UJN SAT 6768 s on closure 7 22 11 20 #18: 5-cycle [8,10,16,15,19], traces 3,4,4,3,3 span v_C (h 2) < u (h 3); vrf382, vrf382w | `s382_ujoin_hu0_k2_c722_18` §34.3z³⁸² |
 | FullEJB(2): in the relaxed world, u full ⟹ some edge has a bridge below its join (true on every stored relaxed cycle) | ej382b NCCb SAT 479 s on #18: all-bare 5-cycle [11,19,23,17,18], u = 51 of height 4, full, not flat; vrf382w | `s382_fullejb_hu0_k2_c7_18` §34.3z³⁸² |
 | PrefixedJoinBridge(2) (every edge with an F_⊥-prefixed join is non-bare), ULine-bridge(2) (a row with u ≤ λ_c and a bridge below λ_c), TargetPin restricted to hub edges | fixed stored models (brief run 51): six HU_1 models with bare prefixed edges whose join misses u; ULine fails in every stored HU_1 model; `s381_targetpin_hu0_k2_c722_18` | §34.3z³⁸² |
@@ -435,7 +437,11 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                            FullU(2) (HU_1 ∧ cycle ⟹ F(u,⊤) = ⊤): u flat ⟹ u is a bridge [O, 2 enc #18, #14, §³⁸²]
                              ⟸ TraceFullU(2): HT only at the cycle's trace atoms (relaxed world otherwise) [O, 2 enc #18, #14, §³⁸³]
                                ⟸ HubPrefixTop(2) ∧ ChangeRowW(2) [P fullU_of_certified, §³⁸⁵]; HubPrefixTop ⟸ TraceJoinTop(2)
-                                 [P hubPrefixTop_of_joinTop; TraceJoinTop O, 2 enc #18, #14, §³⁸⁵]; ChangeRowW is implied by
+                                 [P hubPrefixTop_of_joinTop; TraceJoinTop O, 2 enc #18, #14, §³⁸⁵]
+                                 ⟸ TraceLineJoinTop(2): HT at t only above the lines of rows containing t [O, 2 enc #18, 1 enc
+                                   #14, §³⁸⁶]; HT only at height-4 columns (JT4) [R s386_jt4_hu0_k2_c7_18]; only above or at an
+                                   edge join (JTE, JTX) [R s386_jte_hu0_k2_c7_18]; TraceLineJoinTop with the column also below J
+                                   (JTLJ) [R s386_jte_hu0_k2_c7_18]. ChangeRowW is implied by
                                  TraceFullU (no extra strength; it localizes the open rows to change-edge targets)
                                TraceFullU↓W (HT only at columns in [line, W]) [R s385_ufw_hu0_k2_c7_18]
                            ResLine(2) (HU_1 ∧ cycle ∧ F(⊥,u) ≠ ⊥ ⟹ some cycle line is a bridge) [O, 2 enc #18, 1 enc #14, §³⁸³]
@@ -745,6 +751,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
     brute force (u, descent, band, bridges, line bridges, trace atoms and their HT). direct384: **cc384** (+ RFL = ResFlat),
     **ej384** (+ NCCR = TraceResLine, order encoding). brief385: **cc385** (+ TJT, HPT, UFW, UFX, TRC), **ej385** (+ NCCJ = TraceJoinTop),
     vrf385. verdict385: **cc386** (+ JTT, TRX, worker's), **cc386v** (+ TVC vacuity), **ej386** (+ NCCX = TraceResChange), vrf386.
+    direct386: **cc387**–**cc389** (+ JTE, JT4, JTJ, JTX, JTL), **ej387**–**ej388** (+ NCCE, NCC4, NCCH), vrf387/vrf388.
     cc8–cc20 (verdict375–direct379): world flags BRm, BTN/BCN, EJB/EJL, EJBc, EJF/EJFl (cc19, k-general), EJFs (cc20).
   - cc6 (direct368, +AB0), cc7 (direct369, +RUj), **tg.py** (verdict370 = cc7 + TGm/EGm/M3m/M1m/M0m: induced m-cycle by one-hot positions, t forced to be the exact meet at height k − 2; k = 3 runs take 1–1.7 h per column pair).
   - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
@@ -752,21 +759,19 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁸⁵ (verdict on brief run 52: close FullU at ⊤; TraceJoinTop and TraceResChange hold)
+## 8. NEXT — after §34.3z³⁸⁶ (direct round: TraceJoinTop uses HT only above the rows' own lines)
 
-- §34.3z³⁸³–³⁸⁴: k = 2 target = HT at a cycle's trace atoms gives a bridge, split at u's flatness into TraceFullU(2) and
-  TraceResLine(2) (`HubSplit.lean`).
-- §34.3z³⁸⁵ (brief run 52): close at ⊤, not at a line. `fullU_of_certified`: TraceFullU ⟸ HubPrefixTop ∧ ChangeRowW;
-  HubPrefixTop ⟸ TraceJoinTop (lines join to ⊤), which holds in two encodings on #18 and #14. `changeLine_flat_land`:
-  change lines are flat, so TraceResLine ⟸ TraceResChange (a full change line), which holds in two encodings on #18.
-  TraceFullU↓W refuted: a proof must use HT at a column outside ↓W.
+- §34.3z³⁸⁵ (brief run 52): close FullU at ⊤. `fullU_of_certified`: TraceFullU ⟸ HubPrefixTop ∧ ChangeRowW; HubPrefixTop ⟸
+  TraceJoinTop. `changeLine_flat_land`: TraceResLine ⟸ TraceResChange. Both conjectures hold in two encodings on #18.
+- §34.3z³⁸⁶: TraceJoinTop needs HT at a trace atom t only at columns above the line of a row containing t
+  (TraceLineJoinTop(2), two encodings on #18, one on #14): the per-row hypothesis shape of `edge_le_hubImage` and the hinge
+  lemmas. Height-4 columns, edge-join columns, and own-line columns below J each fail (JT4, JTE/JTX, JTLJ refuted).
 
-Next round: a **direct round** on the two open steps:
-1. HubPrefixTop(2) / TraceJoinTop(2): a z ≠ ⊤ above every line of a relaxed cycle set (F(u,z) ≤ z for HPT) forces an HT
-   failure at a trace atom, at a column outside ↓W (`s385_ufw`). Try the hinge `hingeK_gen_w` with s a trace atom and
-   T = z; ask exactly which column fails in the trace-HT-dropped models.
-2. ChangeRowW(2) (change-edge targets lie below W) and, for u not flat, the existence of a change edge with a full line
-   (TraceResChange). `changeLine_flat_land` gives the flat source line.
+Next round: a **direct round** with a Lean attempt at TraceLineJoinTop(2): a cycle set with all lines below some z ≠ ⊤
+and HT at each trace atom above its rows' lines contradicts the relaxed world. Start from `edge_le_hubDesc` with T the
+least F_t-prefixed element above z, and ask by exact run which rows' lines the contradiction uses (only sources of
+trace-meet edges, or any row containing the atom). Then ChangeRowW and the full change edge (TraceResChange). If the
+round adds no rung, brief run 53.
 Owed:
 1. TraceResChange on #14 in a second encoding (cc386 unsat 6475 s; the order encoding is slow on #14); ResLine(2) and TraceResLine(2) on #14 in the order encoding
    (ej NCCL stopped twice unfinished); VJoin(2) exact; HEB(2) with a designated hub edge.

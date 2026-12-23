@@ -1,0 +1,19 @@
+§34.3z³⁸⁶ direct round: at which columns TraceJoinTop(2) uses HT at the trace atoms.
+Testers (worker's, from the statements): cc387.py (JTE, JT4, JTJ; one-hot), cc388.py (+ JTX), cc389.py (+ JTL), ej387.py
+(NCCE = JTE, NCC4 = JT4; order), ej388.py (+ NCCH = JTL); vrf387.py / vrf388.py brute force on stored models (exact over
+simple cycles). World: HU0 + acyclic above every atom; SAT = a cycle set whose lines lie below some z != top while the
+trace atoms satisfy HT-up at the named columns. #18 = closure 7 14 10 20 only 18; #14 = closure 7 18 10 20 only 14.
+
+D1 cc387 JT4 #18     SAT 2106 s  REFUTES JT4 (height-4 columns): s386_jt4_hu0_k2_c7_18 (brute force agrees).
+D2 cc387 JT4 #14     stopped after D1 (moot).
+D3 ej387 NCCE #18    SAT 880 s   REFUTES JTE (columns above an edge join) and JTX (columns equal to one):
+                                 s386_jte_hu0_k2_c7_18 (brute force agrees).
+D4 cc387 JTE #18, D5 cc387 JTE #14, D6 cc388 JTX #18: stopped after D3 (moot).
+D7 ej388 NCCH #18    UNSAT 2099 s  JTL (columns above the line of a row of S containing the atom).
+D8 cc389 JTL #18     UNSAT 3775 s  JTL, second encoding.
+D9 cc389 JTL #14     UNSAT 4661 s  JTL on #14 (one encoding there).
+Mutants (vrf387/vrf388 on stored models): JTJ (columns above the join J of all lines; weaker than JTL) has
+counterexamples on #18 (s377_jointop, s378, s382_fullejb, s385_ufw, s386_jt4, s386_jte) and #14 (s383_resline); JT5
+(height >= 5) on #18 (s377_jointop, s378, s386_jte) and #14 (s383_resline).
+JTLJ (JTL with the column also below J): refuted by the stored model s386_jte (brute force over its cycle: both
+qualifying failures, (1,45) and (3,54), are incomparable with J = 57).

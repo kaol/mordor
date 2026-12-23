@@ -1,0 +1,19 @@
+§34.3z³⁸⁴ direct round: TraceResLine second encoding, ResLine and TraceResLine on #14, ResFlat.
+Encodings: cc = one-hot (cc384.py = direct383/cc383f.py + RFL; RLT via direct383/cc383f.py), ej = order (ej384.py =
+direct383/ej383c.py + NCCR; NCCL via direct383/ej383c.py). Every SAT model is replayed by the tester and by brute force.
+
+TraceResLine(2) (relaxed world: HU_0, no cycle above an atom; HT-up at the trace atoms of S; u not flat ⟹ a bridge line):
+U1 ej384 NCCR Z=HU0 #18     UNSAT 6905 s   second encoding (first: direct383 cc383f RLT UNSAT 6126 s). Mutant (trace HT
+                                          dropped) fails on #18: s382_fullejb_hu0_k2_c7_18. -> two encodings with power on #18.
+U2 cc383f RLT HU0 #14       UNSAT 9128 s   TraceResLine on width 21 (one encoding there). Mutant on #14: s383_resline_hu0_k2_c718_14
+                                          (relaxed, its trace atoms 1, 6, 7 fail HT, no bridge line).
+
+ResLine(2) on #14, order encoding (rerun of the run stopped in §34.3z³⁸³):
+U3 ej383c NCCL H=HU1 #14    stopped unfinished at about 4.5 h (r_ej_NCCL_hu1_c718_14_stopped.txt); the §34.3z³⁸³ attempt
+                                          was stopped at about 5.4 h. Still owed: ej encoding of ResLine on #14 is out of reach here.
+
+ResFlat(2) (under HU_1, u not flat ⟹ every line of a successor- and predecessor-closed row set is flat; samples: true in
+every banked model with u not flat, relaxed ones included):
+U4 cc384 RFL HU1 #18        SAT 6396 s     REFUTED: 7-cycle [8,9,17,18,21,20,16], u = 38, F(⊥,u) = 6; line 24 (row 8) not flat;
+                                          the other six lines are bridges. Brute-force replay agrees. Banked s384_resflat_hu1_k2_c7_18.
+   cc384 RFL none #18 (no world) stopped after U4 (moot; r_cc_RFL_none_c7_18_stopped.txt).

@@ -1,0 +1,29 @@
+s377_jointop_hu0_k2_c7_18.json: n=63 HU0=True relaxed=True u=50 h(u)=4 u flat=False p=F(⊥,u)=7 W=62 h(W)=7 #simple cycles=1 RowsW on all=True
+   m:JoinTop(no traceHT) fails on 1 cycles, e.g. [15, 19, 20, 21, 18] lines [38, 35, 37, 41, 32]
+s378_edgejoinbridge_hu0_k2_c7_18.json: n=63 HU0=True relaxed=True u=23 h(u)=2 u flat=True p=F(⊥,u)=0 W=52 h(W)=4 #simple cycles=1 RowsW on all=False
+   m:JoinTop(no traceHT) fails on 1 cycles, e.g. [15, 19, 21, 20, 16] lines [38, 36, 37, 39, 30]
+   m:HPT(no traceHT) fails on 1 cycles, e.g. [15, 19, 21, 20, 16] lines [38, 36, 37, 39, 30]
+   m:FullU(no traceHT) fails on 1 cycles, e.g. [15, 19, 21, 20, 16] lines [38, 36, 37, 39, 30]
+s380_atompin_hu0_k2_c7_18.json: n=63 HU0=True relaxed=True u=11 h(u)=2 u flat=True p=F(⊥,u)=0 W=49 h(W)=4 #simple cycles=1 RowsW on all=False
+   m:FullU(no traceHT) fails on 1 cycles, e.g. [8, 9, 13, 18, 15] lines [24, 25, 33, 32, 30]
+s380_allbare6_hu0_k2_c7_18.json: n=63 HU0=True relaxed=True u=38 h(u)=3 u flat=True p=F(⊥,u)=0 W=59 h(W)=5 #simple cycles=1 RowsW on all=False
+   UFX fails on 1 cycles, e.g. [15, 17, 18, 21, 20, 19] lines [31, 33, 41, 37, 35, 38]
+   m:FullU(no traceHT) fails on 1 cycles, e.g. [15, 17, 18, 21, 20, 19] lines [31, 33, 41, 37, 35, 38]
+s382_fullejb_hu0_k2_c7_18.json: n=63 HU0=True relaxed=True u=51 h(u)=4 u flat=False p=F(⊥,u)=6 W=62 h(W)=7 #simple cycles=1 RowsW on all=True
+   m:JoinTop(no traceHT) fails on 1 cycles, e.g. [11, 19, 23, 17, 18] lines [36, 38, 40, 33, 32]
+   m:TRC(no traceHT) fails on 1 cycles, e.g. [11, 19, 23, 17, 18] lines [36, 38, 40, 33, 32]
+s376_linebridge_k2_c7_18.json: n=63 HU0=True relaxed=True u=32 h(u)=3 u flat=True p=F(⊥,u)=0 W=62 h(W)=7 #simple cycles=2 RowsW on all=True
+   m:TRC(u flat allowed) fails on 2 cycles, e.g. [11, 21, 18, 17, 15, 14] lines [36, 41, 33, 31, 34, 29]
+s380_intervalpin_hu0_k2_c718_14.json: n=68 HU0=True relaxed=True u=15 h(u)=2 u flat=True p=F(⊥,u)=0 W=66 h(W)=6 #simple cycles=1 RowsW on all=False
+   UFX fails on 1 cycles, e.g. [8, 16, 24, 19, 14, 11, 9] lines [32, 43, 42, 41, 31, 27, 25]
+   m:FullU(no traceHT) fails on 1 cycles, e.g. [8, 16, 24, 19, 14, 11, 9] lines [32, 43, 42, 41, 31, 27, 25]
+s383_resline_hu0_k2_c718_14.json: n=68 HU0=True relaxed=True u=55 h(u)=4 u flat=False p=F(⊥,u)=6 W=67 h(W)=7 #simple cycles=1 RowsW on all=True
+   m:JoinTop(no traceHT) fails on 1 cycles, e.g. [8, 9, 17, 24, 19] lines [25, 33, 44, 42, 37]
+   m:TRC(no traceHT) fails on 1 cycles, e.g. [8, 9, 17, 24, 19] lines [25, 33, 44, 42, 37]
+s379_edgejoinline_hu1_k2_c718_14.json: n=68 HU0=True relaxed=True u=34 h(u)=3 u flat=True p=F(⊥,u)=0 W=67 h(W)=7 #simple cycles=1 RowsW on all=True
+   m:TRC(u flat allowed) fails on 1 cycles, e.g. [11, 13, 17, 24, 19, 14] lines [27, 35, 44, 42, 41, 31]
+s381_targetpin_hu0_k2_c722_18.json: n=69 HU0=True relaxed=True u=38 h(u)=3 u flat=True p=F(⊥,u)=0 W=67 h(W)=6 #simple cycles=2 RowsW on all=True
+   UFX fails on 2 cycles, e.g. [8, 19, 18, 20, 16, 12] lines [35, 36, 37, 41, 33, 28]
+   m:JoinTop(no traceHT) fails on 2 cycles, e.g. [8, 19, 18, 20, 16, 12] lines [35, 36, 37, 41, 33, 28]
+   m:HPT(no traceHT) fails on 2 cycles, e.g. [8, 19, 18, 20, 16, 12] lines [35, 36, 37, 41, 33, 28]
+   m:FullU(no traceHT) fails on 2 cycles, e.g. [8, 19, 18, 20, 16, 12] lines [35, 36, 37, 41, 33, 28]

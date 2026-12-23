@@ -1,0 +1,38 @@
+s374_edgegap_hu1_k2_c7_18.json u 38 h 3 W 62 asc [0, 38, 62] HU1 True good rows [8, 9, 11, 12, 13, 16, 17, 18, 20, 21, 23] S [8, 9, 11, 12, 13, 16, 17, 18, 20, 21, 23]
+   atoms<=u with HT failure columns: {}
+   cycle [8, 20, 21, 18, 17, 9] lines [35, 37, 41, 33, 31, 24] traces [1, 7, 7, 6, 6, 1] h [1, 1, 1, 1, 1, 1] edge meets [2, 7, 4, 6, 3, 1] trace-meet [0, 1, 0, 1, 0, 1] rows<=W [1, 1, 1, 1, 1, 1] line flat/full [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]
+   cycle [8, 20, 21, 23, 17, 9] lines [35, 37, 41, 40, 31, 24] traces [1, 7, 7, 23, 6, 1] h [1, 1, 1, 2, 1, 1] edge meets [2, 7, 7, 6, 3, 1] trace-meet [0, 1, 1, 1, 0, 1] rows<=W [1, 1, 1, 1, 1, 1] line flat/full [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]
+s382_hubbridge_hu1_k2_c7_18.json u 38 h 3 W 62 asc [0, 38, 62] HU1 True good rows [8, 9, 10, 12, 13, 16, 17, 18, 20, 21, 23] S [8, 9, 10, 12, 13, 16, 17, 18, 20, 21]
+   atoms<=u with HT failure columns: {}
+   cycle [8, 16, 20, 21, 18, 17, 9] lines [30, 39, 37, 41, 33, 31, 24] traces [1, 6, 7, 7, 6, 6, 1] h [1, 1, 1, 1, 1, 1, 1] edge meets [2, 2, 7, 4, 6, 3, 1] trace-meet [0, 0, 1, 0, 1, 0, 1] rows<=W [1, 1, 1, 1, 1, 1, 1] line flat/full [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]
+s384_resflat_hu1_k2_c7_18.json u 38 h 3 W 62 asc [0, 38, 62] HU1 True good rows [8, 9, 11, 13, 16, 17, 18, 20, 21, 23] S [8, 9, 11, 13, 16, 17, 18, 20, 21]
+   atoms<=u with HT failure columns: {}
+   cycle [8, 9, 17, 18, 21, 20, 16] lines [24, 31, 33, 41, 37, 39, 30] traces [1, 1, 6, 6, 7, 7, 6] h [1, 1, 1, 1, 1, 1, 1] edge meets [1, 3, 6, 4, 7, 2, 2] trace-meet [1, 0, 1, 0, 1, 0, 0] rows<=W [1, 1, 1, 1, 1, 1, 1] line flat/full [(0, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]
+s379_edgejoinline_hu1_k2_c718_14.json u 34 h 3 W 67 asc [0, 34, 67] HU1 True good rows [9, 11, 13, 14, 16, 17, 19, 22, 24] S [9, 11, 13, 14, 17, 19, 22, 24]
+   atoms<=u with HT failure columns: {}
+   cycle [11, 13, 17, 24, 19, 14] lines [27, 35, 44, 42, 41, 31] traces [11, 4, 6, 6, 1, 1] h [2, 1, 1, 1, 1, 1] edge meets [4, 3, 6, 7, 1, 1] trace-meet [1, 0, 1, 0, 1, 1] rows<=W [1, 1, 1, 1, 1, 1] line flat/full [(0, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]
+s378_edgejoinbridge_hu0_k2_c7_18.json u 23 h 2 W 52 asc [0, 23, 52, 62] HU1 False good rows [8] S []
+   atoms<=u with HT failure columns: {6: [50, 54], 7: [51, 52, 53]}
+   cycle [15, 19, 21, 20, 16] lines [38, 36, 37, 39, 30] traces [6, 7, 7, 7, 6] h [1, 1, 1, 1, 1] edge meets [1, 7, 7, 2, 6] trace-meet [0, 1, 1, 0, 1] rows<=W [1, 1, 1, 0, 0] line flat/full [(1, 0), (0, 1), (1, 0), (1, 0), (1, 0)]
+s380_atompin_hu0_k2_c7_18.json u 11 h 2 W 49 asc [0, 11, 49, 62] HU1 False good rows [13, 17, 18, 21, 23] S []
+   atoms<=u with HT failure columns: {1: [42, 43, 44, 47, 49, 50, 52, 58]}
+   cycle [8, 9, 13, 18, 15] lines [24, 25, 33, 32, 30] traces [1, 1, 4, 4, 1] h [1, 1, 1, 1, 1] edge meets [1, 3, 4, 6, 1] trace-meet [1, 0, 1, 0, 1] rows<=W [0, 0, 0, 1, 1] line flat/full [(1, 0), (1, 0), (1, 0), (1, 0), (0, 1)]
+s380_intervalpin_hu0_k2_c718_14.json u 15 h 2 W 66 asc [0, 15, 66, 67] HU1 False good rows [10, 13, 16, 18, 22, 24] S []
+   atoms<=u with HT failure columns: {1: [46, 47, 50, 51, 52, 53]}
+   cycle [8, 16, 24, 19, 14, 11, 9] lines [32, 43, 42, 41, 31, 27, 25] traces [1, 6, 6, 1, 1, 1, 1] h [1, 1, 1, 1, 1, 1, 1] edge meets [2, 6, 7, 1, 1, 1, 1] trace-meet [0, 1, 0, 1, 1, 1, 1] rows<=W [1, 1, 1, 1, 1, 1, 0] line flat/full [(1, 0), (1, 0), (1, 0), (1, 0), (0, 1), (0, 1), (0, 1)]
+s382_fullejb_hu0_k2_c7_18.json u 51 h 4 W 62 asc [0, 51, 62] HU1 False good rows [21] S []
+   atoms<=u with HT failure columns: {1: [52], 6: [45, 46, 47, 48, 49, 50, 51, 53]}
+   cycle [11, 19, 23, 17, 18] lines [36, 38, 40, 33, 32] traces [1, 19, 23, 17, 6] h [1, 2, 2, 2, 1] edge meets [1, 7, 6, 6, 4] trace-meet [1, 1, 1, 1, 0] rows<=W [1, 1, 1, 1, 1] line flat/full [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]
+s383_resline_hu0_k2_c718_14.json u 55 h 4 W 67 asc [0, 55, 67] HU1 False good rows [] S []
+   atoms<=u with HT failure columns: {1: [49, 53, 54, 59], 6: [55], 7: [56, 57, 58]}
+   cycle [8, 9, 17, 24, 19] lines [25, 33, 44, 42, 37] traces [1, 9, 17, 24, 19] h [1, 2, 2, 2, 2] edge meets [1, 3, 6, 7, 1] trace-meet [1, 1, 1, 1, 1] rows<=W [1, 1, 1, 1, 1] line flat/full [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]
+s377_jointop_hu0_k2_c7_18.json u 50 h 4 W 62 asc [0, 50, 62] HU1 False good rows [] S []
+   atoms<=u with HT failure columns: {1: [44, 45], 6: [47, 52], 7: [53]}
+   cycle [15, 19, 20, 21, 18] lines [38, 35, 37, 41, 32] traces [15, 19, 20, 7, 6] h [2, 2, 2, 1, 1] edge meets [1, 7, 7, 4, 6] trace-meet [1, 1, 1, 0, 1] rows<=W [1, 1, 1, 1, 1] line flat/full [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]
+s381_targetpin_hu0_k2_c722_18.json u 38 h 3 W 67 asc [0, 38, 67, 68] HU1 False good rows [18, 21] S []
+   atoms<=u with HT failure columns: {3: [52], 4: [59]}
+   cycle [8, 19, 18, 20, 16, 12] lines [35, 36, 37, 41, 33, 28] traces [3, 19, 6, 20, 4, 12] h [1, 2, 1, 2, 1, 2] edge meets [3, 6, 6, 4, 4, 3] trace-meet [1, 1, 1, 1, 1, 1] rows<=W [1, 1, 1, 1, 1, 1] line flat/full [(1, 0), (1, 0), (1, 0), (0, 1), (1, 0), (1, 0)]
+   cycle [8, 19, 18, 20, 16, 15] lines [35, 36, 37, 41, 33, 30] traces [3, 19, 6, 20, 4, 3] h [1, 2, 1, 2, 1, 1] edge meets [3, 6, 6, 4, 5, 3] trace-meet [1, 1, 1, 1, 0, 1] rows<=W [1, 1, 1, 1, 1, 1] line flat/full [(1, 0), (1, 0), (1, 0), (0, 1), (1, 0), (1, 0)]
+s380_allbare6_hu0_k2_c7_18.json u 38 h 3 W 59 asc [0, 38, 59, 62] HU1 False good rows [13] S []
+   atoms<=u with HT failure columns: {1: [42, 44, 45, 48, 51], 6: [46, 49, 52], 7: [50, 53]}
+   cycle [15, 17, 18, 21, 20, 19] lines [31, 33, 41, 37, 35, 38] traces [15, 6, 6, 7, 7, 19] h [2, 1, 1, 1, 1, 2] edge meets [6, 6, 4, 7, 7, 1] trace-meet [1, 1, 0, 1, 1, 1] rows<=W [1, 1, 0, 0, 1, 1] line flat/full [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]

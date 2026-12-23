@@ -1,0 +1,32 @@
+§34.3z³⁸⁵ verdict round on brief run 52 (brief385/). Worker encodings written from the statements:
+cc386.py = direct383/cc383f.py + JTT (TraceJoinTop) + TRX (TraceResChange), one-hot; ej386.py = direct384/ej384.py + NCCX
+(TraceResChange, order). vrf386.py: brute force on stored models (JTT/TRX and their mutants). Corpora: #18 = closure 7
+14 10 20 only 18 (n 63, w 18); #14 = closure 7 18 10 20 only 14 (n 68, w 21). k = 2, world HU0 + acyclic above every atom.
+
+Brief's own runs (brief385/runs/): R1 cc385 TJT #18 unsat 4134 s; R2 cc385 TJT #14 unsat 5359 s; R3 cc385 UFW #18 SAT
+2602 s (s385_ufw); R4 cc385 TRC #18 unsat 5593 s; R5 ej385 NCCJ #18 unsat 2263 s.
+
+TraceJoinTop(2) (relaxed ∧ trace HT ∧ S ⟹ the lines of S join to ⊤):
+V1 cc386 JTT HU0 #18       UNSAT 3943 s
+V2 cc386 JTT HU0 #14       UNSAT 5355 s
+   Mutant (trace HT dropped), vrf386 on stored models: fails on s377_jointop, s378_edgejoinbridge, s382_fullejb,
+   s385_ufw (#18) and s383_resline (#14).
+
+TraceResChange(2) (relaxed ∧ trace HT ∧ S ∧ u not flat ⟹ some edge c → e inside S with c ⊓ e ⊓ u = ⊥ has a full line):
+V3 ej386 NCCX Z=HU0 #18    UNSAT 6219 s
+V4 cc386 TRX HU0 #14       UNSAT 6475 s (one encoding on #14)
+   Mutants, vrf386: trace HT dropped fails on s382_fullejb (#18), s383_resline (#14); u flat allowed fails on
+   s376_linebridge (#18), s379_edgejoinline (#14).
+   Note: the first launch of V4 had a replay bug (member pairs that are not edges counted as change edges, too strict);
+   stopped after about 13 min, fixed in cc386.py and vrf386.py (bad(c,e) requires e ∈ E[c]), relaunched. The SAT
+   encoding was unchanged (its clause carries E(c,e)).
+
+TraceFullU↓W(2) refutation s385_ufw: worker brute force (inline, from the statement) agrees: HU0, no cycle above an atom,
+5-cycle [8,9,17,23,19], lines [24,31,40,38,35], u = 38, W = 50 ≠ ⊤ (top 62), trace atoms [1,6,7], HT holds at them on every
+column in [line, W]; failures only at (1,45), (7,52), (7,53), (7,58). Banked s385_ufw_hu0_k2_c7_18.
+
+Width 23 (closure 7 22 11 20 #18):
+V5 cc386v TVC HU0 c722 #18  UNSAT 5803 s: the hypothesis (relaxed world ∧ HT at the trace atoms ∧ a cycle set) has no model
+                            there (one encoding). TraceJoinTop and TraceResChange are vacuous on this lattice, as HU_1 is
+                            (§34.3z³⁸²). The stored relaxed models there (s381_targetpin, s382_ujoin) fail trace HT.
+V6 cc386 JTT HU0 c722 #18   stopped after V5 (moot; r_cc_JTT_hu0_c722_18_stopped.txt).

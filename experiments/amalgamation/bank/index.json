@@ -1797,5 +1797,12 @@
   "source": "direct384/cc384.py RFL HU1 closure 7 14 10 20 #18 (SAT 6396 s); brute-force replay",
   "statement": "refutes ResFlat(2) (under HU_1 with u not flat every line of a successor- and predecessor-closed row set is flat): 7-cycle [8,9,17,18,21,20,16], u = 38, F(⊥,u) = 6; line 24 of row 8 is not flat; the other six lines are bridges (ResLine holds)",
   "world": "HU_1, k = 2"
+ },
+ {
+  "file": "s385_ufw_hu0_k2_c7_18.json",
+  "section": "§34.3z³⁸⁵",
+  "source": "brief385 probes/cc385.py UFW HU0 closure 7 14 10 20 #18 (SAT 2602 s); brief vrf385 and worker brute force agree",
+  "statement": "refutes TraceFullU↓W(2) (relaxed world with HT at the trace atoms only at columns between a line and W = F(u,⊤) ⟹ W = ⊤): 5-cycle [8,9,17,23,19], lines [24,31,40,38,35], u = 38, W = 50 ≠ ⊤; trace atoms 1, 6, 7 fail HT only at (1,45), (7,52), (7,53), (7,58)",
+  "world": "HU_0 + no cycle above an atom, k = 2"
  }
 ]

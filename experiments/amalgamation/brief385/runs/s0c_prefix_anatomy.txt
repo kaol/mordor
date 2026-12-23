@@ -1,0 +1,54 @@
+s374_edgegap_hu1_k2_c7_18.json u 38 h 3 flat True p=F(⊥,u) 0 W 62 A 62 h 7 #cycles 2 #trace-HT cycles 2
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 2 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[50, 51, 52], [50, 51, 52]] | (len, #full lines, #flat lines): [(6, 6, 6)]
+s376_linebridge_k2_c7_18.json u 32 h 3 flat True p=F(⊥,u) 0 W 62 A 62 h 7 #cycles 2 #trace-HT cycles 2
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 2 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[49, 52, 46], [49, 52, 46]] | (len, #full lines, #flat lines): [(6, 3, 3), (6, 4, 2)]
+s376_lineflat_k2_c7_18.json u 32 h 3 flat True p=F(⊥,u) 0 W 62 A 62 h 7 #cycles 1 #trace-HT cycles 1
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[49, 52, 46]] | (len, #full lines, #flat lines): [(6, 6, 0)]
+s377_limitwitness_k2_c7_18.json u 38 h 3 flat False p=F(⊥,u) 6 W 62 A 62 h 7 #cycles 1 #trace-HT cycles 1
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[51, 52, 50]] | (len, #full lines, #flat lines): [(7, 7, 7)]
+s382_hubbridge_hu1_k2_c7_18.json u 38 h 3 flat False p=F(⊥,u) 6 W 62 A 62 h 7 #cycles 1 #trace-HT cycles 1
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[50, 51, 52]] | (len, #full lines, #flat lines): [(7, 7, 7)]
+s383_bandbridge_hu1_k2_c7_18.json u 38 h 3 flat False p=F(⊥,u) 6 W 62 A 62 h 7 #cycles 1 #trace-HT cycles 1
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[51, 52, 50]] | (len, #full lines, #flat lines): [(7, 5, 7)]
+s384_resflat_hu1_k2_c7_18.json u 38 h 3 flat False p=F(⊥,u) 6 W 62 A 62 h 7 #cycles 1 #trace-HT cycles 1
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[51, 52, 61]] | (len, #full lines, #flat lines): [(7, 7, 6)]
+s379_edgejoinline_hu1_k2_c718_14.json u 34 h 3 flat True p=F(⊥,u) 0 W 67 A 67 h 7 #cycles 1 #trace-HT cycles 1
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[53, 50, 56]] | (len, #full lines, #flat lines): [(6, 1, 5)]
+s377_dualab_bcn_k2_c718_14.json u 42 h 3 flat True p=F(⊥,u) 0 W 67 A 67 h 7 #cycles 2 #trace-HT cycles 2
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 2 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[54, 55, 56], [54, 55, 56]] | (len, #full lines, #flat lines): [(6, 6, 6)]
+s377_jointop_hu0_k2_c7_18.json u 50 h 4 flat False p=F(⊥,u) 7 W 62 A 62 h 7 #cycles 1 #trace-HT cycles 0
+   JoinTop fails on 1 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[50, 50, 50, 50]] | (len, #full lines, #flat lines): [(5, 5, 5)]
+s378_edgejoinbridge_hu0_k2_c7_18.json u 23 h 2 flat True p=F(⊥,u) 0 W 52 A 52 h 4 #cycles 1 #trace-HT cycles 0
+   JoinTop fails on 1 | HubPrefixTop fails on 1 | lines<=A on 0 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[38, 41]] | (len, #full lines, #flat lines): [(5, 1, 4)]
+s380_atompin_hu0_k2_c7_18.json u 11 h 2 flat True p=F(⊥,u) 0 W 49 A 29 h 3 #cycles 1 #trace-HT cycles 0
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 0 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[29, 32]] | (len, #full lines, #flat lines): [(5, 1, 4)]
+s380_allbare6_hu0_k2_c7_18.json u 38 h 3 flat True p=F(⊥,u) 0 W 59 A 59 h 5 #cycles 1 #trace-HT cycles 0
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 0 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[38, 38, 50]] | (len, #full lines, #flat lines): [(6, 0, 6)]
+s380_intervalpin_hu0_k2_c718_14.json u 15 h 2 flat True p=F(⊥,u) 0 W 66 A 15 h 2 #cycles 1 #trace-HT cycles 0
+   JoinTop fails on 0 | HubPrefixTop fails on 0 | lines<=A on 0 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[36, 54]] | (len, #full lines, #flat lines): [(7, 3, 4)]
+s381_targetpin_hu0_k2_c722_18.json u 38 h 3 flat True p=F(⊥,u) 0 W 67 A 67 h 6 #cycles 2 #trace-HT cycles 0
+   JoinTop fails on 2 | HubPrefixTop fails on 2 | lines<=A on 2 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[62, 56, 53], [62, 56, 53]] | (len, #full lines, #flat lines): [(6, 1, 5)]
+s382_ujoin_hu0_k2_c722_18.json u 29 h 3 flat True p=F(⊥,u) 0 W 68 A 68 h 7 #cycles 1 #trace-HT cycles 0
+   JoinTop fails on 1 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[29, 29]] | (len, #full lines, #flat lines): [(5, 5, 5)]
+s382_fullejb_hu0_k2_c7_18.json u 51 h 4 flat False p=F(⊥,u) 6 W 62 A 62 h 7 #cycles 1 #trace-HT cycles 0
+   JoinTop fails on 1 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[51, 60, 51, 60]] | (len, #full lines, #flat lines): [(5, 0, 5)]
+s383_resline_hu0_k2_c718_14.json u 55 h 4 flat False p=F(⊥,u) 6 W 67 A 67 h 7 #cycles 1 #trace-HT cycles 0
+   JoinTop fails on 1 | HubPrefixTop fails on 0 | lines<=A on 1 | among trace-HT cycles: JoinTop fails 0 HubPrefixTop fails 0
+   trace atoms F(t,⊤) (first 3 cycles): [[55, 55, 55, 55]] | (len, #full lines, #flat lines): [(5, 0, 5)]

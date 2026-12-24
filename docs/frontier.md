@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁸⁸
+# Frontier — kaol/mordor @ §34.3z³⁸⁹
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁸⁸, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁸⁹, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(268 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(269 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -22,7 +22,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 - Tags: [P] proved in Lean · [p] paper only · [O] open · [R] refuted (exact, banked) · [U] unverified (one encoding or
   samples) · [V] vacuous or untestable here · [N] normal form or restatement (proved equivalent, so no progress in itself).
 - Protocol: after two direct rounds in a row with no new rung, the next round is a brief (§34.3z³⁵², §34.3z³⁵⁶). Brief runs
-  37–53 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰, ³⁶², ³⁶⁷, ³⁷⁰, ³⁷³, ³⁷⁵, ³⁷⁷, ³⁸⁰, ³⁸², ³⁸⁵ and ³⁸⁸. The next brief is run 54.
+  37–53 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰, ³⁶², ³⁶⁷, ³⁷⁰, ³⁷³, ³⁷⁵, ³⁷⁷, ³⁸⁰, ³⁸², ³⁸⁵ and ³⁸⁸. The next brief is run 54 (due now: §34.3z³⁸⁹ repeated the failure signature).
 
 ## 1. Definitions (as in the log)
 
@@ -332,6 +332,7 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | JTMb / no-HU_0: TraceHingeJoinTop(2) with HT only above the join λ_c ⊔ λ_e of a trace-meet edge (JTMb); TraceLineJoinTop(2) with HU_0 dropped (with and without u ≠ ⊥) | JTMb: cc394 SAT 4829 s on #14, lines join to 62 ≠ ⊤ = 67, JTM and JTMt hold in it; also the stored s386_jte on #18. No HU_0: cc391 SAT 973 s (u = ⊥), cc392 SAT 1407 s (u = 6 an atom, HU_0 fails at 42–49). Brute force agrees | `s387_jtmb_hu0_k2_c718_14`, `s387_jtl_nohu0_k2_c7_18`, `s387_jtlu_nohu0_k2_c7_18` §34.3z³⁸⁷ |
 | HingeGlue / HingeGlueW / LandPin / JointPrefixTop under JTMb (brief run 53): HU_0 with every hinge output HO (resp. the hinge-column output HOW of `hingeK_gen_w` at T = U; resp. no pin at the last high descent point P_c; resp. JTMb) ⟹ J = ⊤ (resp. T_joint = ⊤) | stored cycle [8,19,18,20,16,15] of s381_targetpin_hu0_k2_c722_18 (closure 7 22 11 20 #18, w 23): HU_0, HO, HOW, LP, JTMb hold, J = 67 ≠ ⊤ = 68, T_joint = T_u = 67; JTMU fails there (pin (3,52) in [λ_8, U]). brief vrf388/vrfx388 and worker vrf390 agree | `s388_hingeglue_hu0_k2_c722_18` §34.3z³⁸⁸ |
 | JDb: HU_0 ∧ JTMb ∧ JD ⟹ J = ⊤; JTMh: TraceHingeJoinTop with HU_0 only above J | JDb: the 3-cycle [20,23,21] of s381_targetpin_cc_hu0_k2_c7_18 (#18), J = 53 ≠ 62, HO fails there. JTMh: brief cc395 SAT on closure 6 12 9 8 #3, #6 (u an atom, no trace-meet edge, HU_0 fails off J). worker vrf390 agrees | `s388_jdb_hu0_k2_c7_18`, `s388_jtmh_none_k2_c6_3`, `_c6_6` §34.3z³⁸⁸ |
+| RegionGlue run-position guards (§34.3z³⁸⁹): RegionJoinTop with region HT only at edges whose source is / is not a change target (RGC / RGN), whose target is a change source (RGD) / not a change target (RGO), doubly interior (RGM), carried (RGS: some S-edge p → c with t ≤ p) or run heads (RGH) | RGS: S = [8,14,15,16,19,22,24] on #14, J = 66 ≠ 67, pins only at run heads (ej392 NCCS SAT 2288 s, cc400 FIX SAT, vrf391). Others by stored models: s386_jte (RGC, RGM, RGH), s381_targetpin_cc (RGC, RGD, RGH), s378_edgejoinbridge (RGN), s386_jt4 (RGO, RGH) | `s389_rgs_hu0_k2_c718_14` §34.3z³⁸⁹ |
 | UJoin(2), ULine(2) in the relaxed world: some edge join (line) lies above u | cc382 UJN SAT 6768 s on closure 7 22 11 20 #18: 5-cycle [8,10,16,15,19], traces 3,4,4,3,3 span v_C (h 2) < u (h 3); vrf382, vrf382w | `s382_ujoin_hu0_k2_c722_18` §34.3z³⁸² |
 | FullEJB(2): in the relaxed world, u full ⟹ some edge has a bridge below its join (true on every stored relaxed cycle) | ej382b NCCb SAT 479 s on #18: all-bare 5-cycle [11,19,23,17,18], u = 51 of height 4, full, not flat; vrf382w | `s382_fullejb_hu0_k2_c7_18` §34.3z³⁸² |
 | PrefixedJoinBridge(2) (every edge with an F_⊥-prefixed join is non-bare), ULine-bridge(2) (a row with u ≤ λ_c and a bridge below λ_c), TargetPin restricted to hub edges | fixed stored models (brief run 51): six HU_1 models with bare prefixed edges whose join misses u; ULine fails in every stored HU_1 model; `s381_targetpin_hu0_k2_c722_18` | §34.3z³⁸² |
@@ -624,6 +625,9 @@ One line per route, in order. Banked reasons are in §2c.
 - Glue the per-edge hinge OUTPUTS (HO at every F_t-prefixed bound, the hinge column of `hingeK_gen_w`, no pin at the
   landing column P_c) with HU_0 (§34.3z³⁸⁸, brief run 53, `s388_hingeglue_hu0_k2_c722_18`): every output holds with
   J < ⊤ at width 23. A proof must consume HT instances on whole hinge regions (RegionJoinTop), not one output per edge.
+- Localize RegionJoinTop's region HT by run position (§34.3z³⁸⁹): run heads alone, carried edges alone, change
+  targets or sources and their complements all fail (`s389_rgs_hu0_k2_c718_14` and stored models). The failure signature
+  recurs inside the regions.
 
 **Failure signature (as stated in the log).** The base form is "one canonical element, argued from", or "name one cut,
 argue from it" (§34.3z³⁴¹–³⁴²). It recurs as:
@@ -791,6 +795,8 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
     brief388: **cc395** (+ JTMU, JTMUe, JTMUB, JTMh, JDO, FIX mode), **ej390** (+ NCCU), vrf388, vrfx388 (independent lattice
     code). verdict388: **cc396** (+ RGU, RGE, RGB, JDJ: least bounds U and T_joint one-hot by leastness clauses; FIX=model
     pins F), **cc397** (+ RGV vacuity), **ej391** (+ NCCV: B ≤ U as an exact conjunction over prefixed bounds), vrf390.
+    direct389: **cc398**–**cc400** (+ RGC, RGN, RGD, RG1, RGM, RGO, RGS, RGH: change edges and carried edges exact),
+    **ej392** (+ NCCS), vrf391.
     cc8–cc20 (verdict375–direct379): world flags BRm, BTN/BCN, EJB/EJL, EJBc, EJF/EJFl (cc19, k-general), EJFs (cc20).
   - cc6 (direct368, +AB0), cc7 (direct369, +RUj), **tg.py** (verdict370 = cc7 + TGm/EGm/M3m/M1m/M0m: induced m-cycle by one-hot positions, t forced to be the exact meet at height k − 2; k = 3 runs take 1–1.7 h per column pair).
   - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
@@ -798,7 +804,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁸⁸ (verdict on brief run 53: RegionJoinTop)
+## 8. NEXT — after §34.3z³⁸⁹ (direct round: RegionGlue run-position guards)
 
 - §34.3z³⁸⁶–³⁸⁷: TraceLineJoinTop(2), then TraceHingeJoinTop(2) (HT at t only above the source line of each S-edge whose
   meet holds t; HU_0 needed; the acyclicity clause unused).
@@ -809,13 +815,15 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   (hinge outputs plus the joint descents from T_joint) hold in two encodings on #18, one on #14. JTMU is vacuous on the
   width-23 lattice and on closure 6 12 9 8.
 
-Next round: **direct round on RegionGlue(2)**, the multi-atom case of JTMU: a chordless cycle whose trace-meet edges carry
-≥ 2 atoms, with region HT, HU_0 and T_joint < ⊤, is contradictory. Start with the two-atom case (two maximal runs of
-trace-meet edges over t₁ ≠ t₂, change edges between them): an exact check of which edges' regions the contradiction uses
-(the runs' first edges after a change edge, or any), then a Lean attempt that applies `noClosedCycleK_region`'s argument
-per atom with T = T_joint and accounts for the change edges with HB (`hubHinge_region`) or `changeLine_flat_land`. The
-pin forced by J < ⊤ has no fixed place in the stored models (brief run 53's samples), so any statement must be an
-existence over whole regions. ChangeRowW and TraceResChange stay open alongside.
+- §34.3z³⁸⁹: every run-position localization of the region HT is refuted (RGC, RGN, RGD, RGO, RGM by stored models;
+  RGS by the new #14 model with pins only at run heads; RGH by stored models with pins at carried edges). RegionJoinTop
+  itself stands.
+
+Next round: **brief run 54 on RegionJoinTop(2)** (due: the direct round repeated the failure signature). The briefer
+must state a gluing that consumes region HT on whole runs, heads and carried edges alike, over at least two atoms, and
+check it against `s389_rgs_hu0_k2_c718_14` (pins only at run heads) and `s386_jte_hu0_k2_c7_18` (pins only at carried
+edges of atom 1, a second atom pin-free). ChangeRowW and TraceResChange stay open alongside.
+
 Owed:
 0. JTMUB and JDO on #14 in a second encoding; a lattice where JTMU's hypothesis has models beyond #18 and #14.
 1. TraceResChange on #14 in a second encoding (cc386 unsat 6475 s; the order encoding is slow on #14); ResLine(2) and TraceResLine(2) on #14 in the order encoding

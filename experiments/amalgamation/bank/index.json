@@ -1874,5 +1874,12 @@
   "source": "verdict388/cc396.py RGU none closure 7 18 10 20 #14 (SAT 239 s); brute-force replay on the solver S",
   "statement": "JTMU(2) with HU_0 dropped (= JTMUB with HB dropped = JDO with HU_0 dropped): S = [15,16,24], lines 42, 32, 43 join to 54 ≠ ⊤ = 67, u = F(⊥,⊤) = ⊥, no trace atom; the mutant of JTMUB and of JDO fails on #14",
   "world": "no world, k = 2"
+ },
+ {
+  "file": "s389_rgs_hu0_k2_c718_14.json",
+  "section": "§34.3z³⁸⁹",
+  "source": "direct389/ej392.py NCCS Z=HU0 closure 7 18 10 20 #14 (SAT 2288 s); confirmed by cc400.py RGS FIX (SAT) and brute force vrf391.py on S",
+  "statement": "RGS(2) (RegionJoinTop with region HT only at trace-meet edges whose source c carries the atom in from an S-in-edge p -> c, t <= p): HU_0 holds, S = [8,14,15,16,19,22,24], lines join to 66 != top = 67, u = 42 (h 3); region pins only at the run heads (15,16,6), (19,14,1), (24,22,7); one change edge (8,16)",
+  "world": "HU_0, k = 2"
  }
 ]

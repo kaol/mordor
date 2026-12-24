@@ -1,0 +1,38 @@
+§34.3z³⁸⁹ direct round: RegionGlue(2) ablations of RegionJoinTop(2) (JTMU). k = 2, world HU0. #18 = closure 7 14 10 20 #18,
+#14 = closure 7 18 10 20 #14. SAT = successor-closed S whose lines lie below some z != top, with region HT (HT at the
+trace atom t on [lam_c, U_ce(t)]) only at the trace-meet edges (c,e,t) passing the guard. Change edge p -> c of S:
+p ^ c ^ u = 0. Every SAT replayed by brute force on the solver's S.
+
+cc398.py  cc397 + RGC (source c a change target), RGN (source not a change target), RGD (target e a change source),
+          RG1 (one chosen atom), RGM (neither CT(c) nor CS(e)); CHE, CT, CS exact.
+cc399.py  cc398 + RGO (target e not a change target), RGS (source c has an S-in-edge p -> c with t <= p: the atom t is
+          carried into c; AI exact).
+ej392.py  ej391 + NCCS (RGS, order encoding; AI forced by every witness in-edge).
+
+Fixed stored models (FIX=bank model, world HU0; ~12 s each):
+  RGC SAT on s386_jte (#18; pin only at (14,15,1), 14 not a change target) and on s381_targetpin_cc (no change edge in S,
+      so the guard is empty)                                                      -> RGC refuted by stored models
+  RGD SAT on s381_targetpin_cc (no change edge)                                    -> RGD refuted
+  RGM SAT on s386_jte (15 is a change source)                                      -> RGM refuted
+  RG1 SAT on both through atoms carried by no edge (vacuously clean): uninformative as stated; not pursued
+  RGN SAT on s378_edgejoinbridge (#18): S = [8,15,16,18,19,20,21], J = 61, u = 23 (h 2), change edges (8,15), (15,19),
+      (18,21), (20,16); region pins only at (16,15,6), (19,21,7), (21,20,7), each source a change target -> RGN refuted
+  RGO SAT on s386_jt4 (#18): S = [8,11,12,15,20,21,23], J = 61, u = 50 (h 4), change edges (12,21), (21,11); the only
+      region pin (20,21,7) has target 21 a change target                            -> RGO refuted
+  RGN, RGO, RGS on all 15 stored HU0 (and no-HU0) models on #18/#14: RGS unsat on every one.
+Large runs:
+  cc398 RGN HU0 #18, #14: stopped as moot after the s378 refutation.
+  cc399 RGS HU0 #18, #14 and ej392 NCCS HU0 #18: stopped as moot after the #14 refutation below.
+  ej392 NCCS Z=HU0 #14: SAT 2288 s. S = [8,14,15,16,19,22,24], lines [32,36,32,43,41,38,45], J = 66 != top = 67, u = 42
+      (h 3). vrf391.py (independent brute force on S): HU0 holds; change edge (8,16); trace-meet edges (14,15,1),
+      (15,16,6), (16,24,6), (19,14,1), (22,19,7), (24,22,7); region pins exactly at (15,16,6) [B=54], (19,14,1) [59],
+      (24,22,7) [56], each with AI(t,c) = 0 (a run head); every carried edge is pin-free -> RGS refuted.
+      cc400.py RGS with FIX = this model: SAT (second encoding agrees). Banked s389_rgs_hu0_k2_c718_14.
+cc400.py  cc399 + RGH (region HT only at run heads: AI(t,c) false).
+  RGH SAT on s386_jte, s381_targetpin_cc, s386_jt4 (#18)                         -> RGH refuted by stored models
+  RGH unsat on s378_edgejoinbridge and on the RGS model (pins there are at run heads).
+Small corpus closure 6 12 9 8 (vacuous for JTMU's hypothesis, §388): RGC/RGN/RGD/RG1 none SAT 6/8, unsat 2/8 (smoke);
+  NCCS Z=HU0 unsat 8/8, N= SAT 6/8 (smoke).
+Verdict: no run-position localization of RegionJoinTop's region HT survives. Heads alone (RGH), carried edges alone
+  (RGS), change targets/sources (RGC, RGD), their complements (RGN, RGO) and the doubly interior edges (RGM) are all
+  refuted. Pins can also sit at a single atom (s386_jte: only atom 1). RegionJoinTop(2) itself is unaffected.

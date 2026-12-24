@@ -1818,5 +1818,26 @@
   "source": "direct386/ej387.py NCCE Z=HU0 closure 7 14 10 20 #18 (SAT 880 s); worker brute force (inline and vrf387/vrf388) agrees",
   "statement": "refutes JTE and JTX (TraceJoinTop(2) with HT at the trace atoms only at columns above, or equal to, an edge join of S): S = [11,13,14,15,17,18], lines join to 57 ≠ ⊤ = 62, u = 9 (h 2), W = 55; edge joins 44, 46, 48, 49; trace atoms 1, 3 fail HT only at (1,42), (1,45), (1,47), (1,50), (3,51), (3,54), none above an edge join; (1,45) and (3,54) lie above the line of a row containing the atom",
   "world": "HU_0 + no cycle above an atom, k = 2"
+ },
+ {
+  "file": "s387_jtl_nohu0_k2_c7_18.json",
+  "section": "§34.3z³⁸⁷",
+  "source": "direct387/cc391.py JTL world none closure 7 14 10 20 #18 (SAT 973 s); worker brute force agrees",
+  "statement": "TraceLineJoinTop(2) needs HU_0: with HU_0 dropped (acyclicity above atoms kept) a cycle set [11,15,16,18,20,21] has lines joining to 61 ≠ ⊤ = 62; here u = F(⊥,⊤) = ⊥, so there are no trace atoms and the trace hypothesis is empty",
+  "world": "acyclic above every atom, no HU_0, k = 2"
+ },
+ {
+  "file": "s387_jtlu_nohu0_k2_c7_18.json",
+  "section": "§34.3z³⁸⁷",
+  "source": "direct387/cc392.py JTLu world none closure 7 14 10 20 #18 (SAT 1407 s); worker brute force agrees",
+  "statement": "TraceLineJoinTop(2) needs HU_0 beyond u ≠ ⊥: with HU_0 dropped and u ≠ ⊥ required, u = 6 is an atom, the only trace atom, with HT above the lines of its rows; cycle set [9,11,13,15,17,21,23] has lines joining to 60 ≠ ⊤ = 62; HU_0 fails at the height-4 columns 42–49",
+  "world": "acyclic above every atom, u ≠ ⊥, no HU_0, k = 2"
+ },
+ {
+  "file": "s387_jtmb_hu0_k2_c718_14.json",
+  "section": "§34.3z³⁸⁷",
+  "source": "direct387/cc394.py JTMb HU0 closure 7 18 10 20 #14 (SAT 4829 s); worker brute force (inline and vrf389) agrees",
+  "statement": "refutes JTMb (TraceHingeJoinTop(2) with HT at a trace atom t only above the join λ_c ∨ λ_e of an S-edge c → e with t ≤ c ⊓ e): S = [11,13,14,15,17,18], lines join to 62 ≠ ⊤ = 67, u = 9 (h 2), W = 60; JTM and JTMt (one line of such an edge) hold in it",
+  "world": "HU_0 + no cycle above an atom, k = 2"
  }
 ]

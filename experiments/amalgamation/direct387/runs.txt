@@ -1,0 +1,19 @@
+§34.3z³⁸⁷ direct round: which rows' lines, and which world clauses, TraceLineJoinTop(2) uses.
+Testers (worker's, from the statements): cc390.py (JTM, JTMt; one-hot, aux vars UT/PN/AB), cc391.py (+ JTLn: no
+acyclicity certificate), cc392.py (+ JTLu: u != bottom), cc393.py (+ JTMn), cc394.py (+ JTMb mutant); ej389.py (NCCM = JTM,
+NCCN = JTMt; order); vrf389.py brute force on stored models (exact over simple cycles). SAT = a cycle set whose lines lie
+below some z != top. #18 = closure 7 14 10 20 only 18; #14 = closure 7 18 10 20 only 14. World HU0 = HU_0 + acyclic above
+every atom unless the column drops the certificate (JTLn, JTMn); 'none' = no HU_0.
+JTM  = HT at a trace atom t only above the source line lam_c of an S-edge c -> e with t <= c meet e.
+JTMt = only above the target line lam_e of such an edge.   JTMb (mutant) = only above lam_c v lam_e of such an edge.
+
+E1 ej389 NCCM #18   UNSAT 2798 s     E2 cc390 JTM #18   UNSAT 3271 s
+E3 cc390 JTM #14    UNSAT 3725 s     E4 ej389 NCCM #14  UNSAT 5739 s
+E5 ej389 NCCN #18   UNSAT 1891 s     E6 cc390 JTMt #18  UNSAT 3192 s
+E7 cc390 JTMt #14   UNSAT 3617 s     E8 ej389 NCCN #14  UNSAT 5885 s
+E9  cc391 JTLn HU0 #18   UNSAT 3005 s  (JTL without "no cycle above an atom")
+E10 cc393 JTMn HU0 #18   UNSAT 3599 s  E11 cc393 JTMn HU0 #14  UNSAT 5287 s
+E12 cc391 JTL none #18   SAT 973 s   u = bottom (no trace atoms): s387_jtl_nohu0_k2_c7_18 (brute force agrees)
+E13 cc392 JTLu none #18  SAT 1407 s  u = 6 an atom, HU_0 fails at 42-49: s387_jtlu_nohu0_k2_c7_18 (brute force agrees)
+E14 cc394 JTMb HU0 #14   SAT 4829 s  mutant fails: s387_jtmb_hu0_k2_c718_14 (brute force agrees; JTM, JTMt hold in it)
+Mutant on #18: JTMb fails on the stored model s386_jte_hu0_k2_c7_18 (vrf389), JTM and JTMt hold there.

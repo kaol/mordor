@@ -1839,5 +1839,40 @@
   "source": "direct387/cc394.py JTMb HU0 closure 7 18 10 20 #14 (SAT 4829 s); worker brute force (inline and vrf389) agrees",
   "statement": "refutes JTMb (TraceHingeJoinTop(2) with HT at a trace atom t only above the join λ_c ∨ λ_e of an S-edge c → e with t ≤ c ⊓ e): S = [11,13,14,15,17,18], lines join to 62 ≠ ⊤ = 67, u = 9 (h 2), W = 60; JTM and JTMt (one line of such an edge) hold in it",
   "world": "HU_0 + no cycle above an atom, k = 2"
+ },
+ {
+  "file": "s388_hingeglue_hu0_k2_c722_18.json",
+  "section": "§34.3z³⁸⁸",
+  "source": "brief388 (brief run 53) from bank/s381_targetpin_hu0_k2_c722_18.json (closure 7 22 11 20 #18, w 23), its second simple cycle; brief's vrf388/vrfx388 and worker's verdict388/vrf390.py agree",
+  "statement": "refutes HingeGlue(2) (HU_0 ∧ HO ⟹ J = ⊤), HingeGlueW(2) (HU_0 ∧ HOW, HOW = conclusion of hingeK_gen_w at T = U_ce), LandPin(2) (HU_0 ∧ no pin at P_c) and HubPrefixTop/JointPrefixTop under HU_0 ∧ JTMb: S = [8,19,18,20,16,15], J = 67 ≠ ⊤ = 68, u = 38 (h 3), trace atoms 3, 4, 6, T_joint = T_u = 67; JTMU, JTM, JD, JDu and the least-height hinge column (HOWmin) fail in it",
+  "world": "HU_0, k = 2"
+ },
+ {
+  "file": "s388_jdb_hu0_k2_c7_18.json",
+  "section": "§34.3z³⁸⁸",
+  "source": "brief388 from bank/s381_targetpin_cc_hu0_k2_c7_18.json (closure 7 14 10 20 #18), its simple 3-cycle; worker's vrf390.py agrees",
+  "statement": "refutes JDb(2) (HU_0 ∧ JTMb ∧ JD ⟹ J = ⊤): S = [20,23,21], J = 53 ≠ ⊤ = 62, u = 19 (h 2), trace atom 7, T_joint = 61; HO fails in it (so JDO needs HO)",
+  "world": "HU_0, k = 2"
+ },
+ {
+  "file": "s388_jtmh_none_k2_c6_3.json",
+  "section": "§34.3z³⁸⁸",
+  "source": "brief388 probes/cc395.py JTMh world none, closure 6 12 9 8 #3; worker's vrf390.py agrees",
+  "statement": "refutes JTMh(2) (TraceHingeJoinTop with HU_0 replaced by HT at ⊥ only at columns above J): S = [6,7,8,10], J = 21 ≠ ⊤ = 23, u = 2 an atom, no trace atom; HU_0 fails off J",
+  "world": "no world, k = 2"
+ },
+ {
+  "file": "s388_jtmh_none_k2_c6_6.json",
+  "section": "§34.3z³⁸⁸",
+  "source": "brief388 probes/cc395.py JTMh world none, closure 6 12 9 8 #6; worker's vrf390.py agrees",
+  "statement": "refutes JTMh(2): S = [7,8,9,10,11], J = 25 ≠ ⊤ = 27, u = 4 an atom, trace atom 4 in no edge meet; HU_0 fails off J",
+  "world": "no world, k = 2"
+ },
+ {
+  "file": "s388_jtmu_none_k2_c718_14.json",
+  "section": "§34.3z³⁸⁸",
+  "source": "verdict388/cc396.py RGU none closure 7 18 10 20 #14 (SAT 239 s); brute-force replay on the solver S",
+  "statement": "JTMU(2) with HU_0 dropped (= JTMUB with HB dropped = JDO with HU_0 dropped): S = [15,16,24], lines 42, 32, 43 join to 54 ≠ ⊤ = 67, u = F(⊥,⊤) = ⊥, no trace atom; the mutant of JTMUB and of JDO fails on #14",
+  "world": "no world, k = 2"
  }
 ]

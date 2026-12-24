@@ -1,0 +1,18 @@
+k 2 cols ['JTMh', 'JTMUB', 'JTMU'] world none corpus ['closure', '6', '12', '9', '8'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+  #0 n=18 H=6 JTMh:unsat JTMUB:unsat JTMU:unsat 5s
+    S=[11, 12, 14] lines=[22, 16, 18] J=23 u=0 h(u)=0 trace-meet edges=[] HU0=False
+  #1 n=25 H=5 JTMh:unsat JTMUB:unsat JTMU:SAT(rows=[7, 10, 11, 12, 14]) 20s
+    S=[6, 7, 10] lines=[14, 12, 15] J=18 u=0 h(u)=0 trace-meet edges=[] HU0=False
+  #2 n=24 H=5 JTMh:unsat JTMUB:unsat JTMU:SAT(rows=[5, 6, 7, 8, 10]) 19s
+    S=[6, 7, 8, 10] lines=[11, 15, 12, 14] J=21 u=2 h(u)=1 trace-meet edges=[] HU0=False
+    S=[6, 7, 8, 10] lines=[11, 15, 12, 14] J=21 u=0 h(u)=0 trace-meet edges=[] HU0=False
+  #3 n=24 H=6 JTMh:SAT(rows=[6, 7, 8, 10]) JTMUB:unsat JTMU:SAT(rows=[6, 7, 8, 9, 10]) 21s
+    S=[10, 12, 15] lines=[21, 20, 23] J=27 u=0 h(u)=0 trace-meet edges=[] HU0=False
+  #4 n=29 H=5 JTMh:unsat JTMUB:unsat JTMU:SAT(rows=[7, 10, 12, 14, 15]) 37s
+  #5 n=24 H=5 JTMh:unsat JTMUB:unsat JTMU:unsat 14s
+    S=[7, 8, 9, 10, 11] lines=[15, 16, 14, 17, 17] J=25 u=4 h(u)=1 trace-meet edges=[] HU0=False
+    S=[6, 8, 9, 10, 11] lines=[14, 14, 17, 17, 16] J=22 u=0 h(u)=0 trace-meet edges=[] HU0=False
+  #6 n=28 H=6 JTMh:SAT(rows=[7, 8, 9, 10, 11, 12]) JTMUB:unsat JTMU:SAT(rows=[6, 8, 9, 10, 11, 12]) 48s
+    S=[10, 11, 12] lines=[15, 17, 16] J=19 u=0 h(u)=0 trace-meet edges=[] HU0=False
+  #7 n=24 H=6 JTMh:unsat JTMUB:unsat JTMU:SAT(rows=[6, 7, 10, 11, 12]) 13s
+TOTAL {('JTMh', 'unsat'): 6, ('JTMUB', 'unsat'): 8, ('JTMU', 'unsat'): 2, ('JTMU', 'SAT'): 6, ('JTMh', 'SAT'): 2}

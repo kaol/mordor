@@ -1,0 +1,16 @@
+k 2 cols ['JDO'] world none corpus ['closure', '6', '12', '9', '8'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+  #0 n=18 H=6 JDO:unsat 2s
+    S=[8, 12, 13, 14] lines=[18, 18, 17, 19] J=21 T_joint=21 u=0 h(u)=0 trace atoms=[] trace-meet edges=[]
+  #1 n=25 H=5 JDO:SAT(rows=[8, 12, 13, 14]) 8s
+    S=[6, 7, 8, 9] lines=[14, 12, 13, 15] J=18 T_joint=18 u=0 h(u)=0 trace atoms=[] trace-meet edges=[]
+  #2 n=24 H=5 JDO:SAT(rows=[6, 7, 8, 9]) 4s
+    S=[6, 7, 10] lines=[14, 11, 15] J=19 T_joint=19 u=0 h(u)=0 trace atoms=[] trace-meet edges=[]
+  #3 n=24 H=6 JDO:SAT(rows=[5, 6, 7, 8, 10]) 3s
+    S=[15, 16, 17] lines=[21, 24, 23] J=27 T_joint=27 u=0 h(u)=0 trace atoms=[] trace-meet edges=[]
+  #4 n=29 H=5 JDO:SAT(rows=[15, 16, 17]) 5s
+  #5 n=24 H=5 JDO:unsat 4s
+    S=[8, 11, 12] lines=[16, 20, 19] J=24 T_joint=24 u=0 h(u)=0 trace atoms=[] trace-meet edges=[]
+  #6 n=28 H=6 JDO:SAT(rows=[8, 11, 12]) 6s
+    S=[10, 11, 12] lines=[16, 15, 17] J=19 T_joint=19 u=0 h(u)=0 trace atoms=[] trace-meet edges=[]
+  #7 n=24 H=6 JDO:SAT(rows=[10, 11, 12]) 4s
+TOTAL {('JDO', 'unsat'): 2, ('JDO', 'SAT'): 6}

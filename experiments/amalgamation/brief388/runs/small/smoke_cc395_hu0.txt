@@ -1,0 +1,17 @@
+900:        models.append(dict(col=col, idx=idx, sets=L.S, F=F, k=k, S=SOLS[0]))
+k 2 cols ['JTMU', 'JTMUe', 'JTMn'] world HU0 corpus ['closure', '6', '12', '9', '8'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+  #0 n=18 H=6 JTMU:unsat JTMUe:unsat JTMn:unsat 3s
+  #1 n=25 H=5 JTMU:unsat JTMUe:unsat JTMn:unsat 27s
+  #2 n=24 H=5 JTMU:unsat JTMUe:unsat JTMn:unsat 29s
+  #3 n=24 H=6 JTMU:unsat JTMUe:unsat JTMn:unsat 28s
+  #4 n=29 H=5 JTMU:unsat JTMUe:unsat JTMn:unsat 52s
+  #5 n=24 H=5 JTMU:unsat JTMUe:unsat JTMn:unsat 13s
+  #6 n=28 H=6 JTMU:unsat JTMUe:unsat JTMn:unsat 63s
+  #7 n=24 H=6 JTMU:unsat JTMUe:unsat JTMn:unsat 16s
+TOTAL {('JTMU', 'unsat'): 8, ('JTMUe', 'unsat'): 8, ('JTMn', 'unsat'): 8}
+
+real	3m52.006s
+user	3m50.605s
+sys	0m0.428s
+
+[exited with code 0]

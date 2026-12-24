@@ -1,0 +1,2 @@
+s382_hubbridge_hu1_k2_c7_18.json n 63 HU1 True simple cycles 1 all join to top True example [[8, 16, 20, 21, 18, 17, 9]]
+s379_edgejoinline_hu1_k2_c718_14.json n 68 HU1 True simple cycles 1 all join to top True example [[11, 13, 17, 24, 19, 14]]

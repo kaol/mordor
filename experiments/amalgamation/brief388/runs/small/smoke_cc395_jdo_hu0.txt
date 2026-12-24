@@ -1,0 +1,10 @@
+k 2 cols ['JDO'] world HU0 corpus ['closure', '6', '12', '9', '8'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+  #0 n=18 H=6 JDO:unsat 2s
+  #1 n=25 H=5 JDO:unsat 10s
+  #2 n=24 H=5 JDO:unsat 9s
+  #3 n=24 H=6 JDO:unsat 11s
+  #4 n=29 H=5 JDO:unsat 20s
+  #5 n=24 H=5 JDO:unsat 4s
+  #6 n=28 H=6 JDO:unsat 27s
+  #7 n=24 H=6 JDO:unsat 8s
+TOTAL {('JDO', 'unsat'): 8}

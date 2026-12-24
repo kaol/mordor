@@ -1,0 +1,8 @@
+'Mordor.OrbitHeight.hingeK_gen_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.hingeK_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.noClosedCycleK_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.noCycleK_cover_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.hubHinge_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.jointPrefixTop_of_joinTop' depends on axioms: [propext, Quot.sound]
+'Mordor.OrbitHeight.hubPrefixTop_of_jointPrefixTop' depends on axioms: [propext, Quot.sound]
+exit 0

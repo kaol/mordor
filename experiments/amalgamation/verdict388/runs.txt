@@ -1,0 +1,35 @@
+§34.3z³⁸⁸ verdict on brief run 53 (brief388). Worker's encodings, written from the brief's statements without reading
+brief388/probes/cc395.py or ej390.py. #18 = closure 7 14 10 20 #18 (n 63, w 18); #14 = closure 7 18 10 20 #14 (n 68,
+w 21); c722 = closure 7 22 11 20 #18 (n 69, w 23). SAT = successor-closed S whose lines lie below some z != top (RGV: no
+such condition). Every SAT is replayed by brute force on the solver's own S.
+
+cc396.py  one-hot (direct387/cc393 lineage) + RGU (JTMU), RGE (mutant JTMUe), RGB (JTMUB), JDJ (JDO); least bounds
+          U = hingeTop and T_joint as one-hot values fixed by leastness clauses; FIX=model.json pins F to a stored model.
+cc397.py  cc396 + RGV (vacuity of JTMU's hypothesis).
+ej391.py  order encoding (direct387/ej389 lineage) + NCCV (JTMU): B <= U as the exact conjunction "no F_t-prefixed T >=
+          lam_c v lam_e misses B"; no acyclicity clause.
+vrf390.py brute force on the brief's cex models (HU0, HJ, JTM, JTMb, JTMU, HO, HOW, HOWmin, LP, JD, JDu, T_joint, T_u).
+
+Small corpus closure 6 12 9 8 (8 lattices): RGU, RGE, JDJ (HU0) unsat 8/8; RGB (none) unsat 8/8; RGU none SAT 6/8;
+JDJ none SAT 6/8; ej391 NCCV Z=HU0 unsat 8/8, N= SAT 6/8; cc397 RGV HU0 unsat 8/8 (JTMU's hypothesis has no model
+there: the small corpus is vacuous for JTMU).
+
+Fixed stored models:
+  FIX s386_jte (#18):  RGE SAT 12 s (S = [9,11,13,14,15,17,18,23]), RGU unsat 11 s
+  FIX s387_jtmb (#14): RGE SAT 16 s (S = [9,11,13,14,15,17,18]), RGU unsat 21 s
+  FIX s382_hubbridge (#18): RGV SAT 15 s (S = [8,9,10,12,13,16,17,18,20,21], J = 62 = top, trace-meet edges (9,8,1),
+                       (18,17,6), (20,21,7)): JTMU's hypothesis has models on #18
+
+Large runs:
+  E1 cc396 RGU HU0 #18           unsat 5165 s   (JTMU; worker's one-hot)
+  E2 ej391 NCCV Z=HU0 #14        unsat 7326 s   (JTMU; worker's order encoding)
+  E3 cc396 RGB none #18          unsat 4570 s   (JTMUB)
+  E4 cc396 JDJ HU0 #18           unsat 5292 s   (JDO)
+  E5 cc396 RGB none #14          unsat 6802 s   (JTMUB)
+  E6 cc396 JDJ HU0 #14           unsat 7603 s   (JDO)
+  E7 cc396 RGU none #14          SAT 239 s      (JTMU with no world = JTMUB with HB dropped = JDO with HU_0 dropped):
+                                 S = [15,16,24], lines [42,32,43], J = 54 != top = 67, u = 0, no trace atom; replay ok;
+                                 banked s388_jtmu_none_k2_c718_14
+  E8 cc397 RGV HU0 c722         unsat 8781 s   (JTMU's hypothesis has NO model on closure 7 22 11 20 #18: JTMU is vacuous
+                                 there; with a nonempty successor-closed S, HU_0 and region HT, no J condition)
+  E9 cc396 RGU HU0 c722          stopped at about 1 h 40 min as moot after E8 (log kept: r_cc_RGU_hu0_c722_18.txt)

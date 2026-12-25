@@ -1937,5 +1937,19 @@
   "source": "brief run 55 (brief393/cex/b393_planecap_all_none_k2_c718_14.json); worker vrf396.py (verdict393) and cc407 FIX",
   "statement": "PlaneCap at every edge atom (PlaneCap∀(2)): min1 6-cycle S = [14,15,16,19,22,24], carried edges region-clean, J = 66 < 67, Pi = 42; atoms 1, 6 capped (D_t = 19, 15), atom 7 has J_7 = J but Q_7 = top and D_7 = 55 of height 4",
   "world": "no world, k = 2"
+ },
+ {
+  "file": "s394_fjpl_none_k2_c718_14.json",
+  "section": "§34.3z³⁹⁴",
+  "source": "direct394 cc409.py FJPl (one-hot, 4349 s); worker vrf396.py",
+  "statement": "CarriedCap (F(t,J) <= Pi when J is F_t-prefixed) and PlaneCapQ with region HT only at the carried edges over t: min1 6-cycle S = [11,12,14,19,22,24], atom 7 clean, F(7,J) = 42 of height 3, Pi = 38; the other atoms' carried edges are pinned",
+  "world": "no world, k = 2"
+ },
+ {
+  "file": "s394_fjpo_none_k2_c718_14.json",
+  "section": "§34.3z³⁹⁴",
+  "source": "direct394 ej406.py NCFJPo (order, 1143 s); worker vrf396.py",
+  "statement": "FJ(2) with region HT only at the other atoms' carried edges: atoms 2, 7 clean, atom 1 pinned at its own carried edge, J F_1-prefixed, F(1,J) = 11 not below Pi = 37",
+  "world": "no world, k = 2"
  }
 ]

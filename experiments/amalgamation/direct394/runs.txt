@@ -1,0 +1,25 @@
+§34.3z³⁹⁴ direct round: CarriedCap (= PlaneCapQ(2)) split into the brief's two sub-steps, all in PlaneCap's world
+(no world, S min1, change-free, <= 3 edge atoms, J != top, region HT at carried trace-meet edges), closure 7 18 10 20 #14.
+Testers: cc408.py (one-hot, cc407 + QJE/QJEt/FJP/FJPt/FJA, JV exact J), cc409.py (+ FJPl/QJEl: HT only at the carried edges
+over the selected atom), cc410.py (+ FJPo: HT only at the carried edges over the other atoms); ej404.py (order, brief393
+ej403 + flags qje/fjp; aliases NCQJE/NCQJEt/NCFJP/NCFJPt), ej405.py (+ flag loc: NCFJPl/NCQJEl). An ej404 fjp-clause
+direction error (F(t,J) <= J encoded backwards) was caught by the FIX calibration before any run and fixed.
+
+FIX calibration (samples): b390_rgsh, s393_planecap_all: QJE, FJP unsat in both encodings; s377_dualab_bcn (J = top):
+QJEt and FJPt SAT in both encodings; FJA (F(t,J) <= Pi with no prefixedness) SAT on s393_planecap_all: atom 7,
+F(7,J) = 17 -> the unconditional form is refuted by a stored model.
+
+(a) QJ: edge atom t, Q_t != top => Q_t = J
+    cc408 QJE (one-hot) unsat 7644 s | ej404 NCQJE (order) unsat 1618 s -> 2 enc; mutant QJEt (J != top dropped) SAT on fixed s377 (both)
+    local (HT only at the carried edges over t): cc409 QJEl unsat 7128 s | ej405 NCQJEl unsat 1455 s -> 2 enc;
+      mutant: s394_fjpl, atom 1 (its carried edge pinned) has Q_1 = 63, not J = 66, not top (vrf396)
+(b) FJ: edge atom t, J F_t-prefixed => F(t,J) v t v Pi below a point of height <= 3
+    cc408 FJP (one-hot) unsat 6789 s | ej404 NCFJP (order) unsat 1639 s -> 2 enc; mutant FJPt SAT on fixed s377 (both)
+    local: cc409 FJPl SAT 4349 s -> REFUTED (s394_fjpl: S = [11,12,14,19,22,24], atom 7 clean, F(7,J) = 42 (h 3), Pi = 38;
+      the carried edges over 1 and 4 pinned); vrf396 and ej405 NCFJPl (FIX) agree
+    other atoms only: cc410 FJPo: first run used a selector allowing several atoms, which switched HT off at all of them; replay caught it
+      (r_cc410_FJPo_c718_14_flawed.txt, model discarded). Fixed to exactly one selected atom; rerun stopped once the order
+      encoding answered. ej406 NCFJPo (order, exactly one atom) SAT 1143 s -> REFUTED (s394_fjpo: S = [8,12,14,19,20,24],
+      atoms 2, 7 clean, atom 1 pinned at its own carried edge (14,8,1), J F_1-prefixed, F(1,J) = 11 (h 2) not below Pi = 37);
+      vrf396 agrees.
+So FJ needs region HT both over t and over the other atoms; neither alone suffices.

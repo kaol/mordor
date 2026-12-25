@@ -167,4 +167,18 @@ theorem triangle6_jointPrefixTop {H k : ℕ} (hn : NoChain α (H + 1)) (idx : α
     exact (triangle6_head_false (F := F) hn idx R h₁ h₂ h₃ h31 h12 ht3j ht1j ht1a ht1j' ht2j' hjR haR hne hLj hLa
       hj ha hj' hja haj' hjL haL haL' hj'L h10 hcap hy).elim
 
+/-- **CarriedCap split (§34.3z³⁹⁴).** PlaneCapQ at `t` (the cap at `Q_t` whenever `Q_t ≠ ⊤`) follows from (a) `Q_t ≠ ⊤ → Q_t = J`
+and (b) `F t J ≤ J → F t J ⊔ t ⊔ Π` lies below a point of height `≤ k + 1`: `Q_t` is `F t`-prefixed, so (a) makes `J`
+prefixed and (b) applies at `Q_t = J`. -/
+theorem planeCapQ_of_split {H k : ℕ} (R : Set α) (L : α → α) {t J Pl : α}
+    (hQJ : sInf {T | (∀ q ∈ R, L q ≤ T) ∧ F t T ≤ T} ≠ ⊤ → sInf {T | (∀ q ∈ R, L q ≤ T) ∧ F t T ≤ T} = J)
+    (hFJ : F t J ≤ J → ∃ y, F t J ⊔ t ⊔ Pl ≤ y ∧ height H y ≤ k + 1) :
+    sInf {T | (∀ q ∈ R, L q ≤ T) ∧ F t T ≤ T} ≠ ⊤ →
+      ∃ y, F t (sInf {T | (∀ q ∈ R, L q ≤ T) ∧ F t T ≤ T}) ⊔ t ⊔ Pl ≤ y ∧ height H y ≤ k + 1 := by
+  intro hne
+  have hp : F t (sInf {T | (∀ q ∈ R, L q ≤ T) ∧ F t T ≤ T}) ≤ sInf {T | (∀ q ∈ R, L q ≤ T) ∧ F t T ≤ T} :=
+    le_sInf fun T hT => ((F t).monotone (sInf_le hT)).trans hT.2
+  rw [hQJ hne] at hp ⊢
+  exact hFJ hp
+
 end Mordor.OrbitHeight

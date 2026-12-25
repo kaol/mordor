@@ -1,0 +1,24 @@
+brief390 cc401: CONC = J (J: SAT needs lines below z != top; hub: z also F_u-prefixed, u = F(0,top), i.e. T_u != top; joint: z F_t-prefixed for every trace atom, i.e. T_joint != top). New columns: RGSH = RGS (region HT only at carried trace-meet edges) with CONC hub; HGL = HU0-world HO (every hinge output e <= F(t,T) v t at every F_t-prefixed T >= lam_c v lam_e of every trace-meet edge) with J exact != top; NCR = RGU (full region HT) plus: S has no change edge; NCS = RGS plus no change edge (mutant of NCR); HBC = RGU plus HB only at change edges (run world none); TA2 = RGV (HU0, nonempty successor-closed S, full region HT, NO J condition) plus: the trace-meet S-edges carry at most 2 distinct atoms (SAT refutes AtomTriangle(2)); TA3 = the same with at most 3 (mutant); NC3 = NCR (full region HT, no change edge, J exact != top) plus at most 3 edge atoms (run world none: SAT refutes TriangleNoWorld(2)).
+k 2 cols ['NC3', 'NCR'] world none corpus ['closure', '6', '12', '9', '8'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+  #0 n=18 H=6 NC3:unsat NCR:unsat 2s
+  #1 n=25 H=5 NC3:unsat NCR:unsat 14s
+    T_u=23 T_joint=18 trace atoms=[1, 2, 3, 4]
+    change edges=[] region pins at=[]
+    S=[6, 7, 8, 9] lines=[14, 12, 13, 15] J=18 u=18 h(u)=4 trace-meet edges=[(8, 9, 4), (9, 7, 2), (6, 8, 1), (7, 6, 3)]
+  #2 n=24 H=5 NC3:unsat NCR:SAT(rows=[6, 7, 8, 9]) 13s
+  #3 n=24 H=6 NC3:unsat NCR:unsat 16s
+    T_u=28 T_joint=27 trace atoms=[2, 4, 5, 6]
+    change edges=[] region pins at=[]
+    S=[12, 13, 15, 16] lines=[23, 20, 21, 24] J=27 u=27 h(u)=4 trace-meet edges=[(16, 13, 4), (12, 15, 2), (13, 12, 5), (15, 16, 6)]
+  #4 n=29 H=5 NC3:unsat NCR:SAT(rows=[12, 13, 15, 16]) 25s
+  #5 n=24 H=5 NC3:unsat NCR:unsat 7s
+  #6 n=28 H=6 NC3:unsat NCR:unsat 32s
+  #7 n=24 H=6 NC3:unsat NCR:unsat 8s
+TOTAL {('NC3', 'unsat'): 8, ('NCR', 'unsat'): 6, ('NCR', 'SAT'): 2}
+brief390 cc401: CONC = J (J: SAT needs lines below z != top; hub: z also F_u-prefixed, u = F(0,top), i.e. T_u != top; joint: z F_t-prefixed for every trace atom, i.e. T_joint != top). New columns: RGSH = RGS (region HT only at carried trace-meet edges) with CONC hub; HGL = HU0-world HO (every hinge output e <= F(t,T) v t at every F_t-prefixed T >= lam_c v lam_e of every trace-meet edge) with J exact != top; NCR = RGU (full region HT) plus: S has no change edge; NCS = RGS plus no change edge (mutant of NCR); HBC = RGU plus HB only at change edges (run world none); TA2 = RGV (HU0, nonempty successor-closed S, full region HT, NO J condition) plus: the trace-meet S-edges carry at most 2 distinct atoms (SAT refutes AtomTriangle(2)); TA3 = the same with at most 3 (mutant); NC3 = NCR (full region HT, no change edge, J exact != top) plus at most 3 edge atoms (run world none: SAT refutes TriangleNoWorld(2)).
+k 2 cols ['NC3', 'NCS'] world none corpus ['closure', '7', '18', '10', '20'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+    T_u=66 T_joint=66 trace atoms=[1, 6, 7]
+    change edges=[] region pins at=[(15, 18, 6), (19, 14, 1), (24, 20, 7)]
+    S=[14, 15, 18, 19, 20, 24] lines=[36, 34, 45, 41, 37, 43] J=66 u=42 h(u)=3 trace-meet edges=[(14, 15, 1), (15, 18, 6), (18, 24, 6), (19, 14, 1), (20, 19, 7), (24, 20, 7)]
+  #14 n=68 H=7 NC3:unsat NCS:SAT(rows=[8, 11, 14, 15, 16, 18, 19, 20, 22, 24]) 24s
+TOTAL {('NC3', 'unsat'): 1, ('NCS', 'SAT'): 1}

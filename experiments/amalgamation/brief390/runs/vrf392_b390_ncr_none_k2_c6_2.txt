@@ -1,0 +1,7 @@
+file b390_ncr_none_k2_c6_2.json n 24 top 23 HU0 False u 18 h(u) 4 S [6, 7, 8, 9]
+  lines [14, 12, 13, 15] J 18 T_u 23 T_joint 18 trace atoms [1, 2, 3, 4]
+  change edges []
+  trace-meet edges (c,e,t,carried,pins): [(6, 8, 1, 0, []), (7, 6, 3, 0, []), (8, 9, 4, 0, []), (9, 7, 2, 0, [])]
+  HO True JDu-pins [] JDR-pins [] HB(all) False HB(change) True
+  HU0=0 Jtop=0 Tutop=1 Tjtop=0 region=1 carried=1 nochange=1 HO=1 JDu=1 JDR=1 HBall=0 HBche=1
+  JTMU hyp 0 | RGS hyp 0 | RGSH counterexample (HU0, carried clean, T_u<top) 0 | RGS counterexample (J<top) 0 | HGL counterexample (HU0, HO, J<top) 0 | NCR counterexample (no change, region, J<top) 1 | NCS counterexample 1 | HBC counterexample (HB at change edges, region, J<top) 1 | RDJ counterexample (HU0, HO, JDR, T_joint<top) 0

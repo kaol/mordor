@@ -1,0 +1,41 @@
+§34.3z³⁹⁰ verdict on brief run 54 (worker). k = 2. #18 = closure 7 14 10 20 #18 (w 18), #14 = closure 7 18 10 20 #14
+(w 21), c722 = closure 7 22 11 20 #18 (w 23). Every SAT replayed by the tester on the solver's S and by vrf393.py.
+
+ej393.py  (worker, written from brief run 54's statements; = direct389/ej392.py, order encoding) +
+          NCC3 = TriangleRegion(2) negation: region HT at every trace-meet edge, J != top, no change edge (every S-edge
+                 has an atom t <= c ^ e ^ u), at most 3 edge atoms (EA forced by every S-edge over t, no 4 true);
+                 run with variants N= (no world).
+          NCT2 = TA2(2) negation: HU_0, region HT, at most 2 edge atoms, no J clause. NCT3: at most 3 (mutant).
+vrf393.py brute force on a model and S (= direct389/vrf391.py + T_u, T_joint, edge atoms, region cleanliness).
+
+Encoding bug caught by the replay (no result counted): the first NCC3/NCT2/NCT3 build inherited NCCS's guard
+  -AI(t,c) on the region clause with AI unconstrained, so the solver switched region HT off; the replay found a region
+  pin on closure 6 12 9 8. Fixed (guard only for NCCS); NCCV/NCCS outputs unchanged (8/8 identical to ej391).
+
+Brief cex, brute force (vrf393.py): b390_rgsh (#14): S = [14,15,18,19,20,24], HU0, no change edge, edge atoms 1,6,7,
+  J = T_joint = T_u = 66 < 67, pins exactly at the heads (15,18,6) 56, (19,14,1) 59, (24,20,7) 54, carried clean -> confirmed.
+  b390_ncr / b390_ncrhub (closure 6 12 9 8 #2): S = [6,7,8,9], no change edge, atoms 1,2,3,4, region-clean, HU0 false;
+  J = 18 < 23 with T_u = 23 (ncr), T_u = 18 (ncrhub) -> confirmed.
+Small corpus (closure 6 12 9 8): NCC3 N= unsat 8/8; NCT2, NCT3 Z=HU0 unsat 8/8 (HU0 vacuous there); NCCV, NCCS N= SAT
+  6/8 as before.
+
+Large runs:
+  E1 ej393 NCC3 N= #18: unsat 728 s (agrees with nothing on #18: the brief ran NC3 only on #14; #18 is silent for
+     triangle mutants, brief R3 RGSH unsat on #18).
+  E2 ej393 NCC3 N= #14: unsat 1637 s. With brief R5 (cc401 NC3 unsat 4063 s): TWO encodings on #14. Mutant: carried-only
+     (NCS with <= 3 atoms, no world) fails on #14 by b390_rgsh, found by exact search (R1) -> holds with power on #14.
+  E3 cc401 HGL HU0 #18 (brief's encoding; owed room audit F10): unsat 3289 s. HingeGlue (refuted at width 23) is unsat
+     on #18 as on #14: neither lattice separates RegionJoinTop from HingeGlue in the hinge-output direction.
+  E4 ej393 NCT3 Z=HU0 #14 (TA2's mutant, search): SAT 1045 s. S = [9,11,13,14,15,16,17,21,24], HU0, region-clean, edge
+     atoms 1,4,6, change edges (9,13), (13,17), (21,24), J = 67 = top. vrf393 agrees. (TA3 calibration by search.)
+  E5 cc401 NC3 none c722 (width 23, brief's encoding, push owed by the brief): unsat 4688 s -> silent, see E6.
+  E6 ej394 NCV3 N= c722 (vacuity of NC3's hypothesis: change-free, region-clean, <= 3 edge atoms, no J clause):
+     unsat 1197 s. NC3 is VACUOUS at width 23 (one encoding). Small corpus: NCV3 unsat 8/8, so NC3's small-corpus unsat
+     8/8 (brief and E0) is vacuous too. Hypothesis models on #14/#18: stored triangles (vrf393 on s377_dualab_bcn_k2_c718_14
+     [8,15,17,24,22,19] and s376_linefull_k2_c7_18 [8,15,17,23,21,19]: no change edge, atoms 1,6,7, region-clean, J = top).
+  E7 ej393 NCT2 Z=HU0 #14: unsat 6483 s. With brief R4 (cc401 TA2 unsat 4885 s): TA2 two encodings on #14; mutant E4.
+  E8 cc400 RGS HU0 #18 (direct389 tester; calibration of JTMU on #18): unsat 3162 s. Carried-only region HT also
+     excludes J != top on #18, as RGSH does (brief R3). #18 has no room for the triangle near misses; JTMU's power on #18
+     rests on the fixed-model mutant JTMUe (s386_jte, itself found by exact search in §386).
+Verdicts: TriangleRegion(2) new conjecture, two encodings with power on #14, silent #18, vacuous width 23 and small.
+  TA2(2) new conjecture, two encodings with power on #14. RunGlueHub refuted (b390_rgsh). NCR/HBC refuted (b390_ncr*).

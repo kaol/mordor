@@ -1,0 +1,7 @@
+JTMU  hypothesis holds on 27 minimal sets, counterexamples 0: []
+RGS   hypothesis holds on 30 minimal sets, counterexamples 2: ['s389_rgs_hu0_k2_c718_14.json:[14, 15, 16, 24, 22, 19]', 's389_rgs_hu0_k2_c718_14.json:[14, 15, 16, 24, 22, 19]']
+RGSH  hypothesis holds on 30 minimal sets, counterexamples 0: []
+RJP   hypothesis holds on 27 minimal sets, counterexamples 0: []
+TA2   hypothesis holds on 27 minimal sets, counterexamples 0: []
+HGL   hypothesis holds on 29 minimal sets, counterexamples 2: ['s381_targetpin_hu0_k2_c722_18.json:[8, 19, 18, 20, 16, 15]', 's388_hingeglue_hu0_k2_c722_18.json:[8, 19, 18, 20, 16, 15]']
+NCR   hypothesis holds on 11 minimal sets, counterexamples 2: ['b390_ncr_none_k2_c6_2.json:[6, 8, 9, 7]', 'b390_ncrhub_none_k2_c6_2.json:[6, 7, 9, 8]']

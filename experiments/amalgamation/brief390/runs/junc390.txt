@@ -1,0 +1,51 @@
+s374_edgegap_hu1_k2_c7_18.json           [8, 20, 21, 18, 17, 9] rows<=u [] T_x {} J 62 Tu 62 top 62 JunctionTop 0
+s374_edgegap_hu1_k2_c7_18.json           [8, 20, 21, 23, 17, 9] rows<=u [23] T_x {23: 62} J 62 Tu 62 top 62 JunctionTop 1
+s374_stagec1_k2_c7_18.json               [9, 14, 11, 21, 23, 17] rows<=u [11] T_x {11: 62} J 62 Tu 62 top 62 JunctionTop 1
+s374_stagec1_k2_c7_18.json               [11, 21, 23, 17, 15, 14] rows<=u [11, 15] T_x {11: 62, 15: 62} J 62 Tu 62 top 62 JunctionTop 1
+s374_tripleexists_k2_c7_18.json          [8, 9, 17, 18, 21, 20] rows<=u [] T_x {} J 62 Tu 62 top 62 JunctionTop 0
+s375_cyclebridgek_k2_c7_18.json          [8, 19, 21, 18, 17, 9] rows<=u [19] T_x {19: 62} J 62 Tu 62 top 62 JunctionTop 1
+s375_stagec1_mutant_k2_c7_18.json        [8, 20, 21, 18, 17, 15] rows<=u [15] T_x {15: 62} J 62 Tu 62 top 62 JunctionTop 1
+s375_topband_mutant_k2_c7_18.json        [11, 21, 18, 17, 15, 14] rows<=u [11, 15, 18] T_x {11: 62, 15: 62, 18: 62} J 62 Tu 62 top 62 JunctionTop 1
+s376_flatorfull_k2_c7_18.json            [11, 21, 23, 17, 15, 14] rows<=u [11, 15] T_x {11: 62, 15: 62} J 62 Tu 62 top 62 JunctionTop 1
+s376_linebridge_k2_c7_18.json            [11, 21, 18, 17, 15, 14] rows<=u [11, 15, 18] T_x {11: 62, 15: 62, 18: 62} J 62 Tu 62 top 62 JunctionTop 1
+s376_linebridge_k2_c7_18.json            [11, 21, 23, 17, 15, 14] rows<=u [11, 15] T_x {11: 62, 15: 62} J 62 Tu 62 top 62 JunctionTop 1
+s376_lineflat_k2_c7_18.json              [11, 14, 15, 17, 18, 21] rows<=u [11, 15, 18] T_x {11: 62, 15: 62, 18: 62} J 62 Tu 62 top 62 JunctionTop 1
+s376_linefull_k2_c7_18.json              [8, 15, 17, 23, 21, 19] rows<=u [15, 19, 23] T_x {15: 62, 19: 62, 23: 62} J 62 Tu 62 top 62 JunctionTop 1
+s376_rowbridge_k2_c7_18.json             [8, 9, 17, 18, 21, 20] rows<=u [] T_x {} J 62 Tu 62 top 62 JunctionTop 0
+s377_dualab_bcn_k2_c718_14.json          [8, 15, 17, 24, 22, 11] rows<=u [15, 24] T_x {15: 67, 24: 67} J 67 Tu 67 top 67 JunctionTop 1
+s377_dualab_bcn_k2_c718_14.json          [8, 15, 17, 24, 22, 19] rows<=u [15, 19, 24] T_x {15: 67, 19: 67, 24: 67} J 67 Tu 67 top 67 JunctionTop 1
+s377_dualab_bcn_k2_c7_18.json            [8, 15, 17, 23, 21, 19] rows<=u [15, 19, 23] T_x {15: 62, 19: 62, 23: 62} J 62 Tu 62 top 62 JunctionTop 1
+s377_limitwitness_k2_c7_18.json          [8, 9, 17, 18, 21, 20, 16] rows<=u [] T_x {} J 62 Tu 62 top 62 JunctionTop 0
+s379_edgejoinline_hu1_k2_c718_14.json    [11, 13, 17, 24, 19, 14] rows<=u [11] T_x {11: 67} J 67 Tu 67 top 67 JunctionTop 1
+s380_bareisolation_k2_c718_14.json       [9, 14, 15, 24, 18, 13] rows<=u [15, 18] T_x {15: 67, 18: 67} J 67 Tu 67 top 67 JunctionTop 1
+s380_bareisolation_k2_c718_14.json       [11, 14, 15, 24, 18, 13] rows<=u [11, 15, 18] T_x {11: 67, 15: 67, 18: 67} J 67 Tu 67 top 67 JunctionTop 1
+s380_highfull_k2_c7_18.json              [11, 21, 18, 17, 15, 14] rows<=u [11, 15, 18] T_x {11: 62, 15: 62, 18: 62} J 62 Tu 62 top 62 JunctionTop 1
+s380_highfull_k2_c7_18.json              [11, 21, 23, 17, 15, 14] rows<=u [11, 15] T_x {11: 62, 15: 62} J 62 Tu 62 top 62 JunctionTop 1
+s380_talljoin_k2_c718_14.json            [11, 14, 15, 17, 13, 22] rows<=u [11, 15] T_x {11: 67, 15: 67} J 67 Tu 67 top 67 JunctionTop 1
+s380_talljoin_k2_c718_14.json            [11, 14, 15, 17, 18, 22] rows<=u [11, 15, 18] T_x {11: 67, 15: 67, 18: 67} J 67 Tu 67 top 67 JunctionTop 1
+s382_hubbridge_hu1_k2_c7_18.json         [8, 16, 20, 21, 18, 17, 9] rows<=u [] T_x {} J 62 Tu 62 top 62 JunctionTop 0
+s383_bandbridge_hu1_k2_c7_18.json        [8, 9, 17, 18, 21, 20, 16] rows<=u [] T_x {} J 62 Tu 62 top 62 JunctionTop 0
+s384_resflat_hu1_k2_c7_18.json           [8, 9, 17, 18, 21, 20, 16] rows<=u [] T_x {} J 62 Tu 62 top 62 JunctionTop 0
+s389_rgs_hu0_k2_c718_14.json             [14, 15, 16, 24, 22, 19] rows<=u [15, 19, 24] T_x {15: 67, 19: 66, 24: 66} J 66 Tu 67 top 67 JunctionTop 1
+s389_rgs_hu0_k2_c718_14.json             [14, 15, 16, 24, 22, 19] rows<=u [15, 19, 24] T_x {15: 67, 19: 66, 24: 66} J 66 Tu 67 top 67 JunctionTop 1
+HU0: minimal sets 71, some row x<=u with T_x=top: 30, T_u=top: 59
+   no: s357_meetcycle_closedset_k2_h8.json:[5, 7, 6] low=[] Tx={} J=13 Tu=13 top=18
+   no: s357_meetcycle_k2_h8_w8.json:[5, 7, 9] low=[9] Tx={9: 23} J=23 Tu=23 top=31
+   no: s359_mcc_k2_h6.json:[7, 8, 11, 12, 10] low=[] Tx={} J=25 Tu=25 top=25
+   no: s370_m3_triple_k2_c10.json:[7, 8, 11, 12, 10] low=[] Tx={} J=25 Tu=25 top=25
+   no: s370_m3_triple_k2_c12_m35.json:[9, 14, 18, 16, 15] low=[] Tx={} J=37 Tu=37 top=37
+   no: s370_m3_triple_k2_c12_m35.json:[15, 17, 16] low=[17] Tx={17: 32} J=32 Tu=32 top=37
+RGSH: minimal sets 30, some row x<=u with T_x=top: 23, T_u=top: 30
+   no: s374_edgegap_hu1_k2_c7_18.json:[8, 20, 21, 18, 17, 9] low=[] Tx={} J=62 Tu=62 top=62
+   no: s374_tripleexists_k2_c7_18.json:[8, 9, 17, 18, 21, 20] low=[] Tx={} J=62 Tu=62 top=62
+   no: s376_rowbridge_k2_c7_18.json:[8, 9, 17, 18, 21, 20] low=[] Tx={} J=62 Tu=62 top=62
+   no: s377_limitwitness_k2_c7_18.json:[8, 9, 17, 18, 21, 20, 16] low=[] Tx={} J=62 Tu=62 top=62
+   no: s382_hubbridge_hu1_k2_c7_18.json:[8, 16, 20, 21, 18, 17, 9] low=[] Tx={} J=62 Tu=62 top=62
+   no: s383_bandbridge_hu1_k2_c7_18.json:[8, 9, 17, 18, 21, 20, 16] low=[] Tx={} J=62 Tu=62 top=62
+JTMU: minimal sets 27, some row x<=u with T_x=top: 21, T_u=top: 27
+   no: s374_edgegap_hu1_k2_c7_18.json:[8, 20, 21, 18, 17, 9] low=[] Tx={} J=62 Tu=62 top=62
+   no: s376_rowbridge_k2_c7_18.json:[8, 9, 17, 18, 21, 20] low=[] Tx={} J=62 Tu=62 top=62
+   no: s377_limitwitness_k2_c7_18.json:[8, 9, 17, 18, 21, 20, 16] low=[] Tx={} J=62 Tu=62 top=62
+   no: s382_hubbridge_hu1_k2_c7_18.json:[8, 16, 20, 21, 18, 17, 9] low=[] Tx={} J=62 Tu=62 top=62
+   no: s383_bandbridge_hu1_k2_c7_18.json:[8, 9, 17, 18, 21, 20, 16] low=[] Tx={} J=62 Tu=62 top=62
+   no: s384_resflat_hu1_k2_c7_18.json:[8, 9, 17, 18, 21, 20, 16] low=[] Tx={} J=62 Tu=62 top=62

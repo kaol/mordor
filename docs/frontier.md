@@ -1,14 +1,14 @@
-# Frontier — kaol/mordor @ §34.3z³⁸⁹
+# Frontier — kaol/mordor @ §34.3z³⁹⁰
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁸⁹, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁹⁰, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(269 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(272 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
 
-- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1578
-  jobs as of §34.3z³⁸⁸; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
+- Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1579
+  jobs as of §34.3z³⁹⁰; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
 - Trust: every file in this lineage (EnvViolProof, LineDipLine, DiagBackGood, PhiBase, LateCover, LevelKCut, LevelKTransfer,
   CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon, TripleCell, PointerCycle, TopEntry, BTopWlog, BiFixed, EdgeJoin, HingeSide, Hub, HubSplit) uses only `propext`,
   `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Older generated certificate files (Height4/5,
@@ -22,7 +22,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 - Tags: [P] proved in Lean · [p] paper only · [O] open · [R] refuted (exact, banked) · [U] unverified (one encoding or
   samples) · [V] vacuous or untestable here · [N] normal form or restatement (proved equivalent, so no progress in itself).
 - Protocol: after two direct rounds in a row with no new rung, the next round is a brief (§34.3z³⁵², §34.3z³⁵⁶). Brief runs
-  37–53 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰, ³⁶², ³⁶⁷, ³⁷⁰, ³⁷³, ³⁷⁵, ³⁷⁷, ³⁸⁰, ³⁸², ³⁸⁵ and ³⁸⁸. The next brief is run 54 (due now: §34.3z³⁸⁹ repeated the failure signature).
+  37–54 were §34.3z³⁴⁴, ³⁴⁶, ³⁴⁸, ³⁵¹, ³⁵³, ³⁵⁷, ³⁶⁰, ³⁶², ³⁶⁷, ³⁷⁰, ³⁷³, ³⁷⁵, ³⁷⁷, ³⁸⁰, ³⁸², ³⁸⁵, ³⁸⁸ and ³⁹⁰. The next brief is run 55.
 
 ## 1. Definitions (as in the log)
 
@@ -222,6 +222,11 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
   F_⊥-prefixed T above the lines: HU_0 ⟹ HB), `jointPrefixTop_of_joinTop`, `hubPrefixTop_of_jointPrefixTop` (JoinTop ⟹
   JointPrefixTop ⟹ HubPrefixTop for atoms below u). Worker: `edge_le_hubImage_region`, `fullU_of_certified_region`
   (certification needs HT only on the in-edge's hinge region).
+- §34.3z³⁹⁰ (`TwoAtom.lean`, from brief run 54): `junction_eq_sup` (a height-k point above two distinct points of height
+  k − 1 is their join), `noCycleK_twoAtom_region` and `noCycleK_twoAtom_region_land` (no cycle whose every edge meet lies
+  above s₁ or s₂, with HT at s₁, s₂ only on the hinge regions, no world: RegionJoinTop(2) for change-free sets with ≤ 2
+  edge atoms, without HU_0), `runCover_region` (P ≤ F(s,P) ⊔ c₀ ⊔ λ_{c_m} on a run), `certCover_region` (junction
+  identity P_x ≤ F(x,P_x) ⊔ x ⊔ D), helpers `per_mul`, `per_mod`.
 
 ### 2b. Open [O]
 
@@ -243,7 +248,10 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **HingeSide(2)**: the SidePin pin at a hinge column of either orientation of `hinge_both`: w ≤ J, h w ≥ k+2, λ_c ≤ w or λ_e ≤ w, a = F(⊥,w) an atom ≤ λ_c ⊓ λ_e, F(a,w) ≤ a (⟹ SidePin) | cc25 IHS unsat #18 4225 s, #14 4637 s, closure 7 22 11 20 #18 5417 s; ej381s NCCs unsat #18 5566 s, closure 7 22 11 20 #18 9564 s, #14 7915 s; closure 7 26 10 20 #19 (w 23): cc25 unsat 4336 s, all-bare cycles there (EXB SAT 3859 s), but silent: the one-sided mutants HingePin (4308 s) and IntervalPin (4382 s) hold there too; mutants: one orientation (HingePin) SAT on closure 7 22 11 20 #18, pin at J SAT on #18 (`s380_atompin`), λ_c-orientation alone SAT on #14 (`s380_intervalpin`). Correction §34.3z³⁸² (brief run 51): the #18 and #14 mutants are refuted relatives, not strengthenings (neither forces F(⊥,B) ≤ e), so HingeSide has power only on closure 7 22 11 20 #18; its clause a = F(⊥,w) is automatic (`pin_eq_botImage`) | §34.3z³⁸¹ |
 | **TraceJoinTop(2)**: relaxed world ∧ HT-up at the trace atoms ∧ a cycle set S ⟹ the lines of S join to ⊤ (⟹ JoinTop(2) and HubPrefixTop(2); with ChangeRowW(2) ⟹ TraceFullU(2): `fullU_of_certified`) | #18: brief cc385 unsat 4134 s, brief ej385 unsat 2263 s, worker cc386 unsat 3943 s. #14: brief cc385 unsat 5359 s, worker cc386 unsat 5355 s. Mutant (trace HT dropped) fails on s377_jointop, s378, s382_fullejb, s385_ufw (#18), s383_resline (#14). Width 23 (closure 7 22 11 20 #18): vacuous, the hypothesis has no model (cc386v TVC unsat 5803 s, one encoding). | §34.3z³⁸⁵ |
 | **TraceHingeJoinTop(2)**: HU_0 ∧ HT-up at each trace atom t only above the source line λ_c of each S-edge c → e with t ≤ c ⊓ e ⟹ the lines of S join to ⊤ (no acyclicity clause; `hingeK` itself reads only the region [λ_c, U_ce], `hingeK_U`; gluing the hinge OUTPUTS with HU_0 is refuted, `s388_hingeglue`) | With acyclicity (JTM): unsat in two encodings on #18 (ej 2798 s, cc 3271 s) and #14 (cc 3725 s, ej 5739 s). Without it (JTMn): cc unsat on #18 (3599 s), #14 (5287 s); implied by RegionJoinTop, so two encodings via JTMU (§³⁸⁸). Mutant JTMb (above λ_c ⊔ λ_e only) fails on #18 (s386_jte) and #14 (s387_jtmb). Target-line twin JTMt: two encodings on both lattices | §34.3z³⁸⁷ |
-| **RegionJoinTop(2)** (JTMU): HU_0 ∧ no pin F(t,B) ≤ t at high B with λ_c ≤ B ≤ U_ce(t) = hingeTop t λ_c λ_e, for each trace-meet edge (c,e,t) of S ⟹ the lines of S join to ⊤ (⟹ TraceHingeJoinTop(2); its hypothesis is exactly what `hingeK_U` reads; one-atom case proved, `noCycleK_cover_region`) | #18: brief cc395 unsat 5084 s, brief ej390 unsat 4912 s, worker cc396 unsat 5165 s. #14: brief cc395 unsat 6441 s, worker ej391 unsat 7326 s. Mutant JTMUe (region cut to [λ_c, λ_c ⊔ λ_e]) SAT on the fixed s386_jte (#18) and s387_jtmb (#14), both encodings' testers; hypothesis models: s382_hubbridge (#18), s379_edgejoinline (#14). Width 23: vacuous (cc397 RGV unsat 8781 s, one encoding) | §34.3z³⁸⁸ |
+| **RegionJoinTop(2)** (JTMU): HU_0 ∧ no pin F(t,B) ≤ t at high B with λ_c ≤ B ≤ U_ce(t) = hingeTop t λ_c λ_e, for each trace-meet edge (c,e,t) of S ⟹ the lines of S join to ⊤ (⟹ TraceHingeJoinTop(2); its hypothesis is exactly what `hingeK_U` reads; one-atom case proved, `noCycleK_cover_region`) | #18: brief cc395 unsat 5084 s, brief ej390 unsat 4912 s, worker cc396 unsat 5165 s. #14: brief cc395 unsat 6441 s, worker ej391 unsat 7326 s. Mutant JTMUe (region cut to [λ_c, λ_c ⊔ λ_e]) SAT on the fixed s386_jte (#18) and s387_jtmb (#14), both encodings' testers; hypothesis models: s382_hubbridge (#18), s379_edgejoinline (#14). Width 23: vacuous (cc397 RGV unsat 8781 s, one encoding) Room (§³⁹⁰): HingeGlue (refuted at width 23) is unsat on #14 and #18 too, so neither lattice separates JTMU from it in the hinge-output direction; power on #14 from carried-only mutants found by search (RGS, RGSH); on #18 carried-only is unsat (RGS 3162 s, RGSH) and power rests on JTMUe (s386_jte) | §34.3z³⁸⁸, ³⁹⁰ |
+| **RegionHubPrefixTop(2)** (RHP): JTMU's hypothesis ⟹ T_u = ⊤ (the rung the chain reads: JTMU ⟹ RHP by `hubPrefixTop_of_joinTop`; RHP ∧ hcert ⟹ TraceFullU by `fullU_of_certified_region`) | implied by JTMU's runs | §34.3z³⁹⁰ |
+| **TriangleRegion(2)** (NC3): no world; S successor-closed with no change edge and ≤ 3 edge atoms; region HT at every edge ⟹ J = ⊤ (two-atom case proved, `noCycleK_twoAtom_region`; open case: the change-free atom triangle) | #14: brief cc401 unsat 4063 s, worker ej393 unsat 1637 s; mutant (carried-only, ≤ 3 atoms, no world) fails by b390_rgsh (search, brief R1). #18: ej393 unsat 728 s, silent (no triangle mutant fails on #18). Width 23 and closure 6 12 9 8: hypothesis has no model (ej394 NCV3 unsat 1197 s; 8/8). Fails at 4 atoms without a world (s390_ncr*) | §34.3z³⁹⁰ |
+| **TA2(2)**: HU_0 ∧ region HT ⟹ the trace-meet edges of S carry ≥ 3 atoms (no J clause; change-free half proved) | #14: brief cc401 unsat 4885 s, worker ej393 NCT2 unsat 6483 s; mutant TA3 (≤ 3 atoms) SAT by search (ej393 NCT3 1045 s, edge atoms 1, 4, 6, three change edges) | §34.3z³⁹⁰ |
 | **JTMUB(2)**: JTMU with HU_0 replaced by HB (every S-edge c → e, every F_⊥-prefixed T ≥ λ_c ⊔ λ_e: e ⊓ F(⊥,T) ≠ ⊥), no world (⟹ JTMU by `hubHinge_region`) | #18: brief cc395 unsat 4096 s, worker cc396 unsat 4570 s. #14: worker cc396 unsat 6802 s (one encoding). Mutant (HB dropped) fails: s387_jtl (#18), s388_jtmu_none_k2_c718_14 (#14) | §34.3z³⁸⁸ |
 | **JDO(2)**: HU_0 ∧ HO (e ≤ F(t,T) ⊔ t at every F_t-prefixed T ≥ λ_c ⊔ λ_e, each trace-meet edge) ∧ JDu (no pin at the high points B ≥ t of the F_t-descent from T_joint, the least T ≥ J that is F_t-prefixed for every trace atom) ⟹ J = ⊤ (⟹ TraceJoinTop(2); incomparable with TraceHingeJoinTop) | #18: brief cc395 unsat 5039 s, worker cc396 unsat 5292 s. #14: worker cc396 unsat 7603 s (one encoding). Mutants: HU_0 dropped (s387_jtlu #18, s388_jtmu_none #14), HO weakened to JTMb (s388_jdb), JDu dropped (s388_hingeglue, width 23) | §34.3z³⁸⁸ |
 | **TraceLineJoinTop(2)**: relaxed ∧ HT-up at each trace atom t only at columns above the line of a row of S containing t ⟹ the lines of S join to ⊤ (⟹ TraceJoinTop(2); its hypothesis is the per-row input of `edge_le_hubImage` and the hinge lemmas) | #18: ej388 NCCH unsat 2099 s, cc389 JTL unsat 3775 s. #14: cc389 unsat 4661 s (one encoding). Mutant JTJ (columns above the join J only) has counterexamples on #18 and #14 (stored models, vrf388) | §34.3z³⁸⁶ |
@@ -333,6 +341,9 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | HingeGlue / HingeGlueW / LandPin / JointPrefixTop under JTMb (brief run 53): HU_0 with every hinge output HO (resp. the hinge-column output HOW of `hingeK_gen_w` at T = U; resp. no pin at the last high descent point P_c; resp. JTMb) ⟹ J = ⊤ (resp. T_joint = ⊤) | stored cycle [8,19,18,20,16,15] of s381_targetpin_hu0_k2_c722_18 (closure 7 22 11 20 #18, w 23): HU_0, HO, HOW, LP, JTMb hold, J = 67 ≠ ⊤ = 68, T_joint = T_u = 67; JTMU fails there (pin (3,52) in [λ_8, U]). brief vrf388/vrfx388 and worker vrf390 agree | `s388_hingeglue_hu0_k2_c722_18` §34.3z³⁸⁸ |
 | JDb: HU_0 ∧ JTMb ∧ JD ⟹ J = ⊤; JTMh: TraceHingeJoinTop with HU_0 only above J | JDb: the 3-cycle [20,23,21] of s381_targetpin_cc_hu0_k2_c7_18 (#18), J = 53 ≠ 62, HO fails there. JTMh: brief cc395 SAT on closure 6 12 9 8 #3, #6 (u an atom, no trace-meet edge, HU_0 fails off J). worker vrf390 agrees | `s388_jdb_hu0_k2_c7_18`, `s388_jtmh_none_k2_c6_3`, `_c6_6` §34.3z³⁸⁸ |
 | RegionGlue run-position guards (§34.3z³⁸⁹): RegionJoinTop with region HT only at edges whose source is / is not a change target (RGC / RGN), whose target is a change source (RGD) / not a change target (RGO), doubly interior (RGM), carried (RGS: some S-edge p → c with t ≤ p) or run heads (RGH) | RGS: S = [8,14,15,16,19,22,24] on #14, J = 66 ≠ 67, pins only at run heads (ej392 NCCS SAT 2288 s, cc400 FIX SAT, vrf391). Others by stored models: s386_jte (RGC, RGM, RGH), s381_targetpin_cc (RGC, RGD, RGH), s378_edgejoinbridge (RGN), s386_jt4 (RGO, RGH) | `s389_rgs_hu0_k2_c718_14` §34.3z³⁸⁹ |
+| RunGlueHub(2) (RGSH): HU_0 ∧ region HT at carried edges only ⟹ T_u = ⊤ (hub form of RGS) | brief R1 cc401 #14 SAT 4963 s: change-free triangle S = [14,15,18,19,20,24], atoms 1, 6, 7, J = T_joint = T_u = 66 < 67, pins only at the three heads; worker vrf393 agrees. Unsat on #18 (R3) | `s390_rgsh_hu0_k2_c718_14` §34.3z³⁹⁰ |
+| NCR(2) (no change edge, region HT, no world ⟹ J = ⊤), its hub form, HBC(2) (JTMUB with HB only at change edges) | closure 6 12 9 8 #2: 4-atom square S = [6,7,8,9], region-clean, J = u = 18 < 23 (T_u = 23, resp. 18), HU_0 fails; brief vrf392, worker vrf393 | `s390_ncr_none_k2_c6_2`, `s390_ncrhub_none_k2_c6_2` §34.3z³⁹⁰ |
+| Hub forms of the localizations (brief run 54 F2): refuted for RGH, RGC, RGD, JTMb (s381_targetpin_cc, T_u = 61 < 62), RGN (s378, T_u = 61), RGS (b390_rgsh); NOT refuted by their banked models for JT4, RGO (s386_jt4), JTE/JTX/JTLJ, RGM (s386_jte), whose T_u = ⊤ | replay over minimal sets (brief390/runs/replay390_all.txt; samples) | §34.3z³⁹⁰ |
 | UJoin(2), ULine(2) in the relaxed world: some edge join (line) lies above u | cc382 UJN SAT 6768 s on closure 7 22 11 20 #18: 5-cycle [8,10,16,15,19], traces 3,4,4,3,3 span v_C (h 2) < u (h 3); vrf382, vrf382w | `s382_ujoin_hu0_k2_c722_18` §34.3z³⁸² |
 | FullEJB(2): in the relaxed world, u full ⟹ some edge has a bridge below its join (true on every stored relaxed cycle) | ej382b NCCb SAT 479 s on #18: all-bare 5-cycle [11,19,23,17,18], u = 51 of height 4, full, not flat; vrf382w | `s382_fullejb_hu0_k2_c7_18` §34.3z³⁸² |
 | PrefixedJoinBridge(2) (every edge with an F_⊥-prefixed join is non-bare), ULine-bridge(2) (a row with u ≤ λ_c and a bridge below λ_c), TargetPin restricted to hub edges | fixed stored models (brief run 51): six HU_1 models with bare prefixed edges whose join misses u; ULine fails in every stored HU_1 model; `s381_targetpin_hu0_k2_c722_18` | §34.3z³⁸² |
@@ -463,7 +474,15 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                                    meet holds t, HU_0, no acyclicity [O, 2 enc with power #18, #14 (with acyclicity), 1 enc
                                    each without, §³⁸⁷; JTMn 2 enc via JTMU, §³⁸⁸]
                                    ⟸ RegionJoinTop(2) (JTMU): HT at t only on the hinge regions [λ_c, U_ce(t)] [O, 2 enc with
-                                   power #18 (3 enc), #14, §³⁸⁸; one-atom case P noCycleK_cover_region; vacuous at width 23]
+                                   power #18 (3 enc), #14, §³⁸⁸; one-atom case P noCycleK_cover_region; vacuous at width 23;
+                                   ≤ 2 edge atoms change-free P noCycleK_twoAtom_region, no world, §³⁹⁰; HO-direction room
+                                   missing on #18 and #14 (HingeGlue unsat there), §³⁹⁰]
+                                   ⟹ RegionHubPrefixTop(2) (RHP) [P hubPrefixTop_of_joinTop], the rung actually read
+                                   ⟸ (on change-free sets with ≤ 3 atoms) TriangleRegion(2), no world [O, 2 enc with power #14,
+                                   silent #18, vacuous width 23, §³⁹⁰]; with ≥ 4 atoms HU_0 is needed [R s390_ncr*];
+                                   TA2(2) (HU_0 ∧ region HT ⟹ ≥ 3 edge atoms) [O, 2 enc with power #14, §³⁹⁰] leaves as open
+                                   minimal cases: triangles, change-free ≥ 4 atoms, change edges with ≥ 3 atoms.
+                                   Carried-only with T_u (RGSH) [R s390_rgsh]
                                    ⟸ JTMUB(2): HU_0 replaced by the hub hinge outputs HB [O, 2 enc #18, 1 enc #14, §³⁸⁸;
                                    P hubHinge_region]. Gluing the hinge outputs with HU_0 (HingeGlue, HOW, LandPin)
                                    [R s388_hingeglue_hu0_k2_c722_18]; HU_0 only above J (JTMh) [R s388_jtmh_*];
@@ -628,6 +647,9 @@ One line per route, in order. Banked reasons are in §2c.
 - Localize RegionJoinTop's region HT by run position (§34.3z³⁸⁹): run heads alone, carried edges alone, change
   targets or sources and their complements all fail (`s389_rgs_hu0_k2_c718_14` and stored models). The failure signature
   recurs inside the regions.
+- Keep J = ⊤ as the conclusion over an arbitrary S (brief run 54): most localization counterexamples refute only the
+  J-form; moving to T_u alone is not enough either (RGSH refuted by `s390_rgsh`). Localize the configuration: the
+  triangle is the smallest one needing gluing, and every localization fails on it.
 
 **Failure signature (as stated in the log).** The base form is "one canonical element, argued from", or "name one cut,
 argue from it" (§34.3z³⁴¹–³⁴²). It recurs as:
@@ -684,7 +706,12 @@ full row of R_{k−2} (§34.3z³⁶⁵).
   RegionJoinTop's hypothesis (HU_0, a successor-closed S, HT at the trace atoms only on the hinge regions) has no model
   there either (cc397 RGV unsat 8781 s, §34.3z³⁸⁸, one encoding), although HU_0 cycle sets exist there.
 - **closure 6 12 9 8** is vacuous for RegionJoinTop (cc397 RGV HU0 unsat 8/8, §34.3z³⁸⁸): its small-corpus unsat runs are
-  smoke tests only.
+  smoke tests only. It is also vacuous for TriangleRegion (ej394 NCV3 unsat 8/8, §34.3z³⁹⁰), but NOT for no-world
+  region-HT statements with ≥ 4 atoms (NCR has 4-atom-square counterexamples there).
+- **closure 7 22 11 20 #18** (width 23) is vacuous for TriangleRegion too (ej394 NCV3 unsat 1197 s, one encoding).
+- **Room for triangle near misses**: width 21 (#14). On #18 (width 18) carried-only region HT is unsat in both the J-
+  and hub forms (cc400 RGS 3162 s, cc401 RGSH): #18 is silent for triangle-shaped counterexamples. HingeGlue is unsat
+  on #18 (3289 s) and #14 (5091 s): no corpus with room in the hinge-output direction where JTMU's hypothesis has models.
 - **ExitUpExists** is untestable while ResGood holds on the corpora (`exitRow_of_good`, §34.3z³⁵⁷, ³⁶⁰).
 - **Flat columns over ⊥** are exactly b⁻¹(⊥) ⊆ R_1 (`flat_bot_iff_b`, `flat_bot_mem_one`); "lines flat over ⊥" (§34.3z³⁶²)
   means lines in R_1. The gap-3 band at ⊥ fails exactly at height k: WB4 (HU_2 and HT at ⊥ over h ≥ 4) admits a cycle on
@@ -797,6 +824,9 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
     pins F), **cc397** (+ RGV vacuity), **ej391** (+ NCCV: B ≤ U as an exact conjunction over prefixed bounds), vrf390.
     direct389: **cc398**–**cc400** (+ RGC, RGN, RGD, RG1, RGM, RGO, RGS, RGH: change edges and carried edges exact),
     **ej392** (+ NCCS), vrf391.
+    brief390: **cc401** (+ RGSH, HGL, NCR, NCS, HBC, TA2, TA3, NC3; CONC=J/hub/joint), vrf392 (independent lattice code
+    lat390.py), replay390/bankcand390/tri390/junc390/absorb390 (bank tools, samples). verdict390: **ej393** (+ NCC3, NCT2,
+    NCT3, order encoding), **ej394** (+ NCV3 vacuity), vrf393.
     cc8–cc20 (verdict375–direct379): world flags BRm, BTN/BCN, EJB/EJL, EJBc, EJF/EJFl (cc19, k-general), EJFs (cc20).
   - cc6 (direct368, +AB0), cc7 (direct369, +RUj), **tg.py** (verdict370 = cc7 + TGm/EGm/M3m/M1m/M0m: induced m-cycle by one-hot positions, t forced to be the exact meet at height k − 2; k = 3 runs take 1–1.7 h per column pair).
   - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
@@ -804,7 +834,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁸⁹ (direct round: RegionGlue run-position guards)
+## 8. NEXT — after §34.3z³⁹⁰ (verdict on brief run 54: TriangleRegion)
 
 - §34.3z³⁸⁶–³⁸⁷: TraceLineJoinTop(2), then TraceHingeJoinTop(2) (HT at t only above the source line of each S-edge whose
   meet holds t; HU_0 needed; the acyclicity clause unused).
@@ -819,13 +849,22 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   RGS by the new #14 model with pins only at run heads; RGH by stored models with pins at carried edges). RegionJoinTop
   itself stands.
 
-Next round: **brief run 54 on RegionJoinTop(2)** (due: the direct round repeated the failure signature). The briefer
-must state a gluing that consumes region HT on whole runs, heads and carried edges alike, over at least two atoms, and
-check it against `s389_rgs_hu0_k2_c718_14` (pins only at run heads) and `s386_jte_hu0_k2_c7_18` (pins only at carried
-edges of atom 1, a second atom pin-free). ChangeRowW and TraceResChange stay open alongside.
+- §34.3z³⁹⁰ (brief run 54): two atoms proved without a world (`noCycleK_twoAtom_region`); TriangleRegion(2) (no world,
+  change-free, ≤ 3 atoms) holds with power in two encodings on #14 (silent #18, vacuous width 23); TA2 (HU_0 ∧ region HT
+  ⟹ ≥ 3 edge atoms) two encodings on #14; RunGlueHub and NCR/HBC refuted; RHP named as the rung read. #18 and #14 have
+  no room in the hinge-output direction (HingeGlue unsat on both).
+
+Next round: **direct round on the triangle step** of TriangleRegion(2): the 6-cycle j₃₁ → a → j₁₂ → b → j₂₃ → c → j₃₁
+with junctions j_ab = t_a ⊔ t_b ≤ u. In contradiction mode, absorb the opposite interior row at one junction x
+(d ≤ F(x,P_x) ⊔ λ_x, P_x the least F_x-prefixed bound of all lines), then `land_capture_row` at s = x. `certCover_region`
+gives P_x ≤ F(x,P_x) ⊔ x ⊔ d; what is missing is removing d. The step must use region HT at the heads (b390_rgsh) and at
+carried edges beyond their outputs (s388_hingeglue). First an exact check of which junction and which region instances
+the absorption needs, then Lean for the 6-cycle.
 
 Owed:
-0. JTMUB and JDO on #14 in a second encoding; a lattice where JTMU's hypothesis has models beyond #18 and #14.
+0. JTMUB and JDO on #14 in a second encoding; a lattice where JTMU's hypothesis has models beyond #18 and #14 and HingeGlue
+   fails (HO-direction room); TriangleRegion at cycle lengths 7 and 9 (run lengths 3); a width 18–20 lattice where a
+   triangle mutant fails.
 1. TraceResChange on #14 in a second encoding (cc386 unsat 6475 s; the order encoding is slow on #14); ResLine(2) and TraceResLine(2) on #14 in the order encoding
    (ej NCCL stopped twice unfinished); VJoin(2) exact; HEB(2) with a designated hub edge.
 2. A lattice wider than 21 with HU_1 cycles (closure 7 22 11 20 #18 has none): closure 7 22 10 20 #5, #13; closure 7 24

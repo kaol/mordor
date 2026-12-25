@@ -1,0 +1,64 @@
+brief390 cc401: CONC = J (J: SAT needs lines below z != top; hub: z also F_u-prefixed, u = F(0,top), i.e. T_u != top; joint: z F_t-prefixed for every trace atom, i.e. T_joint != top). New columns: RGSH = RGS (region HT only at carried trace-meet edges) with CONC hub; HGL = HU0-world HO (every hinge output e <= F(t,T) v t at every F_t-prefixed T >= lam_c v lam_e of every trace-meet edge) with J exact != top; NCR = RGU (full region HT) plus: S has no change edge; NCS = RGS plus no change edge (mutant of NCR); HBC = RGU plus HB only at change edges (run world none).
+k 2 cols ['RGU', 'NCR', 'HGL', 'JDJ'] world HU0 corpus ['closure', '6', '12', '9', '8'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+  #0 n=18 H=6 RGU:unsat NCR:unsat HGL:unsat JDJ:unsat 5s
+  #1 n=25 H=5 RGU:unsat NCR:unsat HGL:unsat JDJ:unsat 33s
+  #2 n=24 H=5 RGU:unsat NCR:unsat HGL:unsat JDJ:unsat 36s
+  #3 n=24 H=6 RGU:unsat NCR:unsat HGL:unsat JDJ:unsat 38s
+  #4 n=29 H=5 RGU:unsat NCR:unsat HGL:unsat JDJ:unsat 66s
+  #5 n=24 H=5 RGU:unsat NCR:unsat HGL:unsat JDJ:unsat 17s
+  #6 n=28 H=6 RGU:unsat NCR:unsat HGL:unsat JDJ:unsat 87s
+  #7 n=24 H=6 RGU:unsat NCR:unsat HGL:unsat JDJ:unsat 27s
+TOTAL {('RGU', 'unsat'): 8, ('NCR', 'unsat'): 8, ('HGL', 'unsat'): 8, ('JDJ', 'unsat'): 8}
+brief390 cc401: CONC = J (J: SAT needs lines below z != top; hub: z also F_u-prefixed, u = F(0,top), i.e. T_u != top; joint: z F_t-prefixed for every trace atom, i.e. T_joint != top). New columns: RGSH = RGS (region HT only at carried trace-meet edges) with CONC hub; HGL = HU0-world HO (every hinge output e <= F(t,T) v t at every F_t-prefixed T >= lam_c v lam_e of every trace-meet edge) with J exact != top; NCR = RGU (full region HT) plus: S has no change edge; NCS = RGS plus no change edge (mutant of NCR); HBC = RGU plus HB only at change edges (run world none).
+k 2 cols ['RGU', 'NCR', 'NCS', 'HBC', 'RGB', 'HGL'] world none corpus ['closure', '6', '12', '9', '8'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+  #0 n=18 H=6 RGU:unsat NCR:unsat NCS:unsat HBC:unsat RGB:unsat HGL:unsat 6s
+    T_u=23 T_joint=23 trace atoms=[]
+    S=[11, 12, 14] lines=[16, 18, 22] J=23 u=0 h(u)=0 trace-meet edges=[]
+    T_u=23 T_joint=23 trace atoms=[]
+    S=[8, 11, 12, 14] lines=[18, 16, 18, 22] J=23 u=0 h(u)=0 trace-meet edges=[]
+  #1 n=25 H=5 RGU:SAT(rows=[7, 11, 12, 14]) NCR:unsat NCS:unsat HBC:unsat RGB:unsat HGL:SAT(rows=[8, 11, 12, 14]) 45s
+    T_u=18 T_joint=18 trace atoms=[]
+    S=[5, 6, 8] lines=[13, 12, 14] J=18 u=0 h(u)=0 trace-meet edges=[]
+    T_u=23 T_joint=18 trace atoms=[1, 2, 3, 4]
+    change edges=[] region pins at=[]
+    S=[6, 7, 8, 9] lines=[14, 12, 13, 15] J=18 u=18 h(u)=4 trace-meet edges=[(8, 9, 4), (9, 7, 2), (6, 8, 1), (7, 6, 3)]
+    T_u=23 T_joint=18 trace atoms=[1, 2, 3, 4]
+    change edges=[] region pins at=[(8, 5, 1), (10, 8, 4), (5, 7, 2), (7, 10, 3)]
+    S=[5, 7, 8, 10] lines=[12, 15, 13, 14] J=18 u=18 h(u)=4 trace-meet edges=[(8, 5, 1), (10, 8, 4), (5, 7, 2), (7, 10, 3)]
+    T_u=23 T_joint=18 trace atoms=[1, 2, 3, 4]
+    change edges=[] region pins at=[]
+    S=[6, 7, 8, 9] lines=[14, 12, 13, 15] J=18 u=18 h(u)=4 trace-meet edges=[(8, 9, 4), (9, 7, 2), (6, 8, 1), (7, 6, 3)]
+    T_u=18 T_joint=18 trace atoms=[]
+    S=[8, 9, 10] lines=[13, 15, 14] J=18 u=0 h(u)=0 trace-meet edges=[]
+  #2 n=24 H=5 RGU:SAT(rows=[5, 6, 8]) NCR:SAT(rows=[6, 7, 8, 9]) NCS:SAT(rows=[5, 6, 7, 8, 9, 10]) HBC:SAT(rows=[6, 7, 8, 9]) RGB:unsat HGL:SAT(rows=[8, 9, 10, 11]) 32s
+    T_u=22 T_joint=22 trace atoms=[]
+    S=[5, 6, 7, 10] lines=[16, 14, 11, 15] J=22 u=0 h(u)=0 trace-meet edges=[]
+    T_u=19 T_joint=19 trace atoms=[]
+    S=[6, 7, 10] lines=[14, 11, 15] J=19 u=0 h(u)=0 trace-meet edges=[]
+  #3 n=24 H=6 RGU:SAT(rows=[5, 6, 7, 10]) NCR:unsat NCS:unsat HBC:unsat RGB:unsat HGL:SAT(rows=[6, 7, 10]) 47s
+    T_u=27 T_joint=27 trace atoms=[]
+    S=[15, 16, 17] lines=[21, 24, 23] J=27 u=0 h(u)=0 trace-meet edges=[]
+    T_u=28 T_joint=27 trace atoms=[2, 4, 5, 6]
+    change edges=[] region pins at=[]
+    S=[12, 13, 15, 16] lines=[23, 20, 21, 24] J=27 u=27 h(u)=4 trace-meet edges=[(16, 13, 4), (12, 15, 2), (13, 12, 5), (15, 16, 6)]
+    T_u=28 T_joint=27 trace atoms=[2, 4, 5, 6]
+    change edges=[] region pins at=[(12, 13, 5), (13, 16, 4), (15, 12, 2)]
+    S=[12, 13, 15, 16] lines=[20, 24, 23, 21] J=27 u=27 h(u)=4 trace-meet edges=[(16, 15, 6), (12, 13, 5), (13, 16, 4), (15, 12, 2)]
+    T_u=28 T_joint=27 trace atoms=[2, 4, 5, 6]
+    change edges=[] region pins at=[]
+    S=[10, 12, 16, 17] lines=[21, 20, 24, 23] J=27 u=27 h(u)=4 trace-meet edges=[(16, 17, 6), (17, 12, 5), (10, 16, 4), (12, 10, 2)]
+    T_u=27 T_joint=27 trace atoms=[]
+    S=[10, 12, 15] lines=[21, 20, 23] J=27 u=0 h(u)=0 trace-meet edges=[]
+  #4 n=29 H=5 RGU:SAT(rows=[15, 16, 17]) NCR:SAT(rows=[12, 13, 15, 16]) NCS:SAT(rows=[10, 12, 13, 15, 16]) HBC:SAT(rows=[10, 12, 16, 17]) RGB:unsat HGL:SAT(rows=[7, 10, 12, 13, 15]) 63s
+  #5 n=24 H=5 RGU:unsat NCR:unsat NCS:unsat HBC:unsat RGB:unsat HGL:unsat 24s
+    T_u=24 T_joint=24 trace atoms=[]
+    S=[8, 11, 12] lines=[19, 16, 20] J=24 u=0 h(u)=0 trace-meet edges=[]
+    T_u=22 T_joint=22 trace atoms=[]
+    S=[8, 9, 11] lines=[14, 17, 16] J=22 u=0 h(u)=0 trace-meet edges=[]
+  #6 n=28 H=6 RGU:SAT(rows=[6, 7, 8, 10, 11, 12]) NCR:unsat NCS:unsat HBC:unsat RGB:unsat HGL:SAT(rows=[8, 9, 11, 13]) 87s
+    T_u=19 T_joint=19 trace atoms=[]
+    S=[10, 11, 12] lines=[15, 17, 16] J=19 u=0 h(u)=0 trace-meet edges=[]
+    T_u=19 T_joint=19 trace atoms=[]
+    S=[7, 10, 11, 12] lines=[15, 15, 17, 16] J=19 u=0 h(u)=0 trace-meet edges=[]
+  #7 n=24 H=6 RGU:SAT(rows=[10, 11, 12]) NCR:unsat NCS:unsat HBC:unsat RGB:unsat HGL:SAT(rows=[7, 10, 11, 12]) 29s
+TOTAL {('RGU', 'unsat'): 2, ('NCR', 'unsat'): 6, ('NCS', 'unsat'): 6, ('HBC', 'unsat'): 6, ('RGB', 'unsat'): 8, ('HGL', 'unsat'): 2, ('RGU', 'SAT'): 6, ('HGL', 'SAT'): 6, ('NCR', 'SAT'): 2, ('NCS', 'SAT'): 2, ('HBC', 'SAT'): 2}

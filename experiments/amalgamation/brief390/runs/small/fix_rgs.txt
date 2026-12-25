@@ -1,0 +1,17 @@
+brief390 cc401: CONC = J (J: SAT needs lines below z != top; hub: z also F_u-prefixed, u = F(0,top), i.e. T_u != top; joint: z F_t-prefixed for every trace atom, i.e. T_joint != top). New columns: RGSH = RGS (region HT only at carried trace-meet edges) with CONC hub; HGL = HU0-world HO (every hinge output e <= F(t,T) v t at every F_t-prefixed T >= lam_c v lam_e of every trace-meet edge) with J exact != top; NCR = RGU (full region HT) plus: S has no change edge; NCS = RGS plus no change edge (mutant of NCR); HBC = RGU plus HB only at change edges (run world none).
+k 2 cols ['RGS', 'RGSH', 'NCS'] world HU0 corpus ['closure', '7', '18', '10', '20'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+    T_u=67 T_joint=66 trace atoms=[1, 6, 7]
+    change edges=[(8, 16)] region pins at=[(15, 16, 6), (19, 14, 1), (24, 22, 7)]
+    S=[8, 14, 15, 16, 19, 22, 24] lines=[32, 36, 32, 43, 41, 38, 45] J=66 u=42 h(u)=3 trace-meet edges=[(14, 15, 1), (15, 16, 6), (16, 24, 6), (19, 14, 1), (22, 19, 7), (24, 22, 7)]
+    T_u=67 T_joint=66 trace atoms=[1, 6, 7]
+    change edges=[] region pins at=[(15, 16, 6), (19, 14, 1), (24, 22, 7)]
+    S=[14, 15, 16, 19, 22, 24] lines=[36, 32, 43, 41, 38, 45] J=66 u=42 h(u)=3 trace-meet edges=[(14, 15, 1), (15, 16, 6), (16, 24, 6), (19, 14, 1), (22, 19, 7), (24, 22, 7)]
+  #14 n=68 H=7 RGS:SAT(rows=[8, 9, 14, 15, 16, 17, 19, 20, 21, 22, 24]) RGSH:unsat NCS:SAT(rows=[8, 9, 14, 15, 16, 17, 19, 20, 21, 22, 24]) 39s
+TOTAL {('RGS', 'SAT'): 1, ('RGSH', 'unsat'): 1, ('NCS', 'SAT'): 1}
+brief390 cc401: CONC = J (J: SAT needs lines below z != top; hub: z also F_u-prefixed, u = F(0,top), i.e. T_u != top; joint: z F_t-prefixed for every trace atom, i.e. T_joint != top). New columns: RGSH = RGS (region HT only at carried trace-meet edges) with CONC hub; HGL = HU0-world HO (every hinge output e <= F(t,T) v t at every F_t-prefixed T >= lam_c v lam_e of every trace-meet edge) with J exact != top; NCR = RGU (full region HT) plus: S has no change edge; NCS = RGS plus no change edge (mutant of NCR); HBC = RGU plus HB only at change edges (run world none).
+k 2 cols ['NCR', 'NCS'] world none corpus ['closure', '7', '18', '10', '20'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+    T_u=67 T_joint=66 trace atoms=[1, 6, 7]
+    change edges=[] region pins at=[(15, 16, 6), (19, 14, 1), (24, 22, 7)]
+    S=[14, 15, 16, 19, 22, 24] lines=[36, 32, 43, 41, 38, 45] J=66 u=42 h(u)=3 trace-meet edges=[(14, 15, 1), (15, 16, 6), (16, 24, 6), (19, 14, 1), (22, 19, 7), (24, 22, 7)]
+  #14 n=68 H=7 NCR:unsat NCS:SAT(rows=[8, 9, 14, 15, 16, 17, 19, 20, 21, 22, 24]) 25s
+TOTAL {('NCR', 'unsat'): 1, ('NCS', 'SAT'): 1}

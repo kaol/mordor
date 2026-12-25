@@ -1,0 +1,7 @@
+file b390_rgsh_hu0_k2_c718_14.json n 68 top 67 HU0 True u 42 h(u) 3 S [14, 15, 18, 19, 20, 24]
+  lines [36, 34, 45, 41, 37, 43] J 66 T_u 66 T_joint 66 trace atoms [1, 6, 7]
+  change edges []
+  trace-meet edges (c,e,t,carried,pins): [(14, 15, 1, 1, []), (15, 18, 6, 0, [56]), (18, 24, 6, 1, []), (19, 14, 1, 0, [59]), (20, 19, 7, 1, []), (24, 20, 7, 0, [54])]
+  HO False JDu-pins [] JDR-pins [] HB(all) True HB(change) True
+  HU0=1 Jtop=0 Tutop=0 Tjtop=0 region=0 carried=1 nochange=1 HO=0 JDu=1 JDR=1 HBall=1 HBche=1
+  JTMU hyp 0 | RGS hyp 1 | RGSH counterexample (HU0, carried clean, T_u<top) 1 | RGS counterexample (J<top) 1 | HGL counterexample (HU0, HO, J<top) 0 | NCR counterexample (no change, region, J<top) 0 | NCS counterexample 1 | HBC counterexample (HB at change edges, region, J<top) 0 | RDJ counterexample (HU0, HO, JDR, T_joint<top) 0

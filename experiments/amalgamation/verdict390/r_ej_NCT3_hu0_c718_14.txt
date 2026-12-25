@@ -1,0 +1,7 @@
+k 2 cols ['NCT3'] corpus ['closure', '7', '18', '10', '20']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    edge atoms=[1, 4, 6]
+    u=34 h(u)=3 S=[9, 11, 13, 14, 15, 16, 17, 21, 24] lines=[27, 27, 35, 31, 36, 32, 44, 44, 42] join=67
+  [Z=HU0] #14 n=68 H=7 w=21 NCT3:SAT(X=[] sinks=[] good=[9, 12]) 1045s
+TOTAL {('Z', 'NCT3', 'SAT'): 1}

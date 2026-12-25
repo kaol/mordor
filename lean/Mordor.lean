@@ -208,3 +208,4 @@ import Mordor.Hub
 import Mordor.HubSplit
 import Mordor.TraceClose
 import Mordor.HingeRegion
+import Mordor.TwoAtom

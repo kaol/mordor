@@ -1,0 +1,6 @@
+'Mordor.OrbitHeight.junction_eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.noCycleK_twoAtom_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.noCycleK_twoAtom_region_land' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.runCover_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.certCover_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

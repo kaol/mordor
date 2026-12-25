@@ -1,0 +1,22 @@
+§34.3z³⁹¹ direct round: which run heads TriangleRegion(2) uses. All runs: no world, S successor-closed with no change edge
+and <= 3 edge atoms, J != top (SAT = counterexample). Corpus #14 = closure 7 18 10 20 only 14 (width 21).
+
+ej395.py (order encoding; from verdict390/ej393.py): region HT at every carried trace-meet edge, plus
+  NCH0  no head required                         #14 SAT 1155 s: S = [14,15,18,19,20,24], atoms 1,6,7, J = 66 < 67,
+                                                  pins exactly at the three heads (15,14,1), (19,20,7), (24,18,6);
+                                                  vrf393 agrees (same S as b390_rgsh; not re-banked). MUTANT FAILS.
+  NCH1  >= 1 region-clean run head               #14 unsat 2543 s
+  NCH2  >= 2 region-clean run heads              #14 unsat 2286 s (implied by NCH1)
+  small corpus (closure 6 12 9 8): NCH0/1/2 unsat 8/8 (vacuous there: NCV3, §390)
+cc402.py (one-hot encoding; from brief390/probes/cc401.py):
+  OH1   = NCH1 (HA selects one clean head)        #14 unsat 5852 s  -> OneHead(2) holds with power, two encodings, #14
+          fixed-model check on b390_rgsh: unsat 17 s (all its heads pinned)
+  OA1   one edge atom with ALL edges region-clean, nothing else
+                                                  closure 6 12 9 8: SAT 6/8; #1 model S = [9,11,12,14], atoms 1, 6,
+                                                  atom 6 pinned at all edges incl. carried; vrf393 agrees -> REFUTED,
+                                                  banked s391_oa1_none_k2_c6_1
+ej396.py: NCK0  region HT only at heads           #14 SAT 119 s, degenerate: one-atom 3-cycle (all edges carried,
+                                                  no heads), S = [15,17,24], u = 6 an atom. Nothing new.
+
+Verdicts: OneHead(2) new conjecture (strictly above TriangleRegion), two encodings with power on #14; OneAtomClean
+refuted; heads-only degenerate.

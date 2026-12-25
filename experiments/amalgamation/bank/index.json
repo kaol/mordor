@@ -1902,5 +1902,12 @@
   "source": "brief390 probes/cc401.py NCR CONC=hub world none closure 6 12 9 8 #2; brief vrf392.py and worker vrf393.py",
   "statement": "NCR(2) hub form (no change edge, region HT, no world => T_u = top): S = [6,7,8,9] 4-atom square, J = T_joint = T_u = u = 18 < top = 23, HU_0 fails; TriangleRegion fails at four atoms without a world",
   "world": "no world, k = 2"
+ },
+ {
+  "file": "s391_oa1_none_k2_c6_1.json",
+  "section": "§34.3z³⁹¹",
+  "source": "direct391 cc402.py OA1 world none closure 6 12 9 8 #1; worker vrf393.py",
+  "statement": "OneAtomClean(2) (no world, change-free, <= 3 edge atoms, every edge of one edge atom region-clean => J = top): S = [9,11,12,14], atom 1 clean, atom 6 pinned at all three edges including carried ones, J = 23 < 24; OneHead needs the carried edges of every atom",
+  "world": "no world, k = 2"
  }
 ]

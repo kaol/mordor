@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁹⁰
+# Frontier — kaol/mordor @ §34.3z³⁹¹
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁹⁰, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁹¹, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(272 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(273 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -251,6 +251,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **RegionJoinTop(2)** (JTMU): HU_0 ∧ no pin F(t,B) ≤ t at high B with λ_c ≤ B ≤ U_ce(t) = hingeTop t λ_c λ_e, for each trace-meet edge (c,e,t) of S ⟹ the lines of S join to ⊤ (⟹ TraceHingeJoinTop(2); its hypothesis is exactly what `hingeK_U` reads; one-atom case proved, `noCycleK_cover_region`) | #18: brief cc395 unsat 5084 s, brief ej390 unsat 4912 s, worker cc396 unsat 5165 s. #14: brief cc395 unsat 6441 s, worker ej391 unsat 7326 s. Mutant JTMUe (region cut to [λ_c, λ_c ⊔ λ_e]) SAT on the fixed s386_jte (#18) and s387_jtmb (#14), both encodings' testers; hypothesis models: s382_hubbridge (#18), s379_edgejoinline (#14). Width 23: vacuous (cc397 RGV unsat 8781 s, one encoding) Room (§³⁹⁰): HingeGlue (refuted at width 23) is unsat on #14 and #18 too, so neither lattice separates JTMU from it in the hinge-output direction; power on #14 from carried-only mutants found by search (RGS, RGSH); on #18 carried-only is unsat (RGS 3162 s, RGSH) and power rests on JTMUe (s386_jte) | §34.3z³⁸⁸, ³⁹⁰ |
 | **RegionHubPrefixTop(2)** (RHP): JTMU's hypothesis ⟹ T_u = ⊤ (the rung the chain reads: JTMU ⟹ RHP by `hubPrefixTop_of_joinTop`; RHP ∧ hcert ⟹ TraceFullU by `fullU_of_certified_region`) | implied by JTMU's runs | §34.3z³⁹⁰ |
 | **TriangleRegion(2)** (NC3): no world; S successor-closed with no change edge and ≤ 3 edge atoms; region HT at every edge ⟹ J = ⊤ (two-atom case proved, `noCycleK_twoAtom_region`; open case: the change-free atom triangle) | #14: brief cc401 unsat 4063 s, worker ej393 unsat 1637 s; mutant (carried-only, ≤ 3 atoms, no world) fails by b390_rgsh (search, brief R1). #18: ej393 unsat 728 s, silent (no triangle mutant fails on #18). Width 23 and closure 6 12 9 8: hypothesis has no model (ej394 NCV3 unsat 1197 s; 8/8). Fails at 4 atoms without a world (s390_ncr*) | §34.3z³⁹⁰ |
+| **OneHead(2)**: TriangleRegion's world; region HT at every carried trace-meet edge and at ≥ 1 run head ⟹ J = ⊤ (implies TriangleRegion) | #14: ej395 NCH1 unsat 2543 s (order), cc402 OH1 unsat 5852 s (one-hot); mutant (no head: NCH0/RGSH) SAT by search in both encodings (ej395 1155 s, brief R1). Two heads: ej395 NCH2 unsat 2286 s | §34.3z³⁹¹ |
 | **TA2(2)**: HU_0 ∧ region HT ⟹ the trace-meet edges of S carry ≥ 3 atoms (no J clause; change-free half proved) | #14: brief cc401 unsat 4885 s, worker ej393 NCT2 unsat 6483 s; mutant TA3 (≤ 3 atoms) SAT by search (ej393 NCT3 1045 s, edge atoms 1, 4, 6, three change edges) | §34.3z³⁹⁰ |
 | **JTMUB(2)**: JTMU with HU_0 replaced by HB (every S-edge c → e, every F_⊥-prefixed T ≥ λ_c ⊔ λ_e: e ⊓ F(⊥,T) ≠ ⊥), no world (⟹ JTMU by `hubHinge_region`) | #18: brief cc395 unsat 4096 s, worker cc396 unsat 4570 s. #14: worker cc396 unsat 6802 s (one encoding). Mutant (HB dropped) fails: s387_jtl (#18), s388_jtmu_none_k2_c718_14 (#14) | §34.3z³⁸⁸ |
 | **JDO(2)**: HU_0 ∧ HO (e ≤ F(t,T) ⊔ t at every F_t-prefixed T ≥ λ_c ⊔ λ_e, each trace-meet edge) ∧ JDu (no pin at the high points B ≥ t of the F_t-descent from T_joint, the least T ≥ J that is F_t-prefixed for every trace atom) ⟹ J = ⊤ (⟹ TraceJoinTop(2); incomparable with TraceHingeJoinTop) | #18: brief cc395 unsat 5039 s, worker cc396 unsat 5292 s. #14: worker cc396 unsat 7603 s (one encoding). Mutants: HU_0 dropped (s387_jtlu #18, s388_jtmu_none #14), HO weakened to JTMb (s388_jdb), JDu dropped (s388_hingeglue, width 23) | §34.3z³⁸⁸ |
@@ -342,6 +343,7 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | JDb: HU_0 ∧ JTMb ∧ JD ⟹ J = ⊤; JTMh: TraceHingeJoinTop with HU_0 only above J | JDb: the 3-cycle [20,23,21] of s381_targetpin_cc_hu0_k2_c7_18 (#18), J = 53 ≠ 62, HO fails there. JTMh: brief cc395 SAT on closure 6 12 9 8 #3, #6 (u an atom, no trace-meet edge, HU_0 fails off J). worker vrf390 agrees | `s388_jdb_hu0_k2_c7_18`, `s388_jtmh_none_k2_c6_3`, `_c6_6` §34.3z³⁸⁸ |
 | RegionGlue run-position guards (§34.3z³⁸⁹): RegionJoinTop with region HT only at edges whose source is / is not a change target (RGC / RGN), whose target is a change source (RGD) / not a change target (RGO), doubly interior (RGM), carried (RGS: some S-edge p → c with t ≤ p) or run heads (RGH) | RGS: S = [8,14,15,16,19,22,24] on #14, J = 66 ≠ 67, pins only at run heads (ej392 NCCS SAT 2288 s, cc400 FIX SAT, vrf391). Others by stored models: s386_jte (RGC, RGM, RGH), s381_targetpin_cc (RGC, RGD, RGH), s378_edgejoinbridge (RGN), s386_jt4 (RGO, RGH) | `s389_rgs_hu0_k2_c718_14` §34.3z³⁸⁹ |
 | RunGlueHub(2) (RGSH): HU_0 ∧ region HT at carried edges only ⟹ T_u = ⊤ (hub form of RGS) | brief R1 cc401 #14 SAT 4963 s: change-free triangle S = [14,15,18,19,20,24], atoms 1, 6, 7, J = T_joint = T_u = 66 < 67, pins only at the three heads; worker vrf393 agrees. Unsat on #18 (R3) | `s390_rgsh_hu0_k2_c718_14` §34.3z³⁹⁰ |
+| OneAtomClean(2): TriangleRegion's world; region HT at every edge of one edge atom only ⟹ J = ⊤ | closure 6 12 9 8 #1: S = [9,11,12,14], atom 1 clean, atom 6 pinned at all edges incl. carried, J = 23 < 24 (cc402 OA1, vrf393) | `s391_oa1_none_k2_c6_1` §34.3z³⁹¹ |
 | NCR(2) (no change edge, region HT, no world ⟹ J = ⊤), its hub form, HBC(2) (JTMUB with HB only at change edges) | closure 6 12 9 8 #2: 4-atom square S = [6,7,8,9], region-clean, J = u = 18 < 23 (T_u = 23, resp. 18), HU_0 fails; brief vrf392, worker vrf393 | `s390_ncr_none_k2_c6_2`, `s390_ncrhub_none_k2_c6_2` §34.3z³⁹⁰ |
 | Hub forms of the localizations (brief run 54 F2): refuted for RGH, RGC, RGD, JTMb (s381_targetpin_cc, T_u = 61 < 62), RGN (s378, T_u = 61), RGS (b390_rgsh); NOT refuted by their banked models for JT4, RGO (s386_jt4), JTE/JTX/JTLJ, RGM (s386_jte), whose T_u = ⊤ | replay over minimal sets (brief390/runs/replay390_all.txt; samples) | §34.3z³⁹⁰ |
 | UJoin(2), ULine(2) in the relaxed world: some edge join (line) lies above u | cc382 UJN SAT 6768 s on closure 7 22 11 20 #18: 5-cycle [8,10,16,15,19], traces 3,4,4,3,3 span v_C (h 2) < u (h 3); vrf382, vrf382w | `s382_ujoin_hu0_k2_c722_18` §34.3z³⁸² |
@@ -479,7 +481,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                                    missing on #18 and #14 (HingeGlue unsat there), §³⁹⁰]
                                    ⟹ RegionHubPrefixTop(2) (RHP) [P hubPrefixTop_of_joinTop], the rung actually read
                                    ⟸ (on change-free sets with ≤ 3 atoms) TriangleRegion(2), no world [O, 2 enc with power #14,
-                                   silent #18, vacuous width 23, §³⁹⁰]; with ≥ 4 atoms HU_0 is needed [R s390_ncr*];
+                                   silent #18, vacuous width 23, §³⁹⁰] ⟸ OneHead(2) (carried edges + one head) [O, 2 enc
+                                   with power #14, §³⁹¹; zero heads R s390_rgsh; one clean atom alone R s391_oa1]; with ≥ 4 atoms HU_0 is needed [R s390_ncr*];
                                    TA2(2) (HU_0 ∧ region HT ⟹ ≥ 3 edge atoms) [O, 2 enc with power #14, §³⁹⁰] leaves as open
                                    minimal cases: triangles, change-free ≥ 4 atoms, change edges with ≥ 3 atoms.
                                    Carried-only with T_u (RGSH) [R s390_rgsh]
@@ -827,6 +830,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
     brief390: **cc401** (+ RGSH, HGL, NCR, NCS, HBC, TA2, TA3, NC3; CONC=J/hub/joint), vrf392 (independent lattice code
     lat390.py), replay390/bankcand390/tri390/junc390/absorb390 (bank tools, samples). verdict390: **ej393** (+ NCC3, NCT2,
     NCT3, order encoding), **ej394** (+ NCV3 vacuity), vrf393.
+    direct391: **ej395** (+ NCH0/NCH1/NCH2 head counts, order), ej396 (+ NCK0 heads only), **cc402** (+ OH1, OA1, one-hot).
     cc8–cc20 (verdict375–direct379): world flags BRm, BTN/BCN, EJB/EJL, EJBc, EJF/EJFl (cc19, k-general), EJFs (cc20).
   - cc6 (direct368, +AB0), cc7 (direct369, +RUj), **tg.py** (verdict370 = cc7 + TGm/EGm/M3m/M1m/M0m: induced m-cycle by one-hot positions, t forced to be the exact meet at height k − 2; k = 3 runs take 1–1.7 h per column pair).
   - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
@@ -834,7 +838,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁹⁰ (verdict on brief run 54: TriangleRegion)
+## 8. NEXT — after §34.3z³⁹¹ (direct round: OneHead)
 
 - §34.3z³⁸⁶–³⁸⁷: TraceLineJoinTop(2), then TraceHingeJoinTop(2) (HT at t only above the source line of each S-edge whose
   meet holds t; HU_0 needed; the acyclicity clause unused).
@@ -854,12 +858,14 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   ⟹ ≥ 3 edge atoms) two encodings on #14; RunGlueHub and NCR/HBC refuted; RHP named as the rung read. #18 and #14 have
   no room in the hinge-output direction (HingeGlue unsat on both).
 
-Next round: **direct round on the triangle step** of TriangleRegion(2): the 6-cycle j₃₁ → a → j₁₂ → b → j₂₃ → c → j₃₁
-with junctions j_ab = t_a ⊔ t_b ≤ u. In contradiction mode, absorb the opposite interior row at one junction x
-(d ≤ F(x,P_x) ⊔ λ_x, P_x the least F_x-prefixed bound of all lines), then `land_capture_row` at s = x. `certCover_region`
-gives P_x ≤ F(x,P_x) ⊔ x ⊔ d; what is missing is removing d. The step must use region HT at the heads (b390_rgsh) and at
-carried edges beyond their outputs (s388_hingeglue). First an exact check of which junction and which region instances
-the absorption needs, then Lean for the 6-cycle.
+- §34.3z³⁹¹ (direct): TriangleRegion needs exactly one clean run head beyond the carried edges: OneHead(2) holds in two
+  encodings with power on #14; zero heads fails (s390_rgsh); one clean atom without the others' carried edges fails
+  (s391_oa1).
+
+Next round: **direct round, Lean on OneHead(2) for the 6-cycle triangle** j₃₁ → a → j₁₂ → b → j₂₃ → c → j₃₁. Use the
+clean head (c, e, t): `hingeK_U` gives a cell below e; propagate along each run with its clean carried edges
+(`runCover_region`) and close at the junctions (`certCover_region`); the missing step is still removing the opposite
+row d at a junction. If the Lean attempt adds no rung, brief run 55 on OneHead.
 
 Owed:
 0. JTMUB and JDO on #14 in a second encoding; a lattice where JTMU's hypothesis has models beyond #18 and #14 and HingeGlue

@@ -1,0 +1,8 @@
+'Mordor.OrbitHeight.two_rows_line_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.interior_row_not_le_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.planeCap_head_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.planeCap_head_false_land' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.triangle6_head_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.jointPrefixTop_of_Q_top' depends on axioms: [propext, Quot.sound]
+'Mordor.OrbitHeight.triangle6_jointPrefixTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

@@ -1,0 +1,39 @@
+s390_rgsh_hu0_k2_c718_14.json cyc [14, 15, 18, 24, 20, 19] lines [36, 34, 45, 43, 37, 41] J 66 h 6 top 67 Pi 42 h 3 u 42 h 3 Tjoint 66
+   atom 1 {'rows': [14, 15, 19], 'Jt': 66, 'hJt': 6, 'Qt': 66, 'hQt': 6, 'FtQ': 42, 'hFtQ': 3, 'Dt': 42, 'hDt': 3, 'DleqPi': True, 'PileqD': True, 'FtJ': 42, 'FtTop': 42}
+   atom 6 {'rows': [15, 18, 24], 'Jt': 66, 'hJt': 6, 'Qt': 66, 'hQt': 6, 'FtQ': 42, 'hFtQ': 3, 'Dt': 42, 'hDt': 3, 'DleqPi': True, 'PileqD': True, 'FtJ': 42, 'FtTop': 42}
+   atom 7 {'rows': [24, 20, 19], 'Jt': 66, 'hJt': 6, 'Qt': 66, 'hQt': 6, 'FtQ': 42, 'hFtQ': 3, 'Dt': 42, 'hDt': 3, 'DleqPi': True, 'PileqD': True, 'FtJ': 42, 'FtTop': 42}
+   edge ((14, 15, 1), 'carried', True, 0)
+   edge ((15, 18, 6), 'HEAD', False, 1)
+   edge ((18, 24, 6), 'carried', True, 0)
+   edge ((19, 14, 1), 'HEAD', False, 1)
+   edge ((20, 19, 7), 'carried', True, 0)
+   edge ((24, 20, 7), 'HEAD', False, 1)
+   junction x, atoms, P_x, h, F(x,P_x), h, F<=Pi: (15, [1, 6], 66, 6, 56, 4, False)
+   junction x, atoms, P_x, h, F(x,P_x), h, F<=Pi: (24, [6, 7], 66, 6, 54, 4, False)
+   junction x, atoms, P_x, h, F(x,P_x), h, F<=Pi: (19, [1, 7], 66, 6, 59, 4, False)
+s389_rgs_hu0_k2_c718_14.json cyc [14, 15, 16, 24, 22, 19] lines [36, 32, 43, 45, 38, 41] J 66 h 6 top 67 Pi 42 h 3 u 42 h 3 Tjoint 66
+   atom 1 {'rows': [14, 15, 19], 'Jt': 66, 'hJt': 6, 'Qt': 66, 'hQt': 6, 'FtQ': 42, 'hFtQ': 3, 'Dt': 42, 'hDt': 3, 'DleqPi': True, 'PileqD': True, 'FtJ': 42, 'FtTop': 54}
+   atom 6 {'rows': [15, 16, 24], 'Jt': 66, 'hJt': 6, 'Qt': 66, 'hQt': 6, 'FtQ': 42, 'hFtQ': 3, 'Dt': 42, 'hDt': 3, 'DleqPi': True, 'PileqD': True, 'FtJ': 42, 'FtTop': 54}
+   atom 7 {'rows': [24, 22, 19], 'Jt': 66, 'hJt': 6, 'Qt': 66, 'hQt': 6, 'FtQ': 42, 'hFtQ': 3, 'Dt': 42, 'hDt': 3, 'DleqPi': True, 'PileqD': True, 'FtJ': 42, 'FtTop': 42}
+   edge ((14, 15, 1), 'carried', True, 0)
+   edge ((15, 16, 6), 'HEAD', False, 1)
+   edge ((16, 24, 6), 'carried', True, 0)
+   edge ((19, 14, 1), 'HEAD', False, 1)
+   edge ((22, 19, 7), 'carried', True, 0)
+   edge ((24, 22, 7), 'HEAD', False, 1)
+   junction x, atoms, P_x, h, F(x,P_x), h, F<=Pi: (15, [1, 6], 67, 7, 64, 5, False)
+   junction x, atoms, P_x, h, F(x,P_x), h, F<=Pi: (24, [6, 7], 66, 6, 56, 4, False)
+   junction x, atoms, P_x, h, F(x,P_x), h, F<=Pi: (19, [1, 7], 66, 6, 59, 4, False)
+s377_dualab_bcn_k2_c718_14.json cyc [8, 15, 17, 24, 22, 19] lines [32, 33, 44, 45, 38, 37] J 67 h 7 top 67 Pi 42 h 3 u 42 h 3 Tjoint 67
+   atom 1 {'rows': [8, 15, 19], 'Jt': 64, 'hJt': 5, 'Qt': 64, 'hQt': 5, 'FtQ': 32, 'hFtQ': 3, 'Dt': 32, 'hDt': 3, 'DleqPi': False, 'PileqD': False, 'FtJ': 54, 'FtTop': 54}
+   atom 6 {'rows': [15, 17, 24], 'Jt': 65, 'hJt': 5, 'Qt': 65, 'hQt': 5, 'FtQ': 44, 'hFtQ': 3, 'Dt': 44, 'hDt': 3, 'DleqPi': False, 'PileqD': False, 'FtJ': 55, 'FtTop': 55}
+   atom 7 {'rows': [24, 22, 19], 'Jt': 66, 'hJt': 6, 'Qt': 66, 'hQt': 6, 'FtQ': 38, 'hFtQ': 3, 'Dt': 38, 'hDt': 3, 'DleqPi': False, 'PileqD': False, 'FtJ': 56, 'FtTop': 56}
+   edge ((8, 15, 1), 'carried', True, 0)
+   edge ((15, 17, 6), 'HEAD', True, 0)
+   edge ((17, 24, 6), 'carried', True, 0)
+   edge ((19, 8, 1), 'HEAD', True, 0)
+   edge ((22, 19, 7), 'carried', True, 0)
+   edge ((24, 22, 7), 'HEAD', True, 0)
+   junction x, atoms, P_x, h, F(x,P_x), h, F<=Pi: (15, [1, 6], 67, 7, 64, 5, False)
+   junction x, atoms, P_x, h, F(x,P_x), h, F<=Pi: (24, [6, 7], 67, 7, 65, 5, False)
+   junction x, atoms, P_x, h, F(x,P_x), h, F<=Pi: (19, [1, 7], 67, 7, 66, 6, False)

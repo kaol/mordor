@@ -1,0 +1,28 @@
+§34.3z³⁹³ verdict round on brief run 55 (brief393). Worker encodings: cc407.py (one-hot, = direct391/cc404.py + PC
+columns written from the brief's statement), vrf396.py (= direct391/vrf394.py + Q_t, output at Q_t, D_t, Pi, cap, min1,
+monotonicity). The brief's own order encoding ej403.py was re-run unchanged (copied here) for its untested runs.
+
+Audit of the brief's counterexamples (vrf396.py, brute force, independent of the brief's vrf395/lat393):
+  s393_outputq (cex b393_outputq, closure 7 22 11 20 #18, w23): S = [8,12,16,18,19,20] min1, change-free, edge atoms
+    3,4,6, J = 67 != 68; every carried output at Q_t holds (HOQ), heads (19,18,6), (20,16,4) have outputs -> OutputQ(2)
+    and OutputHead(2) REFUTED. The carried edge (8,19,3) has a region pin (52): outside OneHead's world.
+  s393_outputqj (cex b393_outputqj, w23): 10-row S, not min1, J_t = J = 67 for all three atoms, heads with HOQ ->
+    OutputQJ(2) REFUTED.
+  s393_planecap_all (cex b393_planecap_all, #14): min1 6-cycle, carried edges region-clean, atoms 1, 6 capped
+    (D = 19, 15), atom 7: J_7 = J = 66, Q_7 = 67 = top, D_7 = 55 (h 4) -> PlaneCap at every atom REFUTED.
+
+cc407 calibration (FIX, closure 7 18 10 20 #14, samples):
+  b390_rgsh: PCH SAT; all atoms capped (D_t = 42 = Pi = u); PCE, PCQ unsat; PCEt, PCQt unsat (J != top there).
+  s393_planecap_all: PCH SAT; atoms 1, 6 capped, atom 7 Q = top; PCE, PCQ unsat.
+  s377_dualab_bcn: J = top: PCH unsat; PCEt, PCQt SAT (D_t = 32, 44, 38, no atom capped).
+Small corpus closure 6 12 9 8: PCH unsat on 8/8 (vacuous, as for TriangleRegion).
+
+Exact runs:
+  PlaneCapE(2)  #14  cc407 PCE (one-hot)   unsat 7037 s   | brief ej403 NCPE (order) unsat 1690 s   -> 2 enc, power (PCH models; PCEt fails on s377)
+  PlaneCapQ(2)  #14  cc407 PCQ (one-hot)   unsat 7048 s   | ej403 NCPQ (order, re-run here) unsat 1900 s -> 2 enc, power (PCQt fails on s377)
+  OutputQJ_min's hypothesis (no head)  w23  ej403 NCQ0Jm  unsat 1620 s  -> OutputQJ_min VACUOUS on w23 (brief's R5 unsat is silent)
+  PlaneCap's world (PCH) w23  cc407  unsat 7340 s  -> PlaneCapE/Q VACUOUS on closure 7 22 11 20 #18 (one encoding)
+  OneHead(2) w23  direct391/cc404 OH1  unsat 7658 s  -> silent (world's models there not established). A duplicate launch
+    of the same run was started at 18:25 by mistake (a ps pattern missed the first process) and killed unfinished; the
+    log line is the first process's.
+fix_cc407_calibration_c718_14.json: the FIX calibration models (b390_rgsh, s393_planecap_all, s377_dualab_bcn).

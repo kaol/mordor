@@ -1,0 +1,10 @@
+VERDICTS (True = the hypothesis holds and the conclusion fails, i.e. a counterexample):
+  OutputQ    (carried outputs at Q_t, >= 1 head output): False
+  OutputHead (carried HOall, >= 1 head HOall)          : False
+  OutputQJ   (OutputQ + J_t = J all edge atoms)         : False
+  OutputQJ_min (the same, S min1)                       : False
+  OneHead    (carried region-clean, >= 1 clean head)    : False
+  RunJoinEq  (carried region-clean, some J_t != J)      : False
+  PlaneCap CF_R (min1, carried region-clean, not CF3)  : True
+  PlaneCapJ CF_J (min1, carried outputs, RJ, not CF3)  : True
+  hypothesis worlds: carried-out True | carried-region True | RJ True

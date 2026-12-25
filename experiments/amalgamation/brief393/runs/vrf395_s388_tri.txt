@@ -1,0 +1,20 @@
+S [8, 12, 16, 18, 19, 20] lines [35, 28, 33, 37, 36, 41] succ-closed True min1 True change edges [] edge atoms [3, 4, 6] Pi 38 h(Pi) 3 J 67 h(J) 6 top 68 u 38
+  atom 3: J_t 62 (=J: False) Q_t 62 D_t 19 h 2 CF True CF3 True
+  atom 4: J_t 63 (=J: False) Q_t 63 D_t 33 h 3 CF False CF3 False
+  atom 6: J_t 64 (=J: False) Q_t 64 D_t 37 h 3 CF False CF3 False
+  edge (8,19,3) carried pins [52] out@Q_t True HOall True
+  edge (12,8,3) HEAD pins [52] out@Q_t False HOall False
+  edge (16,12,4) carried pins [] out@Q_t True HOall True
+  edge (18,20,6) carried pins [] out@Q_t True HOall True
+  edge (19,18,6) HEAD pins [] out@Q_t True HOall True
+  edge (20,16,4) HEAD pins [] out@Q_t True HOall True
+VERDICTS (True = the hypothesis holds and the conclusion fails, i.e. a counterexample):
+  OutputQ    (carried outputs at Q_t, >= 1 head output): True
+  OutputHead (carried HOall, >= 1 head HOall)          : True
+  OutputQJ   (OutputQ + J_t = J all edge atoms)         : False
+  OutputQJ_min (the same, S min1)                       : False
+  OneHead    (carried region-clean, >= 1 clean head)    : False
+  RunJoinEq  (carried region-clean, some J_t != J)      : False
+  PlaneCap CF_R (min1, carried region-clean, not CF3)  : False
+  PlaneCapJ CF_J (min1, carried outputs, RJ, not CF3)  : False
+  hypothesis worlds: carried-out True | carried-region False | RJ False

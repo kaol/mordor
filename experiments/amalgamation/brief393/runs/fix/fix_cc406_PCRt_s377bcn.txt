@@ -1,0 +1,11 @@
+cc406 alias PCRt -> OH1 ['cf', 'min1', 'noJ', 'nohead']
+brief390 cc401: CONC = J (J: SAT needs lines below z != top; hub: z also F_u-prefixed, u = F(0,top), i.e. T_u != top; joint: z F_t-prefixed for every trace atom, i.e. T_joint != top). New columns: RGSH = RGS (region HT only at carried trace-meet edges) with CONC hub; HGL = HU0-world HO (every hinge output e <= F(t,T) v t at every F_t-prefixed T >= lam_c v lam_e of every trace-meet edge) with J exact != top; NCR = RGU (full region HT) plus: S has no change edge; NCS = RGS plus no change edge (mutant of NCR); HBC = RGU plus HB only at change edges (run world none); TA2 = RGV (HU0, nonempty successor-closed S, full region HT, NO J condition) plus: the trace-meet S-edges carry at most 2 distinct atoms (SAT refutes AtomTriangle(2)); TA3 = the same with at most 3 (mutant); NC3 = NCR (full region HT, no change edge, J exact != top) plus at most 3 edge atoms (run world none: SAT refutes TriangleNoWorld(2)).
+k 2 cols ['OH1'] world none corpus ['closure', '7', '18', '10', '20'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+    edge atoms=[1, 6, 7]
+    T_u=67 T_joint=67 trace atoms=[1, 6, 7]
+    heads (edge, pinned)=[((15, 17, 6), False), ((19, 8, 1), False), ((24, 22, 7), False)]
+    change edges=[] region pins at=[]
+    S=[8, 15, 17, 19, 22, 24] lines=[32, 33, 44, 37, 38, 45] J=67 u=42 h(u)=3 trace-meet edges=[(8, 15, 1), (15, 17, 6), (17, 24, 6), (19, 8, 1), (22, 19, 7), (24, 22, 7)]
+    brief393: alias=PCRt EA=[1, 6, 7] Pi=42 h=3 J=67 top=67 J_t={1: 64, 6: 65, 7: 66} Q_t={1: 64, 6: 65, 7: 66} D_t={1: 32, 6: 44, 7: 38}
+  #14 n=68 H=7 OH1:SAT(rows=[8, 9, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 24]) 14s
+TOTAL {('OH1', 'SAT'): 1}

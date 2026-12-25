@@ -1,0 +1,10 @@
+ej403 alias NCP0 -> NCO3 ['cf', 'min1', 'nohead']
+k 2 cols ['NCO3'] corpus ['closure', '7', '22', '11', '20']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    edge atoms=[3, 4, 6]
+    heads (edge, pinned)=[((12, 8, 3), True), ((19, 18, 6), False), ((20, 16, 4), False)]
+    brief393: alias=NCP0 EA=[3, 4, 6] Pi=38 h=3 J=67 top=68 J_t={3: 62, 4: 63, 6: 64} Q_t={3: 62, 4: 63, 6: 64} D_t={3: 19, 4: 33, 6: 37} h(D_t)={3: 2, 4: 3, 6: 3}
+    u=38 h(u)=3 S=[8, 12, 16, 18, 19, 20] lines=[35, 28, 33, 37, 36, 41] join=67
+  [N=] #18 n=69 H=7 w=23 NCO3:SAT(X=[] sinks=[] good=[8, 10, 11, 13, 15, 18, 21, 23]) 17s
+TOTAL {('N', 'NCO3', 'SAT'): 1}

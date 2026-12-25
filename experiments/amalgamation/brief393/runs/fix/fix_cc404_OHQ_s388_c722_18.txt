@@ -1,0 +1,9 @@
+brief390 cc401: CONC = J (J: SAT needs lines below z != top; hub: z also F_u-prefixed, u = F(0,top), i.e. T_u != top; joint: z F_t-prefixed for every trace atom, i.e. T_joint != top). New columns: RGSH = RGS (region HT only at carried trace-meet edges) with CONC hub; HGL = HU0-world HO (every hinge output e <= F(t,T) v t at every F_t-prefixed T >= lam_c v lam_e of every trace-meet edge) with J exact != top; NCR = RGU (full region HT) plus: S has no change edge; NCS = RGS plus no change edge (mutant of NCR); HBC = RGU plus HB only at change edges (run world none); TA2 = RGV (HU0, nonempty successor-closed S, full region HT, NO J condition) plus: the trace-meet S-edges carry at most 2 distinct atoms (SAT refutes AtomTriangle(2)); TA3 = the same with at most 3 (mutant); NC3 = NCR (full region HT, no change edge, J exact != top) plus at most 3 edge atoms (run world none: SAT refutes TriangleNoWorld(2)).
+k 2 cols ['OHQ'] world none corpus ['closure', '7', '22', '11', '20'] part None | SAT meanings: HBU = a cycle and no bridge below u=F(⊥,⊤) (refutes HubBridge); HBS = no bridge strictly below u (mutant); UBR = a cycle and u not a bridge (mutant); UJN = succ-closed S, no S-edge join above u, no cycle above an atom (refutes UJoin); ULN = no S-line above u (mutant ULine); UJB = succ-closed S in which no S-edge has u <= J and a bridge <= J (refutes UJB: some u-carrying edge is not bare); CY = a cycle exists; UFL = a cycle and F(u,⊤) ≠ ⊤ (refutes FullU)
+    edge atoms=[3, 4, 6]
+    T_u=67 T_joint=67 trace atoms=[3, 4, 6]
+    heads (edge, HO)=[((12, 8, 3), False), ((19, 18, 6), True), ((20, 16, 4), True)]
+    change edges=[] region pins at=[(8, 19, 3), (12, 8, 3)]
+    S=[8, 12, 16, 18, 19, 20] lines=[35, 28, 33, 37, 36, 41] J=67 u=38 h(u)=3 trace-meet edges=[(8, 19, 3), (12, 8, 3), (16, 12, 4), (18, 20, 6), (19, 18, 6), (20, 16, 4)]
+  #18 n=69 H=7 OHQ:SAT(rows=[8, 9, 12, 15, 16, 18, 19, 20, 21]) 20s
+TOTAL {('OHQ', 'SAT'): 1}

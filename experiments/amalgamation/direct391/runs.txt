@@ -20,3 +20,28 @@ ej396.py: NCK0  region HT only at heads           #14 SAT 119 s, degenerate: one
 
 Verdicts: OneHead(2) new conjecture (strictly above TriangleRegion), two encodings with power on #14; OneAtomClean
 refuted; heads-only degenerate.
+
+§34.3z³⁹² direct round (same directory): what OneHead(2) uses. World as above (no world, change-free, <= 3 edge atoms, J != top).
+Hinge OUTPUT at (c,e,t): e <= F(t,T) v t at F_t-prefixed T >= lam_c v lam_e (what region HT gives, hingeK_U).
+  outputs at every such T, carried edges + one head:
+    ej397 NCO1 (order)  #14 unsat 2075 s;  cc403 OHO (one-hot)  #14 unsat 5881 s   -> OutputHead(2), 2 enc
+    fixed-model check: b390_rgsh and the NCH0 model fail the head outputs at all three heads (OHO unsat 15 s each)
+  outputs only at T = P_t (least F_t-prefixed bound of ALL lines of S):
+    ej398 NCO2  closure 6 12 9 8: SAT 2/8; #3 S = [5,6,7,10], atoms 3, 4, carried outputs over 4 fail below P_4 = top;
+    vrf394 agrees -> REFUTED (the P_t localization; banked? no: two-atom model, outputs only; recorded here)
+  outputs only at T = Q_t (least F_t-prefixed bound of the lines of the S-rows above t; the one-atom proof's element):
+    ej399 NCO3 (order)  #14 unsat 1974 s;  cc404 OHQ (one-hot)  #14 unsat 7004 s   -> OutputQ(2), 2 enc
+    mutant OHZ (no head) SAT on fixed b390_rgsh (14 s): calibrated
+RunJoinEq(2): carried edges region-clean (NCH0 world) => every EDGE atom's run join J_t (join of the lines of the S-rows
+above t) equals J:
+    ej400 NCJ0 with trace atoms (not edge atoms): #14 SAT 1187 s, J_2 = 43 for a non-edge trace atom 2 (edge atoms 1,6,7
+    all have J_t = J = 66): malformed, superseded
+    ej401 NCJ0 (edge atoms, order) #14 unsat 2575 s;  cc405 OJ0 (one-hot) #14 unsat 7001 s   -> 2 enc
+    mutants: no region HT (ej402 NCJN, cc405 OJN): closure 6 12 9 8 SAT 2/8 in BOTH encodings (same #3, #6), vrf394
+    agrees on #3 (J_4 = 19 < J = 22), banked s392_runjoin_noht_k2_c6_3; J != top dropped: s377_dualab_bcn (#14,
+    region-clean, J = top, J_t = 64, 65, 66) -> power on #14
+Samples (not evidence): in the J = top region-clean triangles Q_t = J_t of heights 5, 5, 6, distinct; in the J != top
+mutant every J_t = J (a coatom) and F(t, Q_t) = u = t1 v t6 v t7 for all three atoms, so every head output fails.
+Observation (by hand): from the head output a <= F(t1,Q1) v t1 and the carried output, closure at row j12 needs only
+j31 <= F(t1,Q1) v L(j12); that absorption derives the contradiction WITHOUT J != top, so it fails in every real triangle
+(region-clean J = top triangles exist): any proof of OneHead must use J != top, e.g. through RunJoinEq.

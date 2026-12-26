@@ -1,0 +1,45 @@
+== s394_fjpl_none_k2_c718_14.json  
+  S [11, 12, 14, 19, 22, 24] lines [26, 39, 31, 41, 45, 42] J 66 (h 6) top 67 u 66 Pi 38 (h 3) edge atoms [1, 4, 7]
+  W_PC clauses {'min1': True, 'change_free': True, 'atoms_le3': True, 'J_ne_top': True, 'carried_clean': False}
+  carried [(12, 22, 4), (14, 11, 1), (24, 19, 7)] pinned [(12, 22, 4, [57]), (14, 11, 1, [47])]
+  heads [(11, 12, 4, [47, 63]), (19, 14, 1, [63]), (22, 24, 7, [56])]
+  atom 1: J pref True F(t,J) 1 (h 1) FJcap True head outputs at J hold at [] Q_t 63 QJ False prev [7] next [4] clean: own False prev True next False others False
+  atom 4: J pref True F(t,J) 4 (h 1) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [1] next [7] clean: own False prev False next True others False
+  atom 7: J pref True F(t,J) 42 (h 3) FJcap False head outputs at J hold at [(22, 24)] Q_t 66 QJ True prev [4] next [1] clean: own True prev False next False others False
+  FAILURES (candidate: atoms where hypothesis holds and conclusion fails): {'FJloc': [7], 'FJoutJloc': [7], 'HGloc': [7]}
+== s394_fjpo_none_k2_c718_14.json  
+  S [8, 12, 14, 19, 20, 24] lines [26, 39, 29, 41, 43, 42] J 66 (h 6) top 67 u 63 Pi 37 (h 3) edge atoms [1, 2, 7]
+  W_PC clauses {'min1': True, 'change_free': True, 'atoms_le3': True, 'J_ne_top': True, 'carried_clean': False}
+  carried [(12, 20, 2), (14, 8, 1), (24, 19, 7)] pinned [(14, 8, 1, [47])]
+  heads [(8, 12, 2, [47, 63]), (19, 14, 1, [63]), (20, 24, 7, [54])]
+  atom 1: J pref True F(t,J) 11 (h 2) FJcap False head outputs at J hold at [] Q_t 63 QJ False prev [7] next [2] clean: own False prev True next True others True
+  atom 2: J pref True F(t,J) 7 (h 1) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [1] next [7] clean: own True prev False next True others False
+  atom 7: J pref True F(t,J) 1 (h 1) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [2] next [1] clean: own True prev True next False others False
+  FAILURES (candidate: atoms where hypothesis holds and conclusion fails): {'FJoth': [1]}
+== s393_planecap_all_none_k2_c718_14.json  
+  S [14, 15, 16, 19, 22, 24] lines [41, 36, 32, 38, 45, 43] J 66 (h 6) top 67 u 42 Pi 42 (h 3) edge atoms [1, 6, 7]
+  W_PC clauses {'min1': True, 'change_free': True, 'atoms_le3': True, 'J_ne_top': True, 'carried_clean': True}
+  carried [(14, 19, 1), (16, 15, 6), (22, 24, 7)] pinned []
+  heads [(15, 14, 1, [59]), (19, 22, 7, [56]), (24, 16, 6, [54])]
+  atom 1: J pref True F(t,J) 7 (h 1) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [6] next [7] clean: own True prev True next True others True
+  atom 6: J pref True F(t,J) 1 (h 1) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [7] next [1] clean: own True prev True next True others True
+  atom 7: J pref False F(t,J) 17 (h 2) FJcap False head outputs at J hold at [] Q_t 67 QJ True prev [1] next [6] clean: own True prev True next True others True
+  FAILURES (candidate: atoms where hypothesis holds and conclusion fails): {}
+== s390_rgsh_hu0_k2_c718_14.json  
+  S [14, 15, 18, 19, 20, 24] lines [36, 34, 45, 41, 37, 43] J 66 (h 6) top 67 u 42 Pi 42 (h 3) edge atoms [1, 6, 7]
+  W_PC clauses {'min1': True, 'change_free': True, 'atoms_le3': True, 'J_ne_top': True, 'carried_clean': True}
+  carried [(14, 15, 1), (18, 24, 6), (20, 19, 7)] pinned []
+  heads [(15, 18, 6, [56]), (19, 14, 1, [59]), (24, 20, 7, [54])]
+  atom 1: J pref True F(t,J) 42 (h 3) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [7] next [6] clean: own True prev True next True others True
+  atom 6: J pref True F(t,J) 42 (h 3) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [1] next [7] clean: own True prev True next True others True
+  atom 7: J pref True F(t,J) 42 (h 3) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [6] next [1] clean: own True prev True next True others True
+  FAILURES (candidate: atoms where hypothesis holds and conclusion fails): {}
+== s377_dualab_bcn_k2_c718_14.json  
+  S [8, 15, 17, 19, 22, 24] lines [32, 33, 44, 37, 38, 45] J 67 (h 7) top 67 u 42 Pi 42 (h 3) edge atoms [1, 6, 7]
+  W_PC clauses {'min1': True, 'change_free': True, 'atoms_le3': True, 'J_ne_top': False, 'carried_clean': True}
+  carried [(8, 15, 1), (17, 24, 6), (22, 19, 7)] pinned []
+  heads [(15, 17, 6, []), (19, 8, 1, []), (24, 22, 7, [])]
+  atom 1: J pref True F(t,J) 54 (h 4) FJcap False head outputs at J hold at [(19, 8)] Q_t 64 QJ False prev [7] next [6] clean: own True prev True next True others True
+  atom 6: J pref True F(t,J) 55 (h 4) FJcap False head outputs at J hold at [(15, 17)] Q_t 65 QJ False prev [1] next [7] clean: own True prev True next True others True
+  atom 7: J pref True F(t,J) 56 (h 4) FJcap False head outputs at J hold at [(24, 22)] Q_t 66 QJ False prev [6] next [1] clean: own True prev True next True others True
+  FAILURES (candidate: atoms where hypothesis holds and conclusion fails): {'FJ_noJ': [1, 6, 7], 'HG_noJ': [1, 6, 7]}

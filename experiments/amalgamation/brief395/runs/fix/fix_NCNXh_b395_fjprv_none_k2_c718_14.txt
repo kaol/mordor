@@ -1,0 +1,14 @@
+ej403 alias NCNXh -> NCH0 ['fjp', 'hyp', 'min1', 'nxt']
+k 2 cols ['NCH0'] corpus ['closure', '7', '18', '10', '20']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    edge atoms=[1, 6, 7]
+    heads (edge, pinned)=[((15, 16, 6), True), ((19, 14, 1), True), ((24, 22, 7), True)]
+    brief393: alias=NCNXh EA=[1, 6, 7] Pi=42 h=3 J=66 top=67 J_t={1: 66, 6: 66, 7: 66} Q_t={1: 66, 6: 66, 7: 66} D_t={1: 15, 6: 43, 7: 7} h(D_t)={1: 2, 6: 3, 7: 1}
+    §394: J=66 (t, F(t,J), J prefixed, F(t,J) v t v Pi capped)=[(1, 6, True, True), (6, 20, True, False), (7, 0, True, True)]
+    brief395: carried pinned edges=[(22, 19, 7)] NX={1: [6], 6: [7], 7: [1]}
+    §394: atoms with a carried region pin=[7]
+    brief395 hyp: atoms satisfying the localized hypothesis=[1]
+    u=66 h(u)=6 S=[14, 15, 16, 19, 22, 24] lines=[36, 32, 43, 41, 38, 45] join=66
+  [N=] #14 n=68 H=7 w=21 NCH0:SAT(X=[] sinks=[] good=[12]) 19s
+TOTAL {('N', 'NCH0', 'SAT'): 1}

@@ -1,0 +1,48 @@
+== b395_fjoutj_none_k2_c718_14.json  
+  S [11, 14, 18, 19, 20, 22] lines [34, 31, 45, 41, 37, 39] J 66 (h 6) top 67 u 63 Pi 38 (h 3) edge atoms [1, 4, 7]
+  W_PC clauses {'min1': True, 'change_free': True, 'atoms_le3': True, 'J_ne_top': True, 'carried_clean': False}
+  carried [(14, 11, 1), (18, 22, 4), (20, 19, 7)] pinned [(14, 11, 1, [53]), (18, 22, 4, [57]), (20, 19, 7, [63])]
+  heads [(11, 18, 4, [56]), (19, 14, 1, [63]), (22, 20, 7, [63])]
+  atom 1: J pref True F(t,J) 4 (h 1) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [7] next [4] clean: own False prev False next False others False
+  atom 4: J pref True F(t,J) 7 (h 1) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [1] next [7] clean: own False prev False next False others False
+  atom 7: J pref True F(t,J) 8 (h 2) FJcap False head outputs at J hold at [(22, 20)] Q_t 63 QJ False prev [4] next [1] clean: own False prev False next False others False
+  FAILURES (candidate: atoms where hypothesis holds and conclusion fails): {'FJoutJ': [7], 'FJoutJloc': [7]}
+None n 68 S [11, 14, 18, 19, 20, 22] lines [34, 31, 45, 41, 37, 39] J 66 top 67 u 63 change [] edge atoms [1, 4, 7]
+   (11,18,4) HEAD pins [56] HOall False HOQ False P_t 66 HOP False
+   (14,11,1) carried pins [53] HOall False HOQ True P_t 66 HOP True
+   (18,22,4) carried pins [57] HOall False HOQ True P_t 66 HOP True
+   (19,14,1) HEAD pins [63] HOall False HOQ False P_t 66 HOP False
+   (20,19,7) carried pins [63] HOall False HOQ False P_t 66 HOP True
+   (22,20,7) HEAD pins [63] HOall False HOQ False P_t 66 HOP True
+== b395_fjprv_none_k2_c718_14.json  
+  S [14, 15, 16, 19, 22, 24] lines [36, 32, 43, 41, 38, 45] J 66 (h 6) top 67 u 66 Pi 42 (h 3) edge atoms [1, 6, 7]
+  W_PC clauses {'min1': True, 'change_free': True, 'atoms_le3': True, 'J_ne_top': True, 'carried_clean': False}
+  carried [(14, 15, 1), (16, 24, 6), (22, 19, 7)] pinned [(22, 19, 7, [63])]
+  heads [(15, 16, 6, [54]), (19, 14, 1, [59]), (24, 22, 7, [56])]
+  atom 1: J pref True F(t,J) 6 (h 1) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [7] next [6] clean: own True prev False next True others False
+  atom 6: J pref True F(t,J) 20 (h 2) FJcap False head outputs at J hold at [(15, 16)] Q_t 66 QJ True prev [1] next [7] clean: own True prev True next False others False
+  atom 7: J pref True F(t,J) 0 (h 0) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [6] next [1] clean: own False prev True next True others True
+  FAILURES (candidate: atoms where hypothesis holds and conclusion fails): {'FJloc': [6], 'FJprv': [6], 'FJoutJloc': [6], 'HGloc': [6], 'HGprv': [6]}
+None n 68 S [14, 15, 16, 19, 22, 24] lines [36, 32, 43, 41, 38, 45] J 66 top 67 u 66 change [] edge atoms [1, 6, 7]
+   (14,15,1) carried pins [] HOall True HOQ True P_t 66 HOP True
+   (15,16,6) HEAD pins [54] HOall False HOQ True P_t 66 HOP True
+   (16,24,6) carried pins [] HOall True HOQ True P_t 66 HOP True
+   (19,14,1) HEAD pins [59] HOall False HOQ False P_t 66 HOP False
+   (22,19,7) carried pins [63] HOall False HOQ False P_t 66 HOP False
+   (24,22,7) HEAD pins [56] HOall False HOQ False P_t 66 HOP False
+== b395_hgoth_none_k2_c718_14.json  
+  S [11, 14, 18, 19, 20, 22] lines [31, 41, 34, 37, 39, 45] J 66 (h 6) top 67 u 63 Pi 38 (h 3) edge atoms [1, 4, 7]
+  W_PC clauses {'min1': True, 'change_free': True, 'atoms_le3': True, 'J_ne_top': True, 'carried_clean': False}
+  carried [(14, 19, 1), (18, 11, 4), (20, 22, 7)] pinned [(14, 19, 1, [63])]
+  heads [(11, 14, 1, [47, 63]), (19, 20, 7, [63]), (22, 18, 4, [56])]
+  atom 1: J pref True F(t,J) 5 (h 1) FJcap False head outputs at J hold at [(11, 14)] Q_t 63 QJ False prev [4] next [7] clean: own False prev True next True others True
+  atom 4: J pref True F(t,J) 1 (h 1) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [7] next [1] clean: own True prev True next False others False
+  atom 7: J pref True F(t,J) 11 (h 2) FJcap True head outputs at J hold at [] Q_t 66 QJ True prev [1] next [4] clean: own True prev False next True others False
+  FAILURES (candidate: atoms where hypothesis holds and conclusion fails): {'FJoth': [1], 'HGoth': [1]}
+None n 68 S [11, 14, 18, 19, 20, 22] lines [31, 41, 34, 37, 39, 45] J 66 top 67 u 63 change [] edge atoms [1, 4, 7]
+   (11,14,1) HEAD pins [47, 63] HOall False HOQ False P_t 66 HOP True
+   (14,19,1) carried pins [63] HOall False HOQ False P_t 66 HOP False
+   (18,11,4) carried pins [] HOall True HOQ True P_t 66 HOP True
+   (19,20,7) HEAD pins [63] HOall False HOQ False P_t 66 HOP False
+   (20,22,7) carried pins [] HOall True HOQ True P_t 66 HOP True
+   (22,18,4) HEAD pins [56] HOall False HOQ False P_t 66 HOP False

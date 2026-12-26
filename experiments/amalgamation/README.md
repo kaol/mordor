@@ -254,3 +254,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁹²: `direct391/` continued (ej397.py NCO1, ej398.py NCO2, ej399.py NCO3 hinge outputs; ej400.py/ej401.py NCJ0 RunJoinEq, ej402.py NCJN; cc403.py OHO, cc404.py OHQ/OHZ, cc405.py OJ0/OJN; vrf394.py; runs.txt). Banked s392_runjoin_noht_k2_c6_3.
 - §34.3z³⁹³: `brief393/` (brief run 55: brief.md, PlaneCap393.lean, probes ej403.py/cc406.py/vrf395.py/lat393.py, cex) and `verdict393/` (cc407.py PlaneCap one-hot, vrf396.py, the brief's ej403.py re-run, runs.txt). Banked s393_outputq, s393_outputqj, s393_planecap_all.
 - §34.3z³⁹⁴: `direct394/` (cc408.py QJE/FJP, cc409.py FJPl/QJEl, cc410.py FJPo one-hot; ej404.py qje/fjp, ej405.py loc, ej406.py oth order; runs.txt). Banked s394_fjpl, s394_fjpo.
+- §34.3z³⁹⁵: `brief395/` (brief run 56: ej407.py, lat395.py, vrf397.py, HeadGap395.lean, cex/); `direct394/cc411.py` (one-hot FJPn, FJPp, FJPa; r_cc411_*). Banked s395_fjprv, s395_hgoth, s395_fjoutj.

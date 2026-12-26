@@ -1,0 +1,13 @@
+§34.3z³⁹⁵ verdict on brief run 56 (brief395/, pinned b28783d). Corpus closure 7 18 10 20 #14 (width 21, cycle length 6).
+Second encodings (one-hot, direct394/cc411.py = cc410 + FJPn next atom, FJPp previous atom (mutant), FJPa outputs at every
+prefixed T; exactly one selected atom):
+  FJnxt   : brief ej407 NCFJPn unsat 1613 s | cc411 FJPn unsat 6080 s   -> 2 enc
+            mutant FJprv: brief SAT 789 s (s395_fjprv); cc411 FJPp SAT on the fixed model
+  FJoutAll: brief ej407 NCFJPa unsat 1616 s | cc411 FJPa unsat 5970 s   -> 2 enc
+            mutant FJoutJ: brief SAT 129 s (s395_fjoutj)
+  HeadGapNxt (owed by the brief, its encoding, run here): ej407 NCHGn unsat 1281 s (r_ej407_NCHGn_c718_14.txt), 1 enc;
+            mutants: HeadGap-prv NCHGp SAT on the fixed s395_fjprv model; HeadGap-oth SAT by search (brief R3)
+Calibration (FIX, samples): cc411 FJPn unsat on s394_fjpl, s394_fjpo, s393_planecap_all, s395_fjprv; FJPl/FJPo as in
+§394; FJPp SAT on s395_fjprv; FJPa unsat on s395_fjoutj, s395_hgoth, s394_fjpl, s394_fjpo.
+Counterexamples re-checked (verdict393/vrf396.py plus direct computation of F(t,J), cap heights, pins, outputs at J):
+s395_fjprv (atom 6, h 4), s395_hgoth (14 <= F(1,J) v 1), s395_fjoutj (outputs at J hold, atom 7 h 5). Banked.

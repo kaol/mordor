@@ -1,0 +1,88 @@
+s394_fjpl NCFJP NCH0:unsat err=0
+s394_fjpl NCFJPp NCH0:unsat err=0
+s394_fjpl NCFJPn NCH0:unsat err=0
+s394_fjpl NCFJPj NCH0:unsat err=0
+s394_fjpl NCFJPjl NCH0:SAT err=0
+s394_fjpl NCFJPl NCH0:SAT err=0
+s394_fjpl NCFJPo NCH0:unsat err=0
+s394_fjpl NCHG NCH0:unsat err=0
+s394_fjpl NCHGo NCH0:unsat err=0
+s394_fjpl NCHGl NCH0:SAT err=0
+s394_fjpl NCHGt NCH0:unsat err=0
+s394_fjpl NCHGp NCH0:unsat err=0
+s394_fjpl NCHGn NCH0:unsat err=0
+s394_fjpl NCFJPt NCH0:unsat err=0
+s394_fjpo NCFJP NCH0:unsat err=0
+s394_fjpo NCFJPp NCH0:unsat err=0
+s394_fjpo NCFJPn NCH0:unsat err=0
+s394_fjpo NCFJPj NCH0:unsat err=0
+s394_fjpo NCFJPjl NCH0:unsat err=0
+s394_fjpo NCFJPl NCH0:unsat err=0
+s394_fjpo NCFJPo NCH0:SAT err=0
+s394_fjpo NCHG NCH0:unsat err=0
+s394_fjpo NCHGo NCH0:unsat err=0
+s394_fjpo NCHGl NCH0:unsat err=0
+s394_fjpo NCHGt NCH0:unsat err=0
+s394_fjpo NCHGp NCH0:unsat err=0
+s394_fjpo NCHGn NCH0:unsat err=0
+s394_fjpo NCFJPt NCH0:unsat err=0
+s393_planecap_all NCFJP NCH0:unsat err=0
+s393_planecap_all NCFJPp NCH0:unsat err=0
+s393_planecap_all NCFJPn NCH0:unsat err=0
+s393_planecap_all NCFJPj NCH0:unsat err=0
+s393_planecap_all NCFJPjl NCH0:unsat err=0
+s393_planecap_all NCFJPl NCH0:unsat err=0
+s393_planecap_all NCFJPo NCH0:unsat err=0
+s393_planecap_all NCHG NCH0:unsat err=0
+s393_planecap_all NCHGo NCH0:unsat err=0
+s393_planecap_all NCHGl NCH0:unsat err=0
+s393_planecap_all NCHGt NCH0:unsat err=0
+s393_planecap_all NCHGp NCH0:unsat err=0
+s393_planecap_all NCHGn NCH0:unsat err=0
+s393_planecap_all NCFJPt NCH0:unsat err=0
+s390_rgsh NCFJP NCH0:unsat err=0
+s390_rgsh NCFJPp NCH0:unsat err=0
+s390_rgsh NCFJPn NCH0:unsat err=0
+s390_rgsh NCFJPj NCH0:unsat err=0
+s390_rgsh NCFJPjl NCH0:unsat err=0
+s390_rgsh NCFJPl NCH0:unsat err=0
+s390_rgsh NCFJPo NCH0:unsat err=0
+s390_rgsh NCHG NCH0:unsat err=0
+s390_rgsh NCHGo NCH0:unsat err=0
+s390_rgsh NCHGl NCH0:unsat err=0
+s390_rgsh NCHGt NCH0:unsat err=0
+s390_rgsh NCHGp NCH0:unsat err=0
+s390_rgsh NCHGn NCH0:unsat err=0
+s390_rgsh NCFJPt NCH0:unsat err=0
+s377_dualab_bcn NCFJP NCH0:unsat err=0
+s377_dualab_bcn NCFJPp NCH0:unsat err=0
+s377_dualab_bcn NCFJPn NCH0:unsat err=0
+s377_dualab_bcn NCFJPj NCH0:unsat err=0
+s377_dualab_bcn NCFJPjl NCH0:unsat err=0
+s377_dualab_bcn NCFJPl NCH0:unsat err=0
+s377_dualab_bcn NCFJPo NCH0:unsat err=0
+s377_dualab_bcn NCHG NCH0:unsat err=0
+s377_dualab_bcn NCHGo NCH0:unsat err=0
+s377_dualab_bcn NCHGl NCH0:unsat err=0
+s377_dualab_bcn NCHGt NCH0:SAT err=0
+s377_dualab_bcn NCHGp NCH0:unsat err=0
+s377_dualab_bcn NCHGn NCH0:unsat err=0
+s377_dualab_bcn NCFJPt NCH0:SAT err=0
+b395_fjoutj_none_k2_c718_14 NCFJPa NCH0:unsat err=0
+b395_fjoutj_none_k2_c718_14 NCHGa NCH0:unsat err=0
+s394_fjpl_none_k2_c718_14 NCFJPa NCH0:unsat err=0
+s394_fjpl_none_k2_c718_14 NCHGa NCH0:unsat err=0
+s390_rgsh_hu0_k2_c718_14 NCFJPa NCH0:unsat err=0
+s390_rgsh_hu0_k2_c718_14 NCHGa NCH0:unsat err=0
+b395_fjprv_none_k2_c718_14 NCNXh NCH0:SAT err=0 localized hypothesis=[1]
+b395_fjprv_none_k2_c718_14 NCPVh NCH0:SAT err=0 localized hypothesis=[6]
+s394_fjpl_none_k2_c718_14 NCNXh NCH0:unsat err=0 
+s394_fjpl_none_k2_c718_14 NCPVh NCH0:unsat err=0 
+b395_hgoth_none_k2_c718_14 NCNXh NCH0:SAT err=0 localized hypothesis=[7]
+b395_hgoth_none_k2_c718_14 NCPVh NCH0:SAT err=0 localized hypothesis=[4]
+s393_planecap_all_none_k2_c718_14 NCOAh NCH0:SAT err=0 localized hypothesis=[1, 6, 7]
+s393_planecap_all_none_k2_c718_14 NCNXh NCH0:SAT err=0 localized hypothesis=[1, 6, 7]
+s390_rgsh_hu0_k2_c718_14 NCOAh NCH0:SAT err=0 localized hypothesis=[1, 6, 7]
+s390_rgsh_hu0_k2_c718_14 NCNXh NCH0:SAT err=0 localized hypothesis=[1, 6, 7]
+b395_fjprv_none_k2_c718_14 NCOAh NCH0:unsat err=0 
+b395_fjprv_none_k2_c718_14 NCNXh NCH0:SAT err=0 localized hypothesis=[1]

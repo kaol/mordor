@@ -1,0 +1,13 @@
+ej403 alias NCFJPl -> NCH0 ['fjp', 'loc', 'min1']
+k 2 cols ['NCH0'] corpus ['closure', '7', '18', '10', '20']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    edge atoms=[1, 4, 7]
+    heads (edge, pinned)=[((11, 12, 4), True), ((19, 14, 1), True), ((22, 24, 7), True)]
+    brief393: alias=NCFJPl EA=[1, 4, 7] Pi=38 h=3 J=66 top=67 J_t={1: 63, 4: 66, 7: 66} Q_t={1: 63, 4: 66, 7: 66} D_t={1: 1, 4: 4, 7: 42} h(D_t)={1: 1, 4: 1, 7: 3}
+    §394: J=66 (t, F(t,J), J prefixed, F(t,J) v t v Pi capped)=[(1, 1, True, True), (4, 4, True, True), (7, 42, True, False)]
+    brief395: carried pinned edges=[(12, 22, 4), (14, 11, 1)] NX={1: [4], 4: [7], 7: [1]}
+    §394: atoms with a carried region pin=[1, 4]
+    u=66 h(u)=6 S=[11, 12, 14, 19, 22, 24] lines=[26, 39, 31, 41, 45, 42] join=66
+  [N=] #14 n=68 H=7 w=21 NCH0:SAT(X=[] sinks=[] good=[8, 9, 10, 13, 15, 17, 21, 23]) 13s
+TOTAL {('N', 'NCH0', 'SAT'): 1}

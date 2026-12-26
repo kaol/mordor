@@ -1,0 +1,8 @@
+brief395 exact runs (closure 7 18 10 20, only #14: n=68, H=7, width 21; order encoding probes/ej407.py, NPROC=1, k=2)
+started 23:12:17 UTC (R1-R4 in parallel), R5 after R1/R3 finished.
+R1 NCFJPp  (FJprv: HT at carried edges over t and over the previous atom)   SAT  789 s  -> cex/b395_fjprv_none_k2_c718_14.json
+R2 NCFJPn  (FJnxt: HT at carried edges over t and over the next atom)       unsat 1613 s
+R3 NCHGo   (HeadGap with HT only at the other atoms' carried edges)         SAT  771 s  -> cex/b395_hgoth_none_k2_c718_14.json
+R4 NCFJPj  (FJ with hinge outputs at T = J at carried edges, no region HT)  SAT  129 s  -> cex/b395_fjoutj_none_k2_c718_14.json
+R5 NCFJPa  (FJ with hinge outputs at every prefixed T at carried edges)     unsat 1616 s
+outputs: runs/r1..r5/out_*.txt ; independent checks: runs/vrf397_cex.txt ; fixed-model replays: runs/fix/fix_summary.txt

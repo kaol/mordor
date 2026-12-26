@@ -2035,5 +2035,12 @@
   "source": "direct399 cc422.py QEn (one-hot, exact over all F on the small-corpus dump s_61, n = 24); also cc418 QLEn and cc422 FDn on the same lattice; brief cexcheck397 confirms frame, J_t and Q",
   "statement": "PlaneCap frame on the 6-cycle triangle with NO region HT (every carried edge pinned): J = 19, J_t = (19, 16, 19), Q_t = (19, 16, 22): J_3 is not F_3-prefixed (QE fails), Q_3 not <= J (QLE fails), full atom 1 does not dominate (FullDom fails); QMax, QDom, SomeFull, SomeHigh still hold",
   "world": "PlaneCap frame without region HT, k = 2, abstract lattice n = 24, height 7"
+ },
+ {
+  "file": "s400_qeown_k2_abs24.json",
+  "section": "§34.3z⁴⁰⁰",
+  "source": "direct400 cc423.py QEo (one-hot, exact over all F on the small-corpus dump s_61, n = 24); brief cexcheck397 confirms atom 3's carried edge (9,4,3) clean and J_3 = 19, Q_3 = 22",
+  "statement": "QE localized to the atom (region HT at t's own carried edges ⟹ J_t is F_t-prefixed) fails: atom 3 clean, J_3 = 19 not F_3-prefixed (Q_3 = 22); the carried edges of atoms 1 and 2 are pinned",
+  "world": "PlaneCap frame, region HT only at atom 3's carried edge, k = 2, abstract lattice n = 24, height 7"
  }
 ]

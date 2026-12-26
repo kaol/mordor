@@ -1,0 +1,66 @@
+lat_N25_H6.json ::   #0 n=25 H=6 SFn:unsat 20s 
+lat_N26_H6.json ::   #0 n=26 H=6 SFn:unsat 26s 
+lat_N26_H7.json ::   #0 n=26 H=7 SFn:SAT 22s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N26_H7.json.json' 
+lat_N27_H6.json ::   #0 n=27 H=6 SFn:unsat 27s 
+lat_N27_H7.json ::   #0 n=27 H=7 SFn:unsat 29s 
+lat_N28_H6.json ::   #0 n=28 H=6 SFn:unsat 30s 
+lat_N29_H6.json ::   #0 n=29 H=6 SFn:unsat 33s 
+lat_N29_H7.json ::   #0 n=29 H=7 SFn:SAT 23s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N29_H7.json.json' 
+lat_N30_H6.json ::   #0 n=30 H=6 SFn:unsat 44s 
+lat_N30_H7.json ::   #0 n=30 H=6 SFn:unsat 35s 
+lat_N31_H7.json ::   #0 n=31 H=6 SFn:unsat 42s 
+lat_N32_H7.json ::   #0 n=32 H=7 SFn:SAT 60s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N32_H7.json.json' 
+lat_N33_H7.json ::   #0 n=33 H=7 SFn:SAT 80s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N33_H7.json.json' 
+lat_N34_H7.json ::   #0 n=34 H=6 SFn:unsat 74s 
+s_1.json ::   #0 n=21 H=7 SFn:SAT 13s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_1.json.json' 
+s_11.json ::   #0 n=19 H=5 SFn:unsat 2s 
+s_12.json ::   #0 n=20 H=6 SFn:SAT 7s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_12.json.json' 
+s_13.json ::   #0 n=20 H=6 SFn:unsat 5s 
+s_15.json ::   #0 n=21 H=6 SFn:unsat 6s 
+s_16.json ::   #0 n=21 H=5 SFn:unsat 4s 
+s_17.json ::   #0 n=22 H=7 SFn:SAT 8s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_17.json.json' 
+s_18.json ::   #0 n=22 H=6 SFn:unsat 6s 
+s_19.json ::   #0 n=22 H=5 SFn:unsat 4s 
+s_2.json ::   #0 n=21 H=7 SFn:SAT 4s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_2.json.json' 
+s_21.json ::   #0 n=23 H=6 SFn:unsat 15s 
+s_22.json ::   #0 n=24 H=6 SFn:unsat 7s 
+s_23.json ::   #0 n=25 H=7 SFn:SAT 15s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_23.json.json' 
+s_24.json ::   #0 n=26 H=7 SFn:SAT 20s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_24.json.json' 
+s_25.json ::   #0 n=28 H=7 SFn:SAT 22s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_25.json.json' 
+s_26.json ::   #0 n=28 H=7 SFn:unsat 37s 
+s_27.json ::   #0 n=21 H=7 SFn:SAT 4s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_27.json.json' 
+s_28.json ::   #0 n=22 H=7 SFn:SAT 5s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_28.json.json' 
+s_29.json ::   #0 n=22 H=7 SFn:SAT 10s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_29.json.json' 
+s_3.json ::   #0 n=22 H=7 SFn:SAT 8s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_3.json.json' 
+s_30.json ::   #0 n=22 H=7 SFn:SAT 4s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_30.json.json' 
+s_31.json ::   #0 n=23 H=7 SFn:SAT 9s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_31.json.json' 
+s_32.json ::   #0 n=23 H=7 SFn:SAT 8s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_32.json.json' 
+s_33.json ::   #0 n=24 H=7 SFn:SAT 23s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_33.json.json' 
+s_34.json ::   #0 n=25 H=7 SFn:SAT 6s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_34.json.json' 
+s_35.json ::   #0 n=25 H=7 SFn:SAT 15s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_35.json.json' 
+s_36.json ::   #0 n=26 H=7 SFn:SAT 17s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_36.json.json' 
+s_37.json ::   #0 n=22 H=7 SFn:SAT 9s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_37.json.json' 
+s_38.json ::   #0 n=22 H=7 SFn:SAT 10s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_38.json.json' 
+s_39.json ::   #0 n=22 H=6 SFn:SAT 8s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_39.json.json' 
+s_4.json ::   #0 n=22 H=7 SFn:SAT 10s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_4.json.json' 
+s_40.json ::   #0 n=22 H=6 SFn:SAT 6s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_40.json.json' 
+s_41.json ::   #0 n=21 H=7 SFn:SAT 6s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_41.json.json' 
+s_42.json ::   #0 n=21 H=7 SFn:SAT 5s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_42.json.json' 
+s_43.json ::   #0 n=19 H=6 SFn:SAT 1s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_43.json.json' 
+s_44.json ::   #0 n=20 H=6 SFn:SAT 3s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_44.json.json' 
+s_45.json ::   #0 n=20 H=5 SFn:unsat 2s 
+s_46.json ::   #0 n=21 H=7 SFn:SAT 9s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_46.json.json' 
+s_47.json ::   #0 n=21 H=6 SFn:SAT 4s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_47.json.json' 
+s_48.json ::   #0 n=22 H=7 SFn:SAT 6s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_48.json.json' 
+s_5.json ::   #0 n=23 H=7 SFn:SAT 7s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_5.json.json' 
+s_50.json ::   #0 n=23 H=7 SFn:SAT 9s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_50.json.json' 
+s_51.json ::   #0 n=23 H=6 SFn:SAT 9s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_51.json.json' 
+s_52.json ::   #0 n=23 H=6 SFn:SAT 6s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_52.json.json' 
+s_53.json ::   #0 n=24 H=7 SFn:SAT 13s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_53.json.json' 
+s_54.json ::   #0 n=24 H=6 SFn:SAT 7s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_54.json.json' 
+s_55.json ::   #0 n=24 H=5 SFn:unsat 3s 
+s_56.json ::   #0 n=25 H=7 SFn:SAT 14s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_56.json.json' 
+s_57.json ::   #0 n=25 H=6 SFn:SAT 14s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_57.json.json' 
+s_58.json ::   #0 n=26 H=7 SFn:SAT 6s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_58.json.json' 
+s_59.json ::   #0 n=22 H=7 SFn:SAT 9s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_59.json.json' 
+s_6.json ::   #0 n=24 H=7 SFn:SAT 1s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SFn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_6.json.json' 

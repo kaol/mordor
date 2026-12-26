@@ -1,0 +1,16 @@
+§34.3z⁴⁰⁰ direct round on QE(2) (every edge atom's J_t is F_t-prefixed). Corpus: the 72 small lattices of §³⁹⁷, exact over
+all F per lattice. Calibration: FIX on abs25, b397_someqjp_wpc_abs27, qc_n29 (all unsat), exact on s_61.
+
+column (one-hot cc423/cc424 / order ej415)                 result on 72                  power
+QE with region HT only at the OTHER atoms' carried edges   unsat 72 / unsat 72           own-only sibling SAT on s_61 in
+  (QEx / NCQEx)                                                                          both encodings; no HT (QEn) SAT on s_61
+QE with region HT only at t's OWN carried edges            SAT on s_61 / SAT on s_61     -> REFUTED (bank s400_qeown_k2_abs24;
+  (QEo / NCQEo)                                                                          brief cexcheck397: (9,4,3) clean, J_3 = 19, Q_3 = 22)
+QE with HT only at t's NEXT atom's carried edges (QEn1)    unsat 72 (one-hot)            same siblings (s_61)
+QE with HT only at t's PREVIOUS atom's (QEp1)              unsat 72 (one-hot)            same siblings (s_61)
+SomeFull without HT, frame ablation (cc423 SFn, PCDROP):
+  cap dropped                                              unsat 72 (silent for > 3 atoms)
+  chf dropped                                              SAT on 39 of 66 run: the models are not triangles (u an atom,
+                                                           one edge atom, change edges); stopped
+Process: the chf stream was stopped at 66/72 (not informative); the cc423 QE runs and the cap stream finished.
+The "FileNotFoundError" tails come from the model dump after the result line.

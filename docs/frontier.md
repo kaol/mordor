@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁹⁸
+# Frontier — kaol/mordor @ §34.3z³⁹⁹
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁹⁸, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁹⁹, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(290 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(291 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -257,6 +257,10 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **SomeHigh(2)**: W_PC on the triangle ⟹ some edge atom has Q_t ∈ {J, ⊤} | cc415 SH and ej413 NCSH, 72 lattices: 0 failures; mutant (some atom low) fails on 10 in both; also holds with no HT (cc418 SHn, one encoding) | §34.3z³⁹⁸ |
 | **HighNext(2)**: W_PC ⟹ every edge atom with Q_t = J has NextOutQ | cc415 HN and ej413 NCHN, 72 lattices: 0 failures; mutant (a low atom) fails on 10 in both | §34.3z³⁹⁸ |
 | QLE(2): W_PC ⟹ Q_t ≠ ⊤ implies Q_t ≤ J (with SomeHigh gives QDom) | cc418 QLE unsat 72 (one encoding); without HT it fails on s_61 (n = 24) | §34.3z³⁹⁸ |
+| **SomeFull(2)**: W_PC on the triangle ⟹ some edge atom has J_t = J (J_t = join of the lines of the S-rows above t) | cc422 SF and ej414 NCSF, 72 small: 0 failures; mutant (every J_t = J) fails on 10 in both; also holds with no HT (cc422 SFn, one encoding) | §34.3z³⁹⁹ |
+| **QE(2)**: W_PC ⟹ every edge atom's J_t is F_t-prefixed (Q_t = J_t) | cc422 QE and ej414 NCQE, 72 small: 0 failures; fails without HT on s_61 (s399_qe_noht_k2_abs24); J in place of J_t fails (b397_someqjp_abs27) | §34.3z³⁹⁹ |
+| **QMax(2)**: W_PC ⟹ some edge atom's Q_t lies above every Q_s | cc421 QM and ej414 NCQM, 72 small: 0 failures; QDom's mutant fails on 10; also with no HT (cc421 QMn, one encoding) | §34.3z³⁹⁹ |
+| HighDom(2): a high atom's next atom has Q ≤ J | cc421 HD unsat 72, with and without HT (one encoding) | §34.3z³⁹⁹ |
 | ~~**OneHead(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: TriangleRegion's world; region HT at every carried trace-meet edge and at ≥ 1 run head ⟹ J = ⊤ (implies TriangleRegion) | #14: ej395 NCH1 unsat 2543 s (order), cc402 OH1 unsat 5852 s (one-hot); mutant (no head: NCH0/RGSH) SAT by search in both encodings (ej395 1155 s, brief R1). Two heads: ej395 NCH2 unsat 2286 s | §34.3z³⁹¹ |
 | ~~**PlaneCapE(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: no world; S min1 (one S-successor, ≥ 1 S-predecessor), change-free, ≤ 3 edge atoms, J ≠ ⊤, region HT at every carried trace-meet edge ⟹ some edge atom t is capped: F(t,Q_t) ⊔ t ⊔ Π has height ≤ 3 (Π = join of the edge atoms) | #14: brief ej403 NCPE unsat 1690 s, worker cc407 PCE unsat 7037 s; hypothesis models b390_rgsh, s393_planecap_all; J ≠ ⊤ dropped fails by s377_dualab_bcn in both; world vacuous at width 23 (cc407 PCH 7340 s) and on closure 6 12 9 8 | §34.3z³⁹³ |
 | ~~**PlaneCapQ(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: same world ⟹ every edge atom with Q_t ≠ ⊤ is capped (= the brief's CarriedCap) | #14: ej403 NCPQ unsat 1900 s, cc407 PCQ unsat 7048 s; same mutants | §34.3z³⁹³ |
@@ -377,6 +381,7 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | QChain (the Q_t of the edge atoms form a chain) | 29 elements, W_PC, Q = (24, 26, 23), J = 26; QDom holds there (s398_qchain_wpc_k2_abs29; cc420 QC on lat_N29_H7 and s_62; brief cexcheck397 confirms) | §34.3z³⁹⁸ |
 | HighNext via the hinge at T = J (a high atom's next atom sees J as F_{t′}-prefixed) | b397_someqjp_wpc_abs27 (cc416 HJP FIX) | §34.3z³⁹⁸ |
 | SomeNextOutQ without region HT | all 72 small lattices (cc418 SNQn) | §34.3z³⁹⁸ |
+| QE, QLE, FullDom (a full atom dominates) without region HT | s_61, n = 24 (s399_qe_noht_k2_abs24; brief cexcheck397 confirms) | §34.3z³⁹⁹ |
 | F(t,J) ≤ Π without J F_t-prefixed | s393_planecap_all, atom 7: F(7,J) = 17 | §34.3z³⁹⁴ |
 | Run-local absorption j₃₁ ≤ F(t₁,Q₁) ⊔ L(j₁₂) (with the head output it closes the run at j₁₂ without J ≠ ⊤) | fails in every real triangle: region-clean J = ⊤ triangles exist (s377_dualab_bcn, s376_linefull) | §34.3z³⁹² (by hand) |
 | NCR(2) (no change edge, region HT, no world ⟹ J = ⊤), its hub form, HBC(2) (JTMUB with HB only at change edges) | closure 6 12 9 8 #2: 4-atom square S = [6,7,8,9], region-clean, J = u = 18 < 23 (T_u = 23, resp. 18), HU_0 fails; brief vrf392, worker vrf393 | `s390_ncr_none_k2_c6_2`, `s390_ncrhub_none_k2_c6_2` §34.3z³⁹⁰ |
@@ -534,7 +539,9 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                                    RHP ⟸ JointPrefixTop ⟸ head HT ∧ NextOutQ(t) [P jointPrefixTop_of_nextOutQ,
                                    headGapQ_of_nextOutQ (ExitCapture.lean)] ⟸ SomeNextOutQ [O, §³⁹⁷] ⟸ (region HT at t′'s carried edge) ∧ QDom
                                    [P nextOutQ_of_dom, output_of_hingeTop_le (QDom.lean); QDom O, 2 enc 72 small, §³⁹⁸;
-                                   QDom needs no HT, so it is pure order theory on F and the lines] ⟸ SomeHigh ∧ QLE [O, §³⁹⁸]; RunJoinEq(2) [O, 2 enc #14,
+                                   QDom needs no HT, so it is pure order theory on F and the lines] ⟸ SomeHigh ∧ QLE [O, §³⁹⁸];
+                                   §³⁹⁹: SomeNextOutQ ⟸ region HT ∧ SomeFull ∧ QE [P nextOutQ_of_prefixedJoin,
+                                   qBound_le_of_prefixed; SomeFull O 2 enc, no HT needed; QE O 2 enc, needs HT]; RunJoinEq(2) [O, 2 enc #14,
                                    §³⁹²] is on no implication chain; with ≥ 4 atoms HU_0 is needed [R s390_ncr*];
                                    TA2(2) (HU_0 ∧ region HT ⟹ ≥ 3 edge atoms) [O, 2 enc with power #14, §³⁹⁰] leaves as open
                                    minimal cases: triangles, change-free ≥ 4 atoms, change edges with ≥ 3 atoms.
@@ -908,6 +915,9 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
     cc418 (QLE/QLEn; SHn, SNQn = forms with region HT switched off), cc419 (QD/QDe/QDn QDom), cc420 (QC/QCn QChain),
     all one-hot from cc414; **ej413** (order, from the brief's ej412: NCSH/NCSHe, NCHN/NCHNl, NCQD/NCQDe); run scripts
     run.sh–run6.sh over the small-lattice corpus with absolute paths.
+    direct399: cc421 (QM/QMn QMax, HD/HDn HighDom; env PCDROP=chf,cap,min1 drops frame clauses — the QD/HD next-atom
+    witness lacks UTx(t0), exact only inside W_PC), cc422 (SF/SFe/SFn SomeFull, QE/QEn, FD/FDn FullDom), ej414 (order:
+    NCQM, NCSF/NCSFe, NCQE).
     cc8–cc20 (verdict375–direct379): world flags BRm, BTN/BCN, EJB/EJL, EJBc, EJF/EJFl (cc19, k-general), EJFs (cc20).
   - cc6 (direct368, +AB0), cc7 (direct369, +RUj), **tg.py** (verdict370 = cc7 + TGm/EGm/M3m/M1m/M0m: induced m-cycle by one-hot positions, t forced to be the exact meet at height k − 2; k = 3 runs take 1–1.7 h per column pair).
   - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
@@ -915,7 +925,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁹⁸ (direct: SomeNextOutQ ⟸ QDom, which needs no HT)
+## 8. NEXT — after §34.3z³⁹⁹ (direct: SomeNextOutQ ⟸ SomeFull ∧ QE)
 
 - §34.3z³⁸⁶–³⁸⁷: TraceLineJoinTop(2), then TraceHingeJoinTop(2) (HT at t only above the source line of each S-edge whose
   meet holds t; HU_0 needed; the acyclicity clause unused).
@@ -969,11 +979,15 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   so NextOutQ(t) ⟸ Q_{t′} ≤ Q_t (`nextOutQ_of_dom`). **QDom(2)** (some atom: Q_t = ⊤ or Q_{t′} ≤ Q_t) holds in 2 enc on
   72 small lattices with power on 10, **and needs no region HT**; SomeHigh, HighNext also 2 enc; QChain refuted.
 
-Next round: **direct round on QDom(2)**, now a statement about F and the lines with no HT: (a) a Lean attempt, starting
-from SomeHigh (some Q_t ≥ J, i.e. the last row of the cycle lies below some Q_t) and QLE without HT failing only on s_61
-(which atom is high there and why QDom survives); (b) the abstract search past N = 26 for QDom with HT dropped (smaller
-encoding: no region-pin clauses), as the second abstract encoding; (c) QDn and SHn in the order encoding. Before
-trusting any new per-atom statement, run it on the small-lattice corpus, not only on #14.
+- §34.3z³⁹⁹ (direct): QDom splits as **SomeFull** (some J_t = J; no HT needed) and **QE** (every J_t is F_t-prefixed;
+  needs HT, s399_qe_noht); `nextOutQ_of_prefixedJoin` proves SomeNextOutQ ⟸ region HT ∧ SomeFull ∧ QE. Both 2 enc on 72
+  small lattices; QMax also holds.
+
+Next round: **direct round on QE(2) and SomeFull(2)**: (a) QE is a per-atom statement about F_t at the single point J_t;
+test which carried edges' HT it uses (t's own carried edge vs the others), each with a mutant, then try Lean from the
+hinge output at T = hingeTop of t's carried edge; (b) SomeFull is about the six lines only: find which frame clauses it
+uses (fix the UTx(t0) looseness first) and attempt it in Lean from line_eq_sup; (c) push the abstract search past
+N = 26 for SomeFull with HT dropped (cheap encoding). Run every new per-atom statement on the small-lattice corpus.
 
 Owed: room (min1 dropped or cycle length 9 on a width ≥ 23 corpus, since W_PC
 is vacuous there), a second encoding of HeadGapNxt, the window form of FJoutAll.

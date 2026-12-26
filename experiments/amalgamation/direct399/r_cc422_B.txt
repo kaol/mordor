@@ -1,0 +1,36 @@
+lat_N25_H6.json ::   #0 n=25 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 73s 
+lat_N26_H7.json ::   #0 n=26 H=7 SF:unsat SFe:SAT FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 130s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SF_SFe_FD_QE_SFn_FDn_QEn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N26_H7.json.json' 
+lat_N27_H7.json ::   #0 n=27 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 131s 
+lat_N29_H6.json ::   #0 n=29 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 131s 
+lat_N30_H6.json ::   #0 n=30 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 204s 
+lat_N31_H7.json ::   #0 n=31 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 162s 
+lat_N33_H7.json ::   #0 n=33 H=7 SF:unsat SFe:SAT FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 364s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SF_SFe_FD_QE_SFn_FDn_QEn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N33_H7.json.json' 
+s_1.json ::   #0 n=21 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 22s 
+s_12.json ::   #0 n=20 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 17s 
+s_15.json ::   #0 n=21 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 21s 
+s_17.json ::   #0 n=22 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 38s 
+s_19.json ::   #0 n=22 H=5 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 15s 
+s_21.json ::   #0 n=23 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 43s 
+s_23.json ::   #0 n=25 H=7 SF:unsat SFe:SAT FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 137s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SF_SFe_FD_QE_SFn_FDn_QEn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_23.json.json' 
+s_25.json ::   #0 n=28 H=7 SF:unsat SFe:SAT FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 167s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SF_SFe_FD_QE_SFn_FDn_QEn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_25.json.json' 
+s_27.json ::   #0 n=21 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 37s 
+s_29.json ::   #0 n=22 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 47s 
+s_30.json ::   #0 n=22 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 40s 
+s_32.json ::   #0 n=23 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 56s 
+s_34.json ::   #0 n=25 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 150s 
+s_36.json ::   #0 n=26 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 153s 
+s_38.json ::   #0 n=22 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 31s 
+s_4.json ::   #0 n=22 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 39s 
+s_41.json ::   #0 n=21 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 20s 
+s_43.json ::   #0 n=19 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 13s 
+s_45.json ::   #0 n=20 H=5 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 10s 
+s_47.json ::   #0 n=21 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 16s 
+s_5.json ::   #0 n=23 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 56s 
+s_51.json ::   #0 n=23 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 28s 
+s_53.json ::   #0 n=24 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 70s 
+s_55.json ::   #0 n=24 H=5 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 9s 
+s_57.json ::   #0 n=25 H=6 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 41s 
+s_59.json ::   #0 n=22 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 45s 
+s_60.json ::   #0 n=23 H=7 SF:unsat SFe:unsat FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 49s 
+s_62.json ::   #0 n=27 H=7 SF:unsat SFe:SAT FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 200s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SF_SFe_FD_QE_SFn_FDn_QEn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_62.json.json' 
+s_8.json ::   #0 n=27 H=7 SF:unsat SFe:SAT FD:unsat QE:unsat SFn:unsat FDn:unsat QEn:unsat 129s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SF_SFe_FD_QE_SFn_FDn_QEn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_8.json.json' 

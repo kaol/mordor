@@ -69,4 +69,30 @@ theorem nextOutQ_of_dom {H k : ℕ} (hn : NoChain α (H + 1)) {t₁ t₂ j₂₃
       j₂₃ ≤ F t₂ (sInf {T | (∀ q ∈ R, ℓ q ≤ T) ∧ F t₁ T ≤ T}) ⊔ t₂ :=
   fun _ => output_of_dom hn hs hne hc₀ hc₁ h₀ h₁ hb hsb hb₀ hb₁ h10 hP₀ hP₁ hPp hPQ
 
+/-- **QDom from a prefixed join.** If the join `J_s` of the lines over `s` is `F s`-prefixed and lies below the join `J_t`
+over `t`, then `Q_s ≤ Q_t` (indeed `Q_s = J_s ≤ J_t ≤ Q_t`). -/
+theorem qBound_le_of_prefixed {s t : α} (ℓ : α → α) (Rs Rt : Set α)
+    (hpre : F s (sSup (ℓ '' Rs)) ≤ sSup (ℓ '' Rs)) (hsub : sSup (ℓ '' Rs) ≤ sSup (ℓ '' Rt)) :
+    sInf {T | (∀ q ∈ Rs, ℓ q ≤ T) ∧ F s T ≤ T} ≤ sInf {T | (∀ q ∈ Rt, ℓ q ≤ T) ∧ F t T ≤ T} :=
+  calc sInf {T | (∀ q ∈ Rs, ℓ q ≤ T) ∧ F s T ≤ T} ≤ sSup (ℓ '' Rs) :=
+        sInf_le ⟨fun q hq => le_sSup ⟨q, hq, rfl⟩, hpre⟩
+    _ ≤ sSup (ℓ '' Rt) := hsub
+    _ ≤ _ := le_sInf fun T hT => sSup_le (by rintro _ ⟨q, hq, rfl⟩; exact hT.1 q hq)
+
+/-- **NextOutQ from a prefixed join of the next atom.** With `Rt₂` the rows over `t₂` (their lines include the carried
+edge's lines `L₀`, `L₁`), if `J_{t₂}` is `F t₂`-prefixed and `J_{t₂} ≤ J_{t₁}` (e.g. `J_{t₁} = J`), region HT at the
+carried edge gives the next atom's output at `Q_{t₁}`. -/
+theorem nextOutQ_of_prefixedJoin {H k : ℕ} (hn : NoChain α (H + 1)) {t₁ t₂ j₂₃ L₀ L₁ : α} (ℓ : α → α) (R₁ R₂ : Set α)
+    (hs : height H t₂ + 1 = k)
+    (hne : ∀ B, k + 1 < height H B → L₀ ≤ B → B ≤ hingeTop F t₂ L₀ L₁ → ¬ F t₂ B ≤ t₂)
+    (hc₀ : ∀ A, A ≤ F t₂ A ⊔ L₀ → A ≤ L₀) (hc₁ : ∀ A, A ≤ F t₂ A ⊔ L₁ → A ≤ L₁)
+    (h₀ : height H L₀ = k + 1) (h₁ : height H L₁ ≤ k + 1) (hb : height H j₂₃ = k) (hsb : t₂ ≤ j₂₃)
+    (hb₀ : j₂₃ ≤ L₀) (hb₁ : j₂₃ ≤ L₁) (h10 : ¬ L₁ ≤ L₀)
+    (hL₀ : L₀ ∈ ℓ '' R₂) (hL₁ : L₁ ∈ ℓ '' R₂)
+    (hpre : F t₂ (sSup (ℓ '' R₂)) ≤ sSup (ℓ '' R₂)) (hsub : sSup (ℓ '' R₂) ≤ sSup (ℓ '' R₁)) :
+    sInf {T | (∀ q ∈ R₁, ℓ q ≤ T) ∧ F t₁ T ≤ T} ≠ ⊤ →
+      j₂₃ ≤ F t₂ (sInf {T | (∀ q ∈ R₁, ℓ q ≤ T) ∧ F t₁ T ≤ T}) ⊔ t₂ :=
+  nextOutQ_of_dom hn ℓ R₁ hs hne hc₀ hc₁ h₀ h₁ hb hsb hb₀ hb₁ h10 (le_sSup hL₀) (le_sSup hL₁) hpre
+    (hsub.trans (le_sInf fun T hT => sSup_le (by rintro _ ⟨q, hq, rfl⟩; exact hT.1 q hq)))
+
 end Mordor.OrbitHeight

@@ -1,0 +1,40 @@
+lat_N25_H6.json ::   #0 n=25 H=6 QMn:unsat QDn:unsat HDn:unsat 43s 
+lat_N26_H6.json ::   #0 n=26 H=6 QMn:unsat QDn:unsat HDn:unsat 47s 
+lat_N26_H7.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+lat_N27_H6.json ::   #0 n=27 H=6 QMn:unsat QDn:unsat HDn:unsat 91s 
+lat_N27_H7.json ::   #0 n=27 H=7 QMn:unsat QDn:unsat HDn:unsat 112s 
+lat_N28_H6.json ::   #0 n=28 H=6 QMn:unsat QDn:unsat HDn:unsat 91s 
+lat_N29_H6.json ::   #0 n=29 H=6 QMn:unsat QDn:unsat HDn:unsat 115s 
+lat_N29_H7.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+lat_N30_H6.json ::   #0 n=30 H=6 QMn:unsat QDn:unsat HDn:unsat 134s 
+lat_N30_H7.json ::   #0 n=30 H=6 QMn:unsat QDn:unsat HDn:unsat 77s 
+lat_N31_H7.json ::   #0 n=31 H=6 QMn:unsat QDn:unsat HDn:unsat 99s 
+lat_N32_H7.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+lat_N33_H7.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+lat_N34_H7.json ::   #0 n=34 H=6 QMn:unsat QDn:unsat HDn:unsat 194s 
+s_1.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_11.json ::   #0 n=19 H=5 QMn:unsat QDn:unsat HDn:unsat 2s 
+s_12.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_13.json ::   #0 n=20 H=6 QMn:unsat QDn:unsat HDn:unsat 5s 
+s_15.json ::   #0 n=21 H=6 QMn:unsat QDn:unsat HDn:unsat 9s 
+s_16.json ::   #0 n=21 H=5 QMn:unsat QDn:unsat HDn:unsat 4s 
+s_17.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_18.json ::   #0 n=22 H=6 QMn:unsat QDn:unsat HDn:unsat 11s 
+s_19.json ::   #0 n=22 H=5 QMn:unsat QDn:unsat HDn:unsat 6s 
+s_2.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_21.json ::   #0 n=23 H=6 QMn:unsat QDn:unsat HDn:unsat 26s 
+s_22.json ::   #0 n=24 H=6 QMn:unsat QDn:unsat HDn:unsat 12s 
+s_23.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_24.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_25.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_26.json ::   #0 n=28 H=7 QMn:unsat QDn:unsat HDn:unsat 101s 
+s_27.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_28.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_29.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_3.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_30.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_31.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_32.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_33.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_34.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 
+s_35.json ::     assert qf and (col == 'QDe' or set(qf) == set(eat)), col + ' replay' AssertionError: QDn replay 

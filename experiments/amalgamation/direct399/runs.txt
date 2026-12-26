@@ -1,0 +1,26 @@
+§34.3z³⁹⁹ direct round on QDom(2). Corpus: the 72 small lattices of §³⁹⁷ (verdict397/lat_N*.json, verdict397/small/s_*.json),
+exact over all F per lattice, W_PC world unless "no HT" (region HT clauses off). J_t = join of the lines of the S-rows
+above t; Q_t = least F_t-prefixed bound of J_t. Calibration by FIX on abs25, b397_someqjp_wpc_abs27,
+b397_planecape_wpc_abs29, qc_n29 (= s398_qchain): candidates unsat, mutants SAT where expected.
+
+column (one-hot cc421/cc422 / order ej414)               result on 72                 mutant / power
+QMax: QM / NCQM (every atom: Q_t != top and some         unsat 72 / unsat 72          QDe (some atom fails to dominate its
+      other edge atom s with Q_s not <= Q_t)                                          next) SAT on 10 (§³⁹⁸, both enc)
+QMax, no HT (QMn)                                        unsat 72 (one-hot)
+HighDom: HD (a high atom with next Q not <= J); HDn      unsat 72; HDn unsat 72 (one-hot only)
+SomeFull: SF / NCSF (every edge atom has J_t != J)       unsat 72 / unsat 72          SFe / NCSFe (some J_t != J) SAT on 10 / 10
+SomeFull, no HT (SFn)                                    unsat 72 (one-hot)
+QE: QE / NCQE (some edge atom with Q_t != J_t,           unsat 72 / unsat 72          no HT (QEn) SAT on s_61; J in place of
+      i.e. J_t not F_t-prefixed)                                                      J_t (HJP, §³⁹⁸) SAT on b397_someqjp_abs27
+FullDom: FD (a full atom J_t = J not dominating)         unsat 72; FDn SAT on s_61
+Frame ablation of QMn, QDn, HDn (cc421, env PCDROP):
+  cap (<= 3 edge atoms dropped)                          unsat 72 (silent on >3 atoms: not shown models exist)
+  min1 dropped                                           SAT (S = a cycle with tails, not a triangle); stopped after 13
+  chf (change-free dropped)                              stopped after 19: the QD/HD witness does not require the next atom
+                                                         to be an edge atom (no UTx(t0)); replay caught 3 SATs. Inside W_PC
+                                                         the extra witnesses only enlarge the SAT side, so the unsat
+                                                         results above (cc419-cc421) are sound.
+Bank: s399_qe_noht_k2_abs24 (QE, QLE, FullDom fail without HT; brief cexcheck397 confirms).
+Process notes: cc421.py was edited (PCDROP switch, inert when unset; replay cap guard) while the r_cc421_qm_* runs were
+in progress; later lattices of that run loaded the edited file, with identical behaviour for PCDROP unset.
+The "FileNotFoundError" tails come from the model dump after the result line.

@@ -258,3 +258,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁹⁶: `direct396/` (ej408–ej411 order: window input flags xo/xj/xn/yo/yj/yn and HeadGapQ conclusion; cc412.py HQW/HQWl, cc413.py HQJ one-hot; runs.txt). Banked s396_hgxj.
 - §34.3z³⁹⁷: `brief397/` (brief run 57: abstract search abs397.py, conv397.py, cexcheck397.py, ej412.py, 16 cex, ExitCapture397.lean) and `verdict397/` (cc414.py SNQ/SNQe one-hot, small-lattice corpus lat_N*.json and small/s_*.json, runs.txt). Banked s397_* (6).
 - §34.3z³⁹⁸: direct398/ — cc415–cc420 (one-hot) and ej413 (order) on the 72-lattice small corpus: SomeHigh, HighNext, QDom (also with no HT) hold in two encodings with power on 10; QChain refuted (s398_qchain_wpc_k2_abs29); QLE needs HT (s_61).
+- §34.3z³⁹⁹: direct399/ — cc421, cc422 (one-hot) and ej414 (order) on the 72-lattice small corpus: QMax, SomeFull, QE hold in two encodings; QE needs HT (s399_qe_noht_k2_abs24); frame ablations via PCDROP.

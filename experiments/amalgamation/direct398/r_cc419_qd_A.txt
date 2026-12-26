@@ -1,0 +1,24 @@
+lat_N26_H7.json ::   #0 n=26 H=7 QD:unsat QDe:SAT QDn:unsat 22s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QD_QDe_QDn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N26_H7.json.json' 
+lat_N28_H6.json ::   #0 n=28 H=6 QD:unsat QDe:unsat QDn:unsat 23s 
+lat_N30_H6.json ::   #0 n=30 H=6 QD:unsat QDe:unsat QDn:unsat 34s 
+lat_N32_H7.json ::   #0 n=32 H=7 QD:unsat QDe:SAT QDn:unsat 42s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QD_QDe_QDn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N32_H7.json.json' 
+s_1.json ::   #0 n=21 H=7 QD:unsat QDe:unsat QDn:unsat 4s 
+s_13.json ::   #0 n=20 H=6 QD:unsat QDe:unsat QDn:unsat 2s 
+s_17.json ::   #0 n=22 H=7 QD:unsat QDe:unsat QDn:unsat 6s 
+s_2.json ::   #0 n=21 H=7 QD:unsat QDe:unsat QDn:unsat 4s 
+s_23.json ::   #0 n=25 H=7 QD:unsat QDe:SAT QDn:unsat 18s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QD_QDe_QDn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_23.json.json' 
+s_26.json ::   #0 n=28 H=7 QD:unsat QDe:unsat QDn:unsat 26s 
+s_29.json ::   #0 n=22 H=7 QD:unsat QDe:unsat QDn:unsat 8s 
+s_31.json ::   #0 n=23 H=7 QD:unsat QDe:unsat QDn:unsat 10s 
+s_34.json ::   #0 n=25 H=7 QD:unsat QDe:unsat QDn:unsat 27s 
+s_37.json ::   #0 n=22 H=7 QD:unsat QDe:unsat QDn:unsat 9s 
+s_4.json ::   #0 n=22 H=7 QD:unsat QDe:unsat QDn:unsat 7s 
+s_42.json ::   #0 n=21 H=7 QD:unsat QDe:unsat QDn:unsat 6s 
+s_45.json ::   #0 n=20 H=5 QD:unsat QDe:unsat QDn:unsat 1s 
+s_48.json ::   #0 n=22 H=7 QD:unsat QDe:unsat QDn:unsat 5s 
+s_51.json ::   #0 n=23 H=6 QD:unsat QDe:unsat QDn:unsat 5s 
+s_54.json ::   #0 n=24 H=6 QD:unsat QDe:unsat QDn:unsat 5s 
+s_57.json ::   #0 n=25 H=6 QD:unsat QDe:unsat QDn:unsat 7s 
+s_6.json ::   #0 n=24 H=7 QD:unsat QDe:unsat QDn:unsat 9s 
+s_62.json ::   #0 n=27 H=7 QD:unsat QDe:SAT QDn:unsat 37s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QD_QDe_QDn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_62.json.json' 
+s_9.json ::   #0 n=22 H=7 QD:unsat QDe:unsat QDn:unsat 1s 

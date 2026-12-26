@@ -1,0 +1,24 @@
+lat_N26_H7.json ::   #0 n=26 H=7 SH:unsat SHe:SAT HN:unsat HNl:SAT 78s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SH_SHe_HN_HNl_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N26_H7.json.json' 
+lat_N28_H6.json ::   #0 n=28 H=6 SH:unsat SHe:unsat HN:unsat HNl:unsat 80s 
+lat_N30_H6.json ::   #0 n=30 H=6 SH:unsat SHe:unsat HN:unsat HNl:unsat 119s 
+lat_N32_H7.json ::   #0 n=32 H=7 SH:unsat SHe:SAT HN:unsat HNl:SAT 170s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SH_SHe_HN_HNl_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N32_H7.json.json' 
+s_1.json ::   #0 n=21 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 20s 
+s_13.json ::   #0 n=20 H=6 SH:unsat SHe:unsat HN:unsat HNl:unsat 11s 
+s_17.json ::   #0 n=22 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 31s 
+s_2.json ::   #0 n=21 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 22s 
+s_23.json ::   #0 n=25 H=7 SH:unsat SHe:SAT HN:unsat HNl:SAT 64s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SH_SHe_HN_HNl_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_23.json.json' 
+s_26.json ::   #0 n=28 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 95s 
+s_29.json ::   #0 n=22 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 30s 
+s_31.json ::   #0 n=23 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 39s 
+s_34.json ::   #0 n=25 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 97s 
+s_37.json ::   #0 n=22 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 31s 
+s_4.json ::   #0 n=22 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 26s 
+s_42.json ::   #0 n=21 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 21s 
+s_45.json ::   #0 n=20 H=5 SH:unsat SHe:unsat HN:unsat HNl:unsat 6s 
+s_48.json ::   #0 n=22 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 22s 
+s_51.json ::   #0 n=23 H=6 SH:unsat SHe:unsat HN:unsat HNl:unsat 24s 
+s_54.json ::   #0 n=24 H=6 SH:unsat SHe:unsat HN:unsat HNl:unsat 22s 
+s_57.json ::   #0 n=25 H=6 SH:unsat SHe:unsat HN:unsat HNl:unsat 30s 
+s_6.json ::   #0 n=24 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 37s 
+s_62.json ::   #0 n=27 H=7 SH:unsat SHe:SAT HN:unsat HNl:SAT 125s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_SH_SHe_HN_HNl_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_62.json.json' 
+s_9.json ::   #0 n=22 H=7 SH:unsat SHe:unsat HN:unsat HNl:unsat 13s 

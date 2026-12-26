@@ -2021,5 +2021,12 @@
   "source": "brief run 57 (brief397 abs397.py abstract search, converted by conv397.py; brief cexcheck397.py); worker replay cc407 PCE (FIX) on the model",
   "statement": "PlaneCapE(2): W_PC, J ≠ ⊤, no edge atom capped (second lattice)",
   "world": "no world, k = 2 (PlaneCap frame), abstract lattice n = 29, height 7 (not a corpus lattice)"
+ },
+ {
+  "file": "s398_qchain_wpc_k2_abs29.json",
+  "section": "§34.3z³⁹⁸",
+  "source": "direct398 cc420.py QC (one-hot, exact over all F on the brief397 factory lattice lat_N29_H7, 40 s); brief cexcheck397.py confirms W_PC and Q = (24, 26, 23)",
+  "statement": "QChain (the edge atoms' least prefixed bounds Q_t form a chain) fails: W_PC, J = 26, Q_1 = 24 and Q_3 = 23 incomparable; QDom holds (atom 2 high, Q_3 <= Q_2 = J)",
+  "world": "no world, k = 2 (PlaneCap frame), abstract lattice n = 29, height 7 (brief397 factory)"
  }
 ]

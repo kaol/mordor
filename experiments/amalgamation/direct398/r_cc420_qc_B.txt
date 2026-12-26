@@ -1,0 +1,36 @@
+lat_N25_H6.json ::   #0 n=25 H=6 QC:unsat QCn:unsat 24s 
+lat_N26_H7.json ::   #0 n=26 H=7 QC:unsat QCn:unsat 37s 
+lat_N27_H7.json ::   #0 n=27 H=7 QC:unsat QCn:unsat 38s 
+lat_N29_H6.json ::   #0 n=29 H=6 QC:unsat QCn:unsat 44s 
+lat_N30_H6.json ::   #0 n=30 H=6 QC:unsat QCn:unsat 54s 
+lat_N31_H7.json ::   #0 n=31 H=6 QC:unsat QCn:unsat 50s 
+lat_N33_H7.json ::   #0 n=33 H=7 QC:unsat QCn:unsat 97s 
+s_1.json ::   #0 n=21 H=7 QC:unsat QCn:unsat 7s 
+s_12.json ::   #0 n=20 H=6 QC:unsat QCn:unsat 4s 
+s_15.json ::   #0 n=21 H=6 QC:unsat QCn:unsat 6s 
+s_17.json ::   #0 n=22 H=7 QC:unsat QCn:unsat 11s 
+s_19.json ::   #0 n=22 H=5 QC:unsat QCn:unsat 1s 
+s_21.json ::   #0 n=23 H=6 QC:unsat QCn:unsat 13s 
+s_23.json ::   #0 n=25 H=7 QC:unsat QCn:unsat 37s 
+s_25.json ::   #0 n=28 H=7 QC:unsat QCn:unsat 47s 
+s_27.json ::   #0 n=21 H=7 QC:unsat QCn:SAT 9s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_27.json.json' 
+s_29.json ::   #0 n=22 H=7 QC:unsat QCn:SAT 15s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_29.json.json' 
+s_30.json ::   #0 n=22 H=7 QC:unsat QCn:SAT 11s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_30.json.json' 
+s_32.json ::   #0 n=23 H=7 QC:unsat QCn:SAT 17s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_32.json.json' 
+s_34.json ::   #0 n=25 H=7 QC:unsat QCn:SAT 40s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_34.json.json' 
+s_36.json ::   #0 n=26 H=7 QC:unsat QCn:SAT 32s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_36.json.json' 
+s_38.json ::   #0 n=22 H=7 QC:unsat QCn:unsat 7s 
+s_4.json ::   #0 n=22 H=7 QC:unsat QCn:unsat 11s 
+s_41.json ::   #0 n=21 H=7 QC:unsat QCn:unsat 8s 
+s_43.json ::   #0 n=19 H=6 QC:unsat QCn:unsat 3s 
+s_45.json ::   #0 n=20 H=5 QC:unsat QCn:unsat 1s 
+s_47.json ::   #0 n=21 H=6 QC:unsat QCn:unsat 4s 
+s_5.json ::   #0 n=23 H=7 QC:unsat QCn:unsat 14s 
+s_51.json ::   #0 n=23 H=6 QC:unsat QCn:unsat 8s 
+s_53.json ::   #0 n=24 H=7 QC:unsat QCn:SAT 14s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_53.json.json' 
+s_55.json ::   #0 n=24 H=5 QC:unsat QCn:unsat 1s 
+s_57.json ::   #0 n=25 H=6 QC:unsat QCn:unsat 7s 
+s_59.json ::   #0 n=22 H=7 QC:unsat QCn:SAT 11s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_59.json.json' 
+s_60.json ::   #0 n=23 H=7 QC:unsat QCn:SAT 10s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_60.json.json' 
+s_62.json ::   #0 n=27 H=7 QC:SAT QCn:SAT 56s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QC_QCn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_62.json.json' 
+s_8.json ::   #0 n=27 H=7 QC:unsat QCn:unsat 40s 

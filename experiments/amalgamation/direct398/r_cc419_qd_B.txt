@@ -1,0 +1,24 @@
+lat_N25_H6.json ::   #0 n=25 H=6 QD:unsat QDe:unsat QDn:unsat 16s 
+lat_N27_H6.json ::   #0 n=27 H=6 QD:unsat QDe:unsat QDn:unsat 21s 
+lat_N29_H6.json ::   #0 n=29 H=6 QD:unsat QDe:unsat QDn:unsat 25s 
+lat_N30_H7.json ::   #0 n=30 H=6 QD:unsat QDe:unsat QDn:unsat 26s 
+lat_N33_H7.json ::   #0 n=33 H=7 QD:unsat QDe:SAT QDn:unsat 72s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QD_QDe_QDn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/lat_N33_H7.json.json' 
+s_11.json ::   #0 n=19 H=5 QD:unsat QDe:unsat QDn:unsat 1s 
+s_15.json ::   #0 n=21 H=6 QD:unsat QDe:unsat QDn:unsat 3s 
+s_18.json ::   #0 n=22 H=6 QD:unsat QDe:unsat QDn:unsat 2s 
+s_21.json ::   #0 n=23 H=6 QD:unsat QDe:unsat QDn:unsat 5s 
+s_24.json ::   #0 n=26 H=7 QD:unsat QDe:SAT QDn:unsat 23s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QD_QDe_QDn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_24.json.json' 
+s_27.json ::   #0 n=21 H=7 QD:unsat QDe:unsat QDn:unsat 6s 
+s_3.json ::   #0 n=22 H=7 QD:unsat QDe:unsat QDn:unsat 6s 
+s_32.json ::   #0 n=23 H=7 QD:unsat QDe:unsat QDn:unsat 8s 
+s_35.json ::   #0 n=25 H=7 QD:unsat QDe:unsat QDn:unsat 24s 
+s_38.json ::   #0 n=22 H=7 QD:unsat QDe:unsat QDn:unsat 6s 
+s_40.json ::   #0 n=22 H=6 QD:unsat QDe:unsat QDn:unsat 4s 
+s_43.json ::   #0 n=19 H=6 QD:unsat QDe:unsat QDn:unsat 2s 
+s_46.json ::   #0 n=21 H=7 QD:unsat QDe:unsat QDn:unsat 4s 
+s_5.json ::   #0 n=23 H=7 QD:unsat QDe:unsat QDn:unsat 8s 
+s_52.json ::   #0 n=23 H=6 QD:unsat QDe:unsat QDn:unsat 5s 
+s_55.json ::   #0 n=24 H=5 QD:unsat QDe:unsat QDn:unsat 1s 
+s_58.json ::   #0 n=26 H=7 QD:unsat QDe:unsat QDn:unsat 15s 
+s_60.json ::   #0 n=23 H=7 QD:unsat QDe:unsat QDn:unsat 13s 
+s_7.json ::   #0 n=25 H=7 QD:unsat QDe:SAT QDn:unsat 19s FileNotFoundError: [Errno 2] No such file or directory: 'cc401_QD_QDe_QDn_2_none_J_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_7.json.json' 

@@ -212,3 +212,4 @@ import Mordor.TwoAtom
 import Mordor.PlaneCap
 import Mordor.HeadGap
 import Mordor.ExitCapture
+import Mordor.QDom

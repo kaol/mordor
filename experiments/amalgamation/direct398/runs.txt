@@ -1,0 +1,25 @@
+§34.3z³⁹⁸ direct round on SomeNextOutQ(2). Corpus: the 72 small lattices of §³⁹⁷ (verdict397/lat_N*.json, 14 factory
+lattices n = 25-34; verdict397/small/s_*.json, 58 abstract dumps n = 19-28), exact over all F per lattice, W_PC world
+(PlaneCap frame + region HT at every carried trace-meet edge) unless "no HT". high(t): Q_t in {J, top}; low otherwise.
+Calibration of every column by FIX on the brief's W_PC models (abs25, abs26, b397_someqjp_wpc_abs27,
+b397_planecape_wpc_abs27/29): mutants SAT, candidates unsat.
+
+column (one-hot cc415-cc420 / order ej413)          result on 72                     mutant fails on
+SomeHigh: SH / NCSH (all atoms low)                  unsat 72 / unsat 72              SHe / NCSHe (some low): 10 / 10
+HighNext: HN / NCHN (a high atom fails NextOutQ)     unsat 72 / unsat 72              HNl / NCHNl (a low atom fails): 10 / 10
+QDom: QD / NCQD (every atom: Q_t != top and          unsat 72 / unsat 72              QDe / NCQDe (some atom): 10 / 10
+      a next atom t0 with Q_t0 not <= Q_t)
+QDom, no region HT (QDn)                              unsat 72 (one-hot only)
+SomeHigh, no region HT (SHn)                          unsat 72 (one-hot only)
+SomeNextOutQ, no region HT (SNQn)                     SAT 72  -> region HT needed for the output
+QLE: QLE (an atom with Q_t != top, Q_t not <= J)      unsat 72; no HT (QLEn) SAT on s_61 (n = 24): power on 1 lattice
+HJP (high t, next t0, F(t0,J) not <= J)               FIX SAT on b397_someqjp_wpc_abs27 (brief's model) -> the
+                                                      hinge at T = J cannot give HighNext
+HGB (high t, next carried edge, hingeTop not <= J)    unsat 72; mutants HGBh (next head edge), HGBp (previous atom)
+                                                      unsat 72 -> silent
+QChain: QC (two atoms with incomparable Q != top)     SAT on lat_N29_H7 and s_62 -> REFUTED; no HT (QCn) SAT on 17.
+                                                      Banked s398_qchain_wpc_k2_abs29 (Q = (24, 26, 23), J = 26;
+                                                      brief cexcheck397 confirms W_PC and the Q values)
+Run artefacts: r_cc415_split_*, r_cc417_hgb_*, r_cc418_qle_*, r_cc419_qd_*, r_cc420_qc_*, r_ej413_*.
+The "FileNotFoundError" tails in the one-hot logs come from the model dump after the result line (path in the file
+name); results are unaffected. A first cc415 launch used relative paths and failed before solving; it was rerun.

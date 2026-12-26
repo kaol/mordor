@@ -1,0 +1,10 @@
+== ../../probes/cc413.py HQJ
+  #0 n=25 H=7 HQJ:SAT(rows=[4, 5, 6, 7, 8, 9]) 0s
+== ../../../direct396/cc412.py HQW
+  #0 n=25 H=7 HQW:SAT(rows=[4, 5, 6, 7, 8, 9]) 0s
+== ../../../direct394/cc408.py QJE
+  #0 n=25 H=7 QJE:SAT(rows=[4, 5, 6, 7, 8, 9]) 0s
+== ../../../direct394/cc408.py FJP
+  #0 n=25 H=7 FJP:SAT(rows=[4, 5, 6, 7, 8, 9]) 0s
+== ../../../verdict393/cc407.py PCQ
+  #0 n=25 H=7 PCQ:SAT(rows=[4, 5, 6, 7, 8, 9]) 0s

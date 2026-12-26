@@ -1,0 +1,2 @@
+abs397 N=27 HMAX=7 mode=pce groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u'] vars=31142 clauses=1359219 solver=cadical153
+killed without result: moot, PlaneCapE refuted at N=27 by exact search on the b25 lattice (cex/b397_planecape_wpc_abs27.json)

@@ -1,0 +1,1 @@
+abs397 N=25 HMAX=7 mode=qj groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u'] vars=26063 clauses=1014231 solver=cadical153

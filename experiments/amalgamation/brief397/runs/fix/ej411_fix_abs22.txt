@@ -1,0 +1,10 @@
+== NCHQn
+  [N=] #0 n=22 H=7 w=6 NCH0:SAT(X=[] sinks=[] good=[9]) 0s
+== NCHGn
+  [N=] #0 n=22 H=7 w=6 NCH0:SAT(X=[] sinks=[] good=[9]) 0s
+== NCHQxoyj
+  [N=] #0 n=22 H=7 w=6 NCH0:SAT(X=[] sinks=[] good=[9]) 0s
+== NCHQ
+  [N=] #0 n=22 H=7 w=6 NCH0:unsat 0s
+== NCFJPn
+  [N=] #0 n=22 H=7 w=6 NCH0:SAT(X=[] sinks=[] good=[9]) 0s

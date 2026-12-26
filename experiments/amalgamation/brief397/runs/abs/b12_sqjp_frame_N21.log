@@ -1,0 +1,2 @@
+abs397 N=21 HMAX=7 mode=sqjp groups=['Jne', 'land', 'min1', 'mono1', 'u'] vars=17801 clauses=558918 solver=cadical153
+RESULT UNSAT 7.4s core=['Jne', 'land', 'min1', 'mono1', 'u']

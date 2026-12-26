@@ -1,0 +1,6 @@
+== ej411 NCH1
+AssertionError: ej403: exactly one alias column
+== ej411 NCH2
+AssertionError: ej403: exactly one alias column
+== ej411 NCH0
+AssertionError: ej403: exactly one alias column

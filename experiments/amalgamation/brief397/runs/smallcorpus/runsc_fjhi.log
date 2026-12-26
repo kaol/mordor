@@ -1,0 +1,12 @@
+abs397_hgq_N25_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json ej412 NCFJPhi ::   [N=] #0 n=25 H=7 w=7 NCH0:unsat 5s 
+abs397_hgq_N25_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json ej412 NCFJP ::   [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 5s 
+abs397_hgq_N27_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json ej412 NCFJPhi ::   [N=] #0 n=27 H=7 w=8 NCH0:unsat 7s 
+abs397_hgq_N27_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json ej412 NCFJP ::   [N=] #0 n=27 H=7 w=8 NCH0:SAT(X=[] sinks=[] good=[5, 8]) 5s 
+abs397_hyp_N25_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json ej412 NCFJPhi ::   [N=] #0 n=25 H=7 w=7 NCH0:unsat 6s 
+abs397_hyp_N25_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json ej412 NCFJP ::   [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[]) 5s 
+abs397_hyp_N26_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-rht_head1-u.json ej412 NCFJPhi ::   [N=] #0 n=26 H=7 w=8 NCH0:unsat 5s 
+abs397_hyp_N26_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-rht_head1-u.json ej412 NCFJP ::   [N=] #0 n=26 H=7 w=8 NCH0:SAT(X=[] sinks=[] good=[9]) 5s 
+abs397_hyp_N28_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-rht_head1-u.json ej412 NCFJPhi ::   [N=] #0 n=28 H=7 w=8 NCH0:unsat 7s 
+abs397_hyp_N28_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-rht_head1-u.json ej412 NCFJP ::   [N=] #0 n=28 H=7 w=8 NCH0:SAT(X=[] sinks=[] good=[8]) 6s 
+abs397_hyp_N28_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json ej412 NCFJPhi ::   [N=] #0 n=28 H=7 w=7 NCH0:unsat 7s 
+abs397_hyp_N28_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json ej412 NCFJP ::   [N=] #0 n=28 H=7 w=7 NCH0:unsat 7s 

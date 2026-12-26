@@ -1,0 +1,2 @@
+abs397 N=26 HMAX=7 mode=low2 groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u'] vars=28615 clauses=1152621 solver=cadical153
+killed without result: moot after b25 (SomeQJP / AtMostOneLow refuted at N=27)

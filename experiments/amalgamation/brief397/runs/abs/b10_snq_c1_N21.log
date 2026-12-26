@@ -1,0 +1,3 @@
+abs397 N=21 HMAX=7 mode=snq groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'u'] vars=17823 clauses=570133 solver=cadical153
+RESULT SAT 0.9s lines={5: 16, 6: 11, 7: 15, 8: 14, 9: 12, 10: 13} J=19 Q=19 heights=[0, 7, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6]
+dumped abs397_snq_N21_H7_Jne-land-min1-mono1-rht_car1-u.json

@@ -1,0 +1,3 @@
+abs397 N=23 HMAX=7 mode=sqjp groups=['Jne', 'land', 'min1', 'mono1', 'u'] vars=21724 clauses=743142 solver=cadical153
+RESULT SAT 6.1s lines={5: 11, 6: 14, 7: 15, 8: 13, 9: 16, 10: 12} J=20 Q=18 heights=[0, 7, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 5, 5, 6, 6, 6]
+dumped abs397_sqjp_N23_H7_Jne-land-min1-mono1-u.json

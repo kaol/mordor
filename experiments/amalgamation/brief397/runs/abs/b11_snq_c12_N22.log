@@ -1,0 +1,2 @@
+abs397 N=22 HMAX=7 mode=snq groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'u'] vars=19749 clauses=670502 solver=cadical153
+RESULT UNSAT 96.3s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'u']

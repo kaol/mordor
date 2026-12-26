@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z³⁹⁶
+# Frontier — kaol/mordor @ §34.3z³⁹⁷
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁹⁶, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z³⁹⁷, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(283 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(289 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -251,15 +251,17 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **RegionJoinTop(2)** (JTMU): HU_0 ∧ no pin F(t,B) ≤ t at high B with λ_c ≤ B ≤ U_ce(t) = hingeTop t λ_c λ_e, for each trace-meet edge (c,e,t) of S ⟹ the lines of S join to ⊤ (⟹ TraceHingeJoinTop(2); its hypothesis is exactly what `hingeK_U` reads; one-atom case proved, `noCycleK_cover_region`) | #18: brief cc395 unsat 5084 s, brief ej390 unsat 4912 s, worker cc396 unsat 5165 s. #14: brief cc395 unsat 6441 s, worker ej391 unsat 7326 s. Mutant JTMUe (region cut to [λ_c, λ_c ⊔ λ_e]) SAT on the fixed s386_jte (#18) and s387_jtmb (#14), both encodings' testers; hypothesis models: s382_hubbridge (#18), s379_edgejoinline (#14). Width 23: vacuous (cc397 RGV unsat 8781 s, one encoding) Room (§³⁹⁰): HingeGlue (refuted at width 23) is unsat on #14 and #18 too, so neither lattice separates JTMU from it in the hinge-output direction; power on #14 from carried-only mutants found by search (RGS, RGSH); on #18 carried-only is unsat (RGS 3162 s, RGSH) and power rests on JTMUe (s386_jte) | §34.3z³⁸⁸, ³⁹⁰ |
 | **RegionHubPrefixTop(2)** (RHP): JTMU's hypothesis ⟹ T_u = ⊤ (the rung the chain reads: JTMU ⟹ RHP by `hubPrefixTop_of_joinTop`; RHP ∧ hcert ⟹ TraceFullU by `fullU_of_certified_region`) | implied by JTMU's runs | §34.3z³⁹⁰ |
 | **TriangleRegion(2)** (NC3): no world; S successor-closed with no change edge and ≤ 3 edge atoms; region HT at every edge ⟹ J = ⊤ (two-atom case proved, `noCycleK_twoAtom_region`; open case: the change-free atom triangle) | #14: brief cc401 unsat 4063 s, worker ej393 unsat 1637 s; mutant (carried-only, ≤ 3 atoms, no world) fails by b390_rgsh (search, brief R1). #18: ej393 unsat 728 s, silent (no triangle mutant fails on #18). Width 23 and closure 6 12 9 8: hypothesis has no model (ej394 NCV3 unsat 1197 s; 8/8). Fails at 4 atoms without a world (s390_ncr*) | §34.3z³⁹⁰ |
-| **OneHead(2)**: TriangleRegion's world; region HT at every carried trace-meet edge and at ≥ 1 run head ⟹ J = ⊤ (implies TriangleRegion) | #14: ej395 NCH1 unsat 2543 s (order), cc402 OH1 unsat 5852 s (one-hot); mutant (no head: NCH0/RGSH) SAT by search in both encodings (ej395 1155 s, brief R1). Two heads: ej395 NCH2 unsat 2286 s | §34.3z³⁹¹ |
-| **PlaneCapE(2)**: no world; S min1 (one S-successor, ≥ 1 S-predecessor), change-free, ≤ 3 edge atoms, J ≠ ⊤, region HT at every carried trace-meet edge ⟹ some edge atom t is capped: F(t,Q_t) ⊔ t ⊔ Π has height ≤ 3 (Π = join of the edge atoms) | #14: brief ej403 NCPE unsat 1690 s, worker cc407 PCE unsat 7037 s; hypothesis models b390_rgsh, s393_planecap_all; J ≠ ⊤ dropped fails by s377_dualab_bcn in both; world vacuous at width 23 (cc407 PCH 7340 s) and on closure 6 12 9 8 | §34.3z³⁹³ |
-| **PlaneCapQ(2)**: same world ⟹ every edge atom with Q_t ≠ ⊤ is capped (= the brief's CarriedCap) | #14: ej403 NCPQ unsat 1900 s, cc407 PCQ unsat 7048 s; same mutants | §34.3z³⁹³ |
-| **QJ(2)**: PlaneCap's world ⟹ every edge atom with Q_t ≠ ⊤ has Q_t = J; **QJloc(2)**: the same with region HT only at the carried edges over t | #14: QJ ej404 1618 s, cc408 7644 s; QJloc ej405 1455 s, cc409 7128 s, all unsat; mutants: J ≠ ⊤ dropped fails on s377_dualab_bcn (both encodings), no HT at t fails on s394_fjpl (atom 1) | §34.3z³⁹⁴ |
-| **FJ(2)**: PlaneCap's world, J F_t-prefixed ⟹ F(t,J) ⊔ t ⊔ Π lies below a point of height ≤ 3 (QJ ∧ FJ ⟹ PlaneCapQ, `planeCapQ_of_split`) | #14: ej404 NCFJP 1639 s, cc408 FJP 6789 s, both unsat; mutant J ≠ ⊤ dropped fails on s377 in both; the local form fails (s394_fjpl) | §34.3z³⁹⁴ |
-| **FJnxt(2)**: FJ with region HT only at the carried edges over t and over the next atom t′ (the atom whose run starts at t's exit junction t ⊔ t′) | #14: brief ej407 NCFJPn unsat 1613 s; cc411 FJPn unsat 6080 s; mutant FJprv (previous atom) SAT (brief 789 s; cc411 on the fixed model) | §34.3z³⁹⁵ |
-| **FJoutAll(2)**: FJ with region HT replaced by the hinge outputs e ≤ F(t0,T) ⊔ t0 at every carried edge and every F_t0-prefixed T ≥ λ_c ⊔ λ_e | #14: brief ej407 NCFJPa unsat 1616 s; cc411 FJPa unsat 5970 s; mutant FJoutJ (outputs at T = J only) SAT (brief 129 s) | §34.3z³⁹⁵ |
-| **WinOutQ(2)**: PlaneCap's frame, t's hinge outputs at every F_t-prefixed T ≥ λ_a ⊔ λ_j on its carried edge (a,j,t) and the next atom's output at J on its carried edge (a′,j′,t′) ⟹ HeadGapQ at t (Q_t ≠ ⊤ ⟹ a ≰ F(t,Q_t) ⊔ t; also HeadGap) | #14: ej411 NCHQxoyj unsat 1160 s, NCHGxoyj 1062 s; cc413 HQJ unsat 5714 s (both-outputs form: ej410 1000 s, cc412 HQW 5703 s); mutants: t's output at J only refuted (s396_hgxj); nothing at t′ fails (s394_fjpl, s395_fjprv; one-hot HQWl) | §34.3z³⁹⁶ |
-| **RunJoinEq(2)**: TriangleRegion's world with region HT at carried edges only ⟹ every edge atom's run join J_t = J | #14: ej401 unsat 2575 s, cc405 unsat 7001 s; mutants: no HT SAT on closure 6 12 9 8 in both encodings (s392_runjoin_noht); J ≠ ⊤ dropped fails by s377_dualab_bcn on #14 | §34.3z³⁹² |
+| **SomeNextOutQ(2)** (brief run 57 lead): W_PC on the 6-cycle triangle ⟹ some edge atom t has Q_t = ⊤ or the next atom's carried output at Q_t (j′ ≤ F(t′,Q_t) ⊔ t′) | brief ej412 and worker cc414 SNQ (one-hot), exact over all F on 72 small lattices (n = 19–34): 0 failures; mutant SNQe fails on 10 in both. Brief abstract all-lattice search: UNSAT N = 23–26 (one encoding), vacuous N ≤ 22, N = 27 timed out. #14 silent. Payoff proved: `jointPrefixTop_of_nextOutQ` | §34.3z³⁹⁷ |
+| **SomeHeadGapQ(2)**: W_PC on the triangle ⟹ some edge atom has HeadGapQ | implied by SomeNextOutQ (`headGapQ_of_nextOutQ`); not searched separately | §34.3z³⁹⁷ |
+| ~~**OneHead(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: TriangleRegion's world; region HT at every carried trace-meet edge and at ≥ 1 run head ⟹ J = ⊤ (implies TriangleRegion) | #14: ej395 NCH1 unsat 2543 s (order), cc402 OH1 unsat 5852 s (one-hot); mutant (no head: NCH0/RGSH) SAT by search in both encodings (ej395 1155 s, brief R1). Two heads: ej395 NCH2 unsat 2286 s | §34.3z³⁹¹ |
+| ~~**PlaneCapE(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: no world; S min1 (one S-successor, ≥ 1 S-predecessor), change-free, ≤ 3 edge atoms, J ≠ ⊤, region HT at every carried trace-meet edge ⟹ some edge atom t is capped: F(t,Q_t) ⊔ t ⊔ Π has height ≤ 3 (Π = join of the edge atoms) | #14: brief ej403 NCPE unsat 1690 s, worker cc407 PCE unsat 7037 s; hypothesis models b390_rgsh, s393_planecap_all; J ≠ ⊤ dropped fails by s377_dualab_bcn in both; world vacuous at width 23 (cc407 PCH 7340 s) and on closure 6 12 9 8 | §34.3z³⁹³ |
+| ~~**PlaneCapQ(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: same world ⟹ every edge atom with Q_t ≠ ⊤ is capped (= the brief's CarriedCap) | #14: ej403 NCPQ unsat 1900 s, cc407 PCQ unsat 7048 s; same mutants | §34.3z³⁹³ |
+| ~~**QJ(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: PlaneCap's world ⟹ every edge atom with Q_t ≠ ⊤ has Q_t = J; **QJloc(2)**: the same with region HT only at the carried edges over t | #14: QJ ej404 1618 s, cc408 7644 s; QJloc ej405 1455 s, cc409 7128 s, all unsat; mutants: J ≠ ⊤ dropped fails on s377_dualab_bcn (both encodings), no HT at t fails on s394_fjpl (atom 1) | §34.3z³⁹⁴ |
+| ~~**FJ(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: PlaneCap's world, J F_t-prefixed ⟹ F(t,J) ⊔ t ⊔ Π lies below a point of height ≤ 3 (QJ ∧ FJ ⟹ PlaneCapQ, `planeCapQ_of_split`) | #14: ej404 NCFJP 1639 s, cc408 FJP 6789 s, both unsat; mutant J ≠ ⊤ dropped fails on s377 in both; the local form fails (s394_fjpl) | §34.3z³⁹⁴ |
+| ~~**FJnxt(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: FJ with region HT only at the carried edges over t and over the next atom t′ (the atom whose run starts at t's exit junction t ⊔ t′) | #14: brief ej407 NCFJPn unsat 1613 s; cc411 FJPn unsat 6080 s; mutant FJprv (previous atom) SAT (brief 789 s; cc411 on the fixed model) | §34.3z³⁹⁵ |
+| ~~**FJoutAll(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: FJ with region HT replaced by the hinge outputs e ≤ F(t0,T) ⊔ t0 at every carried edge and every F_t0-prefixed T ≥ λ_c ⊔ λ_e | #14: brief ej407 NCFJPa unsat 1616 s; cc411 FJPa unsat 5970 s; mutant FJoutJ (outputs at T = J only) SAT (brief 129 s) | §34.3z³⁹⁵ |
+| ~~**WinOutQ(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: PlaneCap's frame, t's hinge outputs at every F_t-prefixed T ≥ λ_a ⊔ λ_j on its carried edge (a,j,t) and the next atom's output at J on its carried edge (a′,j′,t′) ⟹ HeadGapQ at t (Q_t ≠ ⊤ ⟹ a ≰ F(t,Q_t) ⊔ t; also HeadGap) | #14: ej411 NCHQxoyj unsat 1160 s, NCHGxoyj 1062 s; cc413 HQJ unsat 5714 s (both-outputs form: ej410 1000 s, cc412 HQW 5703 s); mutants: t's output at J only refuted (s396_hgxj); nothing at t′ fails (s394_fjpl, s395_fjprv; one-hot HQWl) | §34.3z³⁹⁶ |
+| ~~**RunJoinEq(2)**~~ **REFUTED in general, §³⁹⁷** (fails at a low atom on a small abstract lattice; the #14 evidence below had no room):: TriangleRegion's world with region HT at carried edges only ⟹ every edge atom's run join J_t = J | #14: ej401 unsat 2575 s, cc405 unsat 7001 s; mutants: no HT SAT on closure 6 12 9 8 in both encodings (s392_runjoin_noht); J ≠ ⊤ dropped fails by s377_dualab_bcn on #14 | §34.3z³⁹² |
 | **TA2(2)**: HU_0 ∧ region HT ⟹ the trace-meet edges of S carry ≥ 3 atoms (no J clause; change-free half proved) | #14: brief cc401 unsat 4885 s, worker ej393 NCT2 unsat 6483 s; mutant TA3 (≤ 3 atoms) SAT by search (ej393 NCT3 1045 s, edge atoms 1, 4, 6, three change edges) | §34.3z³⁹⁰ |
 | **JTMUB(2)**: JTMU with HU_0 replaced by HB (every S-edge c → e, every F_⊥-prefixed T ≥ λ_c ⊔ λ_e: e ⊓ F(⊥,T) ≠ ⊥), no world (⟹ JTMU by `hubHinge_region`) | #18: brief cc395 unsat 4096 s, worker cc396 unsat 4570 s. #14: worker cc396 unsat 6802 s (one encoding). Mutant (HB dropped) fails: s387_jtl (#18), s388_jtmu_none_k2_c718_14 (#14) | §34.3z³⁸⁸ |
 | **JDO(2)**: HU_0 ∧ HO (e ≤ F(t,T) ⊔ t at every F_t-prefixed T ≥ λ_c ⊔ λ_e, each trace-meet edge) ∧ JDu (no pin at the high points B ≥ t of the F_t-descent from T_joint, the least T ≥ J that is F_t-prefixed for every trace atom) ⟹ J = ⊤ (⟹ TraceJoinTop(2); incomparable with TraceHingeJoinTop) | #18: brief cc395 unsat 5039 s, worker cc396 unsat 5292 s. #14: worker cc396 unsat 7603 s (one encoding). Mutants: HU_0 dropped (s387_jtlu #18, s388_jtmu_none #14), HO weakened to JTMb (s388_jdb), JDu dropped (s388_hingeglue, width 23) | §34.3z³⁸⁸ |
@@ -362,6 +364,12 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | HeadGap with region HT only at the other atoms' carried edges (HeadGap-oth); HeadGap-loc, HeadGap-prv | #14: head target 14 ≤ F(1,J) ⊔ 1 (s395_hgoth); loc and prv fail on s394_fjpl and s395_fjprv | §34.3z³⁹⁵ |
 | FJ from the hinge outputs at T = J only (FJoutJ) | #14: all carried outputs at J hold, F(7,J) = 8, h = 5 (s395_fjoutj) | §34.3z³⁹⁵ |
 | HeadGap with t's carried input cut to its output at J (next atom's region HT kept) | #14: atom 1's own edge pinned, output at J holds, F(1,J) = 29, head target 14 ≤ F(1,J) ⊔ 1 (s396_hgxj) | §34.3z³⁹⁶ |
+| WinOutQ(2) | 21-element lattice: t's outputs hold, Q_t < J (low atom), HeadGapQ fails (s397_winoutq_none_k2_abs21; worker ej411, cc413 FIX) | §34.3z³⁹⁷ |
+| FJnxt(2), HeadGapQNxt | 22 elements (s397_fjnxt_none_k2_abs22; worker cc411 FJPn FIX) | §34.3z³⁹⁷ |
+| QJ, QJloc, PlaneCapQ, FJ, FJoutAll, HeadGap/HeadGapQ at every atom, RunJoinEq | 25 elements, W_PC (s397_qj_wpc_k2_abs25; worker cc408 QJE, FJP FIX) | §34.3z³⁹⁷ |
+| OneHead(2) | 26 elements (s397_onehead_none_k2_abs26; worker cc402 OH1 FIX) | §34.3z³⁹⁷ |
+| PlaneCapE(2) | 27 and 29 elements, W_PC, J ≠ ⊤, no atom capped (s397_planecape_wpc_k2_abs27, _abs29; worker cc407 PCE FIX) | §34.3z³⁹⁷ |
+| SomeQJP, AtMostOneLow, PairHigh, FJhi; SomeNextOutQ with fewer carried HT | brief397/cex/ (brief's cexcheck397 only) | §34.3z³⁹⁷ |
 | F(t,J) ≤ Π without J F_t-prefixed | s393_planecap_all, atom 7: F(7,J) = 17 | §34.3z³⁹⁴ |
 | Run-local absorption j₃₁ ≤ F(t₁,Q₁) ⊔ L(j₁₂) (with the head output it closes the run at j₁₂ without J ≠ ⊤) | fails in every real triangle: region-clean J = ⊤ triangles exist (s377_dualab_bcn, s376_linefull) | §34.3z³⁹² (by hand) |
 | NCR(2) (no change edge, region HT, no world ⟹ J = ⊤), its hub form, HBC(2) (JTMUB with HB only at change edges) | closure 6 12 9 8 #2: 4-atom square S = [6,7,8,9], region-clean, J = u = 18 < 23 (T_u = 23, resp. 18), HU_0 fails; brief vrf392, worker vrf393 | `s390_ncr_none_k2_c6_2`, `s390_ncrhub_none_k2_c6_2` §34.3z³⁹⁰ |
@@ -513,7 +521,11 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                                    [P Q_top_of_headGapQ, jointPrefixTop_of_headGap, headGapQ_of_headGap, headGap_of_cap,
                                    triangle6_jointPrefixTop_of_FJ (HeadGap.lean); FJnxt O, §³⁹⁵];
                                    JointPrefixTop ⟸ HeadGapQ (+ head HT) ⟸ WinOutQ inputs [P Q_top_of_headGapQ; WinOutQ O, §³⁹⁶]:
-                                   the window enters only through hinge outputs (t: every prefixed T; t′: J only); RunJoinEq(2) [O, 2 enc #14,
+                                   the window enters only through hinge outputs (t: every prefixed T; t′: J only);
+                                   §³⁹⁷: every per-atom rung above (PlaneCapE/Q, QJ, FJ, FJnxt, HeadGap(Q), WinOutQ,
+                                   OneHead) is REFUTED on small lattices; the live chain is
+                                   RHP ⟸ JointPrefixTop ⟸ head HT ∧ NextOutQ(t) [P jointPrefixTop_of_nextOutQ,
+                                   headGapQ_of_nextOutQ (ExitCapture.lean)] ⟸ SomeNextOutQ [O, §³⁹⁷]; RunJoinEq(2) [O, 2 enc #14,
                                    §³⁹²] is on no implication chain; with ≥ 4 atoms HU_0 is needed [R s390_ncr*];
                                    TA2(2) (HU_0 ∧ region HT ⟹ ≥ 3 edge atoms) [O, 2 enc with power #14, §³⁹⁰] leaves as open
                                    minimal cases: triangles, change-free ≥ 4 atoms, change edges with ≥ 3 atoms.
@@ -636,6 +648,9 @@ One line per route, in order. Banked reasons are in §2c.
 - Restriction to a cut F ⊓ w (§34.3z³⁴⁸–³⁵⁰): the no-cut world is the main case, because the base rows of R_{k−1} join
   to ⊤.
 - Collapse at q, the virtual top row, a raise of non-base rows (§34.3z³⁵¹).
+- Decide a per-atom statement of the PlaneCap family on #14 alone (§34.3z³⁹³–³⁹⁶): #14 has no low atom (Q_t ∉ {J, ⊤}),
+  so every such statement held there; all fail on small abstract lattices (§34.3z³⁹⁷). Small lattices (abstract search,
+  exact per lattice) are now a required corpus for this family.
 - Name the place of the forced bridge at k = 2 (a line, below a line, above a row; lines flat or full), §34.3z³⁷⁶.
 - Pick the bridged edge by local data (§34.3z³⁸⁰, brief run 50): its position (BareIsolation), its join height
   (TallJoinBridge); and, in the all-bare world under HU_0, place the pinned atom at the join (AtomPin), in the source
@@ -875,6 +890,11 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
     direct394 **cc411** (one-hot; + FJPn next atom, FJPp previous atom, FJPa outputs at every prefixed T).
     direct396: **ej408–ej411** (order, from ej407: xo/xj/xn = t's input outputs-all/output-at-J/none, yo/yj/yn = the
     next atom's, hgq = HeadGapQ conclusion), **cc412** (one-hot HQW, HQWl), **cc413** (one-hot HQJ = WinOutQ).
+    brief397: **abs397.py** (abstract search over all N-element lattices of height ≤ H with the triangle's named points;
+    conv397.py converts a dump to a model file usable with `file` mode), ej412 (order; NCSNQ, NCSNQe), cexcheck397.py.
+    verdict397: **cc414** (one-hot SNQ = every edge atom fails NextOutQ, SNQe mutant); small-lattice corpus = the 14
+    factory lattices (verdict397/lat_N*.json, n = 25–34) and 58 abstract dumps (verdict397/small/s_*.json, n = 19–28),
+    run with `python3 cc414.py 2 SNQ,SNQe none file <lat>` (seconds to ~1.5 min each).
     cc8–cc20 (verdict375–direct379): world flags BRm, BTN/BCN, EJB/EJL, EJBc, EJF/EJFl (cc19, k-general), EJFs (cc20).
   - cc6 (direct368, +AB0), cc7 (direct369, +RUj), **tg.py** (verdict370 = cc7 + TGm/EGm/M3m/M1m/M0m: induced m-cycle by one-hot positions, t forced to be the exact meet at height k − 2; k = 3 runs take 1–1.7 h per column pair).
   - ex47 and cc4 logs do not print the parsed flags; a mispatched flag silently runs HU alone (one such BL0 run in §34.3z³⁶⁶ was caught and discarded).
@@ -882,7 +902,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z³⁹⁶ (direct round: the window is its hinge outputs)
+## 8. NEXT — after §34.3z³⁹⁷ (verdict on brief run 57: per-atom ladder refuted; SomeNextOutQ)
 
 - §34.3z³⁸⁶–³⁸⁷: TraceLineJoinTop(2), then TraceHingeJoinTop(2) (HT at t only above the source line of each S-edge whose
   meet holds t; HU_0 needed; the acyclicity clause unused).
@@ -928,12 +948,15 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   J only (WinOutQ, 2 enc #14); t's output at J alone is refuted (s396_hgxj). The conclusion can be HeadGapQ, so the chain
   window ⟹ HeadGapQ ⟹ JointPrefixTop needs no QJ.
 
-Next round: **brief run 57 on WinOutQ(2)**: a pure order-theoretic statement about F_t on the F_t-prefixed points above
-λ_a ⊔ λ_j, F_t′ at J, three atoms, six rows and their lines. Natural routes: a finite abstraction (enumerate abstract
-lattices with the frame's relations and a monotone F given only where it is read; an unsat core is a proof sketch), or a
-hand/Lean proof through `junction_capture` at j and `land_capture_row` at a. Two direct rounds since the last brief
-(§394 split, §396 window) each added rungs, so a brief is optional; it is commissioned because the remaining step is a
-proof, not a narrowing.
+- §34.3z³⁹⁷ (verdict on brief run 57): the per-atom rungs of §³⁹³–³⁹⁶ are false on small abstract lattices (low atoms,
+  which #14 lacks). HeadGapQ(t) ⟸ NextOutQ(t) (`headGapQ_of_nextOutQ`, no input at t). Live lead: **SomeNextOutQ(2)**,
+  two encodings on 72 small lattices with power on 10; abstract UNSAT to N = 26 (one encoding).
+
+Next round: **direct round on SomeNextOutQ(2)**: (a) push the abstract search past N = 26 (symmetry breaking or
+cube-and-conquer; a worker re-encoding of abs397 would be the second abstract encoding); (b) test the split the brief
+suggests: SomeHigh (some atom has Q_t ∈ {J, ⊤}) and "high ⟹ NextOutQ", each with a mutant, on the small-lattice corpus;
+(c) a Lean attempt on whichever half holds. Before trusting any new per-atom statement, run it on the small-lattice
+corpus, not only on #14.
 
 Owed: room (min1 dropped or cycle length 9 on a width ≥ 23 corpus, since W_PC
 is vacuous there), a second encoding of HeadGapNxt, the window form of FJoutAll.

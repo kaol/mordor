@@ -1,0 +1,3 @@
+abs397 N=30 HMAX=7 mode=hyp groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u'] vars=39368 clauses=1820895 solver=cadical153
+RESULT SAT 106.4s lines={5: 14, 6: 17, 7: 12, 8: 19, 9: 15, 10: 11} J=29 Q=29 heights=[0, 6, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5]
+dumped abs397_hyp_N30_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json

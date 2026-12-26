@@ -1,0 +1,19 @@
+### N=27 H=7 RESULT SAT 157.0s lines={5: 11, 6: 13, 7 dump=abs397_hyp_N27_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json
+lat_N27_H7 ej412 NCPRh ::   [N=] #0 n=27 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[5]) 4s 
+lat_N27_H7 ej412 NCSNQ ::   [N=] #0 n=27 H=7 w=7 NCH0:unsat 1s 
+lat_N27_H7 ej412 NCSNQe ::   [N=] #0 n=27 H=7 w=7 NCH0:unsat 5s 
+lat_N27_H7 ej412 NCPE ::   [N=] #0 n=27 H=7 w=7 NCH0:unsat 4s 
+lat_N27_H7 cc402 NC3 ::   #0 n=27 H=7 NC3:unsat 26s
+### N=33 H=7 RESULT SAT 517.8s lines={5: 17, 6: 15, 7 dump=abs397_hyp_N33_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json
+lat_N33_H7 ej412 NCPRh ::   [N=] #0 n=33 H=7 w=8 NCH0:SAT(X=[] sinks=[] good=[5, 6]) 11s 
+lat_N33_H7 ej412 NCSNQ ::   [N=] #0 n=33 H=7 w=8 NCH0:unsat 7s 
+lat_N33_H7 ej412 NCSNQe ::   [N=] #0 n=33 H=7 w=8 NCH0:SAT(X=[] sinks=[] good=[6]) 8s 
+lat_N33_H7 ej412 NCPE ::   [N=] #0 n=33 H=7 w=8 NCH0:SAT(X=[] sinks=[] good=[7, 8, 9]) 7s 
+lat_N33_H7 cc402 NC3 ::   #0 n=33 H=7 NC3:unsat 61s
+### N=34 H=7 RESULT SAT 135.7s lines={5: 24, 6: 20, 7 dump=abs397_hyp_N34_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json
+lat_N34_H7 ej412 NCPRh ::   [N=] #0 n=34 H=6 w=12 NCH0:SAT(X=[] sinks=[] good=[14]) 8s 
+lat_N34_H7 ej412 NCSNQ ::   [N=] #0 n=34 H=6 w=12 NCH0:unsat 2s 
+lat_N34_H7 ej412 NCSNQe ::   [N=] #0 n=34 H=6 w=12 NCH0:unsat 10s 
+lat_N34_H7 ej412 NCPE ::   [N=] #0 n=34 H=6 w=12 NCH0:unsat 4s 
+lat_N34_H7 cc402 NC3 ::   #0 n=34 H=6 NC3:unsat 59s
+FACTORY3DONE

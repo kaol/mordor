@@ -1,0 +1,5 @@
+'Mordor.OrbitHeight.headGap_of_nextOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.line_eq_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.headGapQ_of_nextOutQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.headGapQ_of_QJ_nextOutJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.jointPrefixTop_of_nextOutQ' depends on axioms: [propext, Classical.choice, Quot.sound]

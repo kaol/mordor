@@ -1,0 +1,24 @@
+== NCHQxoyj
+  [N=] #0 n=21 H=7 w=6 NCH0:SAT(X=[] sinks=[] good=[6, 9]) 0s
+TOTAL {('N', 'NCH0', 'SAT'): 1}
+== NCHGxoyj
+  [N=] #0 n=21 H=7 w=6 NCH0:SAT(X=[] sinks=[] good=[6, 9]) 0s
+TOTAL {('N', 'NCH0', 'SAT'): 1}
+== NCHQxy
+  [N=] #0 n=21 H=7 w=6 NCH0:SAT(X=[] sinks=[] good=[6, 9]) 0s
+TOTAL {('N', 'NCH0', 'SAT'): 1}
+== NCHGxy
+  [N=] #0 n=21 H=7 w=6 NCH0:SAT(X=[] sinks=[] good=[6, 9]) 0s
+TOTAL {('N', 'NCH0', 'SAT'): 1}
+== NCHQn
+  [N=] #0 n=21 H=7 w=6 NCH0:unsat 0s
+TOTAL {('N', 'NCH0', 'unsat'): 1}
+== NCHQ
+  [N=] #0 n=21 H=7 w=6 NCH0:unsat 0s
+TOTAL {('N', 'NCH0', 'unsat'): 1}
+== NCHQyn
+  [N=] #0 n=21 H=7 w=6 NCH0:SAT(X=[] sinks=[] good=[6, 9]) 0s
+TOTAL {('N', 'NCH0', 'SAT'): 1}
+== NCHGxj
+  [N=] #0 n=21 H=7 w=6 NCH0:unsat 0s
+TOTAL {('N', 'NCH0', 'unsat'): 1}

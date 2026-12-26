@@ -1,0 +1,32 @@
+### N=31 H=7 RESULT SAT 34.4s lines={5: 13, 6: 12, 7: dump=abs397_hyp_N31_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json
+lat_N31_H7 ej412 NCPRh ::   [N=] #0 n=31 H=6 w=10 NCH0:SAT(X=[] sinks=[] good=[9, 10]) 6s 
+lat_N31_H7 ej412 NCSNQ ::   [N=] #0 n=31 H=6 w=10 NCH0:unsat 2s 
+lat_N31_H7 ej412 NCSNQe ::   [N=] #0 n=31 H=6 w=10 NCH0:unsat 6s 
+lat_N31_H7 ej412 NCPE ::   [N=] #0 n=31 H=6 w=10 NCH0:unsat 6s 
+lat_N31_H7 cc402 NC3 ::   #0 n=31 H=6 NC3:unsat 31s
+### N=32 H=7 RESULT SAT 484.7s lines={5: 15, 6: 11, 7 dump=abs397_hyp_N32_H7_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json
+lat_N32_H7 ej412 NCPRh ::   [N=] #0 n=32 H=7 w=9 NCH0:SAT(X=[] sinks=[] good=[4, 8, 9]) 7s 
+lat_N32_H7 ej412 NCSNQ ::   [N=] #0 n=32 H=7 w=9 NCH0:unsat 2s 
+lat_N32_H7 ej412 NCSNQe ::   [N=] #0 n=32 H=7 w=9 NCH0:SAT(X=[] sinks=[] good=[]) 7s 
+lat_N32_H7 ej412 NCPE ::   [N=] #0 n=32 H=7 w=9 NCH0:unsat 8s 
+lat_N32_H7 cc402 NC3 ::   #0 n=32 H=7 NC3:unsat 52s
+### N=29 H=6 RESULT SAT 11.1s lines={5: 17, 6: 14, 7: dump=abs397_hyp_N29_H6_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json
+lat_N29_H6 ej412 NCPRh ::   [N=] #0 n=29 H=6 w=8 NCH0:SAT(X=[] sinks=[] good=[]) 5s 
+lat_N29_H6 ej412 NCSNQ ::   [N=] #0 n=29 H=6 w=8 NCH0:unsat 2s 
+lat_N29_H6 ej412 NCSNQe ::   [N=] #0 n=29 H=6 w=8 NCH0:unsat 5s 
+lat_N29_H6 ej412 NCPE ::   [N=] #0 n=29 H=6 w=8 NCH0:unsat 8s 
+lat_N29_H6 cc402 NC3 ::   #0 n=29 H=6 NC3:unsat 24s
+### N=30 H=6 RESULT SAT 48.9s lines={5: 12, 6: 16, 7: dump=abs397_hyp_N30_H6_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json
+lat_N30_H6 ej412 NCPRh ::   [N=] #0 n=30 H=6 w=10 NCH0:SAT(X=[] sinks=[] good=[]) 7s 
+lat_N30_H6 ej412 NCSNQ ::   [N=] #0 n=30 H=6 w=10 NCH0:unsat 2s 
+lat_N30_H6 ej412 NCSNQe ::   [N=] #0 n=30 H=6 w=10 NCH0:unsat 5s 
+lat_N30_H6 ej412 NCPE ::   [N=] #0 n=30 H=6 w=10 NCH0:unsat 5s 
+lat_N30_H6 cc402 NC3 ::   #0 n=30 H=6 NC3:unsat 32s
+### N=25 H=6 RESULT SAT 83.3s lines={5: 12, 6: 13, 7: dump=abs397_hyp_N25_H6_Jne-land-min1-mono1-rht_car1-rht_car2-rht_car3-u.json
+lat_N25_H6 ej412 NCPRh ::   [N=] #0 n=25 H=6 w=7 NCH0:SAT(X=[] sinks=[] good=[4, 7]) 3s 
+lat_N25_H6 ej412 NCSNQ ::   [N=] #0 n=25 H=6 w=7 NCH0:unsat 1s 
+lat_N25_H6 ej412 NCSNQe ::   [N=] #0 n=25 H=6 w=7 NCH0:unsat 3s 
+lat_N25_H6 ej412 NCPE ::   [N=] #0 n=25 H=6 w=7 NCH0:unsat 1s 
+lat_N25_H6 cc402 NC3 ::   #0 n=25 H=6 NC3:unsat 16s
+### N=24 H=6 RESULT UNSAT 534.1s core=['Jne', 'land', dump=
+FACTORY2DONE

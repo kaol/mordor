@@ -1,0 +1,2 @@
+abs397 N=25 HMAX=7 mode=snq groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u'] vars=26213 clauses=1019311 solver=cadical153
+killed after ~90 min without result: redundant, SomeNextOutQ at N=25 follows from b13 (SomeQJP UNSAT at N=25) by hingeK_U + land_capture_row

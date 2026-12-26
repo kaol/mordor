@@ -256,3 +256,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z³⁹⁴: `direct394/` (cc408.py QJE/FJP, cc409.py FJPl/QJEl, cc410.py FJPo one-hot; ej404.py qje/fjp, ej405.py loc, ej406.py oth order; runs.txt). Banked s394_fjpl, s394_fjpo.
 - §34.3z³⁹⁵: `brief395/` (brief run 56: ej407.py, lat395.py, vrf397.py, HeadGap395.lean, cex/); `direct394/cc411.py` (one-hot FJPn, FJPp, FJPa; r_cc411_*). Banked s395_fjprv, s395_hgoth, s395_fjoutj.
 - §34.3z³⁹⁶: `direct396/` (ej408–ej411 order: window input flags xo/xj/xn/yo/yj/yn and HeadGapQ conclusion; cc412.py HQW/HQWl, cc413.py HQJ one-hot; runs.txt). Banked s396_hgxj.
+- §34.3z³⁹⁷: `brief397/` (brief run 57: abstract search abs397.py, conv397.py, cexcheck397.py, ej412.py, 16 cex, ExitCapture397.lean) and `verdict397/` (cc414.py SNQ/SNQe one-hot, small-lattice corpus lat_N*.json and small/s_*.json, runs.txt). Banked s397_* (6).

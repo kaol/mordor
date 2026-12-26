@@ -1,0 +1,7 @@
+== cc407 PCE
+  #0 n=27 H=7 PCE:SAT(rows=[4, 5, 6, 7, 8, 9]) 1s
+TOTAL {('PCE', 'SAT'): 1}
+== ej411 NCPE
+  [N=] #0 n=27 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[]) 0s
+== ej411 NCPRh
+  [N=] #0 n=27 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[]) 0s

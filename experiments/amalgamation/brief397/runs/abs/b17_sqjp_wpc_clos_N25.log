@@ -1,0 +1,2 @@
+abs397 N=25 HMAX=7 mode=sqjp groups=['Jne', 'clos', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u'] vars=25433 clauses=3244969 solver=cadical153
+killed without result: moot after b25 (SomeQJP / AtMostOneLow refuted at N=27)

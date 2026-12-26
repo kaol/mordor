@@ -1,0 +1,2 @@
+abs397 N=26 HMAX=6 mode=hyp groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'rht_head1', 'rht_head2', 'rht_head3', 'u'] vars=27699 clauses=1196366 solver=cadical153
+killed (no result, freed core for SomeNextOutQ)

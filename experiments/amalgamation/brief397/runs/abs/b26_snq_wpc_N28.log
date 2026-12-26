@@ -1,0 +1,2 @@
+abs397 N=28 HMAX=7 mode=snq groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u'] vars=33806 clauses=1463398 solver=cadical153
+killed after ~55 min without result (core given to the W_PC lattice factory)

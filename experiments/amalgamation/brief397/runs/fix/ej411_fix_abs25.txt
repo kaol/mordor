@@ -1,0 +1,24 @@
+== NCPRh
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCHQ
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCHG
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCQJE
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCFJP
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCPQ
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCPE
+  [N=] #0 n=25 H=7 w=7 NCH0:unsat 0s
+== NCQJEl
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCHQn
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCFJPn
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCFJPa
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s
+== NCHQxoyj
+  [N=] #0 n=25 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[8]) 0s

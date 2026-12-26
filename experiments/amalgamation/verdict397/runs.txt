@@ -1,0 +1,23 @@
+§34.3z³⁹⁷ verdict on brief run 57 (brief397/). Worker checks.
+
+1. Lattice validity (scratch latcheck: meet-closed set family with bottom and top, F monotone in both arguments, height):
+   every brief cex file checked (abs21, abs22, abs25, abs26, abs27, abs29) is a lattice of height 7 with monotone F.
+2. Refutations replayed in the worker's own testers on the brief's models (FIX mode, replay asserts on):
+   b397_winoutq_abs21      ej411 NCHQxoyj SAT, cc413 HQJ SAT        -> WinOutQ(2) refuted (also on runs/fix abs22, abs25, abs26)
+   b397_hgqnxt_abs22       cc411 FJPn SAT                            -> FJnxt(2) refuted
+   b397_wpc_hgq_abs25      cc408 QJE SAT, FJP SAT                    -> QJ(2), FJ(2) refuted
+   b397_onehead_abs26      cc402 OH1 SAT                             -> OneHead(2) hypothesis with J != top
+   b397_planecape_wpc_abs27/29  cc407 PCE SAT                        -> PlaneCapE(2) refuted
+   Banked as s397_* (6 files).
+3. SomeNextOutQ(2), second encoding: cc414.py (one-hot, from cc413): SNQ = every edge atom fails NextOutQ (SAT refutes);
+   SNQe = some edge atom fails (mutant). W_PC world (region HT at every carried trace-meet edge, min1, change-free,
+   <= 3 edge atoms, J != top). Calibration: FIX on brief abs25, abs26: SNQe SAT, SNQ unsat (a first build left SNQ out
+   of the block that defines the selector; its SAT was caught by the replay and is void).
+   Exact over all F per lattice ("file" mode):
+     brief factory lattices (14, n = 25-34): SNQ unsat 14/14; SNQe SAT on lat_N26_H7, N29_H7, N32_H7, N33_H7
+     brief abstract dumps (58 distinct lattices, n = 19-28, conv397): SNQ unsat 58/58; SNQe SAT on 6 (s_7, s_8, s_23,
+       s_24, s_25, s_62)
+   -> 72 lattices, 0 failures, mutant fails on 10: holds with power on these lattices in two encodings (brief ej412).
+   The abstract all-lattice results (N <= 26) are the brief's encoding only.
+4. Lean: brief397/ExitCapture397.lean compiled in place; installed as lean/Mordor/ExitCapture.lean without
+   someQJP_of_pairHigh (its premise PairHigh is refuted). lake build 1582 jobs; axioms standard.

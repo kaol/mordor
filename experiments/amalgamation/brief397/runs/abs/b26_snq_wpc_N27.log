@@ -1,0 +1,2 @@
+abs397 N=27 HMAX=7 mode=snq groups=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u'] vars=31142 clauses=1302360 solver=cadical153
+timeout 7000 s, no result

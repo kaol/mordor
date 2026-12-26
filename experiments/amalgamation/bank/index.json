@@ -1979,5 +1979,47 @@
   "source": "direct396 ej408.py NCHGxj (order, 517 s); worker vrf396.py + direct check",
   "statement": "HeadGap(2) with t's own region HT replaced by its hinge output at T = J and the next atom's region HT kept: S = [8,12,14,19,20,24], atom 1 (own carried (14,8,1) pinned, output 8 <= F(1,J) v 1 holds), next atom 2's carried (12,20,2) clean, F(1,J) = 29, head target 14 <= F(1,J) v 1",
   "world": "no world, k = 2 (PlaneCap frame), closure 7 18 10 20 #14"
+ },
+ {
+  "file": "s397_winoutq_none_k2_abs21.json",
+  "section": "§34.3z³⁹⁷",
+  "source": "brief run 57 (brief397 abs397.py abstract search, converted by conv397.py; brief cexcheck397.py); worker replay ej411 NCHQxoyj, cc413 HQJ (FIX) on the model",
+  "statement": "WinOutQ(2) (t's hinge outputs at every prefixed T, the next atom's output at J ⟹ HeadGapQ(t)) fails at atom 1: Q_1 < J (a low atom); HeadGapQ, HeadGap fail too",
+  "world": "no world, k = 2 (PlaneCap frame), abstract lattice n = 21, height 7 (not a corpus lattice)"
+ },
+ {
+  "file": "s397_fjnxt_none_k2_abs22.json",
+  "section": "§34.3z³⁹⁷",
+  "source": "brief run 57 (brief397 abs397.py abstract search, converted by conv397.py; brief cexcheck397.py); worker replay cc411 FJPn (FIX); brief ej411 NCHQn, NCFJPn on the model",
+  "statement": "FJnxt(2) and HeadGapQNxt (region HT on the exit-junction window ⟹ FJ / HeadGapQ at t) fail at atom 1",
+  "world": "no world, k = 2 (PlaneCap frame), abstract lattice n = 22, height 7 (not a corpus lattice)"
+ },
+ {
+  "file": "s397_qj_wpc_k2_abs25.json",
+  "section": "§34.3z³⁹⁷",
+  "source": "brief run 57 (brief397 abs397.py abstract search, converted by conv397.py; brief cexcheck397.py); worker replay cc408 QJE and FJP (FIX); brief cc407 PCQ, cc412 HQW, cc413 HQJ on the model",
+  "statement": "W_PC model in which QJ, QJloc, PlaneCapQ, FJ, FJoutAll, HeadGap/HeadGapQ and RunJoinEq fail at atom 1 (Q = (22,23,23), J = 23)",
+  "world": "no world, k = 2 (PlaneCap frame), abstract lattice n = 25, height 7 (not a corpus lattice)"
+ },
+ {
+  "file": "s397_onehead_none_k2_abs26.json",
+  "section": "§34.3z³⁹⁷",
+  "source": "brief run 57 (brief397 abs397.py abstract search, converted by conv397.py; brief cexcheck397.py); worker replay cc402 OH1 (FIX) on the model",
+  "statement": "OneHead(2) hypothesis (TriangleRegion world with region HT at the carried edges and at one run head) with J ≠ ⊤",
+  "world": "no world, k = 2 (PlaneCap frame), abstract lattice n = 26, height 7 (not a corpus lattice)"
+ },
+ {
+  "file": "s397_planecape_wpc_k2_abs27.json",
+  "section": "§34.3z³⁹⁷",
+  "source": "brief run 57 (brief397 abs397.py abstract search, converted by conv397.py; brief cexcheck397.py); worker replay cc407 PCE (FIX); brief ej411 NCPE on the model",
+  "statement": "PlaneCapE(2): W_PC, J = 24 ≠ ⊤ = 26, no edge atom capped",
+  "world": "no world, k = 2 (PlaneCap frame), abstract lattice n = 27, height 7 (not a corpus lattice)"
+ },
+ {
+  "file": "s397_planecape_wpc_k2_abs29.json",
+  "section": "§34.3z³⁹⁷",
+  "source": "brief run 57 (brief397 abs397.py abstract search, converted by conv397.py; brief cexcheck397.py); worker replay cc407 PCE (FIX) on the model",
+  "statement": "PlaneCapE(2): W_PC, J ≠ ⊤, no edge atom capped (second lattice)",
+  "world": "no world, k = 2 (PlaneCap frame), abstract lattice n = 29, height 7 (not a corpus lattice)"
  }
 ]

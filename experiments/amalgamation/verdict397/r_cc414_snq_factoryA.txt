@@ -1,0 +1,7 @@
+lat_N25_H6.json ::   #0 n=25 H=6 SNQ:unsat SNQe:unsat 21s 
+lat_N26_H7.json ::   #0 n=26 H=7 SNQ:unsat SNQe:SAT(rows=[4, 5, 6, 7, 8, 9]) 41s 
+lat_N27_H7.json ::   #0 n=27 H=7 SNQ:unsat SNQe:unsat 33s 
+lat_N29_H6.json ::   #0 n=29 H=6 SNQ:unsat SNQe:unsat 33s 
+lat_N30_H6.json ::   #0 n=30 H=6 SNQ:unsat SNQe:unsat 46s 
+lat_N31_H7.json ::   #0 n=31 H=6 SNQ:unsat SNQe:unsat 46s 
+lat_N33_H7.json ::   #0 n=33 H=7 SNQ:unsat SNQe:SAT(rows=[4, 5, 6, 7, 8, 9]) 91s 

@@ -1,0 +1,62 @@
+### N=19 mode=hgq extra=rht_car1,rht_car2
+RESULT UNSAT 0.8s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'u']
+MINCORE ['land', 'mono1', 'rht_car2'] (2.3s)
+### N=19 mode=hgq extra=rht_car1,rht_car2,rht_car3
+RESULT UNSAT 0.5s core=['Jne', 'land', 'min1', 'mono1', 'rht_car2', 'u']
+MINCORE ['land', 'mono1', 'rht_car2'] (1.9s)
+### N=19 mode=hyp extra=rht_car1,rht_car2,rht_car3,rht_head1,rht_head2,rht_head3
+RESULT UNSAT 0.9s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'rht_head1', 'rht_head2', 'rht_head3', 'u']
+MINCORE ['land', 'mono1', 'rht_head2', 'rht_head3', 'u'] (4.4s)
+### N=19 mode=hyp extra=rht_car1,rht_car2,rht_car3,rht_head1
+RESULT UNSAT 0.8s core=['Jne', 'land', 'min1', 'mono1', 'rht_car2', 'u']
+MINCORE ['land', 'mono1', 'rht_car2', 'u'] (2.3s)
+### N=19 mode=qj extra=rht_car1
+RESULT UNSAT 0.3s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'u']
+MINCORE ['land', 'mono1', 'rht_car1'] (2.6s)
+### N=19 mode=qj extra=rht_car1,rht_car2,rht_car3
+RESULT UNSAT 0.5s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'u']
+MINCORE ['land', 'mono1', 'rht_car2', 'u'] (2.2s)
+### N=20 mode=hgq extra=rht_car1,rht_car2
+RESULT UNSAT 3.1s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'u']
+MINCORE ['land', 'mono1', 'rht_car2', 'u'] (5.6s)
+### N=20 mode=hgq extra=rht_car1,rht_car2,rht_car3
+RESULT UNSAT 3.0s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u']
+MINCORE ['land', 'mono1', 'rht_car3'] (8.1s)
+### N=20 mode=hyp extra=rht_car1,rht_car2,rht_car3,rht_head1,rht_head2,rht_head3
+RESULT UNSAT 5.3s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'rht_head1', 'rht_head2', 'rht_head3', 'u']
+MINCORE ['land', 'mono1', 'rht_head1', 'rht_head2', 'rht_head3', 'u'] (13.0s)
+### N=20 mode=hyp extra=rht_car1,rht_car2,rht_car3,rht_head1
+RESULT UNSAT 7.5s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'rht_head1', 'u']
+MINCORE ['land', 'mono1', 'rht_car3', 'rht_head1', 'u'] (18.2s)
+### N=20 mode=qj extra=rht_car1
+RESULT UNSAT 2.8s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'u']
+MINCORE ['land', 'mono1', 'rht_car1', 'u'] (9.4s)
+### N=20 mode=qj extra=rht_car1,rht_car2,rht_car3
+RESULT UNSAT 3.4s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'u']
+MINCORE ['land', 'mono1', 'rht_car1', 'u'] (9.9s)
+### N=21 mode=hgq extra=rht_car1,rht_car2
+RESULT UNSAT 11.2s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'u']
+MINCORE ['land', 'mono1', 'rht_car1', 'rht_car2', 'u'] (23.7s)
+### N=21 mode=hgq extra=rht_car1,rht_car2,rht_car3
+RESULT UNSAT 13.2s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u']
+MINCORE ['land', 'mono1', 'rht_car2', 'rht_car3'] (47.2s)
+### N=21 mode=hyp extra=rht_car1,rht_car2,rht_car3,rht_head1,rht_head2,rht_head3
+RESULT UNSAT 51.5s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'rht_head1', 'rht_head2', 'rht_head3', 'u']
+MINCORE ['land', 'mono1', 'rht_car3', 'rht_head1', 'rht_head2', 'u'] (108.7s)
+### N=21 mode=hyp extra=rht_car1,rht_car2,rht_car3,rht_head1
+RESULT UNSAT 27.9s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'rht_head1', 'u']
+MINCORE ['land', 'mono1', 'rht_car2', 'rht_car3', 'u'] (109.2s)
+### N=21 mode=qj extra=rht_car1
+RESULT SAT 4.0s lines={5: 11, 6: 13, 7: 12, 8: 14, 9: 16, 10: 15} J=20 Q=19 heights=[0, 7, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6]
+dumped abs397_qj_N21_H7_Jne-land-min1-mono1-rht_car1-u.json
+### N=21 mode=qj extra=rht_car1,rht_car2,rht_car3
+RESULT UNSAT 19.1s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u']
+MINCORE ['land', 'mono1', 'rht_car2', 'rht_car3'] (93.0s)
+### N=22 mode=hgq extra=rht_car1,rht_car2
+RESULT SAT 8.5s lines={5: 11, 6: 15, 7: 13, 8: 12, 9: 14, 10: 16} J=21 Q=20 heights=[0, 7, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 5, 6]
+dumped abs397_hgq_N22_H7_Jne-land-min1-mono1-rht_car1-rht_car2-u.json
+### N=22 mode=hgq extra=rht_car1,rht_car2,rht_car3
+RESULT UNSAT 59.6s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'u']
+MINCORE ['land', 'mono1', 'rht_car2', 'rht_car3'] (199.2s)
+### N=22 mode=hyp extra=rht_car1,rht_car2,rht_car3,rht_head1,rht_head2,rht_head3
+RESULT UNSAT 87.9s core=['Jne', 'land', 'min1', 'mono1', 'rht_car1', 'rht_car2', 'rht_car3', 'rht_head1', 'rht_head2', 'rht_head3', 'u']

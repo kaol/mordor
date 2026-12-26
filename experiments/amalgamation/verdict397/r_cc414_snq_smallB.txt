@@ -1,0 +1,29 @@
+s_2.json ::   #0 n=21 H=7 SNQ:unsat SNQe:unsat 9s 
+s_4.json ::   #0 n=22 H=7 SNQ:unsat SNQe:unsat 12s 
+s_6.json ::   #0 n=24 H=7 SNQ:unsat SNQe:unsat 16s 
+s_8.json ::   #0 n=27 H=7 SNQ:unsat SNQe:SAT(rows=[4, 5, 6, 7, 8, 9]) 34s 
+s_11.json ::   #0 n=19 H=5 SNQ:unsat SNQe:unsat 3s 
+s_13.json ::   #0 n=20 H=6 SNQ:unsat SNQe:unsat 5s 
+s_16.json ::   #0 n=21 H=5 SNQ:unsat SNQe:unsat 4s 
+s_18.json ::   #0 n=22 H=6 SNQ:unsat SNQe:unsat 8s 
+s_21.json ::   #0 n=23 H=6 SNQ:unsat SNQe:unsat 14s 
+s_23.json ::   #0 n=25 H=7 SNQ:unsat SNQe:SAT(rows=[4, 5, 6, 7, 8, 9]) 23s 
+s_25.json ::   #0 n=28 H=7 SNQ:unsat SNQe:SAT(rows=[4, 5, 6, 7, 8, 9]) 32s 
+s_27.json ::   #0 n=21 H=7 SNQ:unsat SNQe:unsat 9s 
+s_29.json ::   #0 n=22 H=7 SNQ:unsat SNQe:unsat 12s 
+s_31.json ::   #0 n=23 H=7 SNQ:unsat SNQe:unsat 15s 
+s_33.json ::   #0 n=24 H=7 SNQ:unsat SNQe:unsat 27s 
+s_35.json ::   #0 n=25 H=7 SNQ:unsat SNQe:unsat 30s 
+s_37.json ::   #0 n=22 H=7 SNQ:unsat SNQe:unsat 12s 
+s_39.json ::   #0 n=22 H=6 SNQ:unsat SNQe:unsat 11s 
+s_41.json ::   #0 n=21 H=7 SNQ:unsat SNQe:unsat 12s 
+s_43.json ::   #0 n=19 H=6 SNQ:unsat SNQe:unsat 4s 
+s_45.json ::   #0 n=20 H=5 SNQ:unsat SNQe:unsat 3s 
+s_47.json ::   #0 n=21 H=6 SNQ:unsat SNQe:unsat 6s 
+s_50.json ::   #0 n=23 H=7 SNQ:unsat SNQe:unsat 16s 
+s_52.json ::   #0 n=23 H=6 SNQ:unsat SNQe:unsat 11s 
+s_54.json ::   #0 n=24 H=6 SNQ:unsat SNQe:unsat 9s 
+s_56.json ::   #0 n=25 H=7 SNQ:unsat SNQe:unsat 31s 
+s_58.json ::   #0 n=26 H=7 SNQ:unsat SNQe:unsat 25s 
+s_60.json ::   #0 n=23 H=7 SNQ:unsat SNQe:unsat 17s 
+s_62.json ::   #0 n=27 H=7 SNQ:unsat SNQe:SAT(rows=[4, 5, 6, 7, 8, 9]) 49s 

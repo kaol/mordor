@@ -1,0 +1,19 @@
+§34.3z³⁹⁶ direct round: which inputs on the exit-junction window carry HeadGap / HeadGapQ. PlaneCap frame, closure 7 18 10 20
+#14, exactly one selected atom t, next atom(s) = atoms whose run starts at t's exit junction.
+Order encoding (ej408-ej411, copies of brief395 ej407; NPROC=1 ... variants N=); one-hot (cc412 HQW/HQWl, cc413 HQJ).
+ej408 gained the hgq flag after the xo/xj/yo runs had started (they ran from memory; their code paths are unchanged).
+
+t's carried edge      | next atom's carried | conclusion | order                  | one-hot
+region HT             | region HT           | HeadGapQ   | NCHQn unsat 1043 s     | -
+outputs at every T    | region HT           | HeadGap    | NCHGxo unsat 1128 s    | -
+region HT             | outputs at every T  | HeadGap    | NCHGyo unsat 1104 s    | -
+region HT             | output at J         | HeadGap    | NCHGyj unsat 1425 s    | -
+outputs at every T    | outputs at every T  | HeadGap    | NCHGxy unsat 1078 s    | -
+outputs at every T    | outputs at every T  | HeadGapQ   | NCHQxy unsat 1000 s    | cc412 HQW unsat 5703 s
+outputs at every T    | output at J         | HeadGap    | NCHGxoyj unsat 1062 s  | -
+outputs at every T    | output at J         | HeadGapQ   | NCHQxoyj unsat 1160 s  | cc413 HQJ unsat 5714 s   (WinOutQ, 2 enc)
+output at J           | region HT           | HeadGap    | NCHGxj SAT 517 s -> REFUTED (s396_hgxj)
+mutants on stored models (FIX): NCHGxn SAT on s395_hgoth; NCHGyn, NCHQyn SAT on s394_fjpl, s395_fjprv; cc412 HQWl SAT on
+s394_fjpl, s395_fjprv (positive control of the one-hot conclusion and replay).
+s396_hgxj: S = [8,12,14,19,20,24], atom 1: own carried (14,8,1) pinned (outputs at other T fail), output at J holds
+(8 <= F(1,J) v 1, F(1,J) = 29), next atom 2's carried (12,20,2) clean, head target 14 <= F(1,J) v 1. vrf396 + direct check.

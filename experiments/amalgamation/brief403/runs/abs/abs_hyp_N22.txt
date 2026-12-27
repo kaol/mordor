@@ -1,0 +1,3 @@
+abs401 N=22 HMAX=7 mode=hyp groups=['htup', 'hu0', 'land', 'min1', 'mono1', 'u'] fixed=- vars=19374 clauses=640772 solver=cadical153 unused-groups=[]
+RESULT UNSAT 65.0s core=['htup', 'hu0', 'land', 'min1', 'mono1', 'u']
+exit 0

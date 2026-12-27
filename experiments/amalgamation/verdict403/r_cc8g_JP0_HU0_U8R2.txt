@@ -1,0 +1,4 @@
+k 2 cols ['JP0'] world HU0 corpus ['file', 'gl_U8_R2_s1.json'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+    JP0 replay ok: S=[10, 15, 16] J=39 p=5 F(p,J)=5
+  #0 n=53 H=8 JP0:SAT(rows=[10, 15, 16], S=[10, 15, 16]) 126s
+TOTAL {('JP0', 'SAT'): 1}

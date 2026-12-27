@@ -214,3 +214,4 @@ import Mordor.HeadGap
 import Mordor.ExitCapture
 import Mordor.QDom
 import Mordor.EdgeJoinStage
+import Mordor.JoinStage3

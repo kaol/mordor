@@ -1,0 +1,4 @@
+abs401 N=27 HMAX=7 mode=hyp groups=['htup', 'hu0', 'land', 'min1', 'mono1', 'u'] fixed=- vars=30654 clauses=1229602 solver=cadical153 unused-groups=[]
+RESULT SAT 4010.2s lines={5: 16, 6: 15, 7: 13, 8: 14, 9: 17, 10: 12} J=1 J_t={2: 24, 3: 25, 4: 26} heights=[0, 6, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5]
+dumped abs401_hyp_N27_H7_htup-hu0-land-min1-mono1-u.json
+exit 0

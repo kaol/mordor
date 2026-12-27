@@ -1,0 +1,3 @@
+k 2 cols ['XC2'] world HU1+ST2 corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #18 n=63 H=7 XC2:unsat 8716s
+TOTAL {('XC2', 'unsat'): 1}

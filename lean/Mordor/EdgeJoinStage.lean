@@ -19,6 +19,8 @@ style of `c1World_of_topBandK` (TopEntry.lean):
 * `sup_not_mem_of_entry`, `entryC1_of_edgeJoinStage`: EdgeJoinStage_k ⟹ EntryC1 (EH_k excludes cycles).
 * `c1World_of_entryC1`, `c1World_of_ahc1`: Programmes B and C give C1 in the level-k world (`tight_succ_iff`).
 * `mem_two_of_flatLine_gfp`: the lead's a-route step (flat line, gfp above w ⟹ w ∈ R_2).
+* `mem_two_of_joinPost`, `mem_two_of_le_joinPost` (§34.3z⁴⁰²): JoinPost0 (`J ≤ F (F ⊥ J) J`) with JFlat
+  (`F ⊥ (F ⊥ J) = ⊥`) puts the line join `J` of a cycle set, and every edge join below it, into `R_2`.
 * `topBandW_hyp_of_ahc1` (verdict round): AHC1's hypothesis `TK_k ∧ AH_k` gives TopBandW's hypothesis
   `HU_{k−1} ∧ ⊤ ∉ R_{k+1}`, so TopBandW(k) ⟹ AHC1(k).
 -/
@@ -124,6 +126,17 @@ theorem topBandW_hyp_of_ahc1 {H k : ℕ} (IH : ∀ H' < k, OHAt.{u} H') (hn : No
   have := hah r hr
   rw [hat] at this
   omega
+
+/-- **JoinPost0 ∧ JFlat ⟹ JoinStage₂** (§34.3z⁴⁰², direct): if `p = F ⊥ J` is flat (`F ⊥ p = ⊥`) and `J` is post-fixed
+in row `p` (`J ≤ F p J`), then `J ∈ R_2`. -/
+theorem mem_two_of_joinPost {J : α} (hflat : F ⊥ (F ⊥ J) = ⊥) (hpost : J ≤ F (F ⊥ J) J) : J ∈ Rk F 2 :=
+  mem_two_of_flatLine_gfp hflat (le_a hpost)
+
+/-- The same for every point below `J`: in particular every edge join `λ_c ⊔ λ_e ≤ J` of a cycle set whose line join is
+`J` lies in `R_2`, which is EdgeJoinStage₂ for that set (at every internal edge). -/
+theorem mem_two_of_le_joinPost {J w : α} (hflat : F ⊥ (F ⊥ J) = ⊥) (hpost : J ≤ F (F ⊥ J) J) (hw : w ≤ J) :
+    w ∈ Rk F 2 :=
+  Rk_down 2 hw (mem_two_of_joinPost hflat hpost)
 
 end Mordor.OrbitHeight
 

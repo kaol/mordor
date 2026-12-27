@@ -2147,5 +2147,12 @@
   "source": "verdict401 ej401b.py LR (order, exact over all F on gen28, HU1+TO2, 29 s; also LRa, LRb SAT); replay in ej401b, worker hub401.py, vrf375 (HU [T,T], TK [T,T,F], ⊤ enters at R_3)",
   "statement": "LineRoute(2) (the brief's open step for EdgeJoinStage_2: some internal edge has a flat line λ_c with λ_c ⊔ λ_e ≤ a(λ_c), or a lower cell F(x, λ_c ⊔ λ_e) ≤ x with x ∈ R_1) fails with ⊤ ∉ R_2: every internal edge join of the 6-cycle lies in R_2 only through the hub u = F(⊥,⊤) = 10 (a(u) = 26 = J); five of six lines are not flat and the flat one has a(13) = 3",
   "world": "HU_1 + ⊤ ∉ R_2, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s402_joinpost0_hu0_k2_c7_18.json",
+  "section": "§34.3z⁴⁰²",
+  "source": "direct402 ej402e.py JP0 (order, exact on closure 7 14 10 20 #18, HU0, ≤ 580 s); replay in the tester (S = [9, 10, 13, 14], J = 55, F(⊥,J) = 3, F(3, 55) = 3)",
+  "statement": "JoinPost0(2) (the line join J of a cycle set is post-fixed in row F(⊥,J)) fails under HU_0: J = 55, p = F(⊥,J) = 3, F(p, J) = 3 ≱ J. Sharpness witness: JoinPost0 holds under HU_1 on #18 in the same encoding (8322 s)",
+  "world": "HU_0, k = 2, closure 7 14 10 20 #18"
  }
 ]

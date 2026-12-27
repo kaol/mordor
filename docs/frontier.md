@@ -1,14 +1,14 @@
-# Frontier — kaol/mordor @ §34.3z⁴⁰¹
+# Frontier — kaol/mordor @ §34.3z⁴⁰²
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴⁰¹, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴⁰², rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(307 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(308 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
 
 - Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1584
-  jobs as of §34.3z⁴⁰¹; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
+  jobs as of §34.3z⁴⁰²; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
 - Trust: every file in this lineage (EnvViolProof, LineDipLine, DiagBackGood, PhiBase, LateCover, LevelKCut, LevelKTransfer,
   CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon, TripleCell, PointerCycle, TopEntry, BTopWlog, BiFixed, EdgeJoin, HingeSide, Hub, HubSplit, …, QDom, EdgeJoinStage) uses only `propext`,
   `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Older generated certificate files (Height4/5,
@@ -237,7 +237,10 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | SinkCell | must stay a disjunction: SKr (no sink rises) and SKf (no sink is fed) are each SAT on 24/24 lattices (ex4, one encoding) | §34.3z³⁵⁵ |
 | C1 in the world | k = 2: two encodings. k = 3: #11 full world unsat (ex5), #18 full world hit the time cap. Implied on both by StageC1(3) | §34.3z³⁵³, ³⁶¹ |
 | **EdgeJoinStage_2(2)** (lead of brief run 58, §34.3z⁴⁰¹): under HU_1 every nonempty successor-closed set S of height-2 rows (q < λ_q, any stage) has an internal edge c → e with λ_c ⊔ λ_e ∈ R_2 (⟹ C1 (world): `c1World_of_edgeJoinStage_k`; ⟹ "HU_1 ∧ EH_2 ⟹ no cycle": `entryC1_of_edgeJoinStage`) | two encodings with power: gen28 (cc8b HU_1 100 s, ej401 26–36 s, also under HU_0 and without HT), gl_U8_R4_s3 (cc8b 3699 s, ej401 1771 s) and closure 7 14 10 20 #18 (cc8b 8279 s, ej401 4770 s); one encoding on gl_U8_R2_s1 (cc8b 7476 s; ej401 run killed, owed); mutant JE1 fails on all four in both encodings (ej401 with F fixed). HT-free and HU_0 forms refuted (`s401_ejs2_noworld_k2_U8R4`, `s401_ejs2_hu0_k2_U8R4`). Open step LineRoute(2) | §34.3z⁴⁰¹ |
-| **ARoute(2)** (worker, §34.3z⁴⁰¹): under HU_1 every cycle set S has an internal edge whose join lies in ↓(R_1 ∪ a(R_1)) (⟹ EdgeJoinStage_2 by `mem_succ_of_a`) | one encoding (ej401b JA2): gen28 unsat 57 s, gl_U8_R4_s3 unsat 2117 s; no-world sibling SAT on both (U8R4 with F fixed); #18 owed. Replaces LineRoute(2), refuted (`s401_lineroute_hu1to2_k2_gen28`) | §34.3z⁴⁰¹ |
+| **ARoute(2)** (worker, §34.3z⁴⁰¹): under HU_1 every cycle set S has an internal edge whose join lies in ↓(R_1 ∪ a(R_1)) (⟹ EdgeJoinStage_2 by `mem_succ_of_a`) | two encodings: gen28 (ej401b 57 s, cc8c 148 s), gl_U8_R4_s3 (ej401b 2117 s, cc8c ~5600 s); #18 order unsat 8993 s; no-world sibling SAT on all three. Replaces LineRoute(2), refuted (`s401_lineroute_hu1to2_k2_gen28`) | §34.3z⁴⁰¹–⁴⁰² |
+| HubRoute(2) ⟸ **LineHub(2)** ⟸ **JoinPost(2)** (§34.3z⁴⁰²): some internal join ≤ a(u) ⟸ every line λ_c ≤ a(u) ⟸ J ≤ F(u, J), u = F(⊥,⊤), J = ⋁_{c∈S} λ_c | HubRoute: gen28 two enc, U8R4 one-hot; LineHub: gen28 two enc, U8R4 order 2566 s; JoinPost: gen28, U8R4 order 2172 s. HU_0 siblings SAT on gen28 | §34.3z⁴⁰² |
+| **JoinPost0(2)** (§34.3z⁴⁰²): J ≤ F(F(⊥,J), J) (⟹ JoinPost, as F(⊥,J) ≤ u) | two encodings with power on gen28 (37 s / 67 s), gl_U8_R4_s3 (2421 s / 2168 s) and #18 (8322 s / 5550 s); HU_0 siblings SAT on gen28 and #18 (`s402_joinpost0_hu0_k2_c7_18`), no world SAT on all three | §34.3z⁴⁰² |
+| **JFlat(2)**, **JoinStage₂(2)** (§34.3z⁴⁰²): F(⊥, F(⊥,J)) = ⊥; J ∈ R_2. JoinPost0 ∧ JFlat ⟹ JoinStage₂ (`mem_two_of_joinPost`) ⟹ every internal edge join in R_2 (`mem_two_of_le_joinPost`) ⟹ EdgeJoinStage_2 | two encodings with power on gen28 and gl_U8_R4_s3 (JF HU_0 sibling SAT 95 s on U8R4); #18 owed (stopped at 2.6 h); HU_0 siblings SAT on #18 | §34.3z⁴⁰² |
 | **EntryC1(2)**: R_2 of height ≤ 3 (EH_2) ⟹ no cycle; no HT (⟹ StageTight(2) ⟹ C1 (world): `c1World_of_entryC1`) | gen28: cc8b unsat 100 s, ej401 unsat 28 s; gl_U8_R4_s3: cc8b unsat 3186 s, ej401 unsat 1778 s; hypothesis models on both; mutant EH_1 fails on both in both encodings (U8R4 via s401_topbandw) | §34.3z⁴⁰¹ |
 | **AHC1(2)**: TK_2 ∧ AH_2 ⟹ no cycle (⟹ StageTight(2): `c1World_of_ahc1`; ⟸ TopBandW(2): `topBandW_hyp_of_ahc1`) | gen28: cc8b unsat 93 s, ej401 unsat 33 s; gl_U8_R4_s3: cc8b unsat 3279 s, ej401 unsat 2107 s; mutant TK_2 alone (StageC1⁺) SAT on both in both encodings | §34.3z⁴⁰¹ |
 | StageTight(2): R_3 tight ⟹ no cycle (the three clauses of `tight_succ_iff`) | gen28: cc8b RT3 unsat, ej401 T3_3 unsat (and full world W unsat); mutant StageC1⁺ SAT | §34.3z⁴⁰¹ |
@@ -504,7 +507,11 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                ⟸ EdgeJoinStage_k(k): ... in R_k  [P c1World_of_edgeJoinStage_k; ⟹ "HU_{k−1} ∧ EH_k ⟹ no cycle"
                   P entryC1_of_edgeJoinStage]   [O, the lead of §⁴⁰¹; see §2b]   HT-free and HU_0 forms
                   [R s401_ejs2_noworld_k2_U8R4, s401_ejs2_hu0_k2_U8R4]
-                  ⟸ ARoute(2): some internal join in ↓(R_1 ∪ a(R_1))  [P mem_succ_of_a]  [O, 1 enc gen28, U8R4]
+                  ⟸ ARoute(2): some internal join in ↓(R_1 ∪ a(R_1))  [P mem_succ_of_a]  [O, 2 enc gen28, U8R4; #18]
+                  ⟸ JoinStage₂(2): J = ⋁ λ_c ∈ R_2  [P mem_two_of_le_joinPost]  [O, 2 enc gen28, U8R4]
+                     ⟸ JoinPost0(2) ∧ JFlat(2): J ≤ F(p,J), F(⊥,p) = ⊥, p = F(⊥,J)  [P mem_two_of_joinPost]
+                        [O, JoinPost0 2 enc gen28, U8R4, #18; JFlat 2 enc gen28, U8R4]
+                     JoinPost0 ⟹ JoinPost (J ≤ F(u,J)) ⟹ LineHub ⟹ HubRoute  [O, §2b]
                   ~~LineRoute(2)~~ (the edge's own flat line or a lower cell)  [R s401_lineroute_hu1to2_k2_gen28]
            §⁴⁰¹: EVERY rung from here down at k = 2 (TopBandW, TopBandK, TopBandA, DualAB, MeetFlatFull, BridgeAny, FullU,
            ResLine, the JoinTop/TraceJoinTop/RegionJoinTop family, the triangle chain to SomeFull/QE, EJB/UJB, the pin family,
@@ -975,7 +982,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴⁰¹ (verdict on brief run 58: the generic triangle)
+## 8. NEXT — after §34.3z⁴⁰² (direct: JoinPost0 and JFlat)
 
 - §34.3z³⁷⁵–⁴⁰⁰ built a ladder under TopBandK(2): bridges and the hub (§³⁷⁵–³⁸⁴), trace and hinge HT (§³⁸⁵–³⁸⁸), region HT
   and the triangle (§³⁸⁸–⁴⁰⁰). Each rung held with power in two encodings on closure 7 14 10 20 #18, closure 7 18 10 20 #14
@@ -987,17 +994,20 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   **EntryC1(2)** (R_2 of height ≤ 3 ⟹ no cycle; 2 enc on gen28, gl_U8_R4_s3) and **AHC1(2)** (TK_2 ∧ AH_2 ⟹ no cycle;
   2 enc on gen28, gl_U8_R4_s3).
 
-Next round (§34.3z⁴⁰², direct): **ARoute(2)**, which replaces the refuted LineRoute(2).
-- A second encoding of ARoute (cc8b, one-hot) on gen28 and gl_U8_R4_s3; ARoute on #18 (the worker run was killed).
-- Localize the a-witness: is it the hub u = F(⊥,⊤) (every stored HU_1 model has every internal join below a(u))?
-  "some internal join ≤ a(u)" exactly, with mutants; then which HT it uses.
-- Lean: from HU_1, a cycle edge's join below a(x) for some x ∈ R_1, via the hinge lemmas and `row_a`/`le_a`.
-- Instantiate the abstract cycle predicate of `c1World_of_edgeJoinStage_k` with the exit-up cycles (`noCycleK_world` has
-  the shape).
+- §34.3z⁴⁰² (direct): ARoute's witness is the hub. The line join J of a cycle set is post-fixed in row p = F(⊥,J)
+  (**JoinPost0(2)**, two encodings with power on gen28, gl_U8_R4_s3, #18) and p is flat (**JFlat(2)**, two encodings on
+  gen28, gl_U8_R4_s3); together they put J, and every internal edge join, into R_2 (`mem_two_of_joinPost`,
+  `mem_two_of_le_joinPost`). All need HU_1 (HU_0 siblings fail).
+
+Next round: **brief run 59 on JoinPost0(2) and JFlat(2)**. Both are statements about one high column J and row ⊥'s
+two-step descent from it (p = F(⊥,J), F(⊥,p) = ⊥; J ≤ F(p,J)), with HU_1 (HT at atoms above high columns) as the only
+world input, and no single line of S is post-fixed in row p (samples), so the proof must use the cycle set as a whole.
+B = ⊤ fails both (FullU refuted), so S matters. Owed: JFlat/JoinStage₂ on #18 (stopped at 2.6 h), JoinPost0 on
+gl_U8_R2_s1 (stopped at 2.1 h), second encodings of LineHub/JoinPost on gl_U8_R4_s3, ARoute one-hot on #18.
 
 Owed:
 0. Killed by a worker restart in §34.3z⁴⁰¹: ej401 EdgeJoinStage_2 on gl_U8_R2_s1 and gl_U7_R3_s4; EntryC1 and AHC1 on
-   gl_U8_R2_s1; ARoute on #18.
+   gl_U8_R2_s1 (ARoute on #18: done in §34.3z⁴⁰², 8993 s).
 1. EntryC1(2) and AHC1(2) on gl_U8_R2_s1, gl_U7_R3_s4 and #18 (two encodings); EdgeJoinStage_2(2) on #14 and on a wider
    generic lattice (gl_U8_R3_s2, 84 elements; gl_U7_R5_s5, 128).
 2. Generic lattices with room at k = 3: every k = 3 rung (MaxDepth, RelUpBand, TopBandH(3), Bridge(3), CycleBridge,

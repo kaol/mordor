@@ -1,0 +1,37 @@
+s_32.json ::   #0 n=23 H=7 JE2:unsat JE1:unsat 33s 
+s_33.json ::   #0 n=24 H=7 JE2:unsat JE1:SAT 34s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_33.json.json' 
+s_34.json ::   #0 n=25 H=7 JE2:unsat JE1:SAT 41s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_34.json.json' 
+s_35.json ::   #0 n=25 H=7 JE2:unsat JE1:SAT 49s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_35.json.json' 
+s_36.json ::   #0 n=26 H=7 JE2:unsat JE1:SAT 48s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_36.json.json' 
+s_37.json ::   #0 n=22 H=7 JE2:unsat JE1:unsat 24s 
+s_38.json ::   #0 n=22 H=7 JE2:unsat JE1:unsat 18s 
+s_39.json ::   #0 n=22 H=6 JE2:unsat JE1:SAT 15s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_39.json.json' 
+s_4.json ::   #0 n=22 H=7 JE2:unsat JE1:unsat 22s 
+s_40.json ::   #0 n=22 H=6 JE2:unsat JE1:unsat 15s 
+s_41.json ::   #0 n=21 H=7 JE2:unsat JE1:unsat 17s 
+s_42.json ::   #0 n=21 H=7 JE2:unsat JE1:unsat 18s 
+s_43.json ::   #0 n=19 H=6 JE2:unsat JE1:unsat 9s 
+s_44.json ::   #0 n=20 H=6 JE2:unsat JE1:unsat 12s 
+s_45.json ::   #0 n=20 H=5 JE2:unsat JE1:unsat 7s 
+s_46.json ::   #0 n=21 H=7 JE2:unsat JE1:unsat 19s 
+s_47.json ::   #0 n=21 H=6 JE2:unsat JE1:unsat 12s 
+s_48.json ::   #0 n=22 H=7 JE2:unsat JE1:unsat 17s 
+s_5.json ::   #0 n=23 H=7 JE2:unsat JE1:unsat 26s 
+s_50.json ::   #0 n=23 H=7 JE2:unsat JE1:unsat 35s 
+s_51.json ::   #0 n=23 H=6 JE2:unsat JE1:unsat 19s 
+s_52.json ::   #0 n=23 H=6 JE2:unsat JE1:unsat 18s 
+s_53.json ::   #0 n=24 H=7 JE2:unsat JE1:unsat 38s 
+s_54.json ::   #0 n=24 H=6 JE2:unsat JE1:unsat 20s 
+s_55.json ::   #0 n=24 H=5 JE2:unsat JE1:unsat 9s 
+s_56.json ::   #0 n=25 H=7 JE2:unsat JE1:SAT 38s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_56.json.json' 
+s_57.json ::   #0 n=25 H=6 JE2:unsat JE1:SAT 24s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_57.json.json' 
+s_58.json ::   #0 n=26 H=7 JE2:unsat JE1:unsat 63s 
+s_59.json ::   #0 n=22 H=7 JE2:unsat JE1:unsat 23s 
+s_6.json ::   #0 n=24 H=7 JE2:unsat JE1:unsat 35s 
+s_60.json ::   #0 n=23 H=7 JE2:unsat JE1:unsat 32s 
+s_61.json ::   #0 n=24 H=7 JE2:unsat JE1:unsat 41s 
+s_62.json ::   #0 n=27 H=7 JE2:unsat JE1:SAT 52s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_62.json.json' 
+s_7.json ::   #0 n=25 H=7 JE2:unsat JE1:SAT 37s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_7.json.json' 
+s_8.json ::   #0 n=27 H=7 JE2:unsat JE1:SAT 46s FileNotFoundError: [Errno 2] No such file or directory: 'cc8b_JE2_JE1_2_ST2_file_/home/user/mordor/experiments/amalgamation/verdict397/small/s_8.json.json' 
+s_9.json ::   #0 n=22 H=7 JE2:unsat JE1:unsat 15s 
+DONE

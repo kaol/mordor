@@ -1,0 +1,56 @@
+§34.3z⁴⁰¹ verdict on brief run 58 — worker runs (verdict401/)
+
+Testers
+  ej401.py   order encoding = brief375/probes/ej375.py (exact iff stages R_0..R_{k+1}) + columns JE1/JE2/JE3 written from the
+             brief's statement: SAT = a nonempty successor-closed set S of height-2 rows (q < λ_q; edge c -> e iff e ≠ c,
+             e <= λ_c, λ_e ≠ λ_c) in which EVERY internal edge join λ_c ⊔ λ_e lies outside R_j. Replay checks S and every
+             join against brute-force stages. FIX=model.json fixes F (P(x,y,u) iff u <= F[x][y]).
+             World flags as ej375: HUj, TKj, AHj (h(a x) <= 3 on R_j), TOj (⊤ ∉ R_j), Tj_b (R_j of height <= b: T2_3 = EH_2,
+             T3_3 = R_3 tight), W. NCCr = some exit-up cycle (meet arbitrary); vac = the world alone.
+  ej401b.py  = ej401.py + LRa / LRb / LR (LineRoute: a-route = flat line λ_c with join <= a(λ_c); b-route = lower cell
+             F(x, join) <= x, x ∈ R_1; SAT = S with no internal edge on that route) and JA2 (SAT = S with no internal edge
+             join in ↓(R_1 ∪ a(R_1)), the a-part of R_2).
+  vrf401.py  worker brute force (part1: HT_0, HU_0/1, u, F(u,⊤), a ⊥, b ⊤, core, cycles above atoms, bridges; part2: full
+             rows in R_1, HB, HO, T_joint, JDu, J).
+  hub401.py  worker brute force: cycle set, every internal edge join, join ∈ R_2, a-witnesses x ∈ R_1 (join <= a x), hub u.
+
+Audit replays (all 16 brief models): latcheck (lattice, F monotone), vrf375, vrf401 part1/part2, brief397 cexcheck397 —
+  every claim the brief made about the models confirmed (see log §34.3z⁴⁰¹).
+
+Second encoding of the brief's refutations, F free:
+  gen28 TK2 NCCr SAT 13 s (StageC1⁺); TK1+TO2 SAT 10 s (TopStageK); HU1+TO2 SAT 17 s (TopBandK).
+  F fixed: U8R4 s401_topbandw HU1+TO3 NCCr SAT (TopBandW); ejs2 noworld / hu0 JE2 SAT (HU_0 fails at the noworld F,
+  HU_1 fails at the hu0 F). direct400 cc423/cc424 FIX on b401_qe_wpc_gen28: QEo, QEx, QEn1, QEp1 SAT.
+
+EdgeJoinStage_2(2) (JE2; mutant JE1):
+  gen28        HU1 / HU0 / no world  JE2 unsat 26–36 s; JE1 SAT
+  gl_U8_R4_s3  HU1  JE2 unsat 1771 s                         r_ej401_JE2_HU1_U8R4.txt
+               FIX s401_topbandw: JE2 unsat, JE1 SAT (mutant fails in ej401)
+  #18 (closure 7 14 10 20)  HU1  JE2 unsat 4770 s              r_ej401_JE2_HU1_c7_18.txt
+               FIX brief JE1 model (m_je1_hu1_c7_18.json): JE2 unsat, JE1 SAT
+  gl_U8_R2_s1  HU1  JE2 JE2 killed by a worker restart unfinished (owed), ~1.8 h; log *_killed1.txt                              r_ej401_JE2_HU1_U8R2_killed1.txt
+               FIX brief JE1 model (m_je1_hu1_U8R2.json): JE2 unsat, JE1 SAT 6 s
+  gl_U7_R3_s4  HU1  JE2,JE1 killed by a worker restart unfinished (owed), ~1.6 h                          r_ej401_JE2_JE1_HU1_U7R3_killed1.txt
+
+EntryC1(2) (NCCr under T2_3 = EH_2; mutant EH_1 = T1_3):
+  gen28        unsat 28 s; vac SAT; EH_1 SAT
+  gl_U8_R4_s3  unsat 1778 s (r_ej401_entry_ahc1_U8R4.txt); vac SAT 7 s; FIX s401_topbandw: EH_2 unsat, EH_1 SAT
+  gl_U8_R2_s1  killed by a worker restart unfinished (owed)                                      r_ej401_entry_U8R2_killed1.txt
+AHC1(2) (NCCr under TK2+AH2; mutant TK2 alone):
+  gen28        unsat 33 s; TK2 alone SAT
+  gl_U8_R4_s3  unsat 2107 s (r_ej401_entry_ahc1_U8R4.txt); vac SAT 9 s; FIX s401_stagec1p_U8R4: TK2+AH2 unsat, TK2 SAT
+  gl_U8_R2_s1  killed by a worker restart unfinished (owed)                                      r_ej401_ahc1_U8R2_killed1.txt
+StageTight / C1 in the world: gen28 T3_3 and W NCCr unsat, vac SAT.
+
+LineRoute(2) (the brief's open step), ej401b:
+  gen28 HU1      LR, LRa, LRb all SAT 40 s (S = the 6-cycle; ⊤ ∈ R_2 there)
+  gen28 HU1+TO2  LR, LRa, LRb all SAT 29 s -> bank s401_lineroute_hu1to2_k2_gen28 (vrf375: HU [T,T], TK [T,T,F],
+                 ⊤ enters at R_3; hub401: every internal join in R_2 only via a(u) = a(10) = 26, five lines not flat)
+ARoute(2) (JA2: some internal edge join in ↓(R_1 ∪ a(R_1))), ej401b, one encoding:
+  gen28        HU1 unsat 57 s; no world SAT (S = [5, 7, 9]) — the mutant fails
+  gl_U8_R4_s3  HU1 JA2 unsat 2117 s                                  r_ej401b_JA2_HU1_U8R4.txt
+               FIX s401_topbandw: unsat; FIX brief ejs2 noworld / hu0 models (world dropped): SAT
+  hub401 on stored HU_1 models (b401_topbandw_U8R4, m_je1_hu1_c7_18, m_je1_hu1_U8R2, b401_topbandk_gen28): every internal
+  join lies below a(u), u = F(⊥,⊤) (samples only).
+  #18          HU1 JA2 killed by a worker restart unfinished (owed) (r_ej401b_JA2_HU1_c7_18_killed1.txt)
+  ARoute ⟹ EdgeJoinStage_2 is `mem_succ_of_a` (SideEntry.lean), no new Lean.

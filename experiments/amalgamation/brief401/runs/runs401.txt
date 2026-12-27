@@ -1,0 +1,64 @@
+brief401 (brief run 58) run log. k = 2 throughout. Testers: worker verdict375/cc8.py (unmodified) and brief401/probes/cc8b.py
+(= cc8.py + world flags BY0, AZ0, RTj, EHj, AHj, STj, columns HY and JE1/JE2/JE3; every SAT model replayed by the tester with
+exact stages). Lattices: gen28 = gl_U7_R0_s0.json = runs/gen/lat_gen28.json (the 28-element generic triangle of gen401.py, a
+sublattice of the Boolean lattice B_7); gl_U8_R4_s3.json (48 elements, height 8) from probes/gl401.py. Corpus: the 72 small
+lattices (verdict397/lat_N*.json + verdict397/small/s_*.json, list runs/corpus/corpus72.txt) and closure 7 14 10 20 #18.
+
+A. CORPUS RUNS (the five counted runs)
+ 1. cc8b CY  HU1+TO2 (TopBandK(2)) on 72                  : 72 unsat                     runs/corpus/r_topbandk_{A,B}.txt
+ 2. cc8b HY,CY HU1+TO3 (TopBandW(2)) on 72                : HY SAT 72, CY unsat 72       runs/corpus/r_topbandw_{A,B}.txt
+ 3. cc8b CY  HU1 (mutant of 1 and 2: HU_1 alone) on 72    : 72 unsat (no HU_1 cycle on the 72 at all)  runs/corpus/r_mut_hu1_{A,B}.txt
+ 4. cc8b JE2,JE1 ST2 (no world) on 72                     : JE2 unsat 72; JE1 (mutant) SAT 30, unsat 42  runs/corpus/r_je_none_{A,B}.txt
+ 5. cc8b JE2,JE1 HU1+ST2 on closure 7 14 10 20 #18         : JE2 unsat, JE1 SAT, 8279 s   runs/c7/r_JE2_JE1_HU1_c7_14_18.txt
+    (the timeout wrapper was removed at ~2980 s so that both columns could finish; the python process ran to completion)
+    (a run on closure 7 18 10 20 #14 was started and stopped after one minute with no result, to keep the budget:
+     runs/c7/r_JE2_JE1_HU1_c7_18_14_stopped.txt)
+ (The model dumps of the 'file' corpus runs failed after the result lines: absolute path in the dump name; harmless.)
+
+B. OWN-LATTICE EXACT RUNS (not corpus; exact over all monotone F on one fixed lattice)
+ gen28, worker cc8 (unmodified):
+   CY TK2            SAT 47 s  StageC1+(2) refuted          runs/gen/r_cc8_CY_TK2.txt, model runs/gen/m_cc8_stagec1p_gen28.json
+   CY TK1+TO2        SAT 46 s  TopStageK(2) refuted         runs/gen/r_cc8_CY_TK1+TO2.txt, model m_cc8_topstagek_gen28.json
+   CY HU1+TO2        SAT 40 s  TopBandK(2) refuted          (terminal line '#0 n=28 H=7 CY:SAT(rows=[4..9]) 40s'), model m_cc8_topbandk_gen28.json
+   CY HU1+TO3        unsat 49 s  TopBandW(2) holds on gen28 runs/gen/r_cc8_CY_HU1+TO3.txt
+   CY TK2+TO3        unsat 51 s                             runs/gen/r_cc8_CY_TK2+TO3.txt
+ gen28, cc8b, bi-fixed residue (a bot = bot, b top = top):
+   CY TK2+BY0+AZ0        SAT 44 s   runs/gen/r_cc8b_CY_TK2+BY0+AZ0.txt   model m_cc8b_stagec1p_bifixed_gen28.json
+   CY HU1+TO2+BY0+AZ0    SAT 42 s   runs/gen/r_cc8b_CY_HU1+TO2+BY0+AZ0.txt model m_cc8b_topbandk_bifixed_gen28.json
+   CY TK1+TO2+BY0+AZ0    SAT 41 s   runs/gen/r_cc8b_CY_TK1+TO2+BY0+AZ0.txt
+   CY HU1+BY+AZ          SAT 38 s   runs/gen/r_cc8b_CY_HU1+BY+AZ.txt
+ gen28, cc8b, lead and programmes:
+   HY,CY RT3 (StageTight(2))   HY SAT, CY unsat 85 s     runs/glat/r_RT3_U7R0.txt
+   CY TK2+EH2                  unsat 102 s               runs/glat/r_TK2EH2_U7R0.txt
+   CY TK2+AH2                  unsat 93 s; HY SAT 1 s    runs/glat/r_TK2AH2_U7R0.txt
+   HY,CY EH2 (EntryC1(2))      HY SAT, CY unsat 100 s    (terminal)
+   CY EH1 (mutant of EntryC1)  SAT 11 s                  (terminal)
+   JE1,JE2 HU1+ST2             JE1 SAT, JE2 unsat 100 s  runs/glat/r_JE12_HU1_U7R0.txt
+   JE3 HU1+ST3                 unsat 63 s                runs/glat/r_JE3_HU1_U7R0.txt
+   JE2 HU0+ST2                 unsat 57 s                (terminal)
+   JE2,JE1 ST2 (no world)      JE2 unsat, JE1 SAT 70 s   (terminal)
+ gl_U8_R4_s3 (48 elements), cc8b:
+   HY,CY HU1+TO3 (TopBandW(2)) HY SAT, CY SAT 2007 s: TopBandW(2) refuted   runs/glat/r_HU1TO3_U8R4.txt, model runs/glat/m_topbandw_U8R4.json
+   JE2,JE1 HU1+ST2             JE2 unsat, JE1 SAT 3699 s           runs/glat/r_JE2_JE1_HU1_U8R4.txt
+   CY EH2                      unsat 3186 s; HY SAT 6 s (terminal)  runs/glat/r_EH2_U8R4.txt
+   CY TK2+AH2                  unsat 3279 s; HY SAT 6 s (terminal)  runs/glat/r_TK2AH2_U8R4.txt
+   CY TK2 (StageC1+, AHC1 mutant) SAT 1154 s                        runs/glat/r_TK2_U8R4.txt -> cex/b401_stagec1p_U8R4.json
+   JE2 ST2 (no world)          SAT 1064 s: HT-free EdgeJoinStage_2 refuted  runs/glat/r_JE2_none_U8R4.txt -> cex/b401_edgejoinstage2_noworld_U8R4.json
+   JE2 HU0+ST2                 SAT 1105 s: HU_0 form refuted        runs/glat/r_JE2_HU0_U8R4.txt -> cex/b401_edgejoinstage2_hu0_U8R4.json
+ gl_U8_R2_s1 (53 elements), cc8b:
+   JE2,JE1 HU1+ST2             JE2 unsat, JE1 SAT 7476 s           runs/glat/r_JE2_JE1_HU1_U8R2.txt
+ gen28, worker cc8 (unmodified), column CC world HT0 (CycCover(2)): SAT 61 s (terminal) -> cex/b401_cyccover_ht0_gen28.json
+ (the HT-free JE2 corpus run 4 held on all 72, so the 72 are silent on the HT-free form, which gl_U8_R4_s3 refutes)
+
+C. FIXED-LATTICE ABSTRACT SEARCHES (abs401.py LAT=<gen28 model>; size bound: exactly the 28-element gen28 lattice, its
+   named roles fixed; SAT = a monotone F on that lattice with the named 6-cycle and the hypothesis groups, conclusion failing;
+   UNSAT would mean no such F on that lattice only). All SAT in <= 1 s; dumps runs/abs/fx_*.json, converted runs/abs/m_*.json.
+   sf (W_PC, SomeFull fails), qe (W_PC, QE fails at atom 1), tr (six region HT, J != top), trhu0 (+HU_0), rhphu0 (RHP
+   conclusion fails, HU_0), jpt, hgq_every (W_PC, HeadGapQ fails everywhere), hgq1, oh1, qtop0, tjt (HU_0 + HT-up at atoms,
+   J != top), tlj, thj, htup.
+
+D. FIX replays of the gen28 models in the worker testers: runs/fix/fix_gen401_cc.txt, fix_gen401_ej.txt, fix_b401_qe.txt.
+
+E. Brute-force checks: probes/lat401.py, probes/rungs401.py, probes/stages401.py, probes/extra401.py (mine);
+   brief397/probes/cexcheck397.py and verdict375/vrf375.py (workers' / earlier brief's). Bank sweep of EdgeJoinStage:
+   runs/jebank_all.txt (stored k), runs/jebank_all_k2.txt (k forced to 2): samples, not evidence.

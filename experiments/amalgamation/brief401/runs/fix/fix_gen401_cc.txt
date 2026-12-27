@@ -1,0 +1,21 @@
+### verdict397/cc414.py SNQ,SNQe
+  #0 n=28 H=7 SNQ:SAT(rows=[4, 5, 6, 7, 8, 9]) SNQe:SAT(rows=[4, 5, 6, 7, 8, 9]) 1s
+TOTAL {('SNQ', 'SAT'): 1, ('SNQe', 'SAT'): 1}
+### direct398/cc419.py QD,QDe
+  #0 n=28 H=7 QD:SAT(rows=[4, 5, 6, 7, 8, 9]) QDe:SAT(rows=[4, 5, 6, 7, 8, 9]) 1s
+TOTAL {('QD', 'SAT'): 1, ('QDe', 'SAT'): 1}
+### direct398/cc415.py SH,SHe,HN
+  #0 n=28 H=7 SH:SAT(rows=[4, 5, 6, 7, 8, 9]) SHe:SAT(rows=[4, 5, 6, 7, 8, 9]) HN:unsat 2s
+TOTAL {('SH', 'SAT'): 1, ('SHe', 'SAT'): 1, ('HN', 'unsat'): 1}
+### direct399/cc421.py QM,HD
+  #0 n=28 H=7 QM:SAT(rows=[4, 5, 6, 7, 8, 9]) HD:unsat 1s
+TOTAL {('QM', 'SAT'): 1, ('HD', 'unsat'): 1}
+### direct399/cc422.py SF,SFe,QE
+  #0 n=28 H=7 SF:SAT(rows=[4, 5, 6, 7, 8, 9]) SFe:SAT(rows=[4, 5, 6, 7, 8, 9]) QE:unsat 2s
+TOTAL {('SF', 'SAT'): 1, ('SFe', 'SAT'): 1, ('QE', 'unsat'): 1}
+### direct400/cc423.py QEo,QEx
+  #0 n=28 H=7 QEo:unsat QEx:unsat 1s
+TOTAL {('QEo', 'unsat'): 1, ('QEx', 'unsat'): 1}
+### direct400/cc424.py QEn1,QEp1
+  #0 n=28 H=7 QEn1:unsat QEp1:unsat 1s
+TOTAL {('QEn1', 'unsat'): 1, ('QEp1', 'unsat'): 1}

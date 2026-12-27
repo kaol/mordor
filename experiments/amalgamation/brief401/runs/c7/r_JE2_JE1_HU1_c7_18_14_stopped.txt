@@ -1,0 +1,2 @@
+k 2 cols ['JE2', 'JE1'] world HU1+ST2 corpus ['closure', '7', '18', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+stopped by the briefer after 1 min to keep the corpus budget (no result)

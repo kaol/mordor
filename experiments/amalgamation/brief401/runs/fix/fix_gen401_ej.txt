@@ -1,0 +1,32 @@
+### direct399/ej414.py NCSF
+    §399: J=26 J_t={1: 23, 2: 25, 3: 24} Q_t={1: 23, 2: 25, 3: 24}
+    u=10 h(u)=3 S=[4, 5, 6, 7, 8, 9] lines=[12, 13, 11, 16, 15, 14] join=26
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[4, 5, 6, 7, 8, 9]) 0s
+### direct399/ej414.py NCSFe
+    §399: J=26 J_t={1: 23, 2: 25, 3: 24} Q_t={1: 23, 2: 25, 3: 24}
+    u=10 h(u)=3 S=[4, 5, 6, 7, 8, 9] lines=[12, 13, 11, 16, 15, 14] join=26
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[4, 5, 6, 7, 8, 9]) 0s
+### direct399/ej414.py NCQM
+    §399: J=26 J_t={1: 23, 2: 25, 3: 24} Q_t={1: 23, 2: 25, 3: 24}
+    u=10 h(u)=3 S=[4, 5, 6, 7, 8, 9] lines=[12, 13, 11, 16, 15, 14] join=26
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[4, 5, 6, 7, 8, 9]) 1s
+### direct399/ej414.py NCQE
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+  [N=] #0 n=28 H=7 w=7 NCH0:unsat 0s
+TOTAL {('N', 'NCH0', 'unsat'): 1}
+### direct398/ej413.py NCSH
+    §398 split: J=26 Q_t={1: 23, 2: 25, 3: 24} low=[1, 2, 3] next-output failures={1: [(8, 7, 2)], 2: [(9, 5, 3)], 3: [(6, 4, 1)]}
+    u=10 h(u)=3 S=[4, 5, 6, 7, 8, 9] lines=[12, 13, 11, 16, 15, 14] join=26
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[4, 5, 6, 7, 8, 9]) 0s
+### direct398/ej413.py NCQD
+    §398 QDom: Q_t={1: 23, 2: 25, 3: 24} NX={1: [2], 2: [3], 3: [1]} failing=[1, 2, 3]
+    u=10 h(u)=3 S=[4, 5, 6, 7, 8, 9] lines=[12, 13, 11, 16, 15, 14] join=26
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[4, 5, 6, 7, 8, 9]) 0s
+### brief397/probes/ej412.py NCSNQ
+    brief397 SomeNextOutQ: Q_t={1: 23, 2: 25, 3: 24} next-output failures={1: [(8, 7, 2)], 2: [(9, 5, 3)], 3: [(6, 4, 1)]}
+    u=10 h(u)=3 S=[4, 5, 6, 7, 8, 9] lines=[12, 13, 11, 16, 15, 14] join=26
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[4, 5, 6, 7, 8, 9]) 0s
+### brief397/probes/ej412.py NCPRh
+    §394: atoms with a carried region pin=[]
+    u=10 h(u)=3 S=[4, 5, 6, 7, 8, 9] lines=[12, 13, 11, 16, 15, 14] join=26
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[4, 5, 6, 7, 8, 9]) 0s

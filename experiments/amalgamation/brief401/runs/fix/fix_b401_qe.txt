@@ -1,0 +1,18 @@
+### direct399/cc422.py QE,SF
+  #0 n=28 H=7 QE:SAT(rows=[4, 5, 6, 7, 8, 9]) SF:SAT(rows=[4, 5, 6, 7, 8, 9]) 1s
+TOTAL {('QE', 'SAT'): 1, ('SF', 'SAT'): 1}
+### direct400/cc423.py QEo,QEx
+  #0 n=28 H=7 QEo:SAT(rows=[4, 5, 6, 7, 8, 9]) QEx:SAT(rows=[4, 5, 6, 7, 8, 9]) 1s
+TOTAL {('QEo', 'SAT'): 1, ('QEx', 'SAT'): 1}
+### direct400/cc424.py QEn1,QEp1
+  #0 n=28 H=7 QEn1:SAT(rows=[4, 5, 6, 7, 8, 9]) QEp1:SAT(rows=[4, 5, 6, 7, 8, 9]) 1s
+TOTAL {('QEn1', 'SAT'): 1, ('QEp1', 'SAT'): 1}
+### verdict397/cc414.py SNQ
+  #0 n=28 H=7 SNQ:unsat 1s
+TOTAL {('SNQ', 'unsat'): 1}
+### direct399/ej414.py NCQE
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[5, 8]) 0s
+### direct400/ej415.py NCQEx
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[5, 8]) 0s
+### direct400/ej415.py NCQEo
+  [N=] #0 n=28 H=7 w=7 NCH0:SAT(X=[] sinks=[] good=[5, 8]) 0s

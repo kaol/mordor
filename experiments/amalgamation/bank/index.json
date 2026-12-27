@@ -2042,5 +2042,110 @@
   "source": "direct400 cc423.py QEo (one-hot, exact over all F on the small-corpus dump s_61, n = 24); brief cexcheck397 confirms atom 3's carried edge (9,4,3) clean and J_3 = 19, Q_3 = 22",
   "statement": "QE localized to the atom (region HT at t's own carried edges ⟹ J_t is F_t-prefixed) fails: atom 3 clean, J_3 = 19 not F_3-prefixed (Q_3 = 22); the carried edges of atoms 1 and 2 are pinned",
   "world": "PlaneCap frame, region HT only at atom 3's carried edge, k = 2, abstract lattice n = 24, height 7"
+ },
+ {
+  "file": "s401_somefull_wpc_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 abs401.py (exact over all F on the fixed lattice); worker replay: brief397 cexcheck397.py and direct399/400 FIX runs (brief401/runs/fix)",
+  "statement": "SomeFull(2) fails: W_PC on the 6-cycle triangle, J_t = (23, 25, 24) pairwise incomparable, all ≠ J = 26; SomeNextOutQ, QDom, SomeHigh, QMax and QJ fail at every atom",
+  "world": "W_PC (PlaneCap frame + region HT at every carried edge), k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_qe_wpc_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 abs401.py (exact over all F on the fixed lattice); worker replay: brief397 cexcheck397.py and direct399/400 FIX runs (brief401/runs/fix)",
+  "statement": "QE(2) fails: W_PC, J_1 = 23 is not F_1-prefixed (Q_1 = 26); also QEoth, QE-own, QE-next, QE-prev (direct400 cc423/cc424, ej415 FIX SAT)",
+  "world": "W_PC, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_someheadgapq_wpc_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 abs401.py (exact over all F on the fixed lattice); worker replay: brief397 cexcheck397.py and direct399/400 FIX runs (brief401/runs/fix)",
+  "statement": "SomeHeadGapQ(2) fails: W_PC, HeadGapQ, WinOutQ, HGQnxt, FJ and PlaneCapQ fail at all three atoms",
+  "world": "W_PC, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_trianglereg_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 abs401.py (exact over all F on the fixed lattice); worker replay: brief397 cexcheck397.py and direct399/400 FIX runs (brief401/runs/fix)",
+  "statement": "TriangleRegion(2), RegionJoinTop(2) (JTMU), RHP fail: HU_0, region HT at all six edges (carried and heads), J = 26 ≠ ⊤ = 27",
+  "world": "HU_0 + region HT at every trace-meet edge, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_stagec1p_bifixed_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 cc8/cc8b CY (one-hot, exact over all F); worker replay: verdict375 vrf375.py, verdict401 vrf401.py; second encoding: verdict401 ej375 (order) finds StageC1⁺, TopStageK and TopBandK counterexamples on gen28 (unfixed F)",
+  "statement": "One model refutes StageC1⁺(2) and the HU_1 hub rungs: HU_1, TK_2, a ⊥ = ⊥, b ⊤ = ⊤, a 6-cycle with meet ⊥, no cycle above an atom, no bridge, u = 10, F(u,⊤) = 26 ≠ ⊤, lines join to 26: JoinTop, FullU, TraceFullU, TraceJoinTop, TraceLineJoinTop, TraceHingeJoinTop, EJB, UJB, BridgeAny = MeetFlatFull, Bridge(2), TopBandA, JTMUB, JDO all fail",
+  "world": "TK_2 + bi-fixed (a ⊥ = ⊥, b ⊤ = ⊤), k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_stagec1p_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 cc8/cc8b CY (one-hot, exact over all F); worker replay: verdict375 vrf375.py, verdict401 vrf401.py; second encoding: verdict401 ej375 (order) finds StageC1⁺, TopStageK and TopBandK counterexamples on gen28 (unfixed F)",
+  "statement": "StageC1⁺(2) fails: TK_2 (HU_1) and a 6-cycle of height-2 rows; R_2 has 27 of 28 elements, so R_3 is not tight",
+  "world": "TK_2, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_topbandk_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 cc8/cc8b CY (one-hot, exact over all F); worker replay: verdict375 vrf375.py, verdict401 vrf401.py; second encoding: verdict401 ej375 (order) finds StageC1⁺, TopStageK and TopBandK counterexamples on gen28 (unfixed F)",
+  "statement": "TopBandK(2) and TopStageK(2) fail: HU_1, TK_1, ⊤ ∉ R_2 (⊤ enters at R_3), a 6-cycle with meet ⊥",
+  "world": "HU_1 + TK_1 + ⊤ ∉ R_2, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_topbandk_bifixed_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 cc8/cc8b CY (one-hot, exact over all F); worker replay: verdict375 vrf375.py, verdict401 vrf401.py; second encoding: verdict401 ej375 (order) finds StageC1⁺, TopStageK and TopBandK counterexamples on gen28 (unfixed F)",
+  "statement": "TopBandK(2) fails in the bi-fixed world: HU_1, TK_1, a ⊥ = ⊥, b ⊤ = ⊤, ⊤ ∉ R_2, a 6-cycle",
+  "world": "HU_1 + TK_1 + ⊤ ∉ R_2 + bi-fixed, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_dualab_hu1_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 cc8/cc8b CY (one-hot, exact over all F); worker replay: verdict375 vrf375.py, verdict401 vrf401.py; second encoding: verdict401 ej375 (order) finds StageC1⁺, TopStageK and TopBandK counterexamples on gen28 (unfixed F)",
+  "statement": "DualAB(2) fails: HU_1 and a 6-cycle with b ⊤ = 26 ≠ ⊤",
+  "world": "HU_1, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_cyccover_ht0_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 worker cc8 column CC (one-hot, exact); worker replay vrf375, vrf401",
+  "statement": "CycCover(2) under HT at ⊥ fails: HT_0, a 6-cycle with meet ⊥, no cycle above any atom (HU_1 fails)",
+  "world": "HT at ⊥, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
+ },
+ {
+  "file": "s401_topbandw_k2_U8R4.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 cc8b CY HU1+TO3 (one-hot, exact, 2007 s); worker replay vrf375, vrf401, verdict401 ej401 FIX (NCCr SAT under HU1+TO3)",
+  "statement": "TopBandW(2) fails: HU_1, ⊤ ∉ R_3 (stages of size 1, 22, 36, 44), a core of 8 rows with a 6-cycle with meet ⊥; EdgeJoinStage_2(2) holds at this F (an edge join in R_2) and its mutant JE1 fails",
+  "world": "HU_1 + ⊤ ∉ R_3, k = 2, brief401 gl401.py lattice gl_U8_R4_s3 (closure in B_8 of the triangle skeleton plus 4 random subsets), n = 48, height 8"
+ },
+ {
+  "file": "s401_stagec1p_k2_U8R4.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 cc8b CY TK2 (one-hot, exact, 1154 s); worker replay vrf375",
+  "statement": "StageC1⁺(2) fails again: TK_2 (TK = [T, T, T]), a 6-cycle with meet ⊥",
+  "world": "TK_2, k = 2, brief401 gl401.py lattice gl_U8_R4_s3 (closure in B_8 of the triangle skeleton plus 4 random subsets), n = 48, height 8"
+ },
+ {
+  "file": "s401_ejs2_noworld_k2_U8R4.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 cc8b JE2 (one-hot, exact, 1064 s); worker replay vrf375 and verdict401 ej401 FIX (JE2 SAT, HU_0 fails)",
+  "statement": "EdgeJoinStage_2(2) without HT fails: S = [5, 6, 9, 10], its only internal edge join 24 ∉ R_2; HU_0 fails",
+  "world": "no world, k = 2, brief401 gl401.py lattice gl_U8_R4_s3 (closure in B_8 of the triangle skeleton plus 4 random subsets), n = 48, height 8"
+ },
+ {
+  "file": "s401_ejs2_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "brief run 58 cc8b JE2 HU0 (one-hot, exact, 1105 s); worker replay vrf375 and verdict401 ej401 FIX (JE2 SAT under HU0, HU1 fails)",
+  "statement": "EdgeJoinStage_2(2) under HU_0 fails: S = [5, 7, 8, 10], internal edge joins 27, 28 ∉ R_2; HU_0 holds, HU_1 fails at atom 1",
+  "world": "HU_0, k = 2, brief401 gl401.py lattice gl_U8_R4_s3 (closure in B_8 of the triangle skeleton plus 4 random subsets), n = 48, height 8"
+ },
+ {
+  "file": "s401_lineroute_hu1to2_k2_gen28.json",
+  "section": "§34.3z⁴⁰¹",
+  "source": "verdict401 ej401b.py LR (order, exact over all F on gen28, HU1+TO2, 29 s; also LRa, LRb SAT); replay in ej401b, worker hub401.py, vrf375 (HU [T,T], TK [T,T,F], ⊤ enters at R_3)",
+  "statement": "LineRoute(2) (the brief's open step for EdgeJoinStage_2: some internal edge has a flat line λ_c with λ_c ⊔ λ_e ≤ a(λ_c), or a lower cell F(x, λ_c ⊔ λ_e) ≤ x with x ∈ R_1) fails with ⊤ ∉ R_2: every internal edge join of the 6-cycle lies in R_2 only through the hub u = F(⊥,⊤) = 10 (a(u) = 26 = J); five of six lines are not flat and the flat one has a(13) = 3",
+  "world": "HU_1 + ⊤ ∉ R_2, k = 2, hand-built 28-element triangle lattice gen28 (brief401 gen401.py), height 7"
  }
 ]

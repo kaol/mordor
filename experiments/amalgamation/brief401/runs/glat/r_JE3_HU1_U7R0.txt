@@ -1,0 +1,3 @@
+k 2 cols ['JE3'] world HU1+ST3 corpus ['file', 'gl_U7_R0_s0.json'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #0 n=28 H=7 JE3:unsat 63s
+TOTAL {('JE3', 'unsat'): 1}

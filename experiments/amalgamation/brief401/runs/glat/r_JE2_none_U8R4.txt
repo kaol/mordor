@@ -1,0 +1,3 @@
+k 2 cols ['JE2'] world ST2 corpus ['file', 'gl_U8_R4_s3.json'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #0 n=48 H=8 JE2:SAT(rows=[5, 6, 9, 10], S=[5, 6, 9, 10]) 1064s
+TOTAL {('JE2', 'SAT'): 1}

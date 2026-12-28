@@ -1,0 +1,6 @@
+k 2 cols ['ZJp'] corpus ['file', 'gl_U8_R2_s1.json']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    ZJp replay ok: S=[6, 7, 8, 10, 13] J=43 p=29 h(p)=3 trace atoms failing HT=[1] no JBridge witness
+  [W=HU0] #0 n=53 H=8 w=14 ZJp:SAT(X=[] sinks=[] good=[12, 14]) 242s
+TOTAL {('W', 'ZJp', 'SAT'): 1}

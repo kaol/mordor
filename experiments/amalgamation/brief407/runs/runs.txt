@@ -1,0 +1,24 @@
+brief407 runs (brief run 61). Tester: probes/cc407.py (= direct406/cc406.py + NEW7 columns), world HU0 unless stated.
+PYTHONPATH=/home/user/mordor/experiments/amalgamation:/home/user/mordor/experiments/separation; scratch dir per run.
+
+COUNTED EXACT RUNS (5)
+r1  runs/r1   2 JPX,JPX0,JPXp,BJn,BJp HU0 file lat_gen28.json        all five unsat, 233 s
+r2  runs/r2   2 JPX,JPXp HU0 file gl_U8_R4_s3.json                   JPX SAT, JPXp SAT, 2447 s
+              JPX model -> cex/cex407_jointprefix_U8R4.json (chk407: JointPrefix False, JointPrefix_p True)
+r3  runs/r3   2 RJTh HU0+ST2 file gl_U8_R2_s1_down48.json             SAT, 324 s -> cex/cex407_topjoin_hu0_down48.json
+r4b runs/r4b  2 JPPn HU0 file gl_U8_R4_s3.json                       SAT, 1791 s -> cex/cex407_jointprefixp_U8R4.json
+r6  runs/r6   2 JPX0,BJn,BJp HU0 file gl_U8_R4_s3.json               JPX0 unsat, BJn unsat, BJp SAT, 5278 s total
+
+STOPPED BEFORE ANY RESULT (returned to the budget)
+r4  runs/r4   2 JPXp,JPX HU0 closure 7 22 11 20 only 18              stopped after run 2 refuted JPX
+r5  runs/r5   2 JPXp,JPX HU0 file gl_U8_R2_s1.json                   stopped after run 2 refuted JPX
+r5b runs/r5b  2 JPPn,JPXp HU0 closure 7 22 11 20 only 18             stopped after run 4b refuted JPPn
+
+VACUITY CHECKS (not counted)
+v28 runs/v28  2 WS HU0 file lat_gen28.json                           SAT 47 s (world HU_0 + trace HT + J != top nonempty)
+nm  runs/nm   2 WSC HU0 file <24 nm407 lattices, 18-33 el.>           24/24 unsat (no change edge inside S in the world)
+nm  runs/nm   2 PPp,PPn,JFX / JPPn HU0 file nm_ch3J_U9_R3_s2.json     unsat (smoke tests of the encodings)
+v18 runs/v18  2 WSC HU0 closure 7 14 10 20 only 18                   stopped (frontier §7: #18 has no J != top cycle set)
+
+BANK REPLAY: runs/rep407_bank.txt (probes/rep407.py).  Samples (never evidence): runs/scan407_bank.txt, runs/cover407_samples.txt.
+LEAN: runs/lean_out.txt (Prefix407.lean, `lake env lean`, exit 0, standard axioms only).

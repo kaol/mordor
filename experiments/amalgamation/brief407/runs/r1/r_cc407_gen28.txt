@@ -1,0 +1,3 @@
+k 2 cols ['JPX', 'JPX0', 'JPXp', 'BJn', 'BJp'] world HU0 corpus ['file', 'lat_gen28.json'] part None | every column: SAT = a counterexample/room model exists on the lattice (see docstring); XA2 SAT refutes CrossStep_2, LXT SAT refutes LineCrossStep_2, XC2 SAT refutes ChainCross_2, U2T SAT refutes UStage2-at-top, JFn SAT refutes JFlat!=top; JT/JTU/JTB/CY are room/vacuity columns
+  #0 n=28 H=7 JPX:unsat JPX0:unsat JPXp:unsat BJn:unsat BJp:unsat 233s
+TOTAL {('JPX', 'unsat'): 1, ('JPX0', 'unsat'): 1, ('JPXp', 'unsat'): 1, ('BJn', 'unsat'): 1, ('BJp', 'unsat'): 1}

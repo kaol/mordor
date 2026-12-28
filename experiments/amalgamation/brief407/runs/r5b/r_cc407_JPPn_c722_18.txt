@@ -1,0 +1,2 @@
+k 2 cols ['JPPn', 'JPXp'] world HU0 corpus ['closure', '7', '22', '11', '20'] part None | every column: SAT = a counterexample/room model exists on the lattice (see docstring); XA2 SAT refutes CrossStep_2, LXT SAT refutes LineCrossStep_2, XC2 SAT refutes ChainCross_2, U2T SAT refutes UStage2-at-top, JFn SAT refutes JFlat!=top; JT/JTU/JTB/CY are room/vacuity columns
+STOPPED by briefer before any result (JPPn refuted on gl_U8_R4_s3 by run 4b); returned to budget

@@ -2287,5 +2287,75 @@
   "source": "direct406 ej406c.py JBo (order, exact on gl_U8_R4_s3, HU0, SAT 29 s); verdict405/vrf405.py",
   "statement": "JBridge fails under HU_0: S = [8,11,12], J = 25, p = 4, no flat y with J ≤ F(y,J); HT fails at a trace atom (HT holds only at [1, 2] of the trace atoms [1, 2, 3, 4]). Calibrates TraceJBridge on gl_U8_R4_s3",
   "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s407_jointprefix_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "brief407 cc407.py JPX (one-hot, exact, SAT; run r2); verdict407/vrf407.py",
+  "statement": "JointPrefix(2) (F(t,J) ≤ J for t = ⊥ and every trace atom) fails under HU_0 ∧ trace HT: S = [5,6,7,8,10,11,12], J = 39, p = 16, F(3,J) = 37 ≰ J at the trace atom 3 (3 ≰ p). BJ, PJ, JBridge hold",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s407_jointprefixp_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "brief407 cc407.py JPPn (one-hot, exact, SAT 1791 s; run r4b); verdict407/vrf407.py",
+  "statement": "JointPrefix_p(2) (the same for t = ⊥ and the trace atoms t ≤ p) fails under HU_0 ∧ trace HT: closed S = [5,6,7,10,11,12], J = 39, p = 13, F(3,J) = 35 ≰ J with 3 ≤ p. F(p,J) = ⊤ = b(J)",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s407_closedcover_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "brief407 (the bank model s401_topbandw_k2_U8R4 with a new S); verdict407 meet check",
+  "statement": "ClosedCover(2) (every row of a closed cycle set is entered by an S-edge whose meet atom lies below p) fails: closed S = [5,7,8,9,10,12], J = 39, p = 13; row 8 has the one in-edge 12 → 8, meeting in the atom 4 ≰ p. HU_0 and trace HT hold",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s407_topjoin_hu0_k2_down48.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "brief407 cc407.py RJTh (one-hot, exact, SAT 324 s; run r3); verdict407/vrf407.py",
+  "statement": "TopJoin with HU_0 in place of HU_1 and no trace HT fails: S = [7,8,9,12,14,15], J = ⊤ = 47, ⊤ ∉ R_2, HT fails at the trace atoms 4 and 5, no JBridge witness, b(⊤) = ⊤. So the J = ⊤ branch has room under HU_0",
+  "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
+ },
+ {
+  "file": "s407_tjbcal_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "verdict407 ej407.py ZJp (order, exact, SAT 55 s); verdict407/vrf407.py",
+  "statement": "Calibrated mutant of TraceJBridge(2): HU_0 with HT only at the atoms ≤ p has no JBridge witness: S = [6,7,8] (closed), J = 29, p = 2 (an atom, not a trace atom; HT holds there), HT fails at the trace atoms 1 and 4; b(J) = 2",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s407_tjbcal_hu0_k2_down48.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "verdict407 ej407.py ZJp (order, exact, SAT 91 s); verdict407/vrf407.py",
+  "statement": "Calibrated mutant of TraceJBridge(2): HU_0 with HT only at the atoms ≤ p has no JBridge witness: S = [6,8,9,14], J = 42, p = 5, HT fails at the trace atoms 1 and 4; BJ holds (b(J) = ⊤), FlatCross fails",
+  "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
+ },
+ {
+  "file": "s407_tjbcal_hu0_k2_U8R2.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "verdict407 ej407.py ZJp (order, exact, SAT 242 s); verdict407/vrf407.py",
+  "statement": "Calibrated mutant of TraceJBridge(2): HU_0 with HT at every trace atom but one has no JBridge witness: S = [6,7,8,10,13], J = 43, p = 29 (height 3), HT fails only at the trace atom 1 of [1,2,3,5]; BJ holds, FlatCross fails",
+  "world": "HU_0, k = 2, gl_U8_R2_s1 (53 elements, H 8)"
+ },
+ {
+  "file": "s407_bjp_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "brief407 cc407.py BJp (one-hot, exact, SAT; run r6); verdict407 ej407.py ZBp on the fixed model; vrf407.py",
+  "statement": "Mutant of BJ(2): HU_0 with HT only at the atoms ≤ p: closed S = [9,10,11], J = 31, b(J) = p = 1 (an atom ≰ J), HT fails at the trace atom 2. JBridge holds (witnesses exist), so BJ is not necessary for JBridge",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s407_bjp_hu0_k2_down48.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "verdict407 ej407.py ZBp (order, exact, SAT 46 s); verdict407/vrf407.py",
+  "statement": "Mutant of BJ(2): HU_0 with HT only at the atoms ≤ p: S = [7,9,12,14], J = 32, p = 5, b(J) = 16 ≱ J, HT fails at the trace atom 4",
+  "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
+ },
+ {
+  "file": "s407_pjp_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁷",
+  "source": "brief407 cc407.py JPXp (one-hot, exact, SAT; run r2); verdict407 ej407.py ZPp on the fixed model; vrf407.py",
+  "statement": "Mutant of PJ(2): HU_0 with HT only at the atoms ≤ p: closed S = [5,9,10], J = 24, p = 4 ≰ J, HT fails at the trace atom 2",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
  }
 ]

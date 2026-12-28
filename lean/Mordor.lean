@@ -216,3 +216,4 @@ import Mordor.QDom
 import Mordor.EdgeJoinStage
 import Mordor.JoinStage3
 import Mordor.JoinBridge
+import Mordor.ColumnBJ

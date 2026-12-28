@@ -1,0 +1,33 @@
+('FlatCross_fail', 'Jtop') 28
+('JFix_fail', 'Jlow') 14
+('JointPrefix_fail', 'Jlow') 10
+('JointPrefix_p_fail', 'Jlow') 6
+('PPre_fail', 'Jlow') 14
+('closed_JointPrefix_fail', 'Jlow') 8
+('closed_JointPrefix_p_fail', 'Jlow') 6
+('closed_PPre_fail', 'Jlow') 11
+('mw_p', 'Jlow') 43
+('mw_p', 'Jtop') 310
+('mw_p_FlatCross_fail', 'Jlow') 4
+('mw_p_FlatCross_fail', 'Jtop') 28
+('mw_p_JointPrefix_fail', 'Jlow') 15
+('mw_p_JointPrefix_p_fail', 'Jlow') 11
+('mw_p_PJ_fail', 'Jlow') 5
+('mw_p_PPre_fail', 'Jlow') 19
+('world', 'Jlow') 38
+('world', 'Jtop') 310
+('world_closed', 'Jlow') 28
+('world_closed', 'Jtop') 33
+FlatCross failing models: 5 ['s377_limitwitness_k2_c7_18.json', 's382_hubbridge_hu1_k2_c7_18.json', 's383_bandbridge_hu1_k2_c7_18.json', 's384_resflat_hu1_k2_c7_18.json', 's403_chaincross1_hu1_k2_c718_14.json']
+mw_p_FlatCross failing models: 8 ['cc8b_JFP_2_HU0+ST2_file_gl_U8_R4_s3.json.json', 's377_limitwitness_k2_c7_18.json', 's382_hubbridge_hu1_k2_c7_18.json', 's383_bandbridge_hu1_k2_c7_18.json', 's384_resflat_hu1_k2_c7_18.json', 's403_chaincross1_hu1_k2_c718_14.json', 's403_joinpost0p_hu0_k2_c7_18.json', 's406_jfp_hu0_k2_U8R4.json']
+mw_p_PJ failing models: 4 ['cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[1]', 'cc8b_JFP_2_HU0+ST2_file_gl_U8_R4_s3.json.json', 's403_joinpost0p_hu0_k2_c7_18.json', 's406_jfp_hu0_k2_U8R4.json']
+mw_p_JointPrefix failing models: 8 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[0]', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[1]', 'cc8b_JFP_2_HU0+ST2_file_gl_U8_R4_s3.json.json', 'cex407_jointprefix_U8R4.json', 'cex407_jointprefixp_U8R4.json', 's403_joinpost0p_hu0_k2_c7_18.json', 's406_jfp_hu0_k2_U8R4.json']
+mw_p_PPre failing models: 11 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[0]', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[1]', 'cc8b_JFP_2_HU0+ST2_file_gl_U8_R4_s3.json.json', 'cex407_jointprefix_U8R4.json', 'cex407_jointprefixp_U8R4.json', 's403_joinpost0p_hu0_k2_c7_18.json', 's403_ustage1_hu1_k2_gen28.json', 's404_maxflat_hu1_k2_gen28.json', 's405_crossstep2_hu1_k2_U8R4.json', 's406_jfp_hu0_k2_U8R4.json']
+mw_p_JointPrefix_p failing models: 6 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[1]', 'cc8b_JFP_2_HU0+ST2_file_gl_U8_R4_s3.json.json', 'cex407_jointprefixp_U8R4.json', 's403_joinpost0p_hu0_k2_c7_18.json', 's406_jfp_hu0_k2_U8R4.json']
+closed_PPre failing models: 7 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[0]', 'cex407_jointprefix_U8R4.json', 'cex407_jointprefixp_U8R4.json', 's403_ustage1_hu1_k2_gen28.json', 's404_maxflat_hu1_k2_gen28.json', 's405_crossstep2_hu1_k2_U8R4.json']
+PPre failing models: 7 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[0]', 'cex407_jointprefix_U8R4.json', 'cex407_jointprefixp_U8R4.json', 's403_ustage1_hu1_k2_gen28.json', 's404_maxflat_hu1_k2_gen28.json', 's405_crossstep2_hu1_k2_U8R4.json']
+JFix failing models: 7 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[0]', 'cex407_jointprefix_U8R4.json', 'cex407_jointprefixp_U8R4.json', 's403_ustage1_hu1_k2_gen28.json', 's404_maxflat_hu1_k2_gen28.json', 's405_crossstep2_hu1_k2_U8R4.json']
+closed_JointPrefix failing models: 4 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[0]', 'cex407_jointprefix_U8R4.json', 'cex407_jointprefixp_U8R4.json']
+JointPrefix failing models: 4 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cc407_JPX_JPXp_2_HU0_file_gl_U8_R4_s3.json.json[0]', 'cex407_jointprefix_U8R4.json', 'cex407_jointprefixp_U8R4.json']
+closed_JointPrefix_p failing models: 2 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cex407_jointprefixp_U8R4.json']
+JointPrefix_p failing models: 2 ['cc407_JPPn_2_HU0_file_gl_U8_R4_s3.json.json', 'cex407_jointprefixp_U8R4.json']

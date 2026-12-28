@@ -1,0 +1,4 @@
+k 2 cols ['JPX0', 'BJn', 'BJp'] world HU0 corpus ['file', 'gl_U8_R4_s3.json'] part None | every column: SAT = a counterexample/room model exists on the lattice (see docstring); XA2 SAT refutes CrossStep_2, LXT SAT refutes LineCrossStep_2, XC2 SAT refutes ChainCross_2, U2T SAT refutes UStage2-at-top, JFn SAT refutes JFlat!=top; JT/JTU/JTB/CY are room/vacuity columns
+    BJp replay ok: S=[9, 10, 11] J=31 top=47 p=1 F(0,p)=0 F(p,J)=1 JFt=[(2, 1), (3, 16), (4, 8)]
+  #0 n=48 H=8 JPX0:unsat BJn:unsat BJp:SAT(rows=[7, 9, 10, 11], S=[9, 10, 11]) 5278s
+TOTAL {('JPX0', 'unsat'): 1, ('BJn', 'unsat'): 1, ('BJp', 'SAT'): 1}

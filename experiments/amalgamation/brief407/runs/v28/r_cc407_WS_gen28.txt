@@ -1,0 +1,4 @@
+k 2 cols ['WS'] world HU0 corpus ['file', 'lat_gen28.json'] part None | every column: SAT = a counterexample/room model exists on the lattice (see docstring); XA2 SAT refutes CrossStep_2, LXT SAT refutes LineCrossStep_2, XC2 SAT refutes ChainCross_2, U2T SAT refutes UStage2-at-top, JFn SAT refutes JFlat!=top; JT/JTU/JTB/CY are room/vacuity columns
+    WS replay ok: S=[4, 5, 6, 7, 8, 9] J=26 top=27 p=10 F(0,p)=0 JFt=[(1, 17), (2, 18), (3, 19)]
+  #0 n=28 H=7 WS:SAT(rows=[4, 5, 6, 7, 8, 9], S=[4, 5, 6, 7, 8, 9]) 47s
+TOTAL {('WS', 'SAT'): 1}

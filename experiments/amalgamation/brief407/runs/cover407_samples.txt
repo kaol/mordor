@@ -1,0 +1,17 @@
+s401_dualab_hu1_k2_gen28.json      C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s401_lineroute_hu1to2_k2_gen28.jso C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s401_stagec1p_bifixed_k2_gen28.jso C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s401_stagec1p_k2_U8R4.json         C [5, 7, 8, 10, 11, 12] J 39 p 16 JointPrefix True inP True y=join in-atoms 16 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s401_stagec1p_k2_gen28.json        C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s401_topbandk_bifixed_k2_gen28.jso C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s401_topbandk_k2_gen28.json        C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s401_topbandw_k2_U8R4.json         C [5, 6, 7, 9, 10, 12] J 39 p 13 JointPrefix True inP True y=join in-atoms 13 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s401_topbandw_k2_U8R4.json         C [5, 7, 8, 9, 10, 12] J 39 p 13 JointPrefix True inP False y=join in-atoms 25 h 4 yflat False y<=F(y,J) True JP0 True pflat True
+s401_topbandw_k2_U8R4.json         C [5, 6, 7, 8, 9, 10, 12] J 39 p 13 JointPrefix True inP False y=join in-atoms 25 h 4 yflat False y<=F(y,J) True JP0 True pflat True
+s403_ustage1_hu1_k2_gen28.json     C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s404_flatorbridge_hu1_k2_gen28.jso C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s404_linej_hu1_k2_gen28.json       C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s404_lineu_hu1_k2_gen28.json       C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s404_maxflat_hu1_k2_gen28.json     C [4, 5, 6, 7, 8, 9] J 26 p 10 JointPrefix True inP True y=join in-atoms 10 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s404_ustage2_hu1_k2_U8R4.json      C [5, 7, 8, 10, 11, 12] J 39 p 16 JointPrefix True inP True y=join in-atoms 16 h 3 yflat True y<=F(y,J) True JP0 True pflat True
+s405_crossstep2_hu1_k2_U8R4.json   C [5, 6, 7, 9, 10, 12] J 39 p 13 JointPrefix True inP True y=join in-atoms 13 h 3 yflat True y<=F(y,J) True JP0 True pflat True

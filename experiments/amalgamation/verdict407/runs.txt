@@ -1,0 +1,33 @@
+§34.3z⁴⁰⁷ verdict on brief run 61 (brief407). World W=HU0 (order, ej407*) / HU0 (one-hot, cc407*) unless stated.
+PYTHONPATH=..:/home/user/mordor/experiments/separation (ej*), /home/user/mordor/experiments/amalgamation:/home/user/mordor/experiments/separation (cc*).
+Testers: ej407.py (order, = direct406/ej406c.py + ZB0/ZBp/ZP0/ZPp/ZJp), ej407b.py (= ej407 + ZF0/ZFp, column-J chain
+one-hot per index), cc407f.py (one-hot, = brief407/probes/cc407.py + FCn/FCp), brief407/probes/cc407.py (BJn, JPX0) run
+unchanged for second encodings. vrf407.py: brute force (uses verdict405/vrf405.load).
+
+SMOKE (gen28): ZB0, ZBp, ZP0, ZPp, ZJp, ZF0, ZFp all unsat (silent, as in the brief's r1); cc407f FCn, FCp unsat 152 s.
+
+CALIBRATION with F fixed (FIX=model):
+  brief r6 mutant_BJp_U8R4:  ZB0 unsat, ZBp SAT, ZP0 unsat, ZPp SAT, ZJp unsat
+  brief r2 mutant_JPXp_U8R4: ZPp SAT, rest unsat
+  cex407_jointprefix(_p)_U8R4, s406_jbridge_hu0_k2_U8R4: all five unsat
+  v407_zjp_mutant_down48: ZFp SAT (chain 0,5,10,26,44,47; J = 34; 44 non-flat), ZF0/ZB0/ZBp unsat
+  s406_jfp_hu0_k2_U8R4: ZFp SAT (ej407b) and FCp SAT (cc407f), FCn unsat (chain 0,1,8,16,39,47, J = 31)
+
+EXACT RUNS
+  ZJp  gl_U8_R4_s3       SAT 55 s   -> s407_tjbcal_hu0_k2_U8R4  (calibrated TraceJBridge mutant: HT only at atoms <= p)
+  ZJp  down48            SAT 91 s   -> s407_tjbcal_hu0_k2_down48
+  ZJp  gl_U8_R2_s1       SAT 242 s  -> s407_tjbcal_hu0_k2_U8R2  (HT fails at ONE trace atom only)
+  ZB0  gl_U8_R4_s3       unsat 1832 s   (BJ, order; brief cc407 BJn unsat in r6)
+  ZB0  down48            unsat 2924 s   (BJ, order)
+  BJn  down48 (cc407)    unsat 1197 s   (BJ, one-hot, brief's encoding)
+  ZBp  down48            SAT 46 s   -> s407_bjp_hu0_k2_down48 (BJ mutant)
+  ZP0  gl_U8_R4_s3       unsat 2565 s   (PJ, order; brief cc407 JPX0 unsat in r6)
+  ZP0  down48            unsat 436 s    (PJ, order)
+  JPX0 down48 (cc407)    unsat 1099 s   (PJ, one-hot)
+  ZF0  gl_U8_R4_s3       unsat 2483 s   (FlatCross, order)
+  FCn  gl_U8_R4_s3       unsat 2875 s   (FlatCross, one-hot)
+  ZF0  down48            unsat 1214 s   (FlatCross, order)
+  FCn  down48            unsat 1409 s   (FlatCross, one-hot)
+  ZB0  gl_U8_R2_s1       STOPPED unfinished after about 3.1 h (no result; owed)
+  ZF0  gl_U8_R2_s1       STOPPED unfinished after about 2.7 h (no result; owed)
+  On gl_U8_R2_s1 the mutants fail: s407_tjbcal_hu0_k2_U8R2 (HT only at atoms <= p; BJ holds, JBridge fails, so FlatCross fails).

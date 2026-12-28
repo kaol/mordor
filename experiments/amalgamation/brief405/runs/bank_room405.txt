@@ -1,0 +1,6 @@
+bank, HU_1 models with a cycle set, per (model, J): J=top?, R_2 = L?, room for CrossStep/ChainCross (x notin R_2, J !<= x)?
+2 ('Jne', 'R2=L', 'no RJ2 room', 'n=28') ['s403_ustage1_hu1_k2_gen28.json', 's404_maxflat_hu1_k2_gen28.json']
+3 ('Jne', 'top notin R2', 'RJ2 room', 'n=48') ['s401_stagec1p_k2_U8R4.json', 's401_topbandw_k2_U8R4.json', 's404_ustage2_hu1_k2_U8R4.json']
+9 ('Jne', 'top notin R2', 'no RJ2 room', 'n=28') ['s401_dualab_hu1_k2_gen28.json', 's401_lineroute_hu1to2_k2_gen28.json', 's401_stagec1p_bifixed_k2_gen28.json', 's401_stagec1p_k2_gen28.json', 's401_topbandk_bifixed_k2_gen28.json', 's401_topbandk_k2_gen28.json']
+16 ('Jtop', 'R2=L', 'no RJ2 room', 'n=63') ['s374_edgegap_hu1_k2_c7_18.json', 's374_stagec1_k2_c7_18.json', 's375_cyclebridgek_k2_c7_18.json', 's375_stagec1_mutant_k2_c7_18.json', 's375_topband_mutant_k2_c7_18.json', 's376_flatorfull_k2_c7_18.json']
+5 ('Jtop', 'R2=L', 'no RJ2 room', 'n=68') ['s377_dualab_bcn_k2_c718_14.json', 's379_edgejoinline_hu1_k2_c718_14.json', 's380_bareisolation_k2_c718_14.json', 's380_talljoin_k2_c718_14.json', 's403_chaincross1_hu1_k2_c718_14.json']

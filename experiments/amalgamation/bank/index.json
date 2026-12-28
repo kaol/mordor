@@ -2224,5 +2224,19 @@
   "source": "direct404 cc8i.py AU (one-hot, exact on gl_U8_R4_s3, HU1+ST2, SAT 2567 s); vrf404.py and verdict403/vrf403.py",
   "statement": "UStage2(2) (u = F(⊥,⊤) ∈ R_2) and AStage2(2) (u ≤ a(y) for some y ∈ R_1) fail under HU_1: S = [5,7,8,9,10,11,12], u = 35 (height 5), row-⊥ descent 47, 35, 4, 0, b(u) = ⊤, no y ∈ R_1 has u ≤ a(y). J = 39 ≠ ⊤, p = 16 flat, so JFlat, PStage2, JoinPost0, JoinStage3 and ChainCross_2 hold (chain 0, 16, 39, 47). Also refutes TraceAStage2",
   "world": "HU_1, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s405_crossstep2_hu1_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁵",
+  "source": "brief405 cc405.py XA2 (one-hot, exact on gl_U8_R4_s3, HU1+ST2, SAT 2019 s); brief405/probes/bf405.py and verdict405/vrf405.py",
+  "statement": "CrossStep_2(2) fails under HU_1: S = [5,6,7,9,10,12], J = 39 ≠ ⊤, x = 30 ∈ R_2 (a-route: x ≤ a(y), y flat), J ≰ 30, F(30,39) = 46 ∉ R_2, J ≰ 46 (R_2 = L ∖ {46,47}). Also refutes LineCrossStep_2 (T = S) and CrossStep at column-J post-fixed points. p = 13 flat, u = 25 (height 4), b(u) = ⊤, no flat full row; ChainCross_2 (chain 0, 13, 44, 47), JoinStage₂, JBridge and JoinPost0 hold",
+  "world": "HU_1, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s405_jflatne_hu0_k2_U8R2.json",
+  "section": "§34.3z⁴⁰⁵",
+  "source": "verdict405 direct404/cc8k.py JFn (one-hot, exact on gl_U8_R2_s1, HU0+ST2, SAT 328 s); verdict405/vrf405.py",
+  "statement": "The HU_0 sibling of JFlat≠⊤(2) fails: S = [6, 11, 12, 13], J = 44 ≠ ⊤, p = 27, F(⊥,p) = 2 ≠ ⊥ (HU_1 fails). Calibrates JFlat≠⊤ on gl_U8_R2_s1. JBridge holds, JoinPost0 holds",
+  "world": "HU_0, k = 2, gl_U8_R2_s1 (53 elements, H 8)"
  }
 ]

@@ -1,0 +1,21 @@
+world HU_1: models 35, distinct (model, J) pairs 35
+CC2  failures   0 []
+CC1  failures   5 [('s377_limitwitness_k2_c7_18.json', 0, [8, 9, 16, 17, 18, 20, 21], 62, [0, 38, 62]), ('s382_hubbridge_hu1_k2_c7_18.json', 0, [8, 9, 16, 17, 18, 20, 21], 62, [0, 38, 62]), ('s383_bandbridge_hu1_k2_c7_18.json', 0, [8, 9, 16, 17, 18, 20, 21], 62, [0, 38, 62])]
+XS   failures   0 []
+XB   failures   0 []
+XA   failures   0 []
+JP0  failures   0 []
+JFn  failures   0 []
+U2T  failures   0 []
+PS2  failures   0 []
+U2   failures   1 [('s404_ustage2_hu1_k2_U8R4.json', 0, [5, 7, 8, 10, 11, 12], 39, [0, 16, 39, 47])]
+JS3  failures   0 []
+JS2  failures   0 []
+CB   failures   0 []
+CA   failures   0 []
+room coordinates (J, p, h(u), b(u), crossing index):
+   8 ('Jne', 'pflat', 'hu3', 'buflat', 'cross2')
+   4 ('Jne', 'pflat', 'hu4', 'bu=top', 'cross2')
+   2 ('Jne', 'pflat', 'hu5', 'bu=top', 'cross2')
+   5 ('Jtop', 'pNF', 'hu3', 'buflat', 'cross2')
+   16 ('Jtop', 'pflat', 'hu3', 'buflat', 'cross2')

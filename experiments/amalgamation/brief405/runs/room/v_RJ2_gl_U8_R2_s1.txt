@@ -1,0 +1,4 @@
+k 2 cols ['RJ2'] world HU1+ST2 corpus ['file', 'gl_U8_R2_s1.json'] part None | every column: SAT = a counterexample/room model exists on the lattice (see docstring); XA2 SAT refutes CrossStep_2, LXT SAT refutes LineCrossStep_2, XC2 SAT refutes ChainCross_2, U2T SAT refutes UStage2-at-top, JFn SAT refutes JFlat!=top; JT/JTU/JTB/CY are room/vacuity columns
+    RJ2 replay ok: S=[8, 9, 10, 13, 14, 16] J=48 u=26 h(u)=3 |R2|=50 outside R2 and not >= J: [49] u in R2: True chain-J: [0, 26, 48]
+  #0 n=53 H=8 RJ2:SAT(rows=[6, 7, 8, 9, 10, 13, 14, 16], S=[8, 9, 10, 13, 14, 16]) 3565s
+TOTAL {('RJ2', 'SAT'): 1}

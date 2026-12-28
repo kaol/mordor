@@ -1,0 +1,40 @@
+§34.3z⁴⁰⁵ verdict on brief run 60 (brief405). Every SAT model replayed in the tester; banked models re-checked by
+vrf405.py (brute force written from the statements; shares no code with brief405/probes/bf405.py).
+
+Testers:
+  ej405.py (order, = direct404/ej404c.py + JBo (SAT = S and no flat y with J ≤ F(y,J): refutes JBridge),
+           JBTo (no flat full row: BridgeAny, mutant), RJTo (J = ⊤ ∧ ⊤ ∉ R_2: refutes TopJoin), JTNo (J = ⊤ ∧ u ≠ ⊥: mutant))
+  brief405/probes/cc405.py (brief's one-hot) JB on gl_U8_R2_s1 (width push; the brief ran it on gen28, gl_U8_R4_s3)
+  direct404/cc8k.py JFn on gl_U8_R4_s3 (owed: JFlat≠⊤ where J ≠ ⊤ cycle sets exist)
+  vrf405.py: HU_0/HU_1, S, J, p, u, chain, JBridge, JARoute, JoinStage2/3, PStage2, JoinPost0, ChainCross2, ⊤ ∈ R_2, RJ2,
+             flat full rows, CrossStep at a given x.
+
+Audit (vrf405.py):
+  brief405/cex/cs405_crossstep2_hu1_k2_U8R4.json, x = 30: HU_0, HU_1, S successor-closed, J = 39, 30 ∈ R_2, J ≰ 30,
+    F(30,39) = 46 ∉ R_2, J ≰ 46 -> CrossStep_2 refuted (confirmed). ChainCross2, JoinStage2, JBridge hold; ⊤ ∉ R_2.
+  RJ2 room model brief405/runs/room/cc405_RJ2_2_HU1+ST2_file_gl_U8_R2_s1.json.json: HU_1, J = 48, RJ2 = [49], p = u = 26
+    flat, ⊤ ∉ R_2 (confirmed).
+  Mutant calibrations: s404_ustage2_hu1_k2_U8R4, s401_topbandw_k2_U8R4 (gl_U8_R4_s3) and s404_linej_hu1_k2_gen28,
+    s401_stagec1p_bifixed_k2_gen28, s404_flatorbridge_hu1_k2_gen28 (gen28): no flat full row (BridgeAny fails), JBridge
+    holds (confirmed).
+  TopBandK(2) on #18 (two encodings) and #14 (one), frontier §34.3z³⁷⁵: confirmed at source; so ⊤ ∈ R_2 in every HU_1
+    cycle model there and R_2 statements have no room there.
+  Samples (vrf405 over the bank, SAMPLES ONLY): 14 HU_1 cycle models with J ≠ ⊤, all with p flat, JoinPost0 and JBridge
+    (p is a JBridge witness: joinBridge_of_joinPost_flat); 1 with J = ⊤ (s403_chaincross1, p non-flat, flat full rows).
+
+Runs:
+  gen28 HU1 ej405 JBo,JBTo: JBo unsat, JBTo SAT (20 s; S = [4..9], J = 26, u = p = 10) -> JBridge holds with power in two
+    encodings on gen28 (brief: cc405 one-hot 46 s).
+  gl_U8_R4_s3_downJ (36 el., H 6) HU1 ej405 RJTo,JTNo: RJTo unsat, JTNo SAT (60 s; J = ⊤ = 35, u = p = 13, ⊤ ∈ R_2)
+    -> TopJoin holds with power there in two encodings (brief: cc405 171 s / 86 s).
+  gl_U8_R4_s3 HU1 ej405 JBo: unsat 1671 s -> JBridge holds with power there in two encodings (brief: cc405 1833 s; mutants
+    BridgeAny and AStage2 fail at banked models of this lattice, vrf405).
+  gl_U8_R2_s1 (53 el., H 8, w 14) HU1: cc405 JB unsat 4280 s; ej405 JBo unsat 5282 s -> JBridge holds with power there in
+    two encodings (mutant BridgeAny fails at the brief's RJ2 room model: no flat full row, vrf405).
+  JFlat≠⊤ (owed; the commission's "silent on gl_U8_R4_s3" had no run behind it):
+    gl_U8_R4_s3 HU1: cc8k JFn unsat 1886 s; ej403 JFn (order) unsat 2119 s; HU_0 sibling SAT (direct402 ej402e, 95 s:
+      J = 32 ≠ ⊤, p = 5 non-flat) -> holds with power, two encodings.
+    gl_U8_R2_s1: HU1 cc8k JFn unsat 3087 s; HU0 cc8k JFn SAT 328 s (S = [6,11,12,13], J = 44 ≠ ⊤, p = 27, F(⊥,p) = 2)
+      -> holds with power, one encoding.
+Consequence (Lean, JoinBridge.lean joinBridge_of_joinPost_flat): at J ≠ ⊤, JBridge ⟸ JoinPost0 ∧ JFlat≠⊤ (p is the
+witness); at J = ⊤, JBridge is a flat full row, i.e. TopJoin(2) when u ≠ ⊥ (top_mem_two_iff_bridge).

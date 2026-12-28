@@ -1,0 +1,2 @@
+k 2 cols ['JT'] world HU1+ST2 corpus ['file', 'B6.json'] part None | every column: SAT = a counterexample/room model exists on the lattice (see docstring); XA2 SAT refutes CrossStep_2, LXT SAT refutes LineCrossStep_2, XC2 SAT refutes ChainCross_2, U2T SAT refutes UStage2-at-top, JFn SAT refutes JFlat!=top; JT/JTU/JTB/CY are room/vacuity columns
+killed (B6 JT superseded by RJT, stopped unfinished at ~25 min)

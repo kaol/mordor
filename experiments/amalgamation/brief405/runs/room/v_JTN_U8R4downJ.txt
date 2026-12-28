@@ -1,0 +1,4 @@
+k 2 cols ['JTN'] world HU1+ST2 corpus ['file', 'gl_U8_R4_s3_downJ.json'] part None | every column: SAT = a counterexample/room model exists on the lattice (see docstring); XA2 SAT refutes CrossStep_2, LXT SAT refutes LineCrossStep_2, XC2 SAT refutes ChainCross_2, U2T SAT refutes UStage2-at-top, JFn SAT refutes JFlat!=top; JT/JTU/JTB/CY are room/vacuity columns
+    JTN replay ok: S=[5, 6, 7, 8, 9, 10, 11, 12] J=35 top=35 u=18 p=18 F(0,p)=0
+  #0 n=36 H=6 JTN:SAT(rows=[5, 6, 7, 8, 9, 10, 11, 12], S=[5, 6, 7, 8, 9, 10, 11, 12]) 86s
+TOTAL {('JTN', 'SAT'): 1}

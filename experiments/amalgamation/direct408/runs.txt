@@ -1,0 +1,46 @@
+§34.3z⁴⁰⁸ direct round: which trace atoms and columns BJ(2) and FlatCross(2) use.
+All runs exact, world HU_0, k = 2; SAT = a counterexample to the ablated statement (replayed and asserted by the tester;
+models re-checked by vrf408.py or direct brute force on verdict405/vrf405.load). Lattices copied from verdict407.
+
+Testers (written here from the statements, not from earlier scripts' semantics):
+  ej408.py   order encoding, copy of verdict407/ej407.py + BJ ablations ZBc ZBx ZBo ZBi ZBm ZBd ZBe ZBu (docstring).
+             One prefixed x with J !<= x is selected (one-hot); HT clauses restricted as named.
+  ej408b.py  ej407b + FlatCross ablations ZFu (HT only on columns B <= J), ZFc (only B >= J).
+  ej408c.py  ej408 + ZBh (HT only at hub atoms: trace atoms below >= 2 rows of S), ZBs (only below exactly one row).
+  ej408d.py  ej408b + ZFh (FlatCross, hub atoms).
+  ej408e.py  ej408c + ZBg (BJ, HT only at edge-meet atoms t <= c ^ e, c -> e an edge inside S; uses the ED variable).
+  ej408f.py  ej408d + ZFg (FlatCross, edge-meet atoms).
+  cc408h.py  one-hot, copy of verdict407/cc407f.py + BJH, FCH (hub atoms).
+  cc408g.py  cc408h + BJG (edge-meet atoms; uses the E(c,e) edge variable). cc408k.py: cc408g + FCG.
+  vrf408.py  brute force: every prefixed x with J !<= x and which ablated HT hypotheses hold there.
+
+BJ(2) ablations (HT at the trace atoms, restricted):
+  ZBc  only on columns B >= J                 gen28 SAT 28 s (x = 25, h 5, x <= J)                -> refuted
+  ZBx  only on the column x v J               gen28 SAT (same model)                              -> refuted
+  ZBo  only at trace atoms !<= x              gen28 SAT (same model)                              -> refuted
+  ZBm  only at atoms <= x below a row !<= x   gen28 SAT (x = 17, h 4)                             -> refuted
+  ZBd  only on columns B <= x                 gen28 SAT 23 s (x = atom 1)                         -> refuted
+  ZBe  only on columns B <= x ^ J             gen28 SAT (same model)                              -> refuted
+  ZBi  only at trace atoms <= x               gen28 unsat; gl_U8_R4_s3 SAT 175 s (x = atom 3); down48 SAT 104 s (x = p = atom 4) -> refuted
+  ZBu  only on columns B <= x v J             gen28 unsat; down48 SAT 290 s (x = 17, h 3); U8R4 run stopped as moot -> refuted
+  ZBs  only at atoms below exactly one row    gen28 SAT 25 s (HT fails at the hub atoms 1, 2)     -> refuted
+  ZBh  only at hub atoms (>= 2 rows)          gen28 unsat 25 s; U8R4 unsat 1825 s; down48 unsat 2171 s (order)
+       BJH one-hot                            gen28 unsat; down48 unsat 1361 s; U8R4 unsat 2865 s     -> holds, two encodings
+  ZBg  only at edge-meet atoms                gen28 unsat 28 s; down48 unsat 2462 s; U8R4 unsat 2685 s (order)
+       BJG one-hot                            gen28 unsat 75 s; down48 unsat 1328 s; U8R4 unsat 2267 s -> holds, two encodings
+  Power: ZBi fails on both 48-element lattices; ZBs and the column forms fail on gen28; BJp (atoms <= p) fails on both
+  48-element lattices (§34.3z⁴⁰⁷). One-hot base BJn calibrated in §34.3z⁴⁰⁷ (BJp SAT).
+
+FlatCross(2) ablations:
+  ZFc  only on columns B >= J                 gen28 SAT 34 s (chain 0,3,7,17,26; 7, 17 non-flat)  -> refuted
+  ZFu  only on columns B <= J                 gen28 unsat; down48 SAT 78 s (chain 0,26,44,47); U8R4 stopped as moot -> refuted
+  ZFh  only at hub atoms                      gen28 unsat 18 s; down48 unsat 2158 s; U8R4 unsat 2487 s (order)
+       FCH one-hot                            gen28 unsat; down48 unsat 1586 s; U8R4 unsat 2684 s     -> holds, two encodings
+  ZFg  only at edge-meet atoms                gen28 unsat 43 s; down48 unsat 1435 s; U8R4 unsat 2733 s (order)
+       FCG one-hot                            gen28 unsat 65 s; down48 unsat 1368 s; U8R4 unsat 2804 s -> holds, two encodings
+  Power: ZFu fails on down48, ZFc on gen28; FCp (atoms <= p) SAT with F fixed on both 48-element lattices (§34.3z⁴⁰⁷).
+
+Samples only (bank models of §405–§408): the edge-meet atoms are a proper subset of the hub atoms on 3 of 28 stored
+cycle sets (s407_bjp_hu0_k2_down48, s407_tjbcal_hu0_k2_U8R2, s408_zbi_hu0_k2_U8R4).
+
+Bank (9 entries, 346): s408_zbc/zbm/zbd/zbs/zfc_hu0_k2_gen28, s408_zbi_hu0_k2_U8R4, s408_zbi/zbu/zfu_hu0_k2_down48.

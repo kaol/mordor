@@ -1,0 +1,7 @@
+k 2 cols ['ZBi'] corpus ['file', 'gl_U8_R2_s1_down48.json']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    ZBi: x = 4 h(x) = 1 x<=J False F(x,J) = 4 trace atoms [1, 2, 3, 5] (<= x: []) rows not <= x: [6, 7, 10]
+    ZBi replay ok: S=[6, 7, 10] J=33 p=4 h(p)=1 trace atoms failing HT=[1] prefixed x not above J: [4]
+  [W=HU0] #0 n=48 H=6 w=14 ZBi:SAT(X=[] sinks=[] good=[9, 11, 15, 16]) 104s
+TOTAL {('W', 'ZBi', 'SAT'): 1}

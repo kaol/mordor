@@ -2357,5 +2357,68 @@
   "source": "brief407 cc407.py JPXp (one-hot, exact, SAT; run r2); verdict407 ej407.py ZPp on the fixed model; vrf407.py",
   "statement": "Mutant of PJ(2): HU_0 with HT only at the atoms ≤ p: closed S = [5,9,10], J = 24, p = 4 ≰ J, HT fails at the trace atom 2",
   "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s408_zbc_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁸",
+  "source": "direct408 ej408.py ZBc/ZBx/ZBo (order encoding, exact, SAT); vrf408.py / direct brute force",
+  "statement": "BJ(2) with HT at the trace atoms only on the columns B ≥ J, only on B = x ⊔ J, or only at the trace atoms ≰ x: x = 25 (height 5, below J = 26) is a fixed point of F(·,J); HT fails at the trace atoms 1, 3 on height-4 columns not above J",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s408_zbm_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁸",
+  "source": "direct408 ej408.py ZBm (order encoding, exact, SAT); vrf408.py / direct brute force",
+  "statement": "BJ(2) with HT only at the trace atoms ≤ x below a row ≰ x: x = 17 (height 4) prefixed, J = 23 ≰ x; HT fails at the trace atoms 1, 3",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s408_zbd_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁸",
+  "source": "direct408 ej408.py ZBd/ZBe (order encoding, exact, SAT); vrf408.py / direct brute force",
+  "statement": "BJ(2) with HT at the trace atoms only on the columns B ≤ x (also B ≤ x ∧ B ≤ J): x = atom 1 is prefixed (F(1,J) = 1), J = 17; HT fails at all three trace atoms",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s408_zbs_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁸",
+  "source": "direct408 ej408c.py ZBs (order encoding, exact, SAT); vrf408.py / direct brute force",
+  "statement": "BJ(2) with HT only at the trace atoms below exactly one row of S: x = 24 prefixed, J = 23 ≰ x; HT fails at the hub atoms 1 (3 rows) and 2 (2 rows)",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s408_zbi_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁸",
+  "source": "direct408 ej408.py ZBi (order encoding, exact, SAT); vrf408.py / direct brute force",
+  "statement": "BJ(2) with HT only at the trace atoms ≤ x: x = atom 3 ≰ J = 27 is prefixed (also x = 12); HT fails at the trace atom 1",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s408_zbi_hu0_k2_down48.json",
+  "section": "§34.3z⁴⁰⁸",
+  "source": "direct408 ej408.py ZBi (order encoding, exact, SAT); vrf408.py / direct brute force",
+  "statement": "BJ(2) with HT only at the trace atoms ≤ x: x = p = atom 4 ≰ J = 33 is prefixed; HT fails at the trace atom 1 (below all three rows)",
+  "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
+ },
+ {
+  "file": "s408_zbu_hu0_k2_down48.json",
+  "section": "§34.3z⁴⁰⁸",
+  "source": "direct408 ej408.py ZBu (order encoding, exact, SAT); vrf408.py / direct brute force",
+  "statement": "BJ(2) with HT at the trace atoms only on the columns B ≤ x ⊔ J: x = 17 (height 3) prefixed, J = 39; HT fails at the trace atom 1 (below all three rows) on columns not below x ⊔ J",
+  "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
+ },
+ {
+  "file": "s408_zfc_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁸",
+  "source": "direct408 ej408b.py ZFc (order encoding, exact, SAT); vrf408.py / direct brute force",
+  "statement": "FlatCross(2) with HT at the trace atoms only on the columns B ≥ J: chain 0, 3, 7, 17, 26 with 7, 17 non-flat below the crossing, J = 24; HT fails at the trace atoms 1, 3",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s408_zfu_hu0_k2_down48.json",
+  "section": "§34.3z⁴⁰⁸",
+  "source": "direct408 ej408b.py ZFu (order encoding, exact, SAT); vrf408.py / direct brute force",
+  "statement": "FlatCross(2) with HT at the trace atoms only on the columns B ≤ J: chain 0, 26, 44, 47 with 44 non-flat and ≱ J = 43; HT fails at the trace atom 3 (below two rows) on columns not below J",
+  "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
  }
 ]

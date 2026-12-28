@@ -1,0 +1,41 @@
+§34.3z⁴⁰⁶ direct round on JBridge(2). Every SAT model replayed in its tester and re-checked by verdict405/vrf405.py.
+
+Testers:
+  cc8l.py (one-hot, = direct404/cc8k.py + JFT, JFP, JFQ; run under HU0+ST2): SAT = S, J ≠ ⊤, F(⊥,p) ≠ ⊥ (p = F(⊥,J)) while
+    HT holds at every atom t (every high B ≥ t) with t below a row of S (JFT) / t ≤ p (JFP) / t ≤ F(⊥,p) (JFQ).
+  cc8m.py = cc8l.py + JFR (HT only at atoms t ≤ p with t ≰ F(⊥,p)).
+  ej406.py (order, = brief403/probes/ej403.py + JFp = JFP); ej406b.py = ej406.py + JFt (= JFT). Run under world HU0.
+  ej405.py (copy of verdict405/ej405.py): RJTo (J = ⊤ ∧ ⊤ ∉ R_2: refutes TopJoin), JTNo (J = ⊤ ∧ u ≠ ⊥: mutant).
+New lattices: gl_U8_R2_s1_down48 (interval [⊥, element 48] of gl_U8_R2_s1: 48 elements, H 6, width 14) and
+  gl_U8_R2_s1_down44 ([⊥, 44]: 32 elements, H 5).
+
+JFlat≠⊤ ablation (which HT it uses; HU_0 alone is SAT on gen28, gl_U8_R4_s3, gl_U8_R2_s1):
+  gen28: JFT unsat, JFP unsat, JFQ SAT (114 s for the three; banked s406_jfq_hu0_k2_gen28); JFR SAT 29 s
+    (s406_jfr_hu0_k2_gen28). Order: ej406 JFp unsat, JFn (HU_0, mutant) SAT, 42 s; ej406b JFt unsat 26 s.
+  gl_U8_R4_s3: JFP SAT 2018 s (p = 1 an atom, F(⊥,p) = 2, HT fails at the trace atom 2; s406_jfp_hu0_k2_U8R4) -> JFP
+    REFUTED (it held on gen28: room). JFT unsat 2574 s (one-hot).
+  gl_U8_R2_s1: JFP stopped unfinished (moot after the U8R4 refutation).
+TopJoin(2):
+  gl_U8_R2_s1_down48 HU1 ej405: RJTo unsat, JTNo SAT (2336 s; J = ⊤ = 47, u = p = 26) -> holds with power (order).
+  gl_U8_R2_s1_down44 HU1 ej405: RJTo unsat, JTNo unsat (43 s) -> silent (no J = ⊤ model with u ≠ ⊥).
+  gl_U8_R2_s1: JFT unsat 4665 s (one-hot).
+  Second encodings (order, ej406b JFt, world HU0): gl_U8_R4_s3 unsat 2623 s -> JFlat_tr holds with power in two
+    encodings on gen28 and gl_U8_R4_s3 (mutants: HU_0 alone SAT; JFP SAT on gl_U8_R4_s3; JFQ, JFR SAT on gen28).
+  Without any world (trace HT only): gen28 JFT unsat (cc8l 'none' 62 s, also 'ST2' 65 s; ej406b JFt unsat, JFn SAT 38 s);
+    gl_U8_R4_s3 ej406b JFt SAT 603 s (s406_jft_noworld_k2_U8R4: HU_0 fails, flat high columns) -> JFlat_tr uses the world
+    (gen28 had no room for that). cc8l JFT 'none' on gl_U8_R4_s3: stopped unfinished, moot.
+JoinPost0_tr without the world: gen28 JPT and JP0 SAT with no world (p = ⊥); cc8m JPU (trace HT and p ≠ ⊥, i.e. HU_0 at
+  column J only) SAT 50 s (s406_jpu_noworld_k2_gen28) -> JoinPost0_tr uses HU_0 beyond column J.
+TraceJBridge(2) (HU_0 ∧ HT at the trace atoms ⟹ JBridge): ej406c.py (order, = ej405 + JBt) and cc406.py (one-hot,
+  = brief405/probes/cc405.py + JBt). SAT = a cycle set with no flat y such that J ≤ F(y,J) while HT holds at the trace atoms.
+  gen28 HU0: ej406c JBt unsat 25 s; cc406 JBt unsat, JB (mutant: HU_0 without trace HT) SAT, 66 s.
+  gen28 no world: ej406c JBt unsat, JBo SAT, 26 s.
+  gl_U8_R4_s3 HU0: ej406c JBt unsat 1831 s; cc406 JBt unsat 1832 s; mutant ej406c JBo HU0 SAT 29 s
+    (s406_jbridge_hu0_k2_U8R4). No world: ej406c JBt SAT 641 s (p = ⊥: column J flat; s406_jbt_noworld_k2_U8R4).
+  gl_U8_R2_s1_down48 HU0: ej406c JBt unsat 1399 s; mutant JBo HU0 SAT 23 s (J = 46 ≠ ⊤).
+TopJoin(2) second encoding on gl_U8_R2_s1_down48: cc405 RJT unsat, JTN SAT (1687 s; J = ⊤ = 47, u = p = 23 flat)
+  -> TopJoin holds with power in two encodings on a second J = ⊤ lattice.
+  gl_U8_R2_s1_down48 HU0: cc406 JBt unsat 1063 s (second encoding).
+  gl_U8_R2_s1 HU0: ej406c JBt unsat 5495 s; cc406 JBt unsat 4258 s; mutant ej406c JBo HU0 SAT 78 s (S = [6,7,9], J = 32,
+    p = 1) -> TraceJBridge holds with power in two encodings on gen28, gl_U8_R4_s3, gl_U8_R2_s1 and gl_U8_R2_s1_down48.
+  gl_U8_R2_s1 order (ej406b JFt, HU0): stopped unfinished after about 3.3 h, no result (owed).

@@ -1,0 +1,6 @@
+k 2 cols ['JBo'] corpus ['file', 'gl_U8_R4_s3.json']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    JBo replay ok: S=[8, 11, 12] J=25 u=12 p=4 top∈R2=True
+  [W=HU0] #0 n=48 H=8 w=10 JBo:SAT(X=[] sinks=[] good=[8]) 29s
+TOTAL {('W', 'JBo', 'SAT'): 1}

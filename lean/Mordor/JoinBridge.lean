@@ -16,6 +16,7 @@ import Mordor.BiFixed
   `J ≤ F y J`) ⟹ `J ∈ R_2` ⟹ C1 (world).
 * `joinBridge_of_joinPost_flat`: if `p` is flat, JoinPost0 makes `p` the JBridge witness; so off `J = ⊤` JBridge
   follows from JoinPost0 ∧ JFlat≠⊤, and at `J = ⊤` it is a flat full row (TopJoin, `top_mem_two_iff_bridge`).
+* `traceHyp_of_hu1`: HU_1 gives HU_0 and HT at every atom, the hypotheses of TraceJBridge (§34.3z⁴⁰⁶).
 * `pStage2_of_topJoin`: TopJoin(2) (`⊤ ∈ R_2` at `J = ⊤`) with `p` flat at `J ≠ ⊤` gives PStage₂.
 -/
 
@@ -166,6 +167,14 @@ theorem c1World_of_joinBridge {H : ℕ} (IH : ∀ H' < 2, OHAt.{u} H') (hn : NoC
     (fun hu hc => by
       obtain ⟨x, y, J, w, hx, hy, hne, hxy, hw, hJ⟩ := hJB hu hc
       exact ⟨x, y, J, hx, hy, hne, hxy, mem_three_of_joinBridge hw hJ⟩) hk1
+
+/-- **Placement of TraceJBridge (§34.3z⁴⁰⁶)**: HU_1 gives both hypotheses of TraceJBridge, HU_0 and HT at every atom
+(in particular at the trace atoms of any cycle set). So TraceJBridge (HU_0 ∧ trace HT ⟹ JBridge) implies JBridge under
+HU_1. -/
+theorem traceHyp_of_hu1 {H : ℕ} (hu : HU F H 2 1) :
+    HU F H 2 0 ∧ ∀ t : α, height H t = 1 → ∀ B : α, t ≤ B → 2 + 1 < height H B → ¬ F t B ≤ t :=
+  ⟨fun s hs B hsB hB => hu s (hs.trans (Nat.zero_le 1)) B hsB hB,
+   fun t ht B htB hB => hu t ht.le B htB hB⟩
 
 end Mordor.OrbitHeight
 

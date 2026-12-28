@@ -2238,5 +2238,54 @@
   "source": "verdict405 direct404/cc8k.py JFn (one-hot, exact on gl_U8_R2_s1, HU0+ST2, SAT 328 s); verdict405/vrf405.py",
   "statement": "The HU_0 sibling of JFlat≠⊤(2) fails: S = [6, 11, 12, 13], J = 44 ≠ ⊤, p = 27, F(⊥,p) = 2 ≠ ⊥ (HU_1 fails). Calibrates JFlat≠⊤ on gl_U8_R2_s1. JBridge holds, JoinPost0 holds",
   "world": "HU_0, k = 2, gl_U8_R2_s1 (53 elements, H 8)"
+ },
+ {
+  "file": "s406_jfp_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁶",
+  "source": "direct406 cc8l.py JFP (one-hot, exact on gl_U8_R4_s3, HU0+ST2, SAT 2018 s); verdict405/vrf405.py",
+  "statement": "JFlat≠⊤ with HT only at the atoms t ≤ p fails: S = [9,10,11], J = 31 ≠ ⊤ (height 4), p = F(⊥,J) = 1 (an atom, HT holds there), F(⊥,p) = 2 ≠ ⊥; HT fails at the trace atom 2. JoinPost0 fails; JBridge and JoinStage₂ hold",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s406_jfq_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁶",
+  "source": "direct406 cc8l.py JFQ (one-hot, exact on gen28, HU0+ST2); verdict405/vrf405.py",
+  "statement": "JFlat≠⊤ with HT only at the atoms t ≤ F(⊥,p) fails: J = 26 ≠ ⊤, p = 15 (height 3), F(⊥,p) = 2 (atom, HT holds), HT fails at atom 3 ≤ p",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s406_jfr_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁶",
+  "source": "direct406 cc8m.py JFR (one-hot, exact on gen28, HU0+ST2, SAT 29 s); verdict405/vrf405.py",
+  "statement": "JFlat≠⊤ with HT only at the atoms t ≤ p, t ≰ F(⊥,p) fails: S = [4,5,6,9], J = 24 ≠ ⊤, p = 18 (height 4), F(⊥,p) = 4 (height 2), HT holds at atom 3 and fails at atoms 1, 2 ≤ F(⊥,p)",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s406_jft_noworld_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁶",
+  "source": "direct406 ej406b.py JFt (order, exact on gl_U8_R4_s3, no world, SAT 603 s); verdict405/vrf405.py",
+  "statement": "JFlat≠⊤ with HT at the trace atoms but no world fails: S = [5,6,7,10,11,12], J = 39 ≠ ⊤, p = 24, F(⊥,p) = 2 ≠ ⊥, HT holds at the trace atoms [1, 2, 3, 4]; HU_0 fails (flat high columns exist). So JFlat_tr needs the world (on gen28 it does not)",
+  "world": "no world, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s406_jpu_noworld_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁶",
+  "source": "direct406 cc8m.py JPU (one-hot, exact on gen28, no world, SAT 50 s); verdict405/vrf405.py",
+  "statement": "JoinPost0 with HT at the trace atoms and p = F(⊥,J) ≠ ⊥ (HU_0 at column J only) but no other world fails: S = [4..9], J = 26, p = 2, J ≰ F(p,J) = 15; HT holds at the trace atoms 1, 2, 3; flat high columns 17–21 exist. So JoinPost0_tr uses HU_0 beyond column J",
+  "world": "no world, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s406_jbt_noworld_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁶",
+  "source": "direct406 ej406c.py JBt (order, exact on gl_U8_R4_s3, no world, SAT 641 s); verdict405/vrf405.py",
+  "statement": "TraceJBridge without a world fails: S = [6,8,9,11], J = 25 (height 4), p = F(⊥,J) = ⊥ (column J is flat, so HU_0 fails at J), no flat y with J ≤ F(y,J); HT holds at the trace atoms [1, 2, 3, 4]",
+  "world": "no world, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s406_jbridge_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁶",
+  "source": "direct406 ej406c.py JBo (order, exact on gl_U8_R4_s3, HU0, SAT 29 s); verdict405/vrf405.py",
+  "statement": "JBridge fails under HU_0: S = [8,11,12], J = 25, p = 4, no flat y with J ≤ F(y,J); HT fails at a trace atom (HT holds only at [1, 2] of the trace atoms [1, 2, 3, 4]). Calibrates TraceJBridge on gl_U8_R4_s3",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
  }
 ]

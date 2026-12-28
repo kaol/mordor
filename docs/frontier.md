@@ -1,14 +1,14 @@
-# Frontier — kaol/mordor @ §34.3z⁴⁰⁵
+# Frontier — kaol/mordor @ §34.3z⁴⁰⁶
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴⁰⁵, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴⁰⁶, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(320 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(327 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
 
 - Build: `export PATH=/opt/lean/lean-4.28.0-linux/bin:$PATH; cd lean; lake build` (Lean 4.28.0, Mathlib v4.28.0; 1586
-  jobs as of §34.3z⁴⁰⁵; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
+  jobs as of §34.3z⁴⁰⁶; PointerCycle imports Mathlib.Data.ZMod.Basic). Mathlib's cache comes from `lakecache.blob.core.windows.net`. Without it Mathlib builds from source.
 - Trust: every file in this lineage (EnvViolProof, LineDipLine, DiagBackGood, PhiBase, LateCover, LevelKCut, LevelKTransfer,
   CellExit, ExitUp, TightPoly, TightCycle, MeetCycle, MeetCycleMin, EdgeCycle, StageHinge, StageNB, HUCycle, EdgePolygon, TripleCell, PointerCycle, TopEntry, BTopWlog, BiFixed, EdgeJoin, HingeSide, Hub, HubSplit, …, QDom, EdgeJoinStage) uses only `propext`,
   `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. Older generated certificate files (Height4/5,
@@ -242,7 +242,9 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **JoinPost0(2)** (§34.3z⁴⁰²): J ≤ F(F(⊥,J), J) (⟹ JoinPost, as F(⊥,J) ≤ u) | two encodings with power on gen28 (37 s / 67 s), gl_U8_R4_s3 (2421 s / 2168 s) and #18 (8322 s / 5550 s); HU_0 siblings SAT on gen28 and #18 (`s402_joinpost0_hu0_k2_c7_18`), no world SAT on all three ; gl_U8_R2_s1 one encoding with power (verdict403 cc8g 4576 s, HU_0 sibling SAT 126 s) | §34.3z⁴⁰²–⁴⁰³ |
 | **JoinStage₂(2)** (§34.3z⁴⁰²): J ∈ R_2. Covers both branches: ⟹ PStage2 (`pStage_of_joinStage`, every R_{k+1} is closed under F(⊥,·)), and with JoinPost0 ⟹ ChainCross_2 (`chainCross_of_joinStage_post`), §34.3z⁴⁰⁵. Route: JBridge (below). Its old route JoinPost0 ∧ JFlat is dead at J = ⊤ (JFlat refuted, §2c) | two encodings on gen28, gl_U8_R4_s3 (silent for room in the p-descent dimension); holds in the four #18 JFlat counterexamples (⊤ ∈ R_2 there) | §34.3z⁴⁰²–⁴⁰³ |
 | **JBridge(2)** (lead of brief run 60, §34.3z⁴⁰⁵): under HU_1 every cycle set has a flat y with J ≤ F(y,J) (⟹ J ∈ R_2: `mem_two_of_joinBridge`; ⟹ C1 (world): `c1World_of_joinBridge`; ⟸ JoinPost0 ∧ JFlat≠⊤ at J ≠ ⊤: `joinBridge_of_joinPost_flat`; at J = ⊤ it is a flat full row, = TopJoin when u ≠ ⊥) | two encodings with power on gen28 (cc405 46 s / ej405 20 s), gl_U8_R4_s3 (1833 s / 1671 s) and gl_U8_R2_s1 (4280 s / 5282 s); mutant BridgeAny fails on all three, AStage2 and LineJ on stored models; its J = ⊤ form only via TopJoin | §34.3z⁴⁰⁵ |
-| **TopJoin(2)** (§34.3z⁴⁰⁵): HU_1 ∧ a cycle set with J = ⊤ ⟹ ⊤ ∈ R_2 (⟹ UStage2⊤: `uStage_of_top_mem`; with JFlat≠⊤ ⟹ PStage2: `pStage2_of_topJoin`). The J = ⊤ restriction of TopBandK, untouched by §⁴⁰¹ (every refutation there has J ≠ ⊤) | gl_U8_R4_s3_downJ (36 el.): two encodings with power (cc405 171 s, ej405 60 s; mutant J = ⊤ ∧ u ≠ ⊥ SAT in both); #18: TopBandK's two encodings (every #18 cycle set has J = ⊤); #14 one encoding | §34.3z⁴⁰⁵ |
+| **TraceJBridge(2)** (§34.3z⁴⁰⁶): HU_0 ∧ HT at the trace atoms of S (atoms below a row of S, every high B ≥ t) ⟹ a flat y with J ≤ F(y,J) (⟹ JBridge under HU_1: `traceHyp_of_hu1`). J ≠ ⊤ branch ⟸ JoinPost0_tr ∧ JFlat_tr | two encodings with power (ej406c order / cc406 one-hot) on gen28, gl_U8_R4_s3, gl_U8_R2_s1, gl_U8_R2_s1_down48 (J = ⊤ cycle sets exist there); mutant HU_0 without trace HT SAT on all four; with no world it fails on gl_U8_R4_s3 (`s406_jbt_noworld_k2_U8R4`) | §34.3z⁴⁰⁶ |
+| **JFlat_tr(2)** (§34.3z⁴⁰⁶): HU_0 ∧ trace HT ∧ J ≠ ⊤ ⟹ F(⊥,p) = ⊥ (strengthens JFlat≠⊤) | two encodings on gen28, gl_U8_R4_s3; one-hot on gl_U8_R2_s1; HU_0 alone fails on all three; HT only at atoms ≤ p, ≤ F(⊥,p), or ≤ p but ≰ F(⊥,p) refuted (§2c); no world refuted on gl_U8_R4_s3 | §34.3z⁴⁰⁶ |
+| **TopJoin(2)** (§34.3z⁴⁰⁵): HU_1 ∧ a cycle set with J = ⊤ ⟹ ⊤ ∈ R_2 (⟹ UStage2⊤: `uStage_of_top_mem`; with JFlat≠⊤ ⟹ PStage2: `pStage2_of_topJoin`). The J = ⊤ restriction of TopBandK, untouched by §⁴⁰¹ (every refutation there has J ≠ ⊤) | gl_U8_R4_s3_downJ (36 el.): two encodings with power (cc405 171 s, ej405 60 s; mutant J = ⊤ ∧ u ≠ ⊥ SAT in both); gl_U8_R2_s1_down48 (48 el., H 6): two encodings with power (ej405 2336 s, cc405 1687 s), §34.3z⁴⁰⁶; #18: TopBandK's two encodings (every #18 cycle set has J = ⊤); #14 one encoding | §34.3z⁴⁰⁵ |
 | **ChainCross_2(2)** (lead of brief run 59, §34.3z⁴⁰³): under HU_1, every point of the column-J chain x_0 = ⊥, x_{i+1} = F(x_i, J) lies in R_2 or above J (⟹ J ∈ R_3: `mem_succ_of_chainCross`; ⟹ C1 (world): `c1World_of_chainCross`; ⟸ CrossStep: `chainCross_of_crossStep`; ⟸ JoinPost0 ∧ p ∈ R_2: `chainCross_of_joinPost_stage`) | #18 and #14 runs (two encodings / one) are WITHOUT ROOM: ⊤ ∈ R_2 there (TopBandK), so it is true for free (§34.3z⁴⁰⁵ correction); gl_U8_R4_s3 order unsat (brief403 ej403 CC, 2535 s) and one-hot unsat (direct404 cc8k XC2, 3459 s), two encodings, HU_0 sibling SAT there (941 s); gen28 both unsat but silent for room; HU_0 sibling SAT on gen28 (`s403_chaincross_hu0_k2_gen28`) | §34.3z⁴⁰³ |
 | **UStage2⊤(2)** (§34.3z⁴⁰⁴): HU_1 ∧ a cycle set S with J = ⋁ λ_c = ⊤ ⟹ u = F(⊥,⊤) ∈ R_2 (UStage2 restricted to J = ⊤; with JFlat≠⊤ ⟹ p ∈ R_2: `pStage2_of_split`; with JoinPost0 ⟹ ChainCross_2: `chainCross_of_split`; implied by TopJoin). Unrestricted UStage2 is refuted (§2c) | NO ROOM ON ANY CORPUS (§34.3z⁴⁰⁵): the #18/#14 U2 runs are true for free (⊤ ∈ R_2 there), and no J = ⊤ model with ⊤ ∉ R_2 exists on gl_U6_R1_s2, gl_U6_R2_s2, gl_U8_R4_s3_downJ; gen28 and gl_U8_R4_s3 have no J = ⊤ cycle set | §34.3z⁴⁰³–⁴⁰⁴ |
 | **JFlat≠⊤(2)** (§34.3z⁴⁰³): HU_1 ∧ S ∧ J ≠ ⊤ ⟹ F(⊥,p) = ⊥ (with UStage2 at J = ⊤ ⟹ p ∈ R_2: `pStage2_of_split`) | #18 runs (8198 s / 5866 s) VACUOUS: #18 has no J ≠ ⊤ cycle set (brief405 JN unsat 3370 s). With room (§34.3z⁴⁰⁵): gl_U8_R4_s3 two encodings (cc8k 1886 s, ej403 2119 s; HU_0 sibling SAT 95 s, J ≠ ⊤); gl_U8_R2_s1 one encoding (3087 s; HU_0 sibling SAT 328 s, `s405_jflatne_hu0_k2_U8R2`); gen28 silent for room | §34.3z⁴⁰³–⁴⁰⁵ |
@@ -414,6 +416,9 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | UStage2(2) (§34.3z⁴⁰³: u ∈ R_2 under HU_1 with a cycle), AStage2(2) (u ≤ a(y) for some y ∈ R_1), TraceAStage2(2) (HU_0 + trace HT ⟹ AStage2) | exact SAT on gl_U8_R4_s3 (2567 s): u = 35 of height 5, b(u) = ⊤, no a-route; J = 39 ≠ ⊤, p flat, ChainCross_2 holds. Each held in two encodings on gen28, #18 (no room: no HU_1 model with u ∉ R_2) | `s404_ustage2_hu1_k2_U8R4` §34.3z⁴⁰⁴ |
 | FlatOrBridge(2) (u flat or some flat point full); LineU(2), LineJ(2) (a flat line λ_c of S with u, resp. J, below a(λ_c)); every maximal flat point an a-route witness (also with u non-flat, and at height 3) | exact SAT on gen28 (both encodings for FlatOrBridge); the last point of row ⊥'s descent is an atom with a = ⊥ whenever u is non-flat (samples) | `s404_flatorbridge_hu1_k2_gen28`, `s404_lineu_hu1_k2_gen28`, `s404_linej_hu1_k2_gen28`, `s404_maxflat_hu1_k2_gen28` §34.3z⁴⁰⁴ |
 | CrossStep_2(2) (x ∈ R_2, J ≰ x ⟹ F(x,J) ∈ R_2 or J ≤ F(x,J)); LineCrossStep_2; CrossStep at column-J post-fixed points | gl_U8_R4_s3: x = 30 ∈ R_2 (a-route), F(30, J = 39) = 46 ∉ R_2, J ≰ 46; ChainCross_2 and JBridge hold there | `s405_crossstep2_hu1_k2_U8R4` §34.3z⁴⁰⁵ |
+| JFlat≠⊤ with HT only at the atoms t ≤ p (JFP) | gl_U8_R4_s3: p = 1 an atom, F(⊥,1) = 2, HT fails at the trace atom 2 (held on gen28) | `s406_jfp_hu0_k2_U8R4` §34.3z⁴⁰⁶ |
+| JFlat≠⊤ with HT only at atoms ≤ F(⊥,p) (JFQ), or only at atoms ≤ p, ≰ F(⊥,p) (JFR) | gen28 | `s406_jfq_hu0_k2_gen28`, `s406_jfr_hu0_k2_gen28` §34.3z⁴⁰⁶ |
+| JFlat_tr, TraceJBridge with no world; JoinPost0_tr with only p ≠ ⊥ in place of HU_0 | gl_U8_R4_s3 (column J flat for TraceJBridge); gen28 for JoinPost0 | `s406_jft_noworld_k2_U8R4`, `s406_jbt_noworld_k2_U8R4`, `s406_jpu_noworld_k2_gen28` §34.3z⁴⁰⁶ |
 Moot because their only payoff is proved (§34.3z³⁴⁴): FeedChain, bq, S, MinLevelW(k ≥ 2), EntryCert, D1, A3, DLGood,
 ExactlyOne, DPartner, DepthExchange. BlockedLine (§34.3z³⁵⁷) was MCc's decisive step, and MCc is refuted. D1 (§34.3z³⁶²) is
 superseded by D1′ and then D1″.
@@ -541,6 +546,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                   ⟸ JoinStage₂(2): J = ⋁ λ_c ∈ R_2  [P mem_two_of_le_joinPost]  [O, 2 enc gen28, U8R4]
                      ⟸ JBridge(2): a flat y with J ≤ F(y,J)  [P mem_two_of_joinBridge; C1: c1World_of_joinBridge]  [O, 2 enc
                         gen28, U8R4, U8R2, power]
+                        ⟸ TraceJBridge(2): HU_0 ∧ trace HT ⟹ JBridge  [P traceHyp_of_hu1]  [O, 2 enc gen28, U8R4, U8R2, down48]
                         J ≠ ⊤: ⟸ JoinPost0 ∧ JFlat≠⊤  [P joinBridge_of_joinPost_flat]   J = ⊤: = flat full row = TopJoin (u ≠ ⊥)
                         [P top_mem_two_iff_bridge]
                      ⟸ ~~JoinPost0(2) ∧ JFlat(2)~~  [P mem_two_of_joinPost]  [JFlat R §⁴⁰³, s377_limitwitness_k2_c7_18:
@@ -1039,7 +1045,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴⁰⁵ (verdict on brief run 60: JBridge(2) holds; CrossStep_2 refuted)
+## 8. NEXT — after §34.3z⁴⁰⁶ (direct: JBridge needs only HU_0 and HT at the trace atoms)
 
 - §34.3z³⁷⁵–⁴⁰⁰ built a ladder under TopBandK(2): bridges and the hub (§³⁷⁵–³⁸⁴), trace and hinge HT (§³⁸⁵–³⁸⁸), region HT
   and the triangle (§³⁸⁸–⁴⁰⁰). Each rung held with power in two encodings on closure 7 14 10 20 #18, closure 7 18 10 20 #14
@@ -1070,11 +1076,15 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   full row (TopJoin(2), two encodings on one lattice). JFlat≠⊤ got its first runs with room: two encodings on
   gl_U8_R4_s3, one on gl_U8_R2_s1, both with the HU_0 sibling failing.
 
-Next round: **a direct round on JBridge's extraction.** At J ≠ ⊤ the target is a Lean proof of JFlat≠⊤ (p flat) or of
-JoinPost0 from HU_1; first an exact check of which hypotheses JFlat≠⊤ uses (HT at the trace atoms only, as for
-JoinPost0_tr). At J = ⊤: a flat full row, via `fullU_of_certified_region` (F(u,⊤) = ⊤ once S's rows are certified)
-plus a step from u to a flat row. Owed: JFlat≠⊤ second encoding on gl_U8_R2_s1; JBridge and JFlat≠⊤ on gl_U7_R3_s4;
-TopJoin on a second J = ⊤ lattice with ⊤ ∉ R_2 reachable (none found yet).
+- §34.3z⁴⁰⁶ (direct): **TraceJBridge(2)** (HU_0 ∧ HT at the trace atoms ⟹ JBridge) holds with power in two encodings
+  on four lattices, including the new J = ⊤ lattice gl_U8_R2_s1_down48. HU_0 is used (no-world counterexample). The
+  J ≠ ⊤ half splits as JoinPost0_tr ∧ JFlat_tr; every attempt to name fewer atoms for JFlat (atoms ≤ p, ≤ F(⊥,p), or the
+  rest) is refuted. TopJoin holds in two encodings on a second J = ⊤ lattice.
+
+Next round: **brief run 61**, on proving TraceJBridge(2): from HU_0 and HT at a cycle's trace atoms, a flat row
+post-fixing J. Halves: JoinPost0_tr and JFlat_tr (J ≠ ⊤, witness p), TopJoin (J = ⊤, a flat full row). The proof must use
+HT at all trace atoms together. Owed: JFlat_tr order encoding on gl_U8_R2_s1 (see runs.txt); everything on gl_U7_R3_s4;
+a J = ⊤ lattice where ⊤ ∉ R_2 is reachable (none found).
 
 Owed:
 0. Killed by a worker restart in §34.3z⁴⁰¹: ej401 EdgeJoinStage_2 on gl_U8_R2_s1 and gl_U7_R3_s4; EntryC1 and AHC1 on

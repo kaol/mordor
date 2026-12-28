@@ -1,0 +1,3 @@
+k 2 cols ['JFT'] world HU0+ST2 corpus ['file', 'gl_U8_R2_s1.json'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+  #0 n=53 H=8 JFT:unsat 4665s
+TOTAL {('JFT', 'unsat'): 1}

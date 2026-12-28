@@ -1,0 +1,5 @@
+k 2 cols ['JFP'] world HU0+ST2 corpus ['file', 'gl_U8_R4_s3.json'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+    JFP replay ok: kept atoms [1], HT fails at atoms [2]
+    JFn replay ok: S=[9, 10, 11] J=31 p=1 F(0,p)=2
+  #0 n=48 H=8 JFP:SAT(rows=[8, 9, 10, 11], S=[9, 10, 11]) 2018s
+TOTAL {('JFP', 'SAT'): 1}

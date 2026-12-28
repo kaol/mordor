@@ -1,0 +1,5 @@
+k 2 cols ['XC2', 'XC1'] world HU0+ST2 corpus ['file', 'gl_U8_R4_s3.json'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+    XC2 replay ok: S=[8, 9, 10, 11, 12] J=34 chain=[0, 11, 16, 25, 35, 35] bad=[35, 35, 35]
+    XC1 replay ok: S=[5, 9, 10, 12] J=34 chain=[0, 2, 5, 24, 47, 47] bad=[24]
+  #0 n=48 H=8 XC2:SAT(rows=[8, 9, 10, 11, 12], S=[8, 9, 10, 11, 12]) XC1:SAT(rows=[5, 6, 9, 10, 12], S=[5, 9, 10, 12]) 941s
+TOTAL {('XC2', 'SAT'): 1, ('XC1', 'SAT'): 1}

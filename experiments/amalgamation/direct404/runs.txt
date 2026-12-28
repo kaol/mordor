@@ -1,0 +1,44 @@
+§34.3z⁴⁰⁴ direct round: UStage2 (u = F(⊥,⊤) ∈ R_2) and JoinPost0_tr, the two halves of ChainCross_2.
+
+Testers (each prints its quantifier; every SAT model replayed in the tester and by vrf404.py, written from the statements):
+  cc8i.py  (one-hot, from verdict403/cc8h.py): AU  SAT = u ≤ a(y) for no y ∈ R_1          (refutes AStage2, the a-route)
+                                               LU  SAT = no flat line λ_c of S with u ≤ a(λ_c)  (refutes LineU)
+                                               LJ  SAT = no flat line λ_c of S with J ≤ a(λ_c)  (refutes LineJ)
+                                               LJA SAT = some line not flat or J ≰ a(it)        (∀-line mutant)
+  cc8j.py  = cc8i + UB (SAT = u not flat and no flat y is full: refutes FlatOrBridge) and BR (no bridge: Bridge(2))
+  cc8k.py  = cc8j + AUT (AU while HT holds at every atom below a row of S, at every high B; run under HU_0)
+                  + AUM / AUMn (SAT = some maximal flat y with u ≰ a(y); AUMn adds u not flat; AUMH3=1: y of height 3)
+  ej404.py (order, from direct402/ej402e.py): AU; JPT (as verdict403 cc8h JPT: JoinPost0 under trace HT)
+  ej404b.py = ej404 + UB, BR;  ej404c.py = ej404b + AUT
+  vrf404.py: brute force (HU_0/HU_1, S successor-closed, u, J, R_1, lines, AU/LU/LJ)
+  anat404.py, anat404b.py: SAMPLES ONLY (b-route vs a-route on stored HU_1 models)
+
+Samples (anat404*.py, SAMPLES ONLY): in every stored HU_1 model with u non-flat, b(u) = F(⊥,u) is an atom and
+F(⊥, b u) = ⊥, and the a-route holds through height-3 flat points; a(⊥) = ⊥ in all.
+
+gen28 (direct402/lat_gen28.json), exact:
+  HU1+ST2: AU unsat (one-hot 181 s; order 39 s).  LU SAT, LJ SAT, LJA SAT (one-hot 181 s).
+  HU0+ST2: AU SAT (one-hot 33 s, u = 11 height 3, F(0,u) = 2; order 30 s, u = 19 height 4)  -> AU holds with power, 2 enc.
+  HU0 JPT: unsat (order 30 s; one-hot verdict403/cc8h.py 59 s); JP0 SAT (one-hot 59 s, S = [5,7,9], J = 19, p = 3 = F(p,J))
+          -> JoinPost0_tr holds with power on gen28 in 2 encodings (the dropped-hypothesis mutant JP0 fails).
+  HU1 UB: SAT (one-hot 81 s; order 27 s). BR: SAT in both.  -> FlatOrBridge refuted; bank s404_flatorbridge_hu1_k2_gen28
+          (u = 19 h 4, F(⊥,u) = 3, no flat full point, every maximal flat y has a(y) = 26 = J).
+  HU0 AUT: unsat (one-hot 82 s; order 54 s). Its mutant (AU under HU_0, trace HT dropped) SAT in both.
+          -> TraceAStage2 holds with power on gen28 in 2 encodings.
+  HU1 AUM: SAT 31 s (u = 10 flat; max flat 16 has a = 22).  AUMn: SAT 28 s (u = 17; max flat 6 of height 2, a = 1).
+      AUMn with AUMH3=1: SAT 45 s (u = 18; max flat 13 of height 3, a = 24) -> bank s404_maxflat_hu1_k2_gen28.
+  Banked from LU/LJ: s404_lineu_hu1_k2_gen28, s404_linej_hu1_k2_gen28.
+
+gl_U8_R4_s3 (48 elements, H 8), exact:
+  HU1 AU: SAT 2567 s (one-hot) -> UStage2 AND AStage2 refuted: u = 35 (height 5), descent 47, 35, 4, 0, b(u) = ⊤, no
+      y ∈ R_1 with u ≤ a(y), so u ∉ R_2 (vrf404: AU false; verdict403/vrf403: UStage2 false; JFlat, PStage2, JoinPost0,
+      JS3, CC2 true, J = 39, p = 16 flat, chain 0, 16, 39, 47). Bank s404_ustage2_hu1_k2_U8R4. Refutes TraceAStage2 too
+      (HU_1 implies HU_0 + trace HT).
+  JT (vacuity, SAT = an HU_1 cycle set with J = ⊤): unsat 3 s on gl_U8_R4_s3, 1 s on gen28. So U2T (UStage2 at J = ⊤)
+      is silent on both (unsat 3 s on gl_U8_R4_s3, 58 s on gen28); its evidence is verdict403's U2 on #18 and #14.
+#18: ej404.py AU and cc8i.py AU (HU1) stopped at ~45 min once AU was refuted on gl_U8_R4_s3 (logs *_stopped.txt).
+  ChainCross_2 (HU1): brief403/probes/ej403.py CC (order) unsat 2535 s; cc8k.py XC2 (one-hot) unsat 3459 s.
+  HU0+ST2 XC2,XC1: SAT 941 s (XC2: S = [8..12], J = 34, chain 0, 11, 16, 25, 35; verdict403/vrf403: HU_0, not HU_1,
+      CC2 false) -> ChainCross_2 holds with power on gl_U8_R4_s3 in two encodings (HU_0 sibling fails).
+#18 HU0 JPT (order, ej404.py): unsat 5398 s -> with verdict403 cc8h (one-hot 5904 s), JoinPost0_tr two encodings on #18.
+Model dumps kept here: cc8b_*.json (tester outputs; banked ones listed above), au_u8r4.json, ub_gen28.json.

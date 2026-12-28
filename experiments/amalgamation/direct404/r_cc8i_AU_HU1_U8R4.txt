@@ -1,0 +1,4 @@
+k 2 cols ['AU'] world HU1+ST2 corpus ['file', 'gl_U8_R4_s3.json'] part None | SAT of CC refutes CycCover; CY = a cycle exists
+    AU replay ok: u=35 h=5 F(0,u)=4
+  #0 n=48 H=8 AU:SAT(rows=[5, 7, 8, 9, 10, 11, 12], S=[5, 7, 8, 9, 10, 11, 12]) 2567s
+TOTAL {('AU', 'SAT'): 1}

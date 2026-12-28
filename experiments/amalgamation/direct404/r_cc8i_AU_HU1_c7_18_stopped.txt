@@ -1,0 +1,1 @@
+k 2 cols ['AU'] world HU1+ST2 corpus ['closure', '7', '14', '10', '20'] part None | SAT of CC refutes CycCover; CY = a cycle exists

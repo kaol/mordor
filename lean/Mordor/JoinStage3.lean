@@ -186,4 +186,19 @@ theorem c1World_of_chainCross {H : ℕ} (IH : ∀ H' < 2, OHAt.{u} H') (hn : NoC
       obtain ⟨x, y, J, hx, hy, hne, hxy, hcc⟩ := hCC hu hc
       exact ⟨x, y, J, hx, hy, hne, hxy, mem_succ_of_chainCross (k := 2) hn hcc⟩) hk1
 
+/-! ### The split form of ChainCross₂ (§34.3z⁴⁰⁴)
+
+UStage2 fails on gl_U8_R4_s3 (`s404_ustage2_hu1_k2_U8R4`), where `J ≠ ⊤`; there `p` is flat. The surviving inputs are
+JoinPost0, JFlat away from `⊤`, and UStage2 only at `J = ⊤`. -/
+
+/-- **JoinPost0 ∧ JFlat≠⊤ ∧ UStage2⊤ ⟹ ChainCross₂.** -/
+theorem chainCross_of_split {J : α} (hflat : J ≠ ⊤ → F ⊥ (F ⊥ J) = ⊥) (htop : J = ⊤ → F ⊥ ⊤ ∈ Rk F 2)
+    (hpost : J ≤ F (F ⊥ J) J) : ∀ i, (col F J)^[i] ⊥ ∉ Rk F 2 → J ≤ (col F J)^[i] ⊥ :=
+  chainCross_of_joinPost_stage (pStage2_of_split hflat htop) hpost
+
+/-- **The same inputs give `J ∈ R_3`.** -/
+theorem mem_three_of_split {J : α} (hflat : J ≠ ⊤ → F ⊥ (F ⊥ J) = ⊥) (htop : J = ⊤ → F ⊥ ⊤ ∈ Rk F 2)
+    (hpost : J ≤ F (F ⊥ J) J) : J ∈ Rk F 3 :=
+  mem_three_of_joinPost_stage (pStage2_of_split hflat htop) hpost
+
 end Mordor.OrbitHeight

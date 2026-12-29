@@ -1,0 +1,5 @@
+# desc412 sm_U7_R2_s13.json n=56 H=7 |U|=7 union-closed=True flags=['CLOSED', 'HOtop', 'HU0', 'JNT'] column=NEF
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes EdgeFloor(2): some S-row has no floor witness among the edge joins lam_a v lam_b of S
+# vars=145461 clauses=1274851
+RESULT SAT (NEF, flags ['CLOSED', 'HOtop', 'HU0', 'JNT']) 36.3s S=[8, 9, 10, 12, 13] descents={8: [55, 44, 38, 25], 9: [55, 51, 43, 37, 24], 10: [55, 44, 33, 20], 12: [55, 51, 43, 32, 19], 13: [55, 51, 45, 36, 29]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 46, 'Jtop': False, 'HU0': True, 'HO': False, 'HOtop': True, 'AllLow': False, 'PJ': False, 'JOut': False, 'EC_bad': [(8, 10, 1), (9, 8, 1), (12, 9, 4)], 'RC': False, 'AP': False, 'RF_bad': [8, 9, 10], 'EF_bad': [8, 9, 10], 'PHub_bad': [], 'ECJ_bad': [(8, 10, 1), (9, 8, 1), (10, 13, 5), (12, 9, 4), (13, 12, 2)], 'OAF': True, 'BJ': True, 'dist': True, 'HOd': False}
+REPLAY OK

@@ -231,6 +231,35 @@ theorem le_bJ_of_jout_rowFloor {H : ℕ} (hn : NoChain α (H + 1)) {J : α} (S :
   le_bJ_of_jout_phub S hS E L hline hsup hpred hmeet hjout htwo hoaf
     (fun c hc => phub_of_rowFloor hn hu0 (hfloor c hc))
 
+/-- **EdgeFloor ⟹ RowFloor** (§34.3z⁴¹³): a floor witness that is the join of the lines of an edge of `S` lies
+below `J`, since every line does. -/
+theorem rowFloor_of_edgeFloor {H : ℕ} {J c : α} (S : Set α) (E : α → α → Prop) (L : α → α)
+    (hle : ∀ a ∈ S, L a ≤ J)
+    (hef : ∃ a ∈ S, ∃ b ∈ S, E a b ∧ 3 < height H (L a ⊔ L b) ∧
+      ∀ a', height H a' = 1 → (∀ t, height H t = 1 → a' ≤ F t (L a ⊔ L b)) → a' ≤ c) :
+    ∃ y ≤ J, 3 < height H y ∧ ∀ a', height H a' = 1 → (∀ t, height H t = 1 → a' ≤ F t y) → a' ≤ c := by
+  obtain ⟨a, ha, b, hb, -, h3, hfl⟩ := hef
+  exact ⟨L a ⊔ L b, sup_le (hle a ha) (hle b hb), h3, hfl⟩
+
+/-- **JOutClosed-BJ from EdgeFloor** (§34.3z⁴¹³). -/
+theorem le_bJ_of_jout_edgeFloor {H : ℕ} (hn : NoChain α (H + 1)) {J : α} (S : Set α) (hS : S.Finite)
+    (E : α → α → Prop) (L : α → α)
+    (hline : ∀ c ∈ S, ∃ e ∈ S, L c = c ⊔ e)
+    (hsup : ∀ y, (∀ c ∈ S, L c ≤ y) → J ≤ y)
+    (hle : ∀ a ∈ S, L a ≤ J)
+    (hpred : ∀ c ∈ S, ∃ d ∈ S, E d c)
+    (hmeet : ∀ d ∈ S, ∀ c ∈ S, E d c → ∃ t, height H t = 1 ∧ t ≤ d ∧ t ≤ c)
+    (hjout : ∀ d ∈ S, ∀ c ∈ S, E d c → ∀ t, height H t = 1 → t ≤ d → t ≤ c → c ≤ F t J ⊔ t)
+    (htwo : ∀ c ∈ S, ∀ a₁ a₂ a₃, height H a₁ = 1 → height H a₂ = 1 → height H a₃ = 1 →
+      a₁ ≤ c → a₂ ≤ c → a₃ ≤ c → a₁ = a₂ ∨ a₁ = a₃ ∨ a₂ = a₃)
+    (hoaf : ∀ s, height H s = 1 → ∀ C ⊆ S, C.Nonempty → (∀ c ∈ C, s ≤ c) → (∀ c ∈ C, ∃ e ∈ C, E c e) →
+      (∀ c ∈ C, ∃ d ∈ C, E d c) → False)
+    (hu0 : ∀ B, 3 < height H B → ¬ F ⊥ B ≤ ⊥)
+    (hef : ∀ c ∈ S, ∃ a ∈ S, ∃ b ∈ S, E a b ∧ 3 < height H (L a ⊔ L b) ∧
+      ∀ a', height H a' = 1 → (∀ t, height H t = 1 → a' ≤ F t (L a ⊔ L b)) → a' ≤ c) : J ≤ b F J :=
+  le_bJ_of_jout_rowFloor hn S hS E L hline hsup hpred hmeet hjout htwo hoaf hu0
+    (fun c hc => rowFloor_of_edgeFloor S E L hle (hef c hc))
+
 end hub
 
 end Mordor.OrbitHeight

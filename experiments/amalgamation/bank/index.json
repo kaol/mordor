@@ -2546,5 +2546,12 @@
   "source": "brief412 desc412 rf56o (exact, SAT 41.7 s); vrf412; ej412 ZQro SAT with F fixed",
   "statement": "Mutant of RowFloor(2) (S not closed): RowFloor and PHub fail at the source row 13; HO, PJ hold",
   "world": "HU_0, HO, k = 2, sm_U7_R2_s13 (56 elements, H 7, w 14)"
+ },
+ {
+  "file": "s413_rowfloor_hotop_closed_k2_g56.json",
+  "section": "§34.3z⁴¹³",
+  "source": "direct413 desc413 NEF, flags HU0,HOtop,JNT,CLOSED (descent encoding, exact, SAT 36.3 s); vrf412 + EdgeFloor brute force",
+  "statement": "Mutant of RowFloor(2)/EdgeFloor(2) (outputs only at T = ⊤): S = [8,9,10,12,13] closed, OAF holds, HO fails only at the item (8→10, t=1); RowFloor and EdgeFloor fail at rows 8, 9, 10; J = 46",
+  "world": "HU_0, HO at T = ⊤ only, k = 2, sm_U7_R2_s13 (56 elements)"
  }
 ]

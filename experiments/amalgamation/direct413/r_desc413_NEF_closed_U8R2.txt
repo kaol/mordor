@@ -1,0 +1,4 @@
+# desc412 gl_U8_R2_s1.json n=53 H=8 |U|=8 union-closed=True flags=['CLOSED', 'HO', 'HU0', 'JNT'] column=NEF
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes EdgeFloor(2): some S-row has no floor witness among the edge joins lam_a v lam_b of S
+# vars=143367 clauses=1276608
+RESULT UNSAT (NEF, flags ['CLOSED', 'HO', 'HU0', 'JNT']) 566.5s

@@ -1,0 +1,46 @@
+§34.3z⁴¹³ direct round on RowFloor(2): which floor witnesses suffice.
+Statements (k = 2, HU_0 ∧ HO at every item and every F_t-prefixed T, J != top, S closed; floor(c,y) <=> h(y) >= 4,
+y <= J, and every atom a with a <= F(t,y) for all atoms t lies below c):
+  RowFloor(2):  every row c of S has a floor witness y.
+  EdgeFloor(2): ... a witness y = lam_a v lam_b for some edge a -> b of S.   (EdgeFloor => RowFloor: rowFloor_of_edgeFloor)
+  AdjFloor(2):  ... such an edge with c in {a, b}, or b -> c, or c -> a.     (AdjFloor => EdgeFloor)
+  Mutant of each: S open.
+Encodings:
+  ej413.py (order, full F; copy of verdict412/ej412b.py): ZQf (EdgeFloor failure), ZQfo (S open). ej413r.py = run copy.
+  ej413a.py (adds ZQa, AdjFloor failure; ej413ar.py = run copy).
+  desc413.py (copy of brief412/probes/desc412.py, descent-built F#): NEF (EdgeFloor failure). Exact for every F because
+    EdgeFloor and AdjFloor read only lines, edges and the floor condition, which transfers down from F# (rowFloor_of_le,
+    fsharp_reduction keep lines and edges). desc413b.py adds NAF (AdjFloor failure).
+  Brute force: vrf412.py (world), samp413*.py and inline checks (EdgeFloor/AdjFloor failure from the statements).
+Calibration (F or descents fixed):
+  ej413 ZQf/ZQfo: closed models b412_alllow, b412_pj (56): both unsat; open RowFloor models (56 row 13, 53 row 16):
+    ZQf unsat, ZQfo SAT at the source row.  gen28: both unsat (silent).
+  desc413 NEF: alllow, pj closed: UNSAT; rowfloor_open_g56: SAT, REPLAY OK.
+  desc413b NAF: first build had the adjacency literal with the wrong sign (REPLAY MISMATCH on alllow: the replay caught
+    it); fixed; then alllow, pj closed UNSAT, rowfloor_open SAT REPLAY OK; NEF unchanged (it never used the literal).
+  ej413a ZQa: alllow, pj closed (F fixed): unsat.
+Samples only (21 closed HO models with J != top on file): an in-edge join is a witness at every row in 17/21
+  (fails: s412_alllow row 9 and 14, s407_jointprefixp, s412_edgecross, s412_rowcross row 10); own-descent last high
+  point fails too (s412_alllow row 9); some edge join: 21/21; adjacent edge join: 21/21; in or two-step-in: 20/21.
+  PredFloor (in-edge joins only) is refuted by the banked s412_alllow_hu0ho_closed_k2_g56 (closed, HO; row 9).
+Exact runs:
+  EdgeFloor, S closed (ZQf order / NEF descent):
+    gl_U8_R4_s3 (48)   ZQf unsat 3608 s   NEF UNSAT 77.0 s
+    gl_U8_R2_s1 (53)   ZQf unsat 8429 s   NEF UNSAT 566.5 s (a first NEF attempt stopped at my 580 s foreground limit; rerun under nohup)
+    sm_U7_R2_s13 (56)  ZQf unsat 7541 s   NEF UNSAT 347.8 s
+  EdgeFloor mutant, S open:
+    53  ZQfo SAT 1602 s (row 14, sources 7, 14, 16)    NEF SAT 18.5 s (row 16)   -> m_ej413_ZQfo_U8R2.json, m_desc413_NEF_open_U8R2.json
+    56  ZQfo SAT 2856 s (row 14, source 14)            NEF SAT 19.5 s (row 15)   -> m_ej413_ZQfo_g56.json, m_desc413_NEF_open_g56.json
+    48  closed HOtop model brief410/runs/r4/m_lowmut fails EdgeFloor at rows 5, 9, 10 (brute force)
+  EdgeFloor mutant, S closed, outputs only at T = top (NEF, flags HU0,HOtop,JNT,CLOSED):
+    56  SAT 36.3 s: S = [8,9,10,12,13], OAF holds, HO fails only at (8->10, t=1); EdgeFloor and RowFloor fail at 8, 9, 10
+        (banked s413_rowfloor_hotop_closed_k2_g56)
+    53  SAT 58.3 s: EdgeFloor fails at 12, 13 (HO fails at 4 items, OAF violated)
+  All mutant models replayed by vrf412 (world) and the EdgeFloor statement by brute force: agree.
+  AdjFloor, S closed (ZQa order / NAF descent):
+    48  ZQa unsat 3294 s   NAF UNSAT 81.3 s
+    53  ZQa unsat 5998 s   NAF UNSAT 460.1 s
+    56  ZQa unsat 7186 s   NAF UNSAT 369.3 s
+    (mutants: AdjFloor => EdgeFloor, so every EdgeFloor mutant model above is an AdjFloor mutant failure)
+  Pointer only (one encoding, not evidence): EdgeFloor with outputs only at descent points (NEF, HOd): 48 UNSAT 44.3 s;
+    56 and 53 unfinished at my 190 s limit.

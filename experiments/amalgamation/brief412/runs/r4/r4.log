@@ -1,0 +1,5 @@
+# desc412 gl_U8_R4_s3.json n=48 H=8 |U|=8 union-closed=True flags=['HO', 'HU0'] column=NEP
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes DescLow(2) = EdgeCross and AtomPJ
+# vars=54846 clauses=279863
+RESULT SAT (NEP, flags ['HO', 'HU0']) 14.8s S=[5, 6, 7, 8, 9, 10, 12] descents={5: [47, 45, 43, 37, 27, 14], 6: [47, 40, 38, 18], 7: [47, 46, 37, 19], 8: [47, 46, 38, 30, 18], 9: [47, 44, 42, 34, 31, 20], 10: [47, 44, 34, 28, 15], 12: [47, 42, 21]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 39, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [(7, 8, 1)], 'RC': True, 'AP': True, 'ECJ_bad': [(5, 7, 1), (6, 12, 3), (7, 8, 1), (8, 12, 4), (12, 9, 3)], 'OAF': True, 'BJ': True, 'dist': True, 'HOd': True}
+REPLAY OK

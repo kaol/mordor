@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴¹¹
+# Frontier — kaol/mordor @ §34.3z⁴¹²
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴¹¹, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴¹², rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(358 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(364 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -242,6 +242,12 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
   HingePJ**). The two distributive facts (meet atom on every edge, ≤ 2 atoms per row) are hypotheses; both hold in a
   distributive lattice (by hand, §34.3z⁴¹⁰) and on all four corpora (checked). With `hingeK_U` the J = ⊤ branches of
   EdgeBJ_closed(2) and BJ_closed(2) follow under the same two hypotheses.
+  (`le_bJ_of_hingeOut_closed` stays proved but its hypotheses HingeAllLow, HingePJ are refuted, §34.3z⁴¹².)
+- §34.3z⁴¹² (`FSharp.lean`, brief run 63): `fsharp` (the greatest monotone map through given values) and
+  `fsharp_reduction` (with the row descents as data: same descents, lines, edges, items, J; above F; carries HU_0 and HO);
+  `anti_of_height`; `hingeTop_le_of_cross`, `botJ_le_of_cross` (+ descent forms); `phub_of_rowFloor`, `rowFloor_of_le`,
+  `le_bJ_of_jout_phub` (HingeJOut ∧ PHub ∧ OAF ∧ closed ⟹ J ≤ b(J), the two distributive facts as hypotheses),
+  `le_bJ_of_jout_rowFloor`.
 
 ### 2b. Open [O]
 
@@ -263,7 +269,8 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **EdgeBJ(2)** (§34.3z⁴⁰⁸): HU_0 ∧ HT only at the edge-meet atoms of S (t ≤ c ⊓ e, c → e an edge inside S) ⟹ J ≤ b(J). Implies BJ (weaker hypothesis) and HubBJ (HT at atoms below ≥ 2 rows) | two encodings with power: gl_U8_R4_s3 (ej408e ZBg 2685 s, cc408g BJG 2267 s), down48 (2462 s / 1328 s); HubBJ two encodings on both; mutants "HT only at trace atoms ≤ x" SAT on both (`s408_zbi_*`). **§⁴¹⁰: down48 has no HU_0 ∧ HO (hence no HU_0 ∧ edge-meet/trace HT) model with J ≠ ⊤ (ej410 ZQv 1575 s, ZQe 1220 s; enc410 364 s), so down48 tested this only at J = ⊤.** | §34.3z⁴⁰⁸ |
 | **EdgeFlatCross(2)** (§34.3z⁴⁰⁸): HU_0 ∧ HT only at the edge-meet atoms ∧ J ≠ ⊤ ⟹ column-J chain flat below the crossing | two encodings with power: gl_U8_R4_s3 (ej408f ZFg 2733 s, cc408k FCG 2804 s), down48 (1435 s / 1368 s); HubFlatCross two encodings on both; mutant "HT only on columns B ≤ J" SAT on down48 (`s408_zfu_hu0_k2_down48`). **§⁴¹⁰: VACUOUS on down48 (no HU_0 ∧ edge-meet HT model with J ≠ ⊤: ej410b ZQe unsat 1220 s; trace HT ⟹ edge HT ⟹ HO by `hingeK_U`); the down48 mutants failed only because they weaken HT. Support: gl_U8_R4_s3 alone; gl_U8_R2_s1 owed.** | §34.3z⁴⁰⁸ |
 | **HingeOut-BJ(2)** (§34.3z⁴⁰⁹): HU_0, no HT at trace atoms; for every edge p → c in S with λ_c ≰ λ_p, atom t ≤ p ⊓ c, and F_t-prefixed T ≥ λ_p ⊔ λ_c: c ≤ F(t,T) ⊔ t ⟹ J ≤ b(J). Hypothesis = conclusion of `hingeK_U` at each edge, so it implies EdgeBJ (region form) | two encodings with power: gl_U8_R4_s3 (ej409 ZOg 2251 s, cc409 BOg 2794 s), down48 (1429 s / 2446 s); mutant (outputs only at T = ⊤) SAT on gen28, U8R4, down48 (`s409_zot_*`); restrictions to T ≥ J, T ≥ x, T ≤ x, T ≤ x ⊔ J, edge sides refuted (`s409_*`). **§⁴¹⁰: down48 has no HU_0 ∧ HO (hence no HU_0 ∧ edge-meet/trace HT) model with J ≠ ⊤ (ej410 ZQv 1575 s, ZQe 1220 s; enc410 364 s), so down48 tested this only at J = ⊤.** Hypothesis ⟺ one output per item at T = hingeTop (`hingeOut_iff_top`, §⁴¹⁰): each refuted T-restriction drops hingeTop. Closed form reduces to the lead below (distributive) | §34.3z⁴⁰⁹–⁴¹⁰ |
-| **HingeJOut(2), HingeAllLow(2), HingePJ(2)** (lead of brief run 62, §34.3z⁴¹⁰): under HU_0 ∧ HO, at every edge p → c inside S and atom t ≤ p ⊓ c: c ≤ F(t,J) ⊔ t (JOut); hingeTop F t λ_p λ_c ≤ J (AllLow, ⟹ JOut by `jout_of_low`); and F(⊥,J) ≤ J (PJ). None mentions x. ⟹ HingeOut-BJ_closed(2) in distributive lattices with OAF from HO (`rows_le_of_jout_closed`, `noClosedCycle_of_hingeOut`; glue by hand) | two encodings with power (ej410 order / enc410 one-hot): gen28 (seconds); gl_U8_R4_s3 (JOut 2079 s / 106 s, AllLow 3063 s / 125 s, PJ 3023 s / 144 s); gl_U8_R2_s1 (JOut 5980 s / 1081 s, AllLow 6512 s / 1349 s, PJ 4984 s / 384 s); mutant HOtop (outputs only at T = ⊤) SAT in both encodings on all three (`s410_jouttop_hu0_k2_U8R4`); HU_0 ∧ HO ∧ J ≠ ⊤ has models on all three; down48 silent (no J ≠ ⊤ model) | §34.3z⁴¹⁰ |
+| **HingeJOut(2)** (lead of brief run 62, §34.3z⁴¹⁰): under HU_0 ∧ HO, at every edge p → c inside S and atom t ≤ p ⊓ c: c ≤ F(t,J) ⊔ t. (Its companions HingeAllLow(2) and HingePJ(2) are **refuted** at 56 elements, §34.3z⁴¹², see §2c; the "two encodings on three lattices" evidence for them was a corpus artefact) | two encodings with power (ej410/ej412 order, enc410/enc412 one-hot) on gen28, gl_U8_R4_s3, gl_U8_R2_s1 (§⁴¹⁰) and sm_U7_R2_s13 (56; ej412 ZQj 5782 s with S open, enc412 jo56 738 s closed; HOtop mutant SAT in both); not local (§⁴¹¹) | §34.3z⁴¹⁰–⁴¹² |
+| **RowFloor(2)** (lead of brief run 63, §34.3z⁴¹²): S closed, J ≠ ⊤, HU_0 ∧ HO ⟹ for every row c of S some y ≤ J with h(y) ≥ 4 has every atom a with a ≤ F(t,y) for all atoms t below c. With HU_0 it gives **PHub** (every row of S has an atom below F(⊥,J), `phub_of_rowFloor`), which is all the payoff needs; RowFloor transfers down from F♯ (`rowFloor_of_le`, `fsharp_reduction`), so it is a statement about row descents. HingeJOut ∧ RowFloor ∧ OAF ⟹ J ≤ b(J) (`le_bJ_of_jout_rowFloor`, distributive facts as hypotheses) | two encodings with power: brief desc412 (descents) and my ej412 ZQr (order, full F): gl_U8_R4_s3 64 s / 2155 s, gl_U8_R2_s1 190 s / 6146 s, sm_U7_R2_s13 181 s / 5896 s; mutants: S open SAT exact on 53 and 56 (source rows), HOtop closed model `brief410/runs/r4/m_lowmut` fails it on 48 (ZQrt SAT with F fixed); gen28 silent | §34.3z⁴¹² |
 | HingeJOut(2) is **not local** (§34.3z⁴¹¹): every form with the hinge outputs only at the failing item, at items over its atom, into its target, out of its target over its atom, with or without OAF, closed S and PJ, is refuted (`s411_nextoaf_hu0_k2_U8R2`: closed, OAF, PJ, distributive; JOut fails at (15→14, t=3); the only output failure is at (8→10, t=1), sharing no row with it; confirmed in the second encoding, enc411, at (12→14, t=4) against failures over atom 1). On gen28 every local form holds (silent) | ej411 order and enc411 one-hot, gl_U8_R4_s3 and gl_U8_R2_s1; the global HingeJOut(2) still holds in both encodings there (§⁴¹⁰) | §34.3z⁴¹¹ |
 | **JOutClosed-BJ(2)** (programme 3 of brief run 62, §34.3z⁴¹⁰): HU_0 ∧ JOut ∧ S closed ⟹ J ≤ b(J) (no OAF, no two-atom or hub hypothesis; with HingeJOut ⟹ HingeOut-BJ_closed in every lattice) | two encodings with power on gen28 and gl_U8_R4_s3 (ej410 ZQc 2680 s / enc410 330.7 s); gl_U8_R2_s1 enc410 unsat 2186 s (ej410 run owed); mutant (S not closed, JOut-BJ) SAT in both encodings on all three; closed-JOut world has models on all three | §34.3z⁴¹⁰ |
 | **PJ(2)** (brief run 61, §34.3z⁴⁰⁷): HU_0 ∧ trace HT ⟹ F(⊥,J) ≤ J (⟹ every edge target meets p: `edge_meets_p_of_prefixed`; route to JoinPost0 open) | two encodings with power on gl_U8_R4_s3 (cc407 JPX0 r6, ej407 ZP0 2565 s) and down48 (ZP0 436 s, JPX0 1099 s); mutant SAT on gl_U8_R4_s3 (`s407_pjp_hu0_k2_U8R4`), fails in `s407_tjbcal_*`. **§⁴¹⁰: trivial at J = ⊤, and down48 has no J ≠ ⊤ model of this world, so the down48 runs were silent; support gl_U8_R4_s3 alone. The HO form HingePJ (below) holds on U8R4 and gl_U8_R2_s1** | §34.3z⁴⁰⁷ |
@@ -447,6 +454,10 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | ClosedCover(2) (each row of a closed cycle set entered through a meet atom ≤ p); PPre (F(p,J) ≤ J), JFix (F(p,J) = J) | gl_U8_R4_s3 (row 8's one in-edge meets in 4 ≰ p = 13); PPre/JFix by banked models | `s407_closedcover_hu0_k2_U8R4`; `s403_ustage1_hu1_k2_gen28`, `s404_maxflat_hu1_k2_gen28`, `s405_crossstep2_hu1_k2_U8R4` §34.3z⁴⁰⁷ |
 | BJ(2) / FlatCross(2) with HT restricted to a column region (B ≥ J, B = x ⊔ J, B ≤ x, B ≤ x ⊔ J; FlatCross: B ≥ J, B ≤ J) or to one side of the prefixed point x (trace atoms ≤ x, ≰ x, meet atoms of rows ≰ x, atoms below one row) | exact SAT on gen28 or a 48-element lattice; models `s408_zbc/zbm/zbd/zbs/zfc_hu0_k2_gen28`, `s408_zbi_hu0_k2_U8R4`, `s408_zbi/zbu/zfu_hu0_k2_down48` | §34.3z⁴⁰⁸ |
 | HingeOut-BJ(2) with the outputs restricted to T ≥ J (= J), T ≥ x (= x), T ≤ x, T ≤ x ⊔ J, or to edges with c ≰ x or p ≰ x | exact SAT on gen28 or down48; `s409_zoj/zox/zol/zos_hu0_k2_gen28`, `s409_zou_hu0_k2_down48` | §34.3z⁴⁰⁹ |
+| HingeAllLow(2): hingeTop of every item ≤ J (under HU_0 ∧ HO, S closed) | sm_U7_R2_s13 (56, H 7, w 14): at (14→9, t=4) the hinge top is 54, a coatom ≠ J = 51; HO, OAF, JOut, PJ hold; distributive. Held on gen28, 48, 53 | `s412_alllow_hu0ho_closed_k2_g56` §34.3z⁴¹² |
+| HingePJ(2): F(⊥,J) ≤ J (same world) | sm_U7_R2_s13: every row steps from ⊤ to a coatom other than J; PHub and RowFloor hold | `s412_pj_hu0ho_closed_k2_g56` §34.3z⁴¹² |
+| AtomPJ(2) (F(t,J) ≤ J at some item atom), JPre (at every item atom), AOut (c ≤ F(t, λ_p ⊔ λ_c) ⊔ t) | AtomPJ at 56; JPre in `s407_jointprefixp` (closed) at (6→12, 3); AOut in `s401_topbandw`, `s407_closedcover` (closed), `s407_jointprefixp` | `s412_atompj_hu0ho_closed_k2_g56` §34.3z⁴¹² |
+| RowCross(2), EdgeCross(2) (a row's descent step crosses J; at every item a step from above λ_p ⊔ λ_c to below J) | gl_U8_R4_s3, closed, HO | `s412_rowcross_*`, `s412_edgecross_*` §34.3z⁴¹² |
 | OAF-BJ(2): HU_0 ∧ no closed sub-cycle over one atom ⟹ J ≤ b(J) | gl_U8_R4_s3 (held on gen28): source row 8, x = 32, HO fails at two items | `s410_oafbj_hu0_k2_U8R4` §34.3z⁴¹⁰ |
 | JOut ∧ OAF ⟹ BJ on a non-closed S (and JOut-BJ) | gl_U8_R4_s3: closed 5-cycle plus source row 10, the only row escaping x = 46; JOut-BJ also `s409_zoj` and ej410 ZQn on all three lattices | `s410_joutoaf_hu0_k2_U8R4` §34.3z⁴¹⁰ |
 | TopJoin with HU_0 in place of HU_1 (no trace HT) | gl_U8_R2_s1_down48: J = ⊤, ⊤ ∉ R_2, HT fails at trace atoms 4, 5 (so the J = ⊤ branch has room under HU_0) | `s407_topjoin_hu0_k2_down48` §34.3z⁴⁰⁷ |
@@ -585,9 +596,13 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                            HingeOut-BJ_closed ⟸ HingeJOut ∧ HingePJ ∧ OAF (≤ 2 atoms per row, meet atoms on edges:
                               distributive) [P rows_le_of_jout_closed; glue by hand §⁴¹⁰]; OAF ⟸ HO [P noClosedCycle_of_hingeOut];
                               HingeJOut ⟸ HingeAllLow [P jout_of_low]
-                              HingeJOut, HingeAllLow, HingePJ under HU_0 ∧ HO [O, 2 enc gen28, U8R4, U8R2; HOtop mutant SAT]
+                              HingeAllLow, HingePJ under HU_0 ∧ HO [R s412_alllow, s412_pj at 56]: that route is pointless
+                              HingeOut-BJ_closed ⟸ HingeJOut ∧ PHub ∧ OAF [P le_bJ_of_jout_phub]; PHub ⟸ HU_0 ∧ RowFloor
+                                 [P phub_of_rowFloor]; RowFloor for F ⟸ RowFloor for F♯ [P rowFloor_of_le, fsharp_reduction]
+                              HingeJOut under HU_0 ∧ HO [O, 2 enc gen28, U8R4, U8R2, s13 (56); HOtop mutant SAT]
+                              RowFloor under HU_0 ∧ HO ∧ closed [O, 2 enc U8R4, U8R2, s13; mutants SAT]
                               J = ⊤ branch of HingeOut-BJ_closed [P top_le_bTop_of_hingeOut_closed, given meet atoms on
-                                 edges and ≤ 2 atoms per row]; HingeOut-BJ_closed ⟸ HingeAllLow ∧ HingePJ [P le_bJ_of_hingeOut_closed]
+                                 edges and ≤ 2 atoms per row]
                               HingeJOut with HO only near the item (own, same atom, same target, next edge, + OAF, closed,
                                  PJ) [R s411_nextoaf, s411_localoaf]: HingeJOut uses outputs at far edges over other atoms
                               ⟸ JOutClosed-BJ (HU_0 ∧ JOut ∧ closed) [O, 2 enc gen28, U8R4; 1 enc U8R2]
@@ -856,6 +871,8 @@ argue from it" (§34.3z³⁴¹–³⁴²). It recurs as:
   Brief run 62 showed it was a misreading (§34.3z⁴¹⁰, `hingeOut_iff_top`): the outputs at every prefixed T are one output
   at T = hingeTop, the least F_t-prefixed bound, and each refuted restriction dropped it. The named column is right when
   it is the least prefixed bound; the refuted ones were fixed columns (J, x, ⊤).
+- §34.3z⁴¹²: corpus-level again. HingeAllLow and HingePJ held in two encodings on three lattices and fell at the first
+  lattice with J a coatom (56 elements, H 7). Statements about where F lands relative to J need room above J.
 - §34.3z⁴¹¹: the same signature on items. HingeJOut at one hinge item is not decided by the outputs at that item, its atom,
   its target or its next edge; in the refuting model the only output failure is at an edge sharing no row with the item,
   over another atom. Whatever couples them is global (J, or monotonicity of F in its first argument across atoms).
@@ -991,6 +1008,9 @@ none has a J = ⊤ model with ⊤ ∉ R_2, so no corpus gives UStage2⊤ room. g
 failing at trace atoms), so the J = ⊤ half TopJoin_tr has room there; under HU_1 (TopJoin) still none found.
 **Modularity** is a missing room dimension (brief run 61, A6): gen28, gl_U8_R4_s3, gl_U8_R2_s1 and down48 are rings of
 sets (distributive), so two rows with a height-3 join always meet in an atom and change edges (c ⊓ e = ⊥) cannot occur.
+Room above J (§34.3z⁴¹²): sm_U7_R2_s13 (56, H 7, w 14, 5 atoms; brief412/runs/*/sm_U7_R2_s13.json) is the first corpus
+with J a coatom in the HU_0 ∧ HO world; HingeAllLow and HingePJ fail there. The HU_0 ∧ HO ∧ J ≠ ⊤ world also has models
+on gl_U7_R3_s4 (72, closed), gl_U8_R3_s2 (84), gl_U8_R5_s6 (92), gl_U7_R8_s8 (96) (brief desc412 vacuity runs).
 Atoms per row and height above J (§34.3z⁴¹⁰, brief F8): gen28, gl_U8_R4_s3, down48 and gl_U8_R2_s1 have at most two atoms
 below every height-2 element (my check), so `rows_le_of_jout_closed`'s two-atom hypothesis has never been tested against a
 corpus where it fails; and HingeAllLow needs elements above J other than ⊤ (gen28 has none at J = 26).
@@ -1116,24 +1136,20 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴¹¹ (direct: HingeJOut is not local; the J = ⊤ branch in Lean)
+## 8. NEXT — after §34.3z⁴¹² (verdict on brief run 63: HingeAllLow and HingePJ refuted; RowFloor)
 
-- §34.3z⁴¹⁰ (brief run 62): HingeOut-BJ_closed reduces, in distributive lattices, to **HingeJOut(2) (or HingeAllLow(2)) ∧
-  HingePJ(2)**; both hold with power in two encodings on gen28, gl_U8_R4_s3 and gl_U8_R2_s1.
-- §34.3z⁴¹¹: the reduction and the J = ⊤ branch are now in Lean (`DarkGlue.lean`), with the two distributive facts as
-  hypotheses. HingeJOut(2) is not local: every restriction of the outputs to a neighbourhood of the failing item is
-  refuted in two encodings, and in the refuting models the output that matters sits at an edge sharing no row with the
-  item, over another atom.
+- §34.3z⁴¹²: HingeAllLow(2) and HingePJ(2) are false (56 elements, closed S). What survives at J ≠ ⊤ is
+  **HingeJOut(2) ∧ RowFloor(2)** (or the weaker PHub), each holding with power in two encodings on 48, 53 and 56
+  elements; together with OAF ⟸ HO they give J ≤ b(J) in Lean (`le_bJ_of_jout_rowFloor`, the two distributive facts as
+  hypotheses). RowFloor depends only on the row descents (F♯ normal form, `fsharp_reduction`).
 
-Next round: **brief run 63, on proving HingeJOut(2) (or HingeAllLow(2)) and HingePJ(2) at J ≠ ⊤** under HU_0 ∧ HO. Two
-direct rounds' worth of "which item / which column" restrictions have failed (§⁴⁰⁹ on T, §⁴¹¹ on items): the failure
-signature again. The brief must use the outputs at every item at once, with J entering through the joint data (all
-lines), and should say how F_t at one atom is coupled to the outputs over another atom (monotonicity of F in its first
-argument across t ⊔ t', or the line join J). Reuse `DarkGlue.lean`, `DarkCycle.lean`, `hingeK_U`, `hingeTop_spec`.
-Owed: FlatCross(2) and EdgeFlatCross(2) on gl_U8_R2_s1; JOutClosed-BJ in the order encoding on gl_U8_R2_s1; a
-non-distributive corpus with room for three-atom rows under HO; TopJoin_tr with a calibrated mutant on down48; JFlat_tr
-order encoding on gl_U8_R2_s1; formalizing the two distributive facts (meet atoms are atoms, ≤ 2 atoms per height-2
-element) so that `top_le_bTop_of_hingeOut_closed` needs only distributivity.
+Next round: **direct, on RowFloor(2).** First exact check (brief's samples): does "PredFloor or OwnFloor" hold, with
+y = λ_p ⊔ λ_c for an in-edge p → c, or y = the last height-4 point of c's own descent? Then try it in Lean on F♯. In
+parallel: formalize the two distributive facts (an edge's meet is an atom; ≤ 2 atoms below a height-2 element), and look
+for corpora above 56 elements with J a coatom (the room HingeAllLow and HingePJ needed to fail), to test HingeJOut and
+RowFloor there. Owed: FlatCross(2) and EdgeFlatCross(2) on gl_U8_R2_s1; JOutClosed-BJ in the order encoding on
+gl_U8_R2_s1; the non-distributive vacuity run on closure 7 22 11 20 #18 (brief run 63 stopped it); TopJoin_tr with a
+calibrated mutant on down48; JFlat_tr order encoding on gl_U8_R2_s1.
 
 Owed:
 0. Killed by a worker restart in §34.3z⁴⁰¹: ej401 EdgeJoinStage_2 on gl_U8_R2_s1 and gl_U7_R3_s4; EntryC1 and AHC1 on

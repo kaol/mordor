@@ -1,0 +1,52 @@
+== g_U7_R1_s31 HU0,HOd,JNT NONE
+RESULT SAT (NONE, flags ['HOd', 'HU0', 'JNT']) 0.3s S=[4, 5, 6, 7, 8, 9] descents={4: [28, 26, 23, 20, 11], 5: [28, 24, 21, 14], 6: [28, 26, 23, 17, 13], 7: [28, 27, 22, 15], 8: [28, 23, 20, 12], 9: [28, 24, 19, 16]} replay={'mono': True, 'sameD': True, 'cyc':
+REPLAY OK
+== g_U7_R1_s31 HU0,HOd NDC
+RESULT UNSAT (NDC, flags ['HOd', 'HU0']) 1.1s
+== g_U7_R1_s31 HU0,HOd NLP
+RESULT UNSAT (NLP, flags ['HOd', 'HU0']) 1.2s
+== g_U7_R1_s31 HU0,HOtop NLP
+RESULT SAT (NLP, flags ['HOtop', 'HU0']) 0.2s S=[4, 7, 8, 9] descents={4: [28, 23, 12], 7: [28, 23, 10], 8: [28, 23, 18, 15], 9: [28, 24, 19, 16]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 25, 'Jtop': False, 'HU0': True, 'HO': Fal
+REPLAY OK
+== g_U7_R1_s32 HU0,HOd,JNT NONE
+RESULT SAT (NONE, flags ['HOd', 'HU0', 'JNT']) 0.3s S=[4, 5, 6, 7, 8, 9] descents={4: [30, 23, 20, 11], 5: [30, 27, 24, 21, 14], 6: [30, 24, 13], 7: [30, 29, 22, 15], 8: [30, 26, 12], 9: [30, 29, 19, 16]} replay={'mono': True, 'sameD': True, 'cyc': True, 'clos
+REPLAY OK
+== g_U7_R1_s32 HU0,HOd NDC
+RESULT UNSAT (NDC, flags ['HOd', 'HU0']) 1.3s
+== g_U7_R1_s32 HU0,HOd NLP
+RESULT UNSAT (NLP, flags ['HOd', 'HU0']) 1.2s
+== g_U7_R1_s32 HU0,HOtop NLP
+RESULT SAT (NLP, flags ['HOtop', 'HU0']) 0.2s S=[4, 5, 7, 8] descents={4: [30, 29, 25, 19, 10], 5: [30, 29, 19, 10], 7: [30, 27, 25, 22, 15], 8: [30, 23, 20, 12]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 18, 'Jtop': False, 'HU0':
+REPLAY OK
+== g_U7_R1_s33 HU0,HOd,JNT NONE
+RESULT SAT (NONE, flags ['HOd', 'HU0', 'JNT']) 1.1s S=[7, 8, 9, 10, 11, 12] descents={7: [36, 32, 23, 16], 8: [36, 35, 34, 30, 19], 9: [36, 35, 31, 26, 14], 10: [36, 28, 21], 11: [36, 35, 32, 27, 22], 12: [36, 34, 30, 20]} replay={'mono': True, 'sameD': True, 
+REPLAY OK
+== g_U7_R1_s33 HU0,HOd NDC
+RESULT UNSAT (NDC, flags ['HOd', 'HU0']) 14.5s
+== g_U7_R1_s33 HU0,HOd NLP
+RESULT UNSAT (NLP, flags ['HOd', 'HU0']) 7.5s
+== g_U7_R1_s33 HU0,HOtop NLP
+RESULT SAT (NLP, flags ['HOtop', 'HU0']) 0.2s S=[6, 8, 9, 11] descents={6: [36, 35, 32, 27, 16], 8: [36, 35, 33, 25, 13], 9: [36, 35, 34, 18], 11: [36, 32, 29, 18]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 23, 'Jtop': False, 'HU0
+REPLAY OK
+== g_U7_R1_s34 HU0,HOd,JNT NONE
+RESULT SAT (NONE, flags ['HOd', 'HU0', 'JNT']) 0.4s S=[5, 6, 7, 9, 10, 11, 12] descents={5: [36, 35, 31, 26, 14], 6: [36, 32, 29, 18], 7: [36, 35, 23, 17], 9: [36, 33, 30, 20], 10: [36, 35, 33, 24, 15], 11: [36, 35, 33, 30, 22], 12: [36, 33, 30, 21]} replay={'
+REPLAY OK
+== g_U7_R1_s34 HU0,HOd NDC
+RESULT UNSAT (NDC, flags ['HOd', 'HU0']) 7.7s
+== g_U7_R1_s34 HU0,HOd NLP
+RESULT UNSAT (NLP, flags ['HOd', 'HU0']) 10.7s
+== g_U7_R1_s34 HU0,HOtop NLP
+RESULT SAT (NLP, flags ['HOtop', 'HU0']) 0.4s S=[5, 7, 8, 10, 11] descents={5: [36, 35, 33, 28, 16], 7: [36, 32, 23, 14], 8: [36, 35, 29, 19], 10: [36, 35, 34, 26, 15], 11: [36, 33, 25, 16]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J
+REPLAY OK
+== sm_U7_R2_s13 HU0,HOd,JNT NONE
+RESULT SAT (NONE, flags ['HOd', 'HU0', 'JNT']) 18.8s S=[6, 7, 8, 9, 10, 11, 12, 13, 14, 16] descents={6: [55, 51, 43, 31, 17], 7: [55, 43, 31, 17], 8: [55, 51, 46, 34, 18], 9: [55, 53, 50, 24], 10: [55, 46, 40, 25], 11: [55, 32, 27], 12: [55, 51, 45, 42, 29], 
+REPLAY OK
+== sm_U7_R2_s13 HU0,HOd NDC
+RESULT SAT (NDC, flags ['HOd', 'HU0']) 7.1s S=[6, 7, 8, 9, 11, 12, 13, 14, 15] descents={6: [55, 46, 36, 19], 7: [55, 54, 38, 21], 8: [55, 54, 50, 24], 9: [55, 53, 47, 19], 11: [55, 45, 42, 28], 12: [55, 51, 46, 36, 29], 13: [55, 51, 45, 42, 28], 14: [55, 45, 
+REPLAY OK
+== sm_U7_R2_s13 HU0,HOd NLP
+RESULT SAT (NLP, flags ['HOd', 'HU0']) 64.7s S=[6, 8, 9, 10, 12, 13, 14, 15] descents={6: [55, 53, 35, 20], 8: [55, 54, 40, 25], 9: [55, 54, 50, 40, 24], 10: [55, 53, 35, 20], 12: [55, 52, 42, 27], 13: [55, 47, 29], 14: [55, 52, 39, 22], 15: [55, 51, 45, 42, 3
+REPLAY OK
+== sm_U7_R2_s13 HU0,HOtop NLP
+RESULT SAT (NLP, flags ['HOtop', 'HU0']) 1.7s S=[9, 10, 14, 15, 16] descents={9: [55, 51, 43, 22], 10: [55, 54, 48, 40, 26], 14: [55, 51, 39, 30], 15: [55, 51, 30], 16: [55, 54, 48, 40, 26]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J
+REPLAY OK

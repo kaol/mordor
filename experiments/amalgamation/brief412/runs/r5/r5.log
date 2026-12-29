@@ -1,0 +1,4 @@
+# desc412 gl_U8_R4_s3.json n=48 H=8 |U|=8 union-closed=True flags=['HO', 'HU0'] column=NAP
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes AtomPJ(2)
+# vars=50546 clauses=261462
+RESULT UNSAT (NAP, flags ['HO', 'HU0']) 30.4s

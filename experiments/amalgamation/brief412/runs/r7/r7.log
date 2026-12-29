@@ -1,0 +1,5 @@
+# desc412 sm_U7_R2_s13.json n=56 H=7 |U|=7 union-closed=True flags=['CLOSED', 'HO', 'HU0'] column=NPJ
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes HingePJ(2)
+# vars=145325 clauses=649309
+RESULT SAT (NPJ, flags ['CLOSED', 'HO', 'HU0']) 23.6s S=[8, 9, 10, 13, 14, 16] descents={8: [55, 53, 46, 35, 25], 9: [55, 54, 48, 37, 24], 10: [55, 53, 35, 20], 13: [55, 52, 36, 29], 14: [55, 52, 45, 39, 22], 16: [55, 52, 42, 30]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 51, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': False, 'JOut': True, 'EC_bad': [], 'RC': False, 'AP': False, 'ECJ_bad': [(8, 10, 1), (9, 8, 1), (10, 13, 5), (13, 16, 5), (14, 9, 4), (16, 14, 4)], 'OAF': True, 'BJ': True, 'dist': True, 'HOd': True}
+REPLAY OK

@@ -1,0 +1,4 @@
+# desc412 gl_U8_R2_s1.json n=53 H=8 |U|=8 union-closed=True flags=['HO', 'HU0'] column=NDC
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes DescCross(2) = EdgeCross and RowCross
+# vars=148682 clauses=671637
+RESULT UNSAT (NDC, flags ['HO', 'HU0']) 362.0s

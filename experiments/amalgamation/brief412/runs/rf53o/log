@@ -1,0 +1,5 @@
+# desc412 gl_U8_R2_s1.json n=53 H=8 |U|=8 union-closed=True flags=['HO', 'HU0'] column=NRF
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes RowFloor(2) (hence, with HU_0, the PHub route is not forced)
+# vars=143257 clauses=647308
+RESULT SAT (NRF, flags ['HO', 'HU0']) 23.3s S=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16] descents={7: [52, 43, 38, 23], 8: [52, 43, 31, 21], 9: [52, 48, 42, 34, 24], 10: [52, 49, 43, 23], 11: [52, 51, 48, 44, 41, 27], 12: [52, 42, 34, 19], 13: [52, 44, 41, 28], 14: [52, 44, 41, 27], 15: [52, 48, 33, 28], 16: [52, 44, 41, 29]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 48, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'AP': True, 'RF_bad': [16], 'PHub_bad': [16], 'ECJ_bad': [], 'OAF': True, 'BJ': True, 'dist': True, 'HOd': True}
+REPLAY OK

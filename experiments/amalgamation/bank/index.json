@@ -2504,5 +2504,47 @@
   "source": "direct411 enc411.py HU0,HOloc,OAF NJOUT (one-hot, exact, SAT); confirmed in ej411c.py ZRf with F fixed; vrf410.py",
   "statement": "Refutes HingeJOut(2) with the output only at the failing item plus OAF: closed S, OAF, PJ hold; JOut fails at (8→7, t=1) with its own output holding; the output fails at the next edge (7→6, t=1)",
   "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s412_alllow_hu0ho_closed_k2_g56.json",
+  "section": "§34.3z⁴¹²",
+  "source": "brief412 desc412 NLOWA (descent encoding, exact, SAT 78.9 s); vrf410, vrf412; ej412 ZQl SAT with F fixed",
+  "statement": "Refutes HingeAllLow(2): closed S, HO, OAF, JOut, PJ hold, distributive; hinge top of (14→9, t=4) is 54, a coatom not below J = 51",
+  "world": "HU_0, HO, k = 2, sm_U7_R2_s13 (56 elements, H 7, w 14)"
+ },
+ {
+  "file": "s412_pj_hu0ho_closed_k2_g56.json",
+  "section": "§34.3z⁴¹²",
+  "source": "brief412 desc412 R7 NPJ (exact, SAT 23.6 s); vrf410, vrf412; ej412 ZQp SAT with F fixed",
+  "statement": "Refutes HingePJ(2): closed S, HO, OAF, JOut, AllLow hold, distributive; F(⊥,J) ≰ J = 51 (every row steps from ⊤ to a coatom other than J); PHub and RowFloor hold",
+  "world": "HU_0, HO, k = 2, sm_U7_R2_s13 (56 elements, H 7, w 14)"
+ },
+ {
+  "file": "s412_atompj_hu0ho_closed_k2_g56.json",
+  "section": "§34.3z⁴¹²",
+  "source": "brief412 desc412 R8 NAP (exact, SAT 61.6 s); vrf412",
+  "statement": "Refutes AtomPJ(2) (some item atom t with F(t,J) ≤ J): closed S, HO; JPre fails at every item",
+  "world": "HU_0, HO, k = 2, sm_U7_R2_s13 (56 elements, H 7, w 14)"
+ },
+ {
+  "file": "s412_rowcross_hu0ho_closed_k2_U8R4.json",
+  "section": "§34.3z⁴¹²",
+  "source": "brief412 enc412 R1 NDC (one-hot, exact, SAT 123.5 s); vrf412.cross",
+  "statement": "Refutes RowCross(2) (some row of S has a descent step from above J to below J): closed S, HO, PJ hold",
+  "world": "HU_0, HO, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s412_edgecross_hu0ho_closed_k2_U8R4.json",
+  "section": "§34.3z⁴¹²",
+  "source": "brief412 enc412 R3 NEP (one-hot, exact, SAT 39.9 s; also desc412 R4); vrf412.cross",
+  "statement": "Refutes EdgeCross(2) at item (7→8, t=1): neither row has a descent step from above λ_p ⊔ λ_c to below J; closed S, HO",
+  "world": "HU_0, HO, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s412_rowfloor_open_hu0ho_k2_g56.json",
+  "section": "§34.3z⁴¹²",
+  "source": "brief412 desc412 rf56o (exact, SAT 41.7 s); vrf412; ej412 ZQro SAT with F fixed",
+  "statement": "Mutant of RowFloor(2) (S not closed): RowFloor and PHub fail at the source row 13; HO, PJ hold",
+  "world": "HU_0, HO, k = 2, sm_U7_R2_s13 (56 elements, H 7, w 14)"
  }
 ]

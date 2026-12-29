@@ -1,0 +1,4 @@
+# desc412 gl_U8_R2_s1.json n=53 H=8 |U|=8 union-closed=True flags=['CLOSED', 'HO', 'HU0'] column=NRF
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes RowFloor(2) (hence, with HU_0, the PHub route is not forced)
+# vars=143367 clauses=647649
+RESULT UNSAT (NRF, flags ['CLOSED', 'HO', 'HU0']) 189.5s

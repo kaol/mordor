@@ -1,0 +1,5 @@
+# desc412 sm_U7_R2_s13.json n=56 H=7 |U|=7 union-closed=True flags=['HO', 'HU0'] column=NAP
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes AtomPJ(2)
+# vars=145215 clauses=652720
+RESULT SAT (NAP, flags ['HO', 'HU0']) 20.2s S=[6, 7, 8, 9, 11, 12, 13, 14, 15, 16] descents={6: [55, 53, 46, 35, 18], 7: [55, 54, 22], 8: [55, 54, 50, 24], 9: [55, 54, 48, 22], 11: [55, 52, 42, 27], 12: [55, 52, 42, 29], 13: [55, 53, 36, 20], 14: [55, 54, 49, 30], 15: [55, 52, 42, 30], 16: [55, 52, 45, 42, 29]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 51, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': False, 'JOut': True, 'EC_bad': [], 'RC': False, 'AP': False, 'ECJ_bad': [(6, 8, 1), (7, 14, 3), (8, 9, 1), (9, 14, 4), (11, 12, 2), (11, 14, 3), (12, 13, 2), (13, 6, 2), (14, 16, 4), (15, 16, 5), (16, 13, 5)], 'OAF': True, 'BJ': True, 'dist': True, 'HOd': True}
+REPLAY OK

@@ -1,0 +1,28 @@
+§34.3z⁴¹² verdict on brief run 63. Tester: ej412.py (my order encoding, from verdict410/ej410b.py; ej412r.py was the
+run copy; ej412b.py adds the HOtop mutant ZQrt). Columns (world W=HU0, HO at every item and every F_t-prefixed T unless
+marked):
+  ZQr   RowFloor(2) failure: one selected row c of S (exactly one), J != top, S closed, and every high y <= J has an atom
+        a !<= c with a <= F(t,y) for all atoms t.          ZQro  the same with S open (mutant).
+  ZQrt  ZQr with HO only at T = top (mutant, ej412b).   ZQj / ZQt / ZQl / ZQp / ZQc as in verdict410/runs.txt.
+vrf412.py: brute force from the statements, extending vrf410.py with PHub, RowFloor, JPre, AOut and (cross) EdgeCross,
+RowCross. fix_*.json are single-model copies used with FIX=.
+
+Brief models re-checked (vrf410 + vrf412): b412_alllow_hu0ho_closed (closed, HO, OAF, JOut, PJ; AllLow fails at (14,9,4)),
+b412_pj_hu0ho_closed (closed, HO, OAF, JOut, AllLow; PJ fails; PHub, RowFloor hold), b412_atompj, b412_*_open,
+b412_rowcross (RowCross false), b412_edgecross (EdgeCross fails at (7,8,1)), b412_rowfloor_open_* (RowFloor and PHub fail
+at the source row only). Bank: s407_jointprefixp (closed) JPre fails at (6,12,3), AOut at (11,10,2); s401_topbandw,
+s407_closedcover (closed) AOut fails at (8,7,1).
+FIX (F fixed to a model, sm_U7_R2_s13 unless named):
+  b412_alllow_hu0ho_closed: ZQl SAT, ZQp unsat, ZQj unsat, ZQc unsat (8 s)
+  b412_pj_hu0ho_closed:     ZQl unsat, ZQp SAT, ZQj unsat, ZQc unsat (8 s)
+  b412_rowfloor_open_g56:   ZQr unsat, ZQro SAT (row 13, the source row)
+  b412_rowfloor_open_U8R2 (gl_U8_R2_s1): ZQr unsat, ZQro SAT (row 16, the source row)
+  brief410 r4/m_lowmut (gl_U8_R4_s3, HOtop world, closed): ZQr unsat, ZQrt SAT (row 5)
+gen28: ZQr, ZQro unsat (25 s): silent.
+Exact runs:
+  ZQr gl_U8_R4_s3   unsat 2155 s
+  ZQr gl_U8_R2_s1   unsat 6146 s
+  ZQr sm_U7_R2_s13  unsat 5896 s
+  ZQj sm_U7_R2_s13  unsat 5782 s (HingeJOut at 56; S open, so stronger than the brief's closed jo56)
+  ZQt sm_U7_R2_s13  SAT 73 s (HOtop mutant: JOut fails at (15,10,5); vrf412: HO fails, closed, OAF violated)
+  ZQro gl_U8_R4_s3  stopped after about 35 min, no result (not needed once ZQrt gave power with F fixed)

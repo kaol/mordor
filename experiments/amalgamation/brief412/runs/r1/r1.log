@@ -1,0 +1,5 @@
+# enc410 gl_U8_R4_s3.json n=48 H=8 flags=['HO', 'HU0'] column=NDC
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes DescCross = EdgeCross and RowCross
+# vars=267598 clauses=4876987
+RESULT SAT (NDC, flags ['HO', 'HU0']) 123.5s S=[5, 7, 8, 9, 10, 12] replay={'S_ok': True, 'J': 39, 'hJ': 6, 'top': 47, 'HU0': True, 'HO': True, 'HOU': True, 'bJ': 47, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': True, 'JOUT': True, 'LOWA': True, 'change_edges': [], 'edges': [(5, 7), (7, 8), (8, 12), (9, 10), (10, 5), (12, 9)], 'lines': {5: 14, 7: 19, 8: 18, 9: 20, 10: 15, 12: 21}, 'EC_bad': [], 'RC': False, 'ECJ_bad': [(5, 7, 1), (7, 8, 1), (8, 12, 4), (9, 10, 2), (10, 5, 2), (12, 9, 3)], 'lm412_HO': True, 'lm412_HU0': True, 'lm412_AllLow': True, 'lm412_PJ': True}
+REPLAY OK

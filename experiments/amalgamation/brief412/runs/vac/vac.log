@@ -1,0 +1,35 @@
+== lat_gen28
+# desc412 lat_gen28.json n=28 H=7 |U|=7 union-closed=True flags=['HO', 'HU0', 'JNT'] column=NONE
+# vars=14923 clauses=67278
+RESULT SAT (NONE, flags ['HO', 'HU0', 'JNT']) 0.1s S=[4, 5, 6, 7, 8, 9] descents={4: [27, 26, 23, 20, 11], 5: [27, 26, 24, 21, 14], 6: [27, 24, 21, 13], 7: [27, 26, 25, 22, 15], 8: [27, 25, 18, 12], 9: [27, 26, 25, 16]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 26, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'ECJ_bad': [], 'OAF': True, 'BJ': True, 'dist': True}
+REPLAY OK
+== gl_U8_R4_s3
+# desc412 gl_U8_R4_s3.json n=48 H=8 |U|=8 union-closed=True flags=['HO', 'HU0', 'JNT'] column=NONE
+# vars=50546 clauses=259734
+RESULT SAT (NONE, flags ['HO', 'HU0', 'JNT']) 7.4s S=[5, 6, 7, 8, 9, 10, 11, 12] descents={5: [47, 45, 43, 26, 14], 6: [47, 44, 33, 29, 18], 7: [47, 27, 19], 8: [47, 44, 40, 38, 18], 9: [47, 34, 31, 20], 10: [47, 44, 39, 36, 26, 15], 11: [47, 44, 34, 31, 22], 12: [47, 40, 35, 21]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 39, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'ECJ_bad': [(8, 12, 4)], 'OAF': True, 'BJ': True, 'dist': True}
+REPLAY OK
+== gl_U8_R2_s1
+# desc412 gl_U8_R2_s1.json n=53 H=8 |U|=8 union-closed=True flags=['HO', 'HU0', 'JNT'] column=NONE
+# vars=143136 clauses=646944
+RESULT SAT (NONE, flags ['HO', 'HU0', 'JNT']) 10.2s S=[6, 7, 8, 9, 11, 12, 13, 14, 15] descents={6: [52, 51, 49, 43, 35, 18], 7: [52, 47, 22], 8: [52, 48, 38, 21], 9: [52, 51, 48, 47, 37, 22], 11: [52, 44, 41, 28], 12: [52, 44, 41, 29], 13: [52, 49, 43, 20], 14: [52, 51, 48, 44, 39, 30], 15: [52, 48, 44, 41, 28]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 48, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'ECJ_bad': [(13, 6, 2)], 'OAF': True, 'BJ': True, 'dist': True}
+REPLAY OK
+== gl_U7_R3_s4
+# desc412 gl_U7_R3_s4.json n=72 H=7 |U|=7 union-closed=True flags=['HO', 'HU0', 'JNT'] column=NONE
+# vars=242284 clauses=1083165
+RESULT SAT (NONE, flags ['HO', 'HU0', 'JNT']) 15.2s S=[8, 9, 10, 12, 13, 14] descents={8: [71, 66, 58, 47, 26], 9: [71, 61, 25], 10: [71, 69, 59, 21], 12: [71, 68, 65, 50, 29], 13: [71, 60, 41, 31], 14: [71, 66, 56, 45, 23]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 66, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'ECJ_bad': [(10, 13, 5), (13, 12, 2)], 'OAF': True, 'BJ': True, 'dist': None}
+REPLAY OK
+== gl_U8_R3_s2
+# desc412 gl_U8_R3_s2.json n=84 H=8 |U|=8 union-closed=True flags=['HO', 'HU0', 'JNT'] column=NONE
+# vars=510130 clauses=2312275
+RESULT SAT (NONE, flags ['HO', 'HU0', 'JNT']) 71.0s S=[8, 9, 10, 11, 12, 14, 15, 16, 18, 21] descents={8: [83, 75, 68, 27], 9: [83, 75, 68, 26], 10: [83, 80, 74, 65, 44, 24], 11: [83, 80, 74, 65, 48, 25], 12: [83, 80, 76, 72, 55, 32], 14: [83, 74, 65, 48, 37], 15: [83, 63, 55, 34], 16: [83, 76, 64, 51, 26], 18: [83, 80, 76, 55, 34], 21: [83, 74, 65, 48, 37]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 74, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [(12, 16, 3)], 'RC': True, 'ECJ_bad': [(9, 8, 1), (12, 16, 3), (16, 8, 3), (18, 12, 3)], 'OAF': True, 'BJ': True, 'dist': None}
+REPLAY OK
+== gl_U8_R5_s6
+# desc412 gl_U8_R5_s6.json n=92 H=8 |U|=8 union-closed=True flags=['HO', 'HU0', 'JNT'] column=NONE
+# vars=525943 clauses=2471074
+RESULT SAT (NONE, flags ['HO', 'HU0', 'JNT']) 70.3s S=[7, 8, 9, 10, 13, 14, 17, 20, 21] descents={7: [91, 89, 79, 44, 24], 8: [91, 89, 80, 72, 27], 9: [91, 90, 85, 50, 26], 10: [91, 89, 79, 44, 24], 13: [91, 82, 67, 60, 37], 14: [91, 89, 79, 46, 36], 17: [91, 88, 80, 63, 44, 34], 20: [91, 90, 74, 30], 21: [91, 88, 82, 67, 60, 42]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 78, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': False, 'PJ': False, 'JOut': True, 'EC_bad': [(20, 9, 4)], 'RC': False, 'ECJ_bad': [(7, 14, 2), (8, 10, 1), (8, 17, 3), (9, 8, 1), (10, 14, 5), (13, 20, 4), (14, 13, 2), (17, 14, 5), (20, 9, 4), (21, 20, 6)], 'OAF': True, 'BJ': True, 'dist': None}
+REPLAY OK
+== gl_U7_R8_s8
+# desc412 gl_U7_R8_s8.json n=96 H=7 |U|=7 union-closed=True flags=['HO', 'HU0', 'JNT'] column=NONE
+# vars=729132 clauses=3167589
+RESULT SAT (NONE, flags ['HO', 'HU0', 'JNT']) 130.7s S=[7, 8, 10, 11, 14, 15, 16, 17, 18, 19, 22] descents={7: [95, 89, 76, 55, 26], 8: [95, 92, 86, 62, 31], 10: [95, 92, 61, 29], 11: [95, 92, 76, 55, 35], 14: [95, 89, 76, 55, 25], 15: [95, 92, 78, 50, 26], 16: [95, 92, 78, 70, 43], 17: [95, 94, 84, 58, 29], 18: [95, 92, 78, 70, 39], 19: [95, 92, 86, 63, 46], 22: [95, 92, 78, 70, 43]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': False, 'J': 92, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'ECJ_bad': [(14, 7, 2)], 'OAF': True, 'BJ': True, 'dist': None}
+REPLAY OK

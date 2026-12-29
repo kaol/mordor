@@ -1,0 +1,4 @@
+# enc410 sm_U7_R2_s13.json n=56 H=7 flags=['CLOSED', 'HO', 'HU0'] column=NJOUT
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes JOut (some hinge item has c !<= F(t,J) v t)
+# vars=485717 clauses=8748283
+RESULT UNSAT (NJOUT, flags ['CLOSED', 'HO', 'HU0']) 738.2s

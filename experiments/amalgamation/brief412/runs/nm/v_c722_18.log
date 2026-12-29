@@ -1,0 +1,3 @@
+# desc412 c722_18.json n=69 H=7 |U|=7 union-closed=False flags=['HO', 'HU0', 'JNT'] column=NONE
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT = the world has a model (vacuity check)
+# vars=1148231 clauses=4650258

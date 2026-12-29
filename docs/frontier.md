@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴⁰⁸
+# Frontier — kaol/mordor @ §34.3z⁴⁰⁹
 
 Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴⁰⁷, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(346 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(353 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -247,6 +247,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **FlatCross(2)** (§34.3z⁴⁰⁷): HU_0 ∧ trace HT ∧ J ≠ ⊤ ⟹ every column-J chain point not above J is flat (⟸ JoinPost0 ∧ JFlat: `flatCross_of_joinPost_flat`). False at J = ⊤ (28 bank pairs) | two encodings with power on gl_U8_R4_s3 (ej407b ZF0 2483 s, cc407f FCn 2875 s) and down48 (1214 s / 1409 s); mutant SAT with F fixed on both; gl_U8_R2_s1: order run stopped unfinished at about 2.7 h (owed); gen28 silent | §34.3z⁴⁰⁷ |
 | **EdgeBJ(2)** (§34.3z⁴⁰⁸): HU_0 ∧ HT only at the edge-meet atoms of S (t ≤ c ⊓ e, c → e an edge inside S) ⟹ J ≤ b(J). Implies BJ (weaker hypothesis) and HubBJ (HT at atoms below ≥ 2 rows) | two encodings with power: gl_U8_R4_s3 (ej408e ZBg 2685 s, cc408g BJG 2267 s), down48 (2462 s / 1328 s); HubBJ two encodings on both; mutants "HT only at trace atoms ≤ x" SAT on both (`s408_zbi_*`) | §34.3z⁴⁰⁸ |
 | **EdgeFlatCross(2)** (§34.3z⁴⁰⁸): HU_0 ∧ HT only at the edge-meet atoms ∧ J ≠ ⊤ ⟹ column-J chain flat below the crossing | two encodings with power: gl_U8_R4_s3 (ej408f ZFg 2733 s, cc408k FCG 2804 s), down48 (1435 s / 1368 s); HubFlatCross two encodings on both; mutant "HT only on columns B ≤ J" SAT on down48 (`s408_zfu_hu0_k2_down48`) | §34.3z⁴⁰⁸ |
+| **HingeOut-BJ(2)** (§34.3z⁴⁰⁹): HU_0, no HT at trace atoms; for every edge p → c in S with λ_c ≰ λ_p, atom t ≤ p ⊓ c, and F_t-prefixed T ≥ λ_p ⊔ λ_c: c ≤ F(t,T) ⊔ t ⟹ J ≤ b(J). Hypothesis = conclusion of `hingeK_U` at each edge, so it implies EdgeBJ (region form) | two encodings with power: gl_U8_R4_s3 (ej409 ZOg 2251 s, cc409 BOg 2794 s), down48 (1429 s / 2446 s); mutant (outputs only at T = ⊤) SAT on gen28, U8R4, down48 (`s409_zot_*`); restrictions to T ≥ J, T ≥ x, T ≤ x, T ≤ x ⊔ J, edge sides refuted (`s409_*`) | §34.3z⁴⁰⁹ |
 | **PJ(2)** (brief run 61, §34.3z⁴⁰⁷): HU_0 ∧ trace HT ⟹ F(⊥,J) ≤ J (⟹ every edge target meets p: `edge_meets_p_of_prefixed`; route to JoinPost0 open) | two encodings with power on gl_U8_R4_s3 (cc407 JPX0 r6, ej407 ZP0 2565 s) and down48 (ZP0 436 s, JPX0 1099 s); mutant SAT on gl_U8_R4_s3 (`s407_pjp_hu0_k2_U8R4`), fails in `s407_tjbcal_*` | §34.3z⁴⁰⁷ |
 | **JFlat_tr(2)** (§34.3z⁴⁰⁶): HU_0 ∧ trace HT ∧ J ≠ ⊤ ⟹ F(⊥,p) = ⊥ (strengthens JFlat≠⊤) | two encodings on gen28, gl_U8_R4_s3; one-hot on gl_U8_R2_s1; HU_0 alone fails on all three; HT only at atoms ≤ p, ≤ F(⊥,p), or ≤ p but ≰ F(⊥,p) refuted (§2c); no world refuted on gl_U8_R4_s3 | §34.3z⁴⁰⁶ |
 | **TopJoin(2)** (§34.3z⁴⁰⁵): HU_1 ∧ a cycle set with J = ⊤ ⟹ ⊤ ∈ R_2 (⟹ UStage2⊤: `uStage_of_top_mem`; with JFlat≠⊤ ⟹ PStage2: `pStage2_of_topJoin`). The J = ⊤ restriction of TopBandK, untouched by §⁴⁰¹ (every refutation there has J ≠ ⊤) | gl_U8_R4_s3_downJ (36 el.): two encodings with power (cc405 171 s, ej405 60 s; mutant J = ⊤ ∧ u ≠ ⊥ SAT in both); gl_U8_R2_s1_down48 (48 el., H 6): two encodings with power (ej405 2336 s, cc405 1687 s), §34.3z⁴⁰⁶; #18: TopBandK's two encodings (every #18 cycle set has J = ⊤); #14 one encoding | §34.3z⁴⁰⁵ |
@@ -427,6 +428,7 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | JointPrefix(2) (F(t,J) ≤ J for t = ⊥ and every trace atom: the hinge at the common top T = J); JointPrefix_p(2) (trace atoms t ≤ p only) | gl_U8_R4_s3 under HU_0 ∧ trace HT: F(3,J) = 37 ≰ J = 39 (3 ≰ p); closed S with F(3,J) = 35 ≰ J, 3 ≤ p = 13 | `s407_jointprefix_hu0_k2_U8R4`, `s407_jointprefixp_hu0_k2_U8R4` §34.3z⁴⁰⁷ |
 | ClosedCover(2) (each row of a closed cycle set entered through a meet atom ≤ p); PPre (F(p,J) ≤ J), JFix (F(p,J) = J) | gl_U8_R4_s3 (row 8's one in-edge meets in 4 ≰ p = 13); PPre/JFix by banked models | `s407_closedcover_hu0_k2_U8R4`; `s403_ustage1_hu1_k2_gen28`, `s404_maxflat_hu1_k2_gen28`, `s405_crossstep2_hu1_k2_U8R4` §34.3z⁴⁰⁷ |
 | BJ(2) / FlatCross(2) with HT restricted to a column region (B ≥ J, B = x ⊔ J, B ≤ x, B ≤ x ⊔ J; FlatCross: B ≥ J, B ≤ J) or to one side of the prefixed point x (trace atoms ≤ x, ≰ x, meet atoms of rows ≰ x, atoms below one row) | exact SAT on gen28 or a 48-element lattice; models `s408_zbc/zbm/zbd/zbs/zfc_hu0_k2_gen28`, `s408_zbi_hu0_k2_U8R4`, `s408_zbi/zbu/zfu_hu0_k2_down48` | §34.3z⁴⁰⁸ |
+| HingeOut-BJ(2) with the outputs restricted to T ≥ J (= J), T ≥ x (= x), T ≤ x, T ≤ x ⊔ J, or to edges with c ≰ x or p ≰ x | exact SAT on gen28 or down48; `s409_zoj/zox/zol/zos_hu0_k2_gen28`, `s409_zou_hu0_k2_down48` | §34.3z⁴⁰⁹ |
 | TopJoin with HU_0 in place of HU_1 (no trace HT) | gl_U8_R2_s1_down48: J = ⊤, ⊤ ∉ R_2, HT fails at trace atoms 4, 5 (so the J = ⊤ branch has room under HU_0) | `s407_topjoin_hu0_k2_down48` §34.3z⁴⁰⁷ |
 Moot because their only payoff is proved (§34.3z³⁴⁴): FeedChain, bq, S, MinLevelW(k ≥ 2), EntryCert, D1, A3, DLGood,
 ExactlyOne, DPartner, DepthExchange. BlockedLine (§34.3z³⁵⁷) was MCc's decisive step, and MCc is refuted. D1 (§34.3z³⁶²) is
@@ -1067,7 +1069,7 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴⁰⁸ (direct: BJ and FlatCross need HT only at the edge-meet atoms)
+## 8. NEXT — after §34.3z⁴⁰⁹ (direct: BJ follows from the hinge outputs alone)
 
 - §34.3z⁴⁰⁷ (brief run 61): TraceJBridge's J ≠ ⊤ branch follows from BJ ∧ FlatCross (`joinBridge_of_bJ_flatCross`),
   both holding with power in two encodings on gl_U8_R4_s3 and down48; calibrated TraceJBridge mutant fails on three
@@ -1075,11 +1077,13 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
 - §34.3z⁴⁰⁸: every column-region restriction of BJ's HT (B ≥ J, B = x ⊔ J, B ≤ x, B ≤ x ⊔ J) and every one-sided atom
   restriction (atoms ≤ x, atoms ≰ x, meet atoms of rows ≰ x, single-row atoms) is refuted (9 bank models). HT at the
   **edge-meet atoms** alone suffices for both halves: EdgeBJ(2), EdgeFlatCross(2), two encodings each on both lattices.
+- §34.3z⁴⁰⁹: HingeOut-BJ(2): the hingeK_U outputs at the edge-meet atoms, at every F_t-prefixed T, give BJ, two
+  encodings on both 48-element lattices; every restriction of T (≥ J, ≥ x, ≤ x, ≤ x ⊔ J) or of the edges is refuted.
 
-Next round: **direct round with a Lean attempt at EdgeBJ(2)**. The edge-meet atoms are where `hingeK_U` and
-`noCycleK_cover_region` (HingeRegion.lean) apply. First exact check: does EdgeBJ still hold with region HT replaced by the
-hinge outputs at each edge (as HingeGlue was tested in §34.3z³⁹⁰)? Then: for x prefixed in column J, show λ_c ≤ x for each
-row c from the hinge at an edge into c. Owed: BJ and FlatCross on gl_U8_R2_s1 (order runs stopped at about 3.1 h and
+Next round: **brief run 62 on proving HingeOut-BJ(2)** (and EdgeFlatCross). Two direct rounds added rungs without a proof
+step, and naming the one T where the output is used has failed in every form: the failure signature again. The statement
+is about F alone (monotone, landings, HU_0, hinge outputs); counterexample fixed points sit below J (gen28) and incomparable
+to it (down48). Owed: BJ and FlatCross on gl_U8_R2_s1 (order runs stopped at about 3.1 h and
 2.7 h); a non-modular corpus with change edges; the finite corollary of `exists_closed_subcycle`; TopJoin_tr with a
 calibrated mutant on down48; JFlat_tr order encoding on gl_U8_R2_s1.
 

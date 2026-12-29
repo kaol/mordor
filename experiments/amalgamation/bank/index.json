@@ -2420,5 +2420,54 @@
   "source": "direct408 ej408b.py ZFu (order encoding, exact, SAT); vrf408.py / direct brute force",
   "statement": "FlatCross(2) with HT at the trace atoms only on the columns B ≤ J: chain 0, 26, 44, 47 with 44 non-flat and ≱ J = 43; HT fails at the trace atom 3 (below two rows) on columns not below J",
   "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
+ },
+ {
+  "file": "s409_zoj_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁹",
+  "source": "direct409 ej409.py ZOj/ZOJ (order encoding, exact, SAT); vrf409.py",
+  "statement": "HingeOut-BJ with the hingeK_U outputs at the edge-meet atoms (c ≤ F(t,T) ⊔ t at F_t-prefixed T ≥ λ_p ⊔ λ_c), no HT at trace atoms kept only at T ≥ J (also T = J): x = 23 ≰ J = 25 prefixed; the failing outputs sit at T = 18, 23 ≤ x",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s409_zox_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁹",
+  "source": "direct409 ej409b.py ZOx/ZOX (order encoding, exact, SAT); vrf409.py",
+  "statement": "HingeOut-BJ with the hingeK_U outputs at the edge-meet atoms (c ≤ F(t,T) ⊔ t at F_t-prefixed T ≥ λ_p ⊔ λ_c), no HT at trace atoms kept only at T ≥ x (also T = x, or only at edges p → c with p ≰ x): x = 24, J = 23",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s409_zol_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁹",
+  "source": "direct409 ej409c.py ZOl (order encoding, exact, SAT); vrf409.py",
+  "statement": "HingeOut-BJ with the hingeK_U outputs at the edge-meet atoms (c ≤ F(t,T) ⊔ t at F_t-prefixed T ≥ λ_p ⊔ λ_c), no HT at trace atoms kept only at T ≤ x: x ∈ {1, 5, 18}, J = 17",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s409_zou_hu0_k2_down48.json",
+  "section": "§34.3z⁴⁰⁹",
+  "source": "direct409 ej409c.py ZOu (order encoding, exact, SAT); vrf409.py",
+  "statement": "HingeOut-BJ with the hingeK_U outputs at the edge-meet atoms (c ≤ F(t,T) ⊔ t at F_t-prefixed T ≥ λ_p ⊔ λ_c), no HT at trace atoms kept only at T ≤ x ⊔ J: x = 20 (height 3), J = 38; the three failing outputs are at T = ⊤ = 47",
+  "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
+ },
+ {
+  "file": "s409_zos_hu0_k2_gen28.json",
+  "section": "§34.3z⁴⁰⁹",
+  "source": "direct409 ej409d.py ZOc/ZOs (order encoding, exact, SAT); vrf409.py",
+  "statement": "HingeOut-BJ with the hingeK_U outputs at the edge-meet atoms (c ≤ F(t,T) ⊔ t at F_t-prefixed T ≥ λ_p ⊔ λ_c), no HT at trace atoms kept only at edges p → c with c ≰ x (also only with p ≰ x): x = 18 ≤ J = 25",
+  "world": "HU_0, k = 2, gen28 (28 elements, H 7)"
+ },
+ {
+  "file": "s409_zot_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴⁰⁹",
+  "source": "direct409 ej409.py ZOt (order encoding, exact, SAT); vrf409.py",
+  "statement": "Mutant of HingeOut-BJ: the hingeK_U outputs at the edge-meet atoms (c ≤ F(t,T) ⊔ t at F_t-prefixed T ≥ λ_p ⊔ λ_c), no HT at trace atoms only at T = ⊤: x ∈ {2, 11}, J = 31",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s409_zot_hu0_k2_down48.json",
+  "section": "§34.3z⁴⁰⁹",
+  "source": "direct409 ej409.py ZOt (order encoding, exact, SAT); vrf409.py",
+  "statement": "Mutant of HingeOut-BJ: the hingeK_U outputs at the edge-meet atoms (c ≤ F(t,T) ⊔ t at F_t-prefixed T ≥ λ_p ⊔ λ_c), no HT at trace atoms only at T = ⊤: x ∈ {1, 6, 40, 46}, J = 45",
+  "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
  }
 ]

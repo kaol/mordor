@@ -1,0 +1,5 @@
+k 2 cols ['BOt'] world HU0 corpus ['file', 'gl_U8_R2_s1_down48.json'] part None | every column: SAT = a counterexample/room model exists on the lattice (see docstring); XA2 SAT refutes CrossStep_2, LXT SAT refutes LineCrossStep_2, XC2 SAT refutes ChainCross_2, U2T SAT refutes UStage2-at-top, JFn SAT refutes JFlat!=top; JT/JTU/JTB/CY are room/vacuity columns
+    BOt: S=[10, 15, 16] J=39 BJ witnesses [5] outputs in range 3 trace atoms failing HT [1, 5]
+    BOt replay ok: S=[10, 15, 16] J=39 top=47 p=5 F(0,p)=0 F(p,J)=5 JFt=[(1, 10), (3, 5), (4, 5), (5, 5)]
+  #0 n=48 H=6 BOt:SAT(rows=[10, 15, 16], S=[10, 15, 16]) 183s
+TOTAL {('BOt', 'SAT'): 1}

@@ -1,0 +1,26 @@
+§34.3z⁴⁰⁹ direct round: EdgeBJ(2) with region HT replaced by the hinge outputs (HingeOut-BJ).
+All runs exact, world HU_0, k = 2, NO HT at trace atoms. Hinge output at an edge p -> c inside S with lam_c !<= lam_p
+(then h(lam_p) = 3 automatically) and an atom t <= p ^ c: for every T with lam_p v lam_c <= T and F(t,T) <= T,
+c <= F(t,T) v t. This is the conclusion of hingeK_U (HingeRegion.lean) at that edge, so region HT at the edge-meet atoms
+implies it. SAT = some x with F(x,J) <= x and J !<= x. Models re-checked by vrf409.py (brute force on verdict405/vrf405.load).
+
+Testers: ej409.py (order; copy of direct408/ej408e.py; columns ZOg ZOt ZOa ZOj ZOJ), ej409b.py (+ ZOx ZOX), ej409c.py
+(+ ZOu ZOl), ej409d.py (+ ZOc ZOs); cc409.py (one-hot; copy of direct408/cc408g.py; BOg BOu BOt).
+Note: ej409.py was edited (ZOj/ZOJ added) while the four first runs from it were going; they run from memory and the
+code paths of ZOg/ZOt are unchanged.
+
+HingeOut-BJ (all T, edge-meet atoms):
+  ZOg order    gen28 unsat 25 s; down48 unsat 1429 s; gl_U8_R4_s3 unsat 2251 s
+  BOg one-hot  gen28 unsat; down48 unsat 2446 s; gl_U8_R4_s3 unsat 2794 s            -> holds, two encodings
+  ZOa (outputs at every atom t <= c, wider hypothesis) gen28 unsat
+Mutant: outputs only at T = top
+  ZOt order    gen28 SAT 25 s; down48 SAT 15 s; gl_U8_R4_s3 SAT 68 s (s409_zot_*)
+  BOt one-hot  gen28 SAT; down48 SAT 183 s                                            -> power on all three
+Refuted restrictions (outputs kept only ...):
+  ZOj/ZOJ  at T >= J / T = J           gen28 SAT 4 s   (s409_zoj_hu0_k2_gen28)
+  ZOx/ZOX  at T >= x / T = x           gen28 SAT 5 s   (s409_zox_hu0_k2_gen28)
+  ZOl      at T <= x                   gen28 SAT       (s409_zol_hu0_k2_gen28)
+  ZOu      at T <= x v J               gen28 unsat, BOu gen28 unsat; down48 SAT 31 s (s409_zou_hu0_k2_down48: the only failing
+           outputs are at T = top); U8R4 run stopped as moot
+  ZOc/ZOs  at edges p -> c with c !<= x / p !<= x   gen28 SAT 2 s (s409_zos_hu0_k2_gen28)
+Bank: 7 entries (353).

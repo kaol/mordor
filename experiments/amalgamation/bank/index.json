@@ -2553,5 +2553,26 @@
   "source": "direct413 desc413 NEF, flags HU0,HOtop,JNT,CLOSED (descent encoding, exact, SAT 36.3 s); vrf412 + EdgeFloor brute force",
   "statement": "Mutant of RowFloor(2)/EdgeFloor(2) (outputs only at T = ⊤): S = [8,9,10,12,13] closed, OAF holds, HO fails only at the item (8→10, t=1); RowFloor and EdgeFloor fail at rows 8, 9, 10; J = 46",
   "world": "HU_0, HO at T = ⊤ only, k = 2, sm_U7_R2_s13 (56 elements)"
+ },
+ {
+  "file": "s414_adjfloor_honb_k2_g56.json",
+  "section": "§34.3z⁴¹⁴",
+  "source": "direct414 desc414 NAF, flags HU0,JNT,CLOSED,HOnb (descent encoding, exact, SAT 145.9 s); vrf414, vrf412",
+  "statement": "Refutes AdjFloor(2) with the hinge outputs only at items whose edge is adjacent to the failing row c = 15: OAF holds, outputs fail at one item only, (8→9, t=1), two steps from c; AdjFloor and EdgeFloor fail at rows 14, 15",
+  "world": "HU_0, k = 2, S closed, J ≠ ⊤, sm_U7_R2_s13 (56 elements)"
+ },
+ {
+  "file": "s414_edgefloor_oaf_hoco_k2_g56.json",
+  "section": "§34.3z⁴¹⁴",
+  "source": "direct414 desc414b NEF, flags HU0,JNT,CLOSED,OAF,HOco (exact, SAT 58.0 s); vrf414, vrf412",
+  "statement": "Refutes EdgeFloor(2) under OAF with the outputs at every item whose edge is not adjacent to the failing row c = 16: outputs fail at one item, (8→9, t=1); EdgeFloor fails at rows 15, 16",
+  "world": "HU_0, k = 2, S closed, J ≠ ⊤, sm_U7_R2_s13 (56 elements)"
+ },
+ {
+  "file": "s414_edgefloor_oaf_k2_g56.json",
+  "section": "§34.3z⁴¹⁴",
+  "source": "direct414 desc414b NEF, flags HU0,JNT,CLOSED,OAF (exact, SAT 126.5 s); vrf414, vrf412",
+  "statement": "Refutes EdgeFloor(2) under OAF alone (no outputs imposed): OAF holds, outputs fail at (8→9, t=1) and (10→8, t=1); EdgeFloor fails at rows 14, 15",
+  "world": "HU_0, k = 2, S closed, J ≠ ⊤, sm_U7_R2_s13 (56 elements)"
  }
 ]

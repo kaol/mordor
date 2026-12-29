@@ -1,0 +1,4 @@
+# desc412 gl_U8_R4_s3.json n=48 H=8 |U|=8 union-closed=True flags=['CLOSED', 'HOnb', 'HU0', 'JNT'] column=NAF
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes AdjFloor(2): some S-row c has no floor witness among the joins of edges a -> b of S with c in {a, b}, b -> c or c -> a
+# vars=51262 clauses=387564
+RESULT UNSAT (NAF, flags ['CLOSED', 'HOnb', 'HU0', 'JNT']) 179.1s

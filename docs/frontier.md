@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴¹³
+# Frontier — kaol/mordor @ §34.3z⁴¹⁴
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴¹³, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴¹⁴, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(365 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(368 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -273,6 +273,7 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **HingeJOut(2)** (lead of brief run 62, §34.3z⁴¹⁰): under HU_0 ∧ HO, at every edge p → c inside S and atom t ≤ p ⊓ c: c ≤ F(t,J) ⊔ t. (Its companions HingeAllLow(2) and HingePJ(2) are **refuted** at 56 elements, §34.3z⁴¹², see §2c; the "two encodings on three lattices" evidence for them was a corpus artefact) | two encodings with power (ej410/ej412 order, enc410/enc412 one-hot) on gen28, gl_U8_R4_s3, gl_U8_R2_s1 (§⁴¹⁰) and sm_U7_R2_s13 (56; ej412 ZQj 5782 s with S open, enc412 jo56 738 s closed; HOtop mutant SAT in both); not local (§⁴¹¹) | §34.3z⁴¹⁰–⁴¹² |
 | **RowFloor(2)** (lead of brief run 63, §34.3z⁴¹²): S closed, J ≠ ⊤, HU_0 ∧ HO ⟹ for every row c of S some y ≤ J with h(y) ≥ 4 has every atom a with a ≤ F(t,y) for all atoms t below c. With HU_0 it gives **PHub** (every row of S has an atom below F(⊥,J), `phub_of_rowFloor`), which is all the payoff needs; RowFloor transfers down from F♯ (`rowFloor_of_le`, `fsharp_reduction`), so it is a statement about row descents. HingeJOut ∧ RowFloor ∧ OAF ⟹ J ≤ b(J) (`le_bJ_of_jout_rowFloor`, distributive facts as hypotheses) | two encodings with power: brief desc412 (descents) and my ej412 ZQr (order, full F): gl_U8_R4_s3 64 s / 2155 s, gl_U8_R2_s1 190 s / 6146 s, sm_U7_R2_s13 181 s / 5896 s; mutants: S open SAT exact on 53 and 56 (source rows), HOtop closed model `brief410/runs/r4/m_lowmut` fails it on 48 (ZQrt SAT with F fixed); gen28 silent | §34.3z⁴¹² |
 | **EdgeFloor(2)** and **AdjFloor(2)** (§34.3z⁴¹³): same world; every row c of S has a floor witness of the form y = λ_a ⊔ λ_b for an edge a → b of S (EdgeFloor), and one may take c ∈ {a, b}, b → c or c → a (AdjFloor ⟹ EdgeFloor ⟹ RowFloor, `rowFloor_of_edgeFloor`; payoff `le_bJ_of_jout_edgeFloor`). PredFloor (in-edge joins only), OwnFloor (own descent) and incident edges only are refuted by the banked s412_alllow (rows 9, 14) | both hold with power in two encodings on 48 / 53 / 56: EdgeFloor ej413 ZQf 3608 / 8429 / 7541 s, desc413 NEF 77 / 567 / 348 s; AdjFloor ej413a ZQa 3294 / 5998 / 7186 s, desc413b NAF 81 / 460 / 369 s; mutants: S open SAT exact in both encodings on 53, 56; outputs only at T = ⊤ SAT on 53, 56 (s413_rowfloor_hotop: one HO failure, OAF holds) and on 48 (m_lowmut) | §34.3z⁴¹³ |
+| AdjFloor(2) and EdgeFloor(2) are **not local** (§34.3z⁴¹⁴): every form with the outputs only at items adjacent to the failing row c, over atoms ≤ c, incident to c, or the complements of these, with or without OAF, and OAF alone, is refuted on 56 and 53 (48 separates none of the OAF forms) | descent encoding desc414/desc414b exact; every model replayed by vrf414 and vrf412; s414_adjfloor_honb (one missing output two steps from c, OAF holds), s414_edgefloor_oaf_hoco, s414_edgefloor_oaf | §34.3z⁴¹⁴ |
 | HingeJOut(2) is **not local** (§34.3z⁴¹¹): every form with the hinge outputs only at the failing item, at items over its atom, into its target, out of its target over its atom, with or without OAF, closed S and PJ, is refuted (`s411_nextoaf_hu0_k2_U8R2`: closed, OAF, PJ, distributive; JOut fails at (15→14, t=3); the only output failure is at (8→10, t=1), sharing no row with it; confirmed in the second encoding, enc411, at (12→14, t=4) against failures over atom 1). On gen28 every local form holds (silent) | ej411 order and enc411 one-hot, gl_U8_R4_s3 and gl_U8_R2_s1; the global HingeJOut(2) still holds in both encodings there (§⁴¹⁰) | §34.3z⁴¹¹ |
 | **JOutClosed-BJ(2)** (programme 3 of brief run 62, §34.3z⁴¹⁰): HU_0 ∧ JOut ∧ S closed ⟹ J ≤ b(J) (no OAF, no two-atom or hub hypothesis; with HingeJOut ⟹ HingeOut-BJ_closed in every lattice) | two encodings with power on gen28 and gl_U8_R4_s3 (ej410 ZQc 2680 s / enc410 330.7 s); gl_U8_R2_s1 enc410 unsat 2186 s (ej410 run owed); mutant (S not closed, JOut-BJ) SAT in both encodings on all three; closed-JOut world has models on all three | §34.3z⁴¹⁰ |
 | **PJ(2)** (brief run 61, §34.3z⁴⁰⁷): HU_0 ∧ trace HT ⟹ F(⊥,J) ≤ J (⟹ every edge target meets p: `edge_meets_p_of_prefixed`; route to JoinPost0 open) | two encodings with power on gl_U8_R4_s3 (cc407 JPX0 r6, ej407 ZP0 2565 s) and down48 (ZP0 436 s, JPX0 1099 s); mutant SAT on gl_U8_R4_s3 (`s407_pjp_hu0_k2_U8R4`), fails in `s407_tjbcal_*`. **§⁴¹⁰: trivial at J = ⊤, and down48 has no J ≠ ⊤ model of this world, so the down48 runs were silent; support gl_U8_R4_s3 alone. The HO form HingePJ (below) holds on U8R4 and gl_U8_R2_s1** | §34.3z⁴⁰⁷ |
@@ -606,6 +607,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                               RowFloor ⟸ EdgeFloor ⟸ AdjFloor [P rowFloor_of_edgeFloor; AdjFloor ⟹ EdgeFloor trivial]
                               EdgeFloor, AdjFloor under HU_0 ∧ HO ∧ closed [O, 2 enc U8R4, U8R2, s13; mutants SAT]
                               PredFloor, OwnFloor, incident-edge floor [R s412_alllow rows 9, 14]
+                              AdjFloor / EdgeFloor from outputs near c, or away from c, ± OAF, or OAF alone
+                                 [R s414_adjfloor_honb, s414_edgefloor_oaf_hoco, s414_edgefloor_oaf]
                               J = ⊤ branch of HingeOut-BJ_closed [P top_le_bTop_of_hingeOut_closed, given meet atoms on
                                  edges and ≤ 2 atoms per row]
                               HingeJOut with HO only near the item (own, same atom, same target, next edge, + OAF, closed,
@@ -876,6 +879,8 @@ argue from it" (§34.3z³⁴¹–³⁴²). It recurs as:
   Brief run 62 showed it was a misreading (§34.3z⁴¹⁰, `hingeOut_iff_top`): the outputs at every prefixed T are one output
   at T = hingeTop, the least F_t-prefixed bound, and each refuted restriction dropped it. The named column is right when
   it is the least prefixed bound; the refuted ones were fixed columns (J, x, ⊤).
+- §34.3z⁴¹⁴: **recurred**: every localization of the hinge outputs fails, for the floor (§⁴¹⁴) as for HingeJOut
+  (§⁴¹¹). Outputs near c and outputs away from c are each insufficient, and OAF does not stand in for either.
 - §34.3z⁴¹³: none new. The floor witness is local (an edge join next to c), but the outputs it uses are not yet
   located: with outputs only at T = ⊤ it fails at 56 elements with a single failing item.
 - §34.3z⁴¹²: corpus-level again. HingeAllLow and HingePJ held in two encodings on three lattices and fell at the first
@@ -1143,18 +1148,18 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴¹³ (direct round: EdgeFloor and AdjFloor)
+## 8. NEXT — after §34.3z⁴¹⁴ (direct round: the floor uses the outputs globally)
 
-- §34.3z⁴¹³: RowFloor's witness can be taken to be an edge join λ_a ⊔ λ_b of S adjacent to the row (AdjFloor(2)), in
-  two encodings on 48, 53 and 56 elements. The open pair at J ≠ ⊤ is **HingeJOut(2) ∧ AdjFloor(2)** (or EdgeFloor).
-  The descent encoding (desc413*.py, F♯) decides floor statements in minutes; use it first.
+- §34.3z⁴¹⁴: AdjFloor(2) and EdgeFloor(2) still hold in two encodings (§⁴¹³), but no restriction of the hinge outputs
+  relative to the failing row suffices, with or without OAF. Together with §⁴¹¹ (HingeJOut not local) this is the
+  failure signature recurring.
 
-Next round: **direct, on which hinge outputs AdjFloor uses.** With outputs only at T = ⊤ it fails at 56 with one failing
-item (s413_rowfloor_hotop), so test outputs only at items over atoms of c, only at the edges adjacent to c, and only at
-T = the edge join, each with its mutant, in desc413 first and then ej413a. HOd (outputs only at descent points) is
-a pointer: no counterexample on 48 in one encoding, 56 and 53 unfinished. Then attempt the surviving form in Lean on F♯.
-If that round adds no rung, commission brief run 64 on AdjFloor and HingeJOut.
-Earlier items still open: formalize the two distributive facts; corpora above 56 elements with J a coatom.
+Next round: **brief run 64**, on HingeJOut(2) ∧ AdjFloor(2) (or EdgeFloor) at J ≠ ⊤, from all the outputs together.
+Hand it: the localization refutations (§⁴¹¹ s411_nextoaf, s411_localoaf; §⁴¹⁴ the three s414 models); the descent
+encoding desc414b.py (F♯, minutes per run, OAF and restricted-output flags); the observation (samples only) that the
+missing outputs in every counterexample are one or two items over one atom through one row; and the proved
+payoffs le_bJ_of_jout_edgeFloor, le_bJ_of_jout_rowFloor. Earlier items still open: the two distributive facts in Lean;
+corpora above 56 elements with J a coatom.
 Owed: FlatCross(2) and EdgeFlatCross(2) on gl_U8_R2_s1; JOutClosed-BJ in the order encoding on
 gl_U8_R2_s1; the non-distributive vacuity run on closure 7 22 11 20 #18 (brief run 63 stopped it); TopJoin_tr with a
 calibrated mutant on down48; JFlat_tr order encoding on gl_U8_R2_s1.

@@ -1,0 +1,5 @@
+# desc412 gl_U8_R2_s1.json n=53 H=8 |U|=8 union-closed=True flags=['CLOSED', 'HOco', 'HU0', 'JNT'] column=NAF
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes AdjFloor(2): some S-row c has no floor witness among the joins of edges a -> b of S with c in {a, b}, b -> c or c -> a
+# vars=144969 clauses=1310246
+RESULT SAT (NAF, flags ['CLOSED', 'HOco', 'HU0', 'JNT']) 121.6s S=[6, 7, 10] descents={6: [52, 51, 44, 32, 17], 7: [52, 39, 23], 10: [52, 51, 44, 36, 20]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 33, 'Jtop': False, 'HU0': True, 'HO': False, 'HOtop': False, 'AllLow': False, 'PJ': False, 'JOut': False, 'EC_bad': [(6, 7, 1), (7, 10, 1), (10, 6, 1)], 'RC': False, 'AP': False, 'RF_bad': [6, 7, 10], 'EF_bad': [6, 7, 10], 'AF_bad': [6, 7, 10], 'PHub_bad': [], 'ECJ_bad': [(6, 7, 1), (7, 10, 1), (10, 6, 1)], 'OAF': False, 'BJ': True, 'dist': True, 'HOd': False, 'csel': [10], 'HOr': [10]}
+REPLAY OK

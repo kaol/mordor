@@ -1,0 +1,5 @@
+# enc410 gl_U8_R4_s3.json n=48 H=8 flags=['HOloc', 'HOnext', 'HU0'] column=NJOUT
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes JOut (some hinge item has c !<= F(t,J) v t)
+# vars=263284 clauses=4913714
+RESULT SAT (NJOUT, flags ['HOloc', 'HOnext', 'HU0']) 13.4s S=[5, 6, 7, 9, 10] replay={'S_ok': True, 'J': 32, 'hJ': 5, 'top': 47, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 47, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': False, 'HOloc': True, 'HOnext': True, 'change_edges': [], 'edges': [(5, 6), (6, 7), (7, 5), (9, 6), (10, 9)], 'lines': {5: 13, 6: 17, 7: 14, 9: 13, 10: 20}}
+REPLAY OK

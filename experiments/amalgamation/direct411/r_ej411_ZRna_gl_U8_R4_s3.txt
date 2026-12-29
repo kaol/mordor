@@ -1,0 +1,8 @@
+k 2 cols ['ZRna'] corpus ['file', 'gl_U8_R4_s3.json']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    ZRna: failing items [(9, 11, 2)] hinge tops [34]
+    ZRna: items 6 HO-at-all-T checked; J = 33 h(J) = 5 top = 47
+    ZRna replay ok: S=[6, 7, 8, 9, 11, 12] J=33 p=5 h(p)=2 trace atoms failing HT=[1, 2] 
+  [W=HU0] #0 n=48 H=8 w=10 ZRna:SAT(X=[] sinks=[] good=[5, 10]) 241s
+TOTAL {('W', 'ZRna', 'SAT'): 1}

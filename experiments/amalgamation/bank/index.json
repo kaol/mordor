@@ -2490,5 +2490,19 @@
   "source": "verdict410 ej410.py ZQt (order encoding, exact, SAT); vrf410.py",
   "statement": "Mutant of HingeJOut(2): hinge outputs only at T = ⊤ (HOtop) under HU_0; JOut fails at (8→7, t=1), hinge top 27 = J (h 4)",
   "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
+ },
+ {
+  "file": "s411_nextoaf_hu0_k2_U8R2.json",
+  "section": "§34.3z⁴¹¹",
+  "source": "direct411 ej411d.py ZRna (order encoding, exact, SAT; column includes OAF); vrf410.py",
+  "statement": "Refutes every local form of HingeJOut(2): closed S, OAF, F(⊥,J) ≤ J, distributive; JOut fails at (15→14, t=3) while the hinge outputs hold at every item over atom 3, at every item into 14, and at every edge out of 14; the only output failure is at (8→10, t=1), sharing no row with the failing item",
+  "world": "HU_0, k = 2, gl_U8_R2_s1 (53 elements, H 8)"
+ },
+ {
+  "file": "s411_localoaf_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴¹¹",
+  "source": "direct411 enc411.py HU0,HOloc,OAF NJOUT (one-hot, exact, SAT); confirmed in ej411c.py ZRf with F fixed; vrf410.py",
+  "statement": "Refutes HingeJOut(2) with the output only at the failing item plus OAF: closed S, OAF, PJ hold; JOut fails at (8→7, t=1) with its own output holding; the output fails at the next edge (7→6, t=1)",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
  }
 ]

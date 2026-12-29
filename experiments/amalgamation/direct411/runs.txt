@@ -1,0 +1,42 @@
+§34.3z⁴¹¹ direct round: which items' hinge outputs HingeJOut(2) uses. All runs HU_0, k = 2, exact. SAT = a cycle set S
+and an item (p -> c, atom t <= p ^ c) where JOut fails (c !<= F(t,J) v t) while the hinge outputs hold at the listed
+items. Every model below was replayed by the tester and re-checked by vrf410.py (brute force).
+
+Testers:
+  ej411.py / ej411b.py / ej411c.py / ej411d.py (order encoding, from verdict410/ej410b.py; *r.py copies were the run copies):
+    ZRs  outputs only at the selected item          ZRa  at the items over the same atom t
+    ZRc  at the items into the same target c         ZRo  at every item except the selected one (mutant)
+    ZRsc, ZRac, ZRcc, ZRoc  the same with S closed    ZRf  ZRs + OAF (unary ranks per atom)   ZRfc  ZRf with S closed
+    ej411d: ZRn (own + every edge out of c), ZRna (own + edges out of c over the same atom t), ZRp, ZRpa (into p),
+    ZRnp (both). NOTE: a blanket rename in ej411d added these five columns to the OAF guard and the OAF replay check,
+    so in ej411d all five INCLUDE OAF (the replay asserts it). Read ZRna below as own + next-same-atom + OAF.
+  enc411.py (one-hot, the brief's encoder enc410.py plus two flags; run with PYTHONPATH=../brief410/probes):
+    HOloc  outputs at the item(s) selected by NJOUT;  HOnext  also at every S-edge c -> e over the same atom.
+
+gen28: ZRs, ZRa, ZRc unsat; ZRo SAT (20 s); ZRs without HU_0 SAT; ZRf, ZRfc unsat; ZRsc unsat, ZRoc SAT;
+       ZRn, ZRna, ZRp, ZRpa, ZRnp unsat (18 s); enc411 HU0,HOloc unsat 5.3 s; HU0,HOloc,OAF unsat 5.3 s;
+       HU0,HOloc,HOnext unsat 5.6 s. gen28 is silent for locality: every local form is unsat there; only the mutant ZRo
+       is SAT. (fix_*.json are single-model copies of dumps, used for FIX runs.)
+gl_U8_R2_s1 (53):
+  ZRs SAT 164 s (S=[6,9,12,16], not closed, OAF violated at atom 4)        enc411 HU0,HOloc SAT 27.3 s
+  ZRsc SAT 428 s (S=[6,7,8,9], closed 4-cycle over atom 1: OAF violated)
+  ZRf: enc411 HU0,HOloc,OAF SAT 38.0 s (S=[7,9,10,11,12,14,15]); ej411cr ZRf stopped as moot
+  ZRna SAT 346 s (S=[8,9,10,14,15]; closed, OAF, PJ, distributive; JOut fails at (15->14, t=3); the ONLY output failure
+       is at (8->10, t=1), sharing no row with 15 -> 14)  -> bank s411_nextoaf_hu0_k2_U8R2
+  FIX of that model: ZRa, ZRc, ZRsc, ZRs all SAT (so the same-atom and same-target forms are refuted here too)
+  enc411 HU0,HOloc,HOnext SAT 39.5 s (OAF violated at atom 1)
+  enc411 HU0,HOloc,HOnext,OAF SAT 66.3 s (S=[7,8,10,11,13], closed)
+  enc411 HU0,HOloc,HOnext,OAF,CLOSED,PJ SAT 74.8 s (S=[6,7,8,12,14]; JOut fails at (12->14, t=4); output failures only
+       at (7->8, 1), (8->6, 1)): the far-edge dependence in the second encoding
+  ZRoc (mutant of the closed local form) stopped as moot after ZRsc SAT
+gl_U8_R4_s3 (48):
+  ZRs SAT 208 s; ZRc SAT 353 s (S=[5,7,8,10,11], source 10, OAF violated at atom 1)
+  ZRa stopped (the note first written in its log claimed it was already refuted on gl_U8_R2_s1; that was wrong at the
+       time; it was refuted afterwards by the ZRna model with F fixed, above)
+  ZRsc stopped as moot
+  ZRf: enc411 HU0,HOloc,OAF SAT 27.1 s (S=[6,7,8,9,11]; closed, OAF, PJ; JOut fails at (8->7, t=1) with its own output;
+       the output fails at the next edge (7->6, t=1))  -> bank s411_localoaf_hu0_k2_U8R4
+       confirmed in ej411c with F fixed: ZRf SAT, ZRfc SAT (4 s); with that F fixed ZRn, ZRna unsat, ZRp, ZRpa SAT
+  ZRna SAT 241 s (S=[6,7,8,9,11,12], source 12, OAF holds)
+  enc411 HU0,HOloc,HOnext SAT 13.4 s (OAF violated);  HU0,HOloc,HOnext,OAF SAT 66.5 s (closed)
+Lean (not a run): lean/Mordor/DarkGlue.lean, build 1589 jobs, axioms propext, Classical.choice, Quot.sound.

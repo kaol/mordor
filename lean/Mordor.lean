@@ -218,3 +218,4 @@ import Mordor.JoinStage3
 import Mordor.JoinBridge
 import Mordor.ColumnBJ
 import Mordor.DarkCycle
+import Mordor.DarkGlue

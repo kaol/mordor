@@ -2469,5 +2469,26 @@
   "source": "direct409 ej409.py ZOt (order encoding, exact, SAT); vrf409.py",
   "statement": "Mutant of HingeOut-BJ: the hingeK_U outputs at the edge-meet atoms (c ≤ F(t,T) ⊔ t at F_t-prefixed T ≥ λ_p ⊔ λ_c), no HT at trace atoms only at T = ⊤: x ∈ {1, 6, 40, 46}, J = 45",
   "world": "HU_0, k = 2, gl_U8_R2_s1_down48 (48 elements, H 6)"
+ },
+ {
+  "file": "s410_oafbj_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴¹⁰",
+  "source": "brief410 enc410.py (one-hot, exact, SAT); chk410.py; verdict410/vrf410.py",
+  "statement": "OAF-BJ(2) refuted: HU_0 ∧ no closed sub-cycle over one atom (OAF) does not give J ≤ b(J): S = [5,6,8,10,11,12] (source row 8), J = 34, x = 32 with F(x,J) ≤ x, J ≰ x; HO and JOut fail at (6→12, t=3), (10→5, t=2)",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8, distributive)"
+ },
+ {
+  "file": "s410_joutoaf_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴¹⁰",
+  "source": "brief410 enc410.py (one-hot, exact, SAT); chk410.py; verdict410/vrf410.py",
+  "statement": "JOut ∧ OAF ⟹ BJ on a non-closed S refuted: S = [6..11], closed 5-cycle 6→7→8→11→9→6 plus source row 10 → 11; JOut, PJ, AllLow, OAF hold; J = 39, x = 46; only escaping row is the source row 10",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8, distributive)"
+ },
+ {
+  "file": "s410_jouttop_hu0_k2_U8R4.json",
+  "section": "§34.3z⁴¹⁰",
+  "source": "verdict410 ej410.py ZQt (order encoding, exact, SAT); vrf410.py",
+  "statement": "Mutant of HingeJOut(2): hinge outputs only at T = ⊤ (HOtop) under HU_0; JOut fails at (8→7, t=1), hinge top 27 = J (h 4)",
+  "world": "HU_0, k = 2, gl_U8_R4_s3 (48 elements, H 8)"
  }
 ]

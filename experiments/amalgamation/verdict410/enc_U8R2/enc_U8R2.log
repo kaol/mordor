@@ -1,0 +1,30 @@
+== HU0,HO NJOUT
+# enc410 gl_U8_R2_s1.json n=53 H=8 flags=['HO', 'HU0'] column=NJOUT
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes JOut (some hinge item has c !<= F(t,J) v t)
+# vars=429505 clauses=7249997
+RESULT UNSAT (NJOUT, flags ['HO', 'HU0']) 1081.1s
+== HU0,HO NLOWA
+# enc410 gl_U8_R2_s1.json n=53 H=8 flags=['HO', 'HU0'] column=NLOWA
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes AllLow (some meet-atom hinge top of an S-edge is not below J)
+# vars=429505 clauses=7148449
+RESULT UNSAT (NLOWA, flags ['HO', 'HU0']) 1349.3s
+== HU0,HO NPJ
+# enc410 gl_U8_R2_s1.json n=53 H=8 flags=['HO', 'HU0'] column=NPJ
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes PJ (F(bot,J) !<= J)
+# vars=429437 clauses=7144625
+RESULT UNSAT (NPJ, flags ['HO', 'HU0']) 384.4s
+== HU0,HOtop NJOUT
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes JOut (some hinge item has c !<= F(t,J) v t)
+# vars=429505 clauses=7246461
+RESULT SAT (NJOUT, flags ['HOtop', 'HU0']) 12.4s S=[9, 14, 16] replay={'S_ok': True, 'J': 39, 'hJ': 4, 'top': 52, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 4, 'BJ': False, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'change_edges': [], 'edges': [(9, 16), (14, 9), (16, 14)], 'lines': {9: 26, 14: 22, 16: 30}}
+REPLAY OK
+== HU0,HOtop NLOWA
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes AllLow (some meet-atom hinge top of an S-edge is not below J)
+# vars=429505 clauses=7144913
+RESULT SAT (NLOWA, flags ['HOtop', 'HU0']) 10.3s S=[7, 8, 9, 10] replay={'S_ok': True, 'J': 47, 'hJ': 5, 'top': 52, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 52, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': False, 'change_edges': [], 'edges': [(7, 9), (8, 7), (9, 8), (10, 9)], 'lines': {7: 22, 8: 21, 9: 24, 10: 26}}
+REPLAY OK
+== HU0,HOtop NPJ
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes PJ (F(bot,J) !<= J)
+# vars=429437 clauses=7141089
+RESULT SAT (NPJ, flags ['HOtop', 'HU0']) 8.4s S=[8, 9, 10, 15, 16] replay={'S_ok': True, 'J': 47, 'hJ': 5, 'top': 52, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 52, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'change_edges': [], 'edges': [(8, 9), (9, 10), (10, 8), (15, 10), (16, 10)], 'lines': {8: 24, 9: 26, 10: 25, 15: 23, 16: 26}}
+REPLAY OK

@@ -1,0 +1,20 @@
+k 2 cols ['ZQt', 'ZQpt', 'ZQlt', 'ZQn', 'ZQv', 'ZQw'] corpus ['file', 'gl_U8_R4_s3.json']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    ZQt: failing items [(8, 7, 1)] hinge tops [27]
+    ZQt: items 3 HO-at-all-T checked; J = 27 h(J) = 4 top = 47
+    ZQt replay ok: S=[5, 7, 8] J=27 p=1 h(p)=1 trace atoms failing HT=[1, 4] 
+    ZQpt: items 3 HO-at-all-T checked; J = 31 h(J) = 4 top = 47
+    ZQpt replay ok: S=[9, 10, 11] J=31 p=5 h(p)=2 trace atoms failing HT=[2] 
+    ZQlt: failing items [(9, 11, 2)] hinge tops [34]
+    ZQlt: items 3 HO-at-all-T checked; J = 31 h(J) = 4 top = 47
+    ZQlt replay ok: S=[9, 10, 11] J=31 p=5 h(p)=2 trace atoms failing HT=[2] 
+    ZQn: x = 34 rows not <= x [7] source rows [7, 9, 10]
+    ZQn: items 7 HO-at-all-T checked; J = 39 h(J) = 6 top = 47
+    ZQn replay ok: S=[5, 7, 8, 9, 10, 11, 12] J=39 p=28 h(p)=4 trace atoms failing HT=[1, 4] prefixed x not above J: [34]
+    ZQv: items 6 HO-at-all-T checked; J = 39 h(J) = 6 top = 47
+    ZQv replay ok: S=[5, 7, 8, 10, 11, 12] J=39 p=16 h(p)=3 trace atoms failing HT=[2, 4] 
+    ZQw: items 6 HO-at-all-T checked; J = 39 h(J) = 6 top = 47
+    ZQw replay ok: S=[5, 7, 8, 10, 11, 12] J=39 p=16 h(p)=3 trace atoms failing HT=[2, 4] 
+  [W=HU0] #0 n=48 H=8 w=10 ZQt:SAT(X=[] sinks=[] good=[5, 6, 9, 10, 11, 12]) ZQpt:SAT(X=[] sinks=[] good=[5, 6, 10, 11, 12]) ZQlt:SAT(X=[] sinks=[] good=[5, 6, 10, 11, 12]) ZQn:SAT(X=[] sinks=[] good=[5, 6, 10, 11]) ZQv:SAT(X=[] sinks=[] good=[9]) ZQw:SAT(X=[] sinks=[] good=[9]) 1233s
+TOTAL {('W', 'ZQt', 'SAT'): 1, ('W', 'ZQpt', 'SAT'): 1, ('W', 'ZQlt', 'SAT'): 1, ('W', 'ZQn', 'SAT'): 1, ('W', 'ZQv', 'SAT'): 1, ('W', 'ZQw', 'SAT'): 1}

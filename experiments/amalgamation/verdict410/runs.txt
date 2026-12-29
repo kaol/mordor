@@ -1,0 +1,46 @@
+§34.3z⁴¹⁰ verdict on brief run 62 (experiments/amalgamation/brief410/brief.md, pinned at 0307a36).
+All runs exact over every monotone F, world HU_0, k = 2. My encoding: ej410.py (order lineage, copy of direct409/ej409.py;
+columns written from the brief's statements, not from enc410). The brief's encoding enc410.py (one-hot, third lineage)
+is the second encoding. Every SAT model is replayed inside ej410 (brute force from the statements); refuting models are
+re-checked by vrf410.py (brute force on verdict405/vrf405.load; OAF by enumerating every subset of S).
+
+Columns (ej410.py; HO = hinge outputs at every edge p -> c inside S, atom t <= p ^ c, F_t-prefixed T >= lam_p v lam_c):
+  ZQj  HU_0 ∧ HO; SAT = an item with c !<= F(t,J) v t                   (refutes HingeJOut(2))
+  ZQl  HU_0 ∧ HO; SAT = an item with no F_t-prefixed T in [lam_p v lam_c, J] (refutes HingeAllLow(2))
+  ZQp  HU_0 ∧ HO; SAT = F(bot,J) !<= J                                   (refutes HingePJ(2))
+  ZQt, ZQlt, ZQpt  the same columns with HO replaced by the mutant HOtop (outputs only at T = top)
+  ZQc  HU_0 ∧ JOut (c <= F(t,J) v t at every item) ∧ S closed; SAT = x with F(x,J) <= x, J !<= x  (refutes JOutClosed-BJ)
+  ZQn  mutant of ZQc: S not required closed (JOut-BJ, refuted by s409_zoj)
+  ZQv  vacuity: HU_0 ∧ HO ∧ J != top;   ZQw  vacuity: HU_0 ∧ JOut ∧ S closed
+  ZQe  (ej410b.py) vacuity: HU_0 ∧ HT at every edge-meet atom (every high B >= t) ∧ J != top
+
+gen28 (28, H 7, w 7): ZQj unsat, ZQp unsat, ZQl unsat, ZQc unsat; ZQt SAT, ZQpt SAT, ZQlt SAT, ZQn SAT; ZQv SAT, ZQw SAT
+  (one batch, seconds).
+gl_U8_R4_s3 (48, H 8, w 10):
+  ZQj unsat 2079 s | ZQc unsat 2680 s | ZQp unsat 3023 s | ZQl unsat 3063 s
+  batch ZQt, ZQpt, ZQlt, ZQn, ZQv, ZQw: all SAT, 1233 s for the six (models in ej375_ZQt_ZQpt_ZQlt_2_file_gl_U8_R4_s3.json_W.json;
+  ZQt model banked as s410_jouttop_hu0_k2_U8R4)
+  brief enc410 (its log): NJOUT unsat 106.4 s, NLOWA unsat 125.0 s, NPJ unsat 143.9 s, JOUT+CLOSED NBJ unsat 330.7 s;
+  HOtop mutants SAT 6.3 / 12.2 / 11.3 s; JOUT (not closed) NBJ SAT 5.7 s.
+gl_U8_R2_s1_down48 (48, H 6, w 14): ZQv unsat 1575 s (brief enc410 JNT: unsat 364.2 s): no HU_0 ∧ HO model with J != top.
+  ZQe: see below.
+gl_U8_R2_s1 (53, H 8, w 14): ZQv SAT 342 s (S = [6,8,9,11,12,14,16], J = 48 of height 6, top = 52): this lattice HAS
+  J != top room for the HO world (brief F9).
+  ej410: ZQj unsat 5980 s | ZQl unsat 6512 s | ZQp unsat 4984 s
+  ej410 batch ZQt, ZQpt, ZQlt, ZQn: all SAT, 188 s for the four
+  ej410 ZQc (JOutClosed-BJ): stopped unfinished at the end of the round (owed)
+  brief enc410 run here by me (enc_U8R2/enc_U8R2.log, enc_U8R2_p3.log; times slowed by 5 processes on 4 cores):
+    HU0,HO NJOUT unsat 1081.1 s | NLOWA unsat 1349.3 s | NPJ unsat 384.4 s
+    HU0,HOtop NJOUT SAT 12.4 s | NLOWA SAT 10.3 s | NPJ SAT 8.4 s (each model re-checked with vrf410: the column fails, HO fails)
+    HU0,JOUT,CLOSED NONE SAT 86.9 s | NBJ unsat 2186.0 s | HU0,JOUT NBJ SAT 19.3 s (vrf410: JOut holds, sources 9,11,13,15, x = 47)
+gl_U8_R2_s1_down48, edge-HT world: ej410b ZQe (HU_0 ∧ HT at every edge-meet atom ∧ J != top) unsat 1220 s.
+
+Counterexample checks (vrf410.py): brief410/cex/b410_oafbj_hu0_k2_U8R4.json: HU_0, OAF (no violation among all subsets),
+not closed (source 8), x = 32, JOut and HO fail at (6,12,3), (10,5,2); distributive. b410_joutoaf_hu0_k2_U8R4.json: HU_0,
+JOut, PJ, AllLow, OAF hold, not closed (source 10), x = 46; HO fails at four items; distributive. Banked as
+s410_oafbj_hu0_k2_U8R4, s410_joutoaf_hu0_k2_U8R4.
+
+Bank replay (samples, not evidence): all 19 banked HU_0 models from s403 to s409 that store S and have J !<= b(J) contain a
+closed sub-cycle over one atom (brief F3 confirmed on these).
+Corpora (my own check): gen28, gl_U8_R4_s3, down48 and gl_U8_R2_s1 are all distributive, and every height-2 element has at
+most two atoms below it (brief F8).

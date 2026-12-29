@@ -1,0 +1,38 @@
+brief410 (brief run 62) run log.  Encoder: probes/enc410.py (third lineage, one-hot F, pysat Cadical153); every SAT
+model replayed by probes/lat410.py ("REPLAY OK" in the logs).  Lattices: gen28 = direct409/lat_gen28.json (28, H 7, w 7),
+U8R4 = gl_U8_R4_s3.json (48, H 8, w 10), down48 = gl_U8_R2_s1_down48.json (48, H 6, w 14); all three distributive.
+
+BUDGETED EXACT RUNS (5)
+run dir      lattice  columns (flags COLUMN -> result, solver time)
+R1  r1/      gen28    HU0,HOtop NBJ SAT 0.5 | HU0,HO NBJ UNSAT 4.6 | HU0,OAF NBJ UNSAT 5.1 | HU0,HOtop,OAF NBJ UNSAT 5.9 |
+                      HU0,NCA NBJ SAT 0.4
+R2  r2/      U8R4     HU0,OAF NBJ SAT 48.4 (OAF-BJ refuted: cex/b410_oafbj_hu0_k2_U8R4.json) | HU0,NCA NBJ SAT 5.4
+R3  r3g/     gen28    HU0,JOUT,OAF NBJ UNSAT 5.4 | HU0,JOUT NBJ SAT 0.7 | HU0,OAF NBJ UNSAT 6.4 | HU0,HO NJOUT UNSAT 4.6 |
+                      HU0,HOtop NJOUT SAT 0.5 | HU0,HO NLOWA UNSAT 7.1 | HU0,HOtop NLOWA SAT 0.3 |
+                      HU0,JOUT,OAF,CLOSED NBJ UNSAT 6.6 | HU0,JOUT,CLOSED NBJ UNSAT 7.5 | HU0,HO NPJ UNSAT 4.6 |
+                      HU0,HOtop NPJ SAT 0.3                                   (logs r3g.log, r3g2.log)
+R4  r4/      U8R4     HU0,JOUT,OAF NBJ SAT 89.5 (refuted: cex/b410_joutoaf_hu0_k2_U8R4.json, source row) |
+                      HU0,JOUT NBJ SAT 5.7 | HU0,HO NJOUT UNSAT 106.4 | HU0,HOtop NJOUT SAT 6.3 | HU0,HO NLOWA UNSAT 125.0 |
+                      HU0,HOtop NLOWA SAT 12.2 | HU0,JOUT,OAF,CLOSED NBJ UNSAT 236.6 | HU0,JOUT,OAF,CLOSED,PJ NBJ UNSAT 289.9 |
+                      HU0,JOUT,CLOSED NBJ UNSAT 330.7 | HU0,HO NPJ UNSAT 143.9 | HU0,HOtop NPJ SAT 11.3   (r4A/B/C.log)
+R5  r5/      down48   HU0,HO NJOUT UNSAT 358.2 | HU0,HOtop NJOUT SAT 3.5 | HU0,HO NPJ UNSAT 132.8 | HU0,HOtop NPJ SAT 4.5 |
+                      HU0,HO NLOWA UNSAT 549.3 | HU0,HOtop NLOWA SAT 20.7
+                      SILENT: HU0 & HO & J != top has no model on down48 (vacuity below), and at J = top AllLow and PJ are
+                      trivial and JOut follows from HO (jout_of_low).
+
+VACUITY / WORLD CHECKS (NONE column; not counted)
+r1/      gen28   HU0,OAF SAT; HU0,OAF,CLOSED,JNT SAT
+r3g/,r4/ gen28 HU0,JOUT,OAF SAT 3.6; U8R4 HU0,JOUT,OAF SAT 32.5
+vac/     HU0,HO: gen28 SAT 4.7, U8R4 SAT 33.3, down48 SAT 44.3 | HU0,HO,CLOSED: SAT 1.9 / 45.4 / 55.6 |
+         HU0,HO,CLOSED,JNT: gen28 SAT 1.9, U8R4 SAT 47.2, down48 UNSAT 252.9 | HU0,HO,JNT: down48 UNSAT 364.2
+vac/     non-modular (brief407 nm407): nm_ch3J_U8_R3_s1 (20) and nm_ch3J_U9_R12_s3 (33): HU0,CHG UNSAT; HU0,HO,CHG,JNT UNSAT
+glat/    gen410 closure systems (non-modular): HU0,CHG UNSAT on nm_U8_R8_s1/s2/s3 (20/29/36), nm_U9_R8_s1/s3 (25/37);
+         HU0,CHG SAT on nm_U8_R12_s1 (41, H7, w11) and nm_U9_R12_s1 (36, H7, w9) (change edges only out of source rows;
+         v_chg_*.json); there HU0,HO,CHG / HU0,HO,CHG,JNT / HU0,THT,CHG,JNT all UNSAT; HU0,CHG,CLOSED UNSAT on
+         nm_U8_R12_s1, nm_U9_R12_s1, nm_U8_R12_s2 (50, H7, w15), nm_U9_R8_s2 (46, H7, w9)
+m3/      gen410 skeleton m3 (rows with three atoms): HU0,CLOSED,A3 SAT on m3_U10_R8_s2 (35, H6, w9) and m3_U9_R12_s1
+         (42, H6, w13), UNSAT on m3_U9_R8_s2 (31) and m3_U9_R12_s2 (36); HU0,HO,CLOSED,A3 UNSAT on all four (vac.log)
+
+BANK REPLAY (no search): rep410_bank.txt (probes/rep410.py), rep410b_bank.txt (probes/rep410b.py)
+CEX CHECK: chk410_cex.txt (probes/chk410.py, standalone brute force, all subsets enumerated for OAF)
+LEAN: lean_out.txt (Hinge410.lean, `lake env lean`, exit 0, axioms propext / Classical.choice / Quot.sound only)

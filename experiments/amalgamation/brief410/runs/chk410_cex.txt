@@ -1,0 +1,24 @@
+##### cex/b410_joutoaf_hu0_k2_U8R4.json
+lattice ok; n 48 height 8 monotone True
+S [6, 7, 8, 9, 10, 11] rows True cycle set True
+lines {6: 17, 7: 19, 8: 16, 9: 13, 10: 22, 11: 21} edges [(6, 7), (7, 8), (8, 11), (9, 6), (10, 11), (11, 9)]
+HU0 True J 39 h(J) 6 b(J) 46 BJ False
+column-J prefixed x with J !<= x: [46]  stored x: [46]
+OAF (no one-atom closed sub-cycle, all subsets enumerated): True []
+JOut: True  PJ: True
+HO (all prefixed T): False failing items: [(6, 7, 1), (7, 8, 1), (10, 11, 2), (11, 9, 2)]
+AllLow (meet-atom hinge tops below J): True
+closed: False  source rows: [10]
+distributive: True
+##### cex/b410_oafbj_hu0_k2_U8R4.json
+lattice ok; n 48 height 8 monotone True
+S [5, 6, 8, 10, 11, 12] rows True cycle set True
+lines {5: 13, 6: 18, 8: 18, 10: 15, 11: 22, 12: 21} edges [(5, 6), (6, 12), (8, 12), (10, 5), (11, 10), (12, 11)]
+HU0 True J 34 h(J) 5 b(J) 32 BJ False
+column-J prefixed x with J !<= x: [32]  stored x: [32]
+OAF (no one-atom closed sub-cycle, all subsets enumerated): True []
+JOut: False  PJ: True
+HO (all prefixed T): False failing items: [(6, 12, 3), (10, 5, 2)]
+AllLow (meet-atom hinge tops below J): True
+closed: False  source rows: [8]
+distributive: True

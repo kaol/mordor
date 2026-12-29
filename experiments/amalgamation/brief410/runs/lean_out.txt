@@ -1,0 +1,9 @@
+'Mordor.OrbitHeight.hingeOut_iff_top' depends on axioms: [propext, Quot.sound]
+'Mordor.OrbitHeight.jout_of_low' depends on axioms: [propext, Quot.sound]
+'Mordor.OrbitHeight.le_of_jout' depends on axioms: [propext, Quot.sound]
+'Mordor.OrbitHeight.prefixed_of_le_below' depends on axioms: [propext, Quot.sound]
+'Mordor.OrbitHeight.noClosedCycle_of_hingeOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.p_le_of_prefixed' depends on axioms: [propext, Quot.sound]
+'Mordor.OrbitHeight.rows_le_of_jout_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordor.OrbitHeight.lines_le_of_jout_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

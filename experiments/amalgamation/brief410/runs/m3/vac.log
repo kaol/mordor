@@ -1,0 +1,27 @@
+=== m3_U9_R8_s2 HU0,CLOSED,A3 NONE
+RESULT UNSAT (NONE, flags ['A3', 'CLOSED', 'HU0']) 0.6s
+wall 2s
+=== m3_U9_R8_s2 HU0,HO,CLOSED,A3 NONE
+RESULT UNSAT (NONE, flags ['A3', 'CLOSED', 'HO', 'HU0']) 0.7s
+wall 1s
+=== m3_U10_R8_s2 HU0,CLOSED,A3 NONE
+RESULT SAT (NONE, flags ['A3', 'CLOSED', 'HU0']) 1.2s S=[11, 12, 19] replay={'S_ok': True, 'J': 31, 'hJ': 4, 'top': 34, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 5, 'BJ': False, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'change_edges': [], 'edges': [(11, 12), (12, 19), (19, 11)], 'lines': {11: 25, 12: 27, 19: 23}}
+REPLAY OK
+wall 3s
+=== m3_U10_R8_s2 HU0,HO,CLOSED,A3 NONE
+RESULT UNSAT (NONE, flags ['A3', 'CLOSED', 'HO', 'HU0']) 3.2s
+wall 4s
+=== m3_U9_R12_s2 HU0,CLOSED,A3 NONE
+RESULT UNSAT (NONE, flags ['A3', 'CLOSED', 'HU0']) 1.4s
+wall 3s
+=== m3_U9_R12_s2 HU0,HO,CLOSED,A3 NONE
+RESULT UNSAT (NONE, flags ['A3', 'CLOSED', 'HO', 'HU0']) 1.7s
+wall 4s
+=== m3_U9_R12_s1 HU0,CLOSED,A3 NONE
+RESULT SAT (NONE, flags ['A3', 'CLOSED', 'HU0']) 5.2s S=[9, 14, 24] replay={'S_ok': True, 'J': 40, 'hJ': 5, 'top': 41, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 5, 'BJ': False, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'change_edges': [], 'edges': [(9, 14), (14, 24), (24, 9)], 'lines': {9: 21, 14: 30, 24: 33}}
+REPLAY OK
+wall 8s
+=== m3_U9_R12_s1 HU0,HO,CLOSED,A3 NONE
+RESULT UNSAT (NONE, flags ['A3', 'CLOSED', 'HO', 'HU0']) 47.3s
+wall 51s
+ALLDONE

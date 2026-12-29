@@ -1,0 +1,37 @@
+=== HU0,JOUT,OAF NONE
+# vars=55846 clauses=642912
+RESULT SAT (NONE, flags ['HU0', 'JOUT', 'OAF']) 3.6s S=[4, 5, 6, 7, 8, 9] replay={'S_ok': True, 'J': 26, 'hJ': 6, 'top': 27, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 27, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': True, 'JOUT': True, 'LOWA': True, 'change_edges': [], 'edges': [(4, 8), (5, 6), (6, 4), (7, 9), (8, 7), (9, 5)], 'lines': {4: 12, 5: 13, 6: 11, 7: 16, 8: 15, 9: 14}}
+REPLAY OK
+wall 4s
+=== HU0,JOUT,OAF NBJ
+# vars=55874 clauses=644319
+RESULT UNSAT (NBJ, flags ['HU0', 'JOUT', 'OAF']) 5.4s
+wall 6s
+=== HU0,JOUT NBJ
+# vars=55829 clauses=644058
+RESULT SAT (NBJ, flags ['HU0', 'JOUT']) 0.7s S=[4, 5, 6, 8, 9] replay={'S_ok': True, 'J': 26, 'hJ': 6, 'top': 27, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 24, 'BJ': False, 'x': [24], 'x_prefixed': [True], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': True, 'LOWA': True, 'change_edges': [], 'edges': [(4, 5), (5, 6), (6, 4), (8, 4), (9, 5)], 'lines': {4: 10, 5: 13, 6: 11, 8: 12, 9: 14}}
+REPLAY OK
+wall 1s
+=== HU0,OAF NBJ
+# vars=55874 clauses=644103
+RESULT UNSAT (NBJ, flags ['HU0', 'OAF']) 6.4s
+wall 7s
+=== HU0,HO NJOUT
+# vars=55819 clauses=651076
+RESULT UNSAT (NJOUT, flags ['HO', 'HU0']) 4.6s
+wall 5s
+=== HU0,HOtop NJOUT
+# vars=55819 clauses=650590
+RESULT SAT (NJOUT, flags ['HOtop', 'HU0']) 0.5s S=[4, 7, 8] replay={'S_ok': True, 'J': 18, 'hJ': 4, 'top': 27, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 2, 'BJ': False, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'change_edges': [], 'edges': [(4, 8), (7, 4), (8, 7)], 'lines': {4: 12, 7: 10, 8: 15}}
+REPLAY OK
+wall 1s
+=== HU0,HO NLOWA
+# vars=55819 clauses=643516
+RESULT UNSAT (NLOWA, flags ['HO', 'HU0']) 7.1s
+wall 7s
+=== HU0,HOtop NLOWA
+# vars=55819 clauses=643030
+RESULT SAT (NLOWA, flags ['HOtop', 'HU0']) 0.3s S=[5, 7, 8, 9] replay={'S_ok': True, 'J': 25, 'hJ': 5, 'top': 27, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 26, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': False, 'change_edges': [], 'edges': [(5, 7), (7, 9), (8, 7), (9, 5)], 'lines': {5: 10, 7: 16, 8: 15, 9: 14}}
+REPLAY OK
+wall 1s
+ALLDONE

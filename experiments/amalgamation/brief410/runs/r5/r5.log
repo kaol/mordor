@@ -1,0 +1,28 @@
+=== HU0,HO NJOUT
+# vars=349812 clauses=4999353
+RESULT UNSAT (NJOUT, flags ['HO', 'HU0']) 358.2s
+wall 363s
+=== HU0,HOtop NJOUT
+# vars=349812 clauses=4996157
+RESULT SAT (NJOUT, flags ['HOtop', 'HU0']) 3.5s S=[11, 12, 13, 14, 15, 16] replay={'S_ok': True, 'J': 41, 'hJ': 4, 'top': 47, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 4, 'BJ': False, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'change_edges': [], 'edges': [(11, 14), (12, 14), (13, 12), (14, 16), (15, 16), (16, 12)], 'lines': {11: 27, 12: 27, 13: 29, 14: 30, 15: 30, 16: 29}}
+REPLAY OK
+wall 8s
+=== HU0,HO NPJ
+# vars=349744 clauses=4917720
+RESULT UNSAT (NPJ, flags ['HO', 'HU0']) 132.8s
+wall 137s
+=== HU0,HOtop NPJ
+# vars=349744 clauses=4914524
+RESULT SAT (NPJ, flags ['HOtop', 'HU0']) 4.5s S=[8, 9, 10, 12, 13, 16] replay={'S_ok': True, 'J': 45, 'hJ': 5, 'top': 47, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 47, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'change_edges': [], 'edges': [(8, 10), (9, 8), (10, 9), (12, 9), (13, 10), (16, 9)], 'lines': {8: 25, 9: 24, 10: 26, 12: 19, 13: 20, 16: 26}}
+REPLAY OK
+wall 9s
+=== HU0,HO NLOWA
+# vars=349812 clauses=4921209
+RESULT UNSAT (NLOWA, flags ['HO', 'HU0']) 549.3s
+wall 554s
+=== HU0,HOtop NLOWA
+# vars=349812 clauses=4918013
+RESULT SAT (NLOWA, flags ['HOtop', 'HU0']) 20.7s S=[6, 8, 10, 13, 15] replay={'S_ok': True, 'J': 43, 'hJ': 5, 'top': 47, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 47, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': True, 'LOWA': False, 'change_edges': [], 'edges': [(6, 13), (8, 10), (10, 13), (13, 15), (15, 10)], 'lines': {6: 20, 8: 25, 10: 20, 13: 28, 15: 23}}
+REPLAY OK
+wall 26s
+ALLDONE

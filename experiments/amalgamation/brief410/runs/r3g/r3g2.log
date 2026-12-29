@@ -1,0 +1,18 @@
+=== HU0,JOUT,OAF,CLOSED NBJ
+# vars=55904 clauses=644415
+RESULT UNSAT (NBJ, flags ['CLOSED', 'HU0', 'JOUT', 'OAF']) 6.6s
+wall 7s
+=== HU0,JOUT,CLOSED NBJ
+# vars=55859 clauses=644154
+RESULT UNSAT (NBJ, flags ['CLOSED', 'HU0', 'JOUT']) 7.5s
+wall 8s
+=== HU0,HO NPJ
+# vars=55801 clauses=642967
+RESULT UNSAT (NPJ, flags ['HO', 'HU0']) 4.6s
+wall 5s
+=== HU0,HOtop NPJ
+# vars=55801 clauses=642481
+RESULT SAT (NPJ, flags ['HOtop', 'HU0']) 0.3s S=[4, 5, 7, 8, 9] replay={'S_ok': True, 'J': 25, 'hJ': 5, 'top': 27, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 23, 'BJ': False, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'change_edges': [], 'edges': [(4, 7), (5, 7), (7, 8), (8, 4), (9, 5)], 'lines': {4: 10, 5: 10, 7: 15, 8: 12, 9: 14}}
+REPLAY OK
+wall 1s
+ALLDONE

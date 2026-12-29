@@ -1,0 +1,15 @@
+== HU0,JOUT,CLOSED NONE
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT = the world has a model
+# vars=429547 clauses=7142499
+RESULT SAT (NONE, flags ['CLOSED', 'HU0', 'JOUT']) 86.9s S=[7, 8, 10, 11, 15, 16] replay={'S_ok': True, 'J': 48, 'hJ': 6, 'top': 52, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 52, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': True, 'JOUT': True, 'LOWA': True, 'change_edges': [], 'edges': [(7, 8), (8, 10), (10, 16), (11, 7), (15, 11), (16, 15)], 'lines': {7: 21, 8: 25, 10: 26, 11: 17, 15: 28, 16: 30}}
+REPLAY OK
+== HU0,JOUT,CLOSED NBJ
+# enc410 gl_U8_R2_s1.json n=53 H=8 flags=['CLOSED', 'HU0', 'JOUT'] column=NBJ
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes "world => J <= b(J)" (a prefixed x of column J with J !<= x)
+# vars=429600 clauses=7147343
+RESULT UNSAT (NBJ, flags ['CLOSED', 'HU0', 'JOUT']) 2186.0s
+== HU0,JOUT NBJ
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes "world => J <= b(J)" (a prefixed x of column J with J !<= x)
+# vars=429490 clauses=7147002
+RESULT SAT (NBJ, flags ['HU0', 'JOUT']) 19.3s S=[6, 7, 8, 9, 10, 11, 13, 15] replay={'S_ok': True, 'J': 48, 'hJ': 6, 'top': 52, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 47, 'BJ': False, 'x': [47], 'x_prefixed': [True], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': True, 'LOWA': True, 'change_edges': [], 'edges': [(6, 10), (7, 10), (8, 7), (9, 10), (10, 8), (11, 6), (11, 7), (13, 10), (15, 10)], 'lines': {6: 20, 7: 23, 8: 21, 9: 26, 10: 25, 11: 17, 13: 20, 15: 23}}
+REPLAY OK

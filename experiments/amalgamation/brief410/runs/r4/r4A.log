@@ -1,0 +1,16 @@
+=== HU0,JOUT,OAF NBJ
+# vars=263374 clauses=4861546
+RESULT SAT (NBJ, flags ['HU0', 'JOUT', 'OAF']) 89.5s S=[6, 7, 8, 9, 10, 11] replay={'S_ok': True, 'J': 39, 'hJ': 6, 'top': 47, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 46, 'BJ': False, 'x': [46], 'x_prefixed': [True], 'EHT': False, 'THT': False, 'OAF': True, 'JOUT': True, 'LOWA': True, 'change_edges': [], 'edges': [(6, 7), (7, 8), (8, 11), (9, 6), (10, 11), (11, 9)], 'lines': {6: 17, 7: 19, 8: 16, 9: 13, 10: 22, 11: 21}}
+REPLAY OK
+wall 94s
+=== HU0,JOUT NBJ
+# vars=263296 clauses=4860828
+RESULT SAT (NBJ, flags ['HU0', 'JOUT']) 5.7s S=[5, 7, 9, 10] replay={'S_ok': True, 'J': 32, 'hJ': 5, 'top': 47, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 24, 'BJ': False, 'x': [34], 'x_prefixed': [True], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': True, 'LOWA': True, 'change_edges': [], 'edges': [(5, 9), (7, 5), (9, 10), (10, 5)], 'lines': {5: 13, 7: 14, 9: 20, 10: 15}}
+REPLAY OK
+wall 9s
+=== HU0,JOUT,OAF NONE
+# vars=263326 clauses=4857473
+RESULT SAT (NONE, flags ['HU0', 'JOUT', 'OAF']) 32.5s S=[6, 7, 8, 9, 10, 11, 12] replay={'S_ok': True, 'J': 39, 'hJ': 6, 'top': 47, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 47, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': True, 'JOUT': True, 'LOWA': True, 'change_edges': [], 'edges': [(6, 9), (7, 6), (8, 6), (9, 10), (10, 11), (11, 8), (12, 6)], 'lines': {6: 13, 7: 17, 8: 18, 9: 20, 10: 22, 11: 16, 12: 18}}
+REPLAY OK
+wall 37s
+ALLDONE

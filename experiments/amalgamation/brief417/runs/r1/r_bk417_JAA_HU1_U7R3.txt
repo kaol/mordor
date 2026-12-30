@@ -1,0 +1,8 @@
+bk417 K=2 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=JAA flags=HU1 cube=[] neg=[] FIX=False
+  SAT = a cycle set S with an internal edge whose join is in neither R_1 nor below a(y), y in R_1 (ARoute-for-all fails)
+  vars=41112 clauses=636109 build 1.3s
+RESULT JAA HU1 cube=[] neg=[]: SAT 19.9s
+  replay: monotone ok; lam = {6: 18, 8: 19, 10: 26, 11: 30, 12: 31, 13: 32, 14: 29, 17: 28} S = [6, 8, 10, 11, 12, 13, 14, 17]
+  replay: internal edges whose join escapes R_1 and ↓a(R_1): [(12, 13), (14, 11), (14, 12)]
+  R1 = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 21, 25, 28, 30, 32]  maxh R2 = 6  maxh R3 = 7  a(bot) = 0  top in R2: False
+  model -> m_JAA_HU1_U7R3.json

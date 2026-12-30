@@ -1,0 +1,2 @@
+bk417 K=2 gl_U8_R3_s2.json n=84 H=8 JI=8 rows=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] col=CY flags=W cube=[] neg=[] FIX=False
+RESULT CY W cube=[] neg=[]: UNSAT 1443.8s

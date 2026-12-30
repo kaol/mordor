@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴¹⁶
+# Frontier — kaol/mordor @ §34.3z⁴¹⁷
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴¹⁶, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴¹⁷, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(378 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(387 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -257,10 +257,10 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **ResGood(k), k ≥ 2** (= CellProduction) | the target. Holds with power in two encodings (resgood.py one-hot, rg2.py order) at k = 2, 3, 4; mutants RGo, CKb fail on every lattice | §34.3z³⁴⁴, ³⁵¹ |
 | C2 SinkCert | two encodings with power (brief pc8, ex2); "some source good" fails | §34.3z³⁵³ |
 | SinkCell | must stay a disjunction: SKr (no sink rises) and SKf (no sink is fed) are each SAT on 24/24 lattices (ex4, one encoding) | §34.3z³⁵⁵ |
-| C1 in the world | k = 2: two encodings. k = 3: #11 full world unsat (ex5), #18 full world hit the time cap. Implied on both by StageC1(3). **k = 2 on gl_U7_R3_s4 (72), §34.3z⁴¹⁵:** direct search ej401 HU1+T3_3 (R_3 tight) NCCr stopped unfinished at ~5.9 h, owed; mutant (tightness dropped) = the s415 HU_1 cycle models (R_3 = L). **§34.3z⁴¹⁶ (ej416, slices by least row of S):** least row ≥ 15 unsat (2968 s); least rows 12–14 stopped at 7.9 h; rows 6–11 not run | §34.3z³⁵³, ³⁶¹, ⁴¹⁵, ⁴¹⁶ |
-| **EdgeJoinStage_2(2)** (lead of brief run 58, §34.3z⁴⁰¹): under HU_1 every nonempty successor-closed set S of height-2 rows (q < λ_q, any stage) has an internal edge c → e with λ_c ⊔ λ_e ∈ R_2 (⟹ C1 (world): `c1World_of_edgeJoinStage_k`; ⟹ "HU_1 ∧ EH_2 ⟹ no cycle": `entryC1_of_edgeJoinStage`) | two encodings with power: gen28 (cc8b HU_1 100 s, ej401 26–36 s, also under HU_0 and without HT), gl_U8_R4_s3 (cc8b 3699 s, ej401 1771 s) and closure 7 14 10 20 #18 (cc8b 8279 s, ej401 4770 s); one encoding on gl_U8_R2_s1 (cc8b 7476 s; ej401 run killed, owed); mutant JE1 fails on all four in both encodings (ej401 with F fixed). HT-free and HU_0 forms refuted (`s401_ejs2_noworld_k2_U8R4`, `s401_ejs2_hu0_k2_U8R4`). Open step LineRoute(2) **§34.3z⁴¹⁵, gl_U7_R3_s4 (72, the lattice where every column rung fails):** brief enc415 one-hot unsat (D1, 8797.3 s, assumes a(⊥) = ⊥; HU_0 mutant SAT 87.9 s); worker ej401 order (no a(⊥) = ⊥): HU_0 mutant SAT 341 s (`verdict415/m_ej401_JE2_HU0mut_U7R3.json`, replayed by vrf405), HU_1 run stopped unfinished at ~5.9 h, owed. Every internal edge join lies in R_2 in all nine s415 models (samples) | §34.3z⁴⁰¹, ⁴¹⁵ |
-| **ARoute(2)** (worker, §34.3z⁴⁰¹): under HU_1 every cycle set S has an internal edge whose join lies in ↓(R_1 ∪ a(R_1)) (⟹ EdgeJoinStage_2 by `mem_succ_of_a`) | two encodings: gen28 (ej401b 57 s, cc8c 148 s), gl_U8_R4_s3 (ej401b 2117 s, cc8c ~5600 s); #18 order unsat 8993 s; no-world sibling SAT on all three. Replaces LineRoute(2), refuted (`s401_lineroute_hu1to2_k2_gen28`). **§34.3z⁴¹⁶: at 72 (ej416 JA2, three least-row slices) stopped unfinished at ~5.6 h; holds at every edge of `s416_lineroute_hu1_k2_U7R3` (trivially, ⊤ ∈ R_2)** | §34.3z⁴⁰¹–⁴⁰², ⁴¹⁶ |
-| **FlatBelow_TO2(2)** (§34.3z⁴¹⁶; brief run 64's next step with ⊤ ∉ R_2, which R_3 tightness gives): under HU_1 ∧ ⊤ ∉ R_2 some internal edge join j has a flat y with y ≤ j ≤ a(y) (⟹ ARoute, so ⟹ EdgeJoinStage_2, using a(⊥) = ⊥ so that R_1 = flat) | gen28 unsat (ej416 LB, HU1+TO2), one encoding; not run at 72. Without TO2 refuted (`s416_lineroute_hu1_k2_U7R3`) | §34.3z⁴¹⁶ |
+| C1 in the world | k = 2: two encodings. k = 3: #11 full world unsat (ex5), #18 full world hit the time cap. Implied on both by StageC1(3). **k = 2 on gl_U7_R3_s4 (72), §34.3z⁴¹⁵:** direct search ej401 HU1+T3_3 (R_3 tight) NCCr stopped unfinished at ~5.9 h, owed; mutant (tightness dropped) = the s415 HU_1 cycle models (R_3 = L). **§34.3z⁴¹⁶ (ej416, slices by least row of S):** least row ≥ 15 unsat (2968 s); least rows 12–14 stopped at 7.9 h; rows 6–11 not run **§34.3z⁴¹⁷: k = 2 decided on every generic distributive lattice 72–96 in two encodings** (brief bk417 and worker enc417, exact stages): gl_U7_R3_s4 (72) unsat 51.8 s / 153.6 s, gl_U8_R3_s2 (84) 1444 s / 2989 s, gl_U8_R5_s6 (92) 1361 s / 4098 s, gl_U7_R8_s8 (96) 1453 s / 5592 s; mutant HU_1 alone has replayed cycle models on all four and on 128; 128 (gl_U8_R6_s7, gl_U7_R5_s5) not decided. Equivalent to StageTight(2) (`c1World_iff_stageTight_two`). | §34.3z³⁵³, ³⁶¹, ⁴¹⁵, ⁴¹⁶ |
+| **FlatGfp(2)** (lead of brief run 65, §34.3z⁴¹⁷): HU_1 ∧ AH_1 (every x ∈ R_1 has h(a x) ≤ 3) ⟹ no cycle set. Contrapositive: under HU_1 (a ⊥ = ⊥, R_1 = flat set) every cycle set forces a flat y with a high post-fixed point (⟹ C1 (world): `c1World_two_of_flatGfp`; ⟸ ARoute(2): `noCycle_of_aRoute_ah`) | two encodings with power: gen28 (bk417 0.4 s, enc417 0.7 s); 72 (44.7 s / 62.4 s); 84 (1009 s / 657 s); 92 (753 s / 1438 s); 96 (1353 s / 2014 s); also bk417 on 48, 53. Mutants: HU_1 alone (cycle models on all), AH_1 alone SAT at 72, bk417's anchored relatives (FlatGfpJ, FlatCap, FlatCap-join, FlatBelow) SAT at 72–96. Open step: produce the flat witness without placing it relative to the cycle (every anchored form refuted, §2c). 128: not decided | §34.3z⁴¹⁷ |
+| **EdgeJoinStage_2(2)** (lead of brief run 58, §34.3z⁴⁰¹): under HU_1 every nonempty successor-closed set S of height-2 rows (q < λ_q, any stage) has an internal edge c → e with λ_c ⊔ λ_e ∈ R_2 (⟹ C1 (world): `c1World_of_edgeJoinStage_k`; ⟹ "HU_1 ∧ EH_2 ⟹ no cycle": `entryC1_of_edgeJoinStage`) | two encodings with power: gen28 (cc8b HU_1 100 s, ej401 26–36 s, also under HU_0 and without HT), gl_U8_R4_s3 (cc8b 3699 s, ej401 1771 s) and closure 7 14 10 20 #18 (cc8b 8279 s, ej401 4770 s); one encoding on gl_U8_R2_s1 (cc8b 7476 s; ej401 run killed, owed); mutant JE1 fails on all four in both encodings (ej401 with F fixed). HT-free and HU_0 forms refuted (`s401_ejs2_noworld_k2_U8R4`, `s401_ejs2_hu0_k2_U8R4`). Open step LineRoute(2) **§34.3z⁴¹⁵, gl_U7_R3_s4 (72, the lattice where every column rung fails):** brief enc415 one-hot unsat (D1, 8797.3 s, assumes a(⊥) = ⊥; HU_0 mutant SAT 87.9 s); worker ej401 order (no a(⊥) = ⊥): HU_0 mutant SAT 341 s (`verdict415/m_ej401_JE2_HU0mut_U7R3.json`, replayed by vrf405), HU_1 run stopped unfinished at ~5.9 h, owed. Every internal edge join lies in R_2 in all nine s415 models (samples) **§34.3z⁴¹⁷: 72 decided in two more encodings** (bk417 unsat 179.4 s, enc417 96.3 s); 84 enc417 unsat 1713 s (one encoding). | §34.3z⁴⁰¹, ⁴¹⁵ |
+| **ARoute(2)** (worker, §34.3z⁴⁰¹): under HU_1 every cycle set S has an internal edge whose join lies in ↓(R_1 ∪ a(R_1)) (⟹ EdgeJoinStage_2 by `mem_succ_of_a`) | two encodings: gen28 (ej401b 57 s, cc8c 148 s), gl_U8_R4_s3 (ej401b 2117 s, cc8c ~5600 s); #18 order unsat 8993 s; no-world sibling SAT on all three. Replaces LineRoute(2), refuted (`s401_lineroute_hu1to2_k2_gen28`). **§34.3z⁴¹⁶: at 72 (ej416 JA2, three least-row slices) stopped unfinished at ~5.6 h; holds at every edge of `s416_lineroute_hu1_k2_U7R3` (trivially, ⊤ ∈ R_2)** **§34.3z⁴¹⁷: 72 decided in two encodings** (bk417 unsat 116.2 s, enc417 88.7 s); 84 enc417 unsat 2104 s, one encoding); the for-every-edge form is refuted (§2c). | §34.3z⁴⁰¹–⁴⁰², ⁴¹⁶ |
 | HubRoute(2) ⟸ **LineHub(2)** ⟸ **JoinPost(2)** (§34.3z⁴⁰²): some internal join ≤ a(u) ⟸ every line λ_c ≤ a(u) ⟸ J ≤ F(u, J), u = F(⊥,⊤), J = ⋁_{c∈S} λ_c | HubRoute: gen28 two enc, U8R4 one-hot; LineHub: gen28 two enc, U8R4 order 2566 s; JoinPost: gen28, U8R4 order 2172 s. HU_0 siblings SAT on gen28 **§34.3z⁴¹⁵: JoinPost(2) refuted at 72 under HU_1 (`s415_jbridge_hu1_closed_k2_U7R3`); LineHub, HubRoute and ARoute hold in the eight 72-element s415 models (samples only)** | §34.3z⁴⁰², ⁴¹⁵ |
 | *pointless since §34.3z⁴¹⁵ (its only payoff, J ≤ b(J), is false at 72; it holds in both s415 BJ counterexamples)* **RowFloor(2)** (lead of brief run 63, §34.3z⁴¹²): S closed, J ≠ ⊤, HU_0 ∧ HO ⟹ for every row c of S some y ≤ J with h(y) ≥ 4 has every atom a with a ≤ F(t,y) for all atoms t below c. With HU_0 it gives **PHub** (every row of S has an atom below F(⊥,J), `phub_of_rowFloor`), which is all the payoff needs; RowFloor transfers down from F♯ (`rowFloor_of_le`, `fsharp_reduction`), so it is a statement about row descents. HingeJOut ∧ RowFloor ∧ OAF ⟹ J ≤ b(J) (`le_bJ_of_jout_rowFloor`, distributive facts as hypotheses) | two encodings with power: brief desc412 (descents) and my ej412 ZQr (order, full F): gl_U8_R4_s3 64 s / 2155 s, gl_U8_R2_s1 190 s / 6146 s, sm_U7_R2_s13 181 s / 5896 s; mutants: S open SAT exact on 53 and 56 (source rows), HOtop closed model `brief410/runs/r4/m_lowmut` fails it on 48 (ZQrt SAT with F fixed); gen28 silent | §34.3z⁴¹² |
 | *pointless since §34.3z⁴¹⁵ (its only payoff, J ≤ b(J), is false at 72; it holds in both s415 BJ counterexamples)* **EdgeFloor(2)** and **AdjFloor(2)** (§34.3z⁴¹³): same world; every row c of S has a floor witness of the form y = λ_a ⊔ λ_b for an edge a → b of S (EdgeFloor), and one may take c ∈ {a, b}, b → c or c → a (AdjFloor ⟹ EdgeFloor ⟹ RowFloor, `rowFloor_of_edgeFloor`; payoff `le_bJ_of_jout_edgeFloor`). PredFloor (in-edge joins only), OwnFloor (own descent) and incident edges only are refuted by the banked s412_alllow (rows 9, 14) | both hold with power in two encodings on 48 / 53 / 56: EdgeFloor ej413 ZQf 3608 / 8429 / 7541 s, desc413 NEF 77 / 567 / 348 s; AdjFloor ej413a ZQa 3294 / 5998 / 7186 s, desc413b NAF 81 / 460 / 369 s; mutants: S open SAT exact in both encodings on 53, 56; outputs only at T = ⊤ SAT on 53, 56 (s413_rowfloor_hotop: one HO failure, OAF holds) and on 48 (m_lowmut) | §34.3z⁴¹³ |
@@ -268,9 +268,9 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | *pointless since §34.3z⁴¹⁵ (its only payoff, J ≤ b(J), is false at 72; it holds in both s415 BJ counterexamples)* **JOutClosed-BJ(2)** (programme 3 of brief run 62, §34.3z⁴¹⁰): HU_0 ∧ JOut ∧ S closed ⟹ J ≤ b(J) (no OAF, no two-atom or hub hypothesis; with HingeJOut ⟹ HingeOut-BJ_closed in every lattice) | two encodings with power on gen28 and gl_U8_R4_s3 (ej410 ZQc 2680 s / enc410 330.7 s); gl_U8_R2_s1 enc410 unsat 2186 s (ej410 run owed); mutant (S not closed, JOut-BJ) SAT in both encodings on all three; closed-JOut world has models on all three | §34.3z⁴¹⁰ |
 | *J = ⊤ branch only; its J ≠ ⊤ partners (JFlat≠⊤, JBridge, ChainCross_2) are refuted at 72 (§34.3z⁴¹⁵)* **TopJoin(2)** (§34.3z⁴⁰⁵): HU_1 ∧ a cycle set with J = ⊤ ⟹ ⊤ ∈ R_2 (⟹ UStage2⊤: `uStage_of_top_mem`; with JFlat≠⊤ ⟹ PStage2: `pStage2_of_topJoin`). The J = ⊤ restriction of TopBandK, untouched by §⁴⁰¹ (every refutation there has J ≠ ⊤) | gl_U8_R4_s3_downJ (36 el.): two encodings with power (cc405 171 s, ej405 60 s; mutant J = ⊤ ∧ u ≠ ⊥ SAT in both); gl_U8_R2_s1_down48 (48 el., H 6): two encodings with power (ej405 2336 s, cc405 1687 s), §34.3z⁴⁰⁶; #18: TopBandK's two encodings (every #18 cycle set has J = ⊤); #14 one encoding | §34.3z⁴⁰⁵ |
 | *J = ⊤ branch only; its J ≠ ⊤ partners (JFlat≠⊤, JBridge, ChainCross_2) are refuted at 72 (§34.3z⁴¹⁵)* **UStage2⊤(2)** (§34.3z⁴⁰⁴): HU_1 ∧ a cycle set S with J = ⋁ λ_c = ⊤ ⟹ u = F(⊥,⊤) ∈ R_2 (UStage2 restricted to J = ⊤; with JFlat≠⊤ ⟹ p ∈ R_2: `pStage2_of_split`; with JoinPost0 ⟹ ChainCross_2: `chainCross_of_split`; implied by TopJoin). Unrestricted UStage2 is refuted (§2c) | NO ROOM ON ANY CORPUS (§34.3z⁴⁰⁵): the #18/#14 U2 runs are true for free (⊤ ∈ R_2 there), and no J = ⊤ model with ⊤ ∉ R_2 exists on gl_U6_R1_s2, gl_U6_R2_s2, gl_U8_R4_s3_downJ; gen28 and gl_U8_R4_s3 have no J = ⊤ cycle set | §34.3z⁴⁰³–⁴⁰⁴ |
-| **EntryC1(2)**: R_2 of height ≤ 3 (EH_2) ⟹ no cycle; no HT (⟹ StageTight(2) ⟹ C1 (world): `c1World_of_entryC1`) | gen28: cc8b unsat 100 s, ej401 unsat 28 s; gl_U8_R4_s3: cc8b unsat 3186 s, ej401 unsat 1778 s; hypothesis models on both; mutant EH_1 fails on both in both encodings (U8R4 via s401_topbandw); **gl_U7_R3_s4 (72), §34.3z⁴¹⁵:** ej401 NCCr under T2_3 stopped unfinished at ~5.9 h, owed (the s415 models have R_2 of height 6–7 and do not test it) | §34.3z⁴⁰¹, ⁴¹⁵ |
-| **AHC1(2)**: TK_2 ∧ AH_2 ⟹ no cycle (⟹ StageTight(2): `c1World_of_ahc1`; ⟸ TopBandW(2): `topBandW_hyp_of_ahc1`) | gen28: cc8b unsat 93 s, ej401 unsat 33 s; gl_U8_R4_s3: cc8b unsat 3279 s, ej401 unsat 2107 s; mutant TK_2 alone (StageC1⁺) SAT on both in both encodings; **gl_U7_R3_s4 (72), §34.3z⁴¹⁵:** ej401 NCCr under TK2+AH2 stopped unfinished at ~5.9 h, owed | §34.3z⁴⁰¹, ⁴¹⁵ |
-| StageTight(2): R_3 tight ⟹ no cycle (the three clauses of `tight_succ_iff`) | gen28: cc8b RT3 unsat, ej401 T3_3 unsat (and full world W unsat); mutant StageC1⁺ SAT | §34.3z⁴⁰¹ |
+| **EntryC1(2)**: R_2 of height ≤ 3 (EH_2) ⟹ no cycle; no HT (⟹ StageTight(2) ⟹ C1 (world): `c1World_of_entryC1`) | gen28: cc8b unsat 100 s, ej401 unsat 28 s; gl_U8_R4_s3: cc8b unsat 3186 s, ej401 unsat 1778 s; hypothesis models on both; mutant EH_1 fails on both in both encodings (U8R4 via s401_topbandw); **gl_U7_R3_s4 (72), §34.3z⁴¹⁵:** ej401 NCCr under T2_3 stopped unfinished at ~5.9 h, owed (the s415 models have R_2 of height 6–7 and do not test it) **§34.3z⁴¹⁷: 72 decided in two encodings** (bk417 unsat 35.3 s, enc417 107.8 s; mutant TK_2 SAT). | §34.3z⁴⁰¹, ⁴¹⁵ |
+| **AHC1(2)**: TK_2 ∧ AH_2 ⟹ no cycle (⟹ StageTight(2): `c1World_of_ahc1`; ⟸ TopBandW(2): `topBandW_hyp_of_ahc1`) | gen28: cc8b unsat 93 s, ej401 unsat 33 s; gl_U8_R4_s3: cc8b unsat 3279 s, ej401 unsat 2107 s; mutant TK_2 alone (StageC1⁺) SAT on both in both encodings; **gl_U7_R3_s4 (72), §34.3z⁴¹⁵:** ej401 NCCr under TK2+AH2 stopped unfinished at ~5.9 h, owed **§34.3z⁴¹⁷: 72 decided in two encodings** (bk417 unsat 89.8 s, enc417 136.3 s; mutant TK_2 SAT). | §34.3z⁴⁰¹, ⁴¹⁵ |
+| StageTight(2): R_3 tight ⟹ no cycle (the three clauses of `tight_succ_iff`) | gen28: cc8b RT3 unsat, ej401 T3_3 unsat (and full world W unsat); mutant StageC1⁺ SAT **Pointless since §34.3z⁴¹⁷: at k = 2 it is C1 (world) restated** (`c1World_iff_stageTight_two`: R_3 tight gives HU_1). | §34.3z⁴⁰¹ |
 | ~~**TopBandK(k)**: HU_{k−1} ∧ ⊤ ∉ R_k exclude cycles~~ **REFUTED at k = 2 at J ≠ ⊤, §⁴⁰¹** (its J = ⊤ restriction is open as TopJoin(2), §2b) (gen28: `s401_topbandk_k2_gen28` (HU_1, TK_1, ⊤ ∉ R_2, a 6-cycle); bi-fixed too; the corpus lattices #18/#14/72-small had no room) | k = 2, closure 7 14 10 20 #18: two encodings with power (ej375 unsat 5162 s, cc8 unsat 4718 s; mutant TopBand(2) SAT in both). Push: closure 7 18 10 20 #14 (w 21): mutant SAT 955 s, TopBandK(2) unsat 7542 s (ej375, one encoding) | §34.3z³⁷⁵ |
 | ~~**TopBandA(k)**: HU_{k−1} ∧ no full row in R_{k−1} exclude cycles (⟹ TopBandK; ⟺ under b ⊤ = ⊤)~~ **REFUTED at k = 2, §⁴⁰¹** (`s401_stagec1p_bifixed_k2_gen28`: HU_1, no full row in R_1, a 6-cycle; the corpus lattices #18/#14/72-small had no room) | k = 2 on #18: follows from TopBandK(2) and DualAB(2), each in two encodings on #18 (with a cycle, b ⊤ = ⊤, so no full row in R_1 gives ⊤ ∉ R_2) | §34.3z³⁷⁷ |
 | ~~**DualAB(k)**: HU_{k−1} and a cycle force b ⊤ = ⊤ (not needed on the main line: b ⊤ = ⊤ is free)~~ **REFUTED at k = 2, §⁴⁰¹** (`s401_dualab_hu1_k2_gen28`: HU_1, a 6-cycle, b ⊤ = 26 ≠ ⊤; the corpus lattices #18/#14/72-small had no room) | two encodings with power: #18 k = 2 (ej377 unsat 5380 s, cc13 unsat 4932 s), #11 k = 3 (ej377 384 s, cc13 3239 s); #14 w 21 k = 2 (ej377 6699 s; cc13 unsat 6354 s); mutant BCN (every coatom has b w = ⊤) SAT in both encodings everywhere | §34.3z³⁷⁷ |
@@ -341,6 +341,9 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 |---|---|---|
 | **The column-J cluster, refuted at 72 (§34.3z⁴¹⁵)**: the target HingeOut-BJ_closed(2) at J ≠ ⊤ (J ≤ b(J)), BJ(2), EdgeBJ(2), JoinPost0(2), JoinPost0_tr(2), FlatCross(2), EdgeFlatCross(2), HingeJOut(2), TraceJBridge(2), JBridge(2), JoinPost(2), JoinStage₂(2) (= GfpBridge), PJ(2), JFlat≠⊤(2), JFlat_tr(2), ChainCross_2(2); brief forms LowReach(2), ReachHT(2) | gl_U7_R3_s4 (72 elements, H 7, w 18, distributive), closed cycles, J a coatom, R_3 = L. `s415_bj_hu1_closed_k2_U7R3` (HU_1: J = 70, x = 69 prefixed with J ≰ x; only JOut failure at the high item (16→14, t = 4)); `s415_jbridge_hu1_*` (JBridge, JoinPost); `s415_joinstage2_hu1_*` (J ∉ R_2, ⊤ ∉ R_2, PJ, JFlat); `s415_chaincross_hu1_*` (chain [⊥,33,68,⊤], 68 ∉ R_2); HU_0 ∧ HO forms `s415_bj_hu0ho_*`, `s415_jout_hu0ho_*`, `s415_joinstage2_hu0ho_*`. Replayed by brief vrf415 and worker vrf415w. Earlier "two encodings with power" came from ≤ 56-element lattices and #18/#14 | §34.3z⁴¹⁵ |
 | FlatBelow(2) as stated (brief run 64's next step: under HU_1 some internal edge join j has a flat y, y ≤ j ≤ a(y); not §34.3z⁴⁰¹'s LineRoute) | gl_U7_R3_s4: ej416 LB SAT at the least-row-6 cube, 12 883 s, S = [6,7,8,10,11,12,13,17]; vrf416: no edge has a witness. Degenerate: flat 25, 27 have a = ⊤, so ⊤ ∈ R_2 = L, ARoute and EdgeJoinStage_2 hold for free, R_3 not tight. `s416_lineroute_hu1_k2_U7R3` | §34.3z⁴¹⁶ |
+| FlatBelow_TO2(2): under HU_1 ∧ ⊤ ∉ R_2 some internal edge join j has a flat y with y ≤ j ≤ a(y) | gl_U7_R3_s4: ⊤ ∉ R_2, R_3 = L, no edge has such y (bk417 SAT 15.9 s; replayed by vrf417w) | `s417_flatbelow_to2_hu1_k2_U7R3` §34.3z⁴¹⁷ |
+| Anchored flat witnesses for FlatGfp(2): FlatGfpJ (some flat y ≤ J has a high gfp), FlatCap (some flat y above two rows of S), FlatCap-join (y = c ⊔ e); each also under ⊤ ∉ R_2 (FlatGfpJ, FlatCap-join) | gl_U7_R3_s4, HU_1, every anchored flat y has h(a y) ≤ 3 while AH_1 fails elsewhere (bk417; replayed); also gen28: y below / equal to a line, below a row, y = u (brief, not banked); DescJ by banked models | `s417_flatgfpj_*`, `s417_flatcap_hu1_k2_U7R3`, `s417_flatcapjoin_*` §34.3z⁴¹⁷ |
+| ARoute-for-all(2): every internal edge join in R_1 ∪ ↓a(R_1); also for every edge on a directed cycle of S | gl_U7_R3_s4, HU_1: an escaping edge (16→17 on a cycle) | `s417_arouteall_hu1_k2_U7R3`, `s417_arouteall_closed_hu1_k2_U7R3` §34.3z⁴¹⁷ |
 | BackGood(1,2), BackGood(2,2), hence BackGood(j, m ≥ 2) of §34.3z²⁵⁷ | goodness cannot be certified backwards across a non-tight stage | `s344_backgood12_closure6_h6`, `s344_backgood22_tall9_h9` §34.3z³⁴⁴ |
 | DiagTopK; AheadGood | no diagonal element of R_k in the residue | `s344_diagtopk_tall8_h8` §34.3z³⁴⁴ |
 | CertAtomK with r = ⊥ (CKb) | fails on every lattice in both encodings (runs only) | §34.3z³⁴⁴ |
@@ -537,7 +540,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
        C2 ⟸ ExitUpExists ∧ C1 ∧ SinkCell [p, finite L; trichotomy P exitUp_trichotomy_ohBelow]
          ExitUpExists                  [V: ResGood ⟹ it, P exitRow_of_good]
          SinkCell (riser ∨ fed sink)   [O; neither disjunct alone, ex4 §³⁵⁵]
-         C1 (world)                    [O; §⁴⁰¹: its TopBandK support is gone (TopBandK R); holds on gen28 (ej401 W unsat, 2 enc of StageTight)]
+         C1 (world)                    [O; §⁴¹⁷: k = 2 holds in 2 enc (bk417, enc417) on 72, 84, 92, 96 with power; 128 undecided]
            triangles                   [P noTriangleK_world]
            depth 1                     [P noCycleK_world]
            ⟸ MeetCycle                [P noCycleK_world_of_meetCycle; MeetCycle R]
@@ -548,6 +551,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
            ⟸ StageC1(k)               [p: the world gives HT on R_k ⊇ R_{k−1} (tbK)]          [R k=2 s374_stagec1_k2_c7_18; O k=3]
                depth 1, triangles      [P noCycleK_cover_stage_ohBelow, noTriangleK_stage_ohBelow; NB = D2 P nb_of_ohBelow]
            ⟸ StageTight(k): R_{k+1} tight ⟹ no cycle   [trivial]   (= the three clauses of tight_succ_iff)
+               [§⁴¹⁷: at k = 2 equal to C1 (world), P c1World_iff_stageTight_two: pointless rung]
                [O, k=2: gen28 2 enc (cc8b RT3, ej401 T3_3); mutant StageC1⁺ R]
                ⟸ EntryC1(k): EH_k (R_k of height ≤ k+1) ⟹ no cycle, no HT  [P c1World_of_entryC1, §⁴⁰¹]   [O; see §2b]
                ⟸ AHC1(k): TK_k ∧ AH_k ⟹ no cycle  [P c1World_of_ahc1, §⁴⁰¹; ⟸ TopBandW P topBandW_hyp_of_ahc1]   [O; see §2b]
@@ -576,7 +580,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                ⟸ EdgeJoinStage_k(k): ... in R_k  [P c1World_of_edgeJoinStage_k; ⟹ "HU_{k−1} ∧ EH_k ⟹ no cycle"
                   P entryC1_of_edgeJoinStage]   [O, the lead of §⁴⁰¹; see §2b]   HT-free and HU_0 forms
                   [R s401_ejs2_noworld_k2_U8R4, s401_ejs2_hu0_k2_U8R4]
-                  ⟸ ARoute(2): some internal join in ↓(R_1 ∪ a(R_1))  [P mem_succ_of_a]  [O, 2 enc gen28, U8R4; #18]
+                  ⟸ ARoute(2): some internal join in ↓(R_1 ∪ a(R_1))  [P mem_succ_of_a]  [O, 2 enc gen28, U8R4, 72; #18]
+                     ARoute ⟹ FlatGfp(2) [P noCycle_of_aRoute_ah, §⁴¹⁷]; for every edge [R s417_arouteall_*]
                   ⟸ JoinStage₂(2): J = ⋁ λ_c ∈ R_2  [P mem_two_of_le_joinPost]  [O, 2 enc gen28, U8R4]
                      ⟸ JBridge(2): a flat y with J ≤ F(y,J)  [P mem_two_of_joinBridge; C1: c1World_of_joinBridge]  [O, 2 enc
                         gen28, U8R4, U8R2, power]
@@ -612,8 +617,12 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                         J = ⊤, F(⊥,p) ≠ ⊥; ChainCross_1 R by the same models]
                      JoinPost0 ⟹ JoinPost (J ≤ F(u,J)) ⟹ LineHub ⟹ HubRoute  [O, §2b]
                   ~~LineRoute(2)~~ (the edge's own flat line or a lower cell)  [R s401_lineroute_hu1to2_k2_gen28]
-                  FlatBelow_TO2(2) (flat y ≤ j ≤ a(y), under ⊤ ∉ R_2) ⟹ ARoute  [O §⁴¹⁶, gen28 1 enc; unconditional
-                     form R s416_lineroute_hu1_k2_U7R3, degenerate]
+                  ~~FlatBelow_TO2(2)~~ (flat y ≤ j ≤ a(y), under ⊤ ∉ R_2) ⟹ ARoute  [R §⁴¹⁷ s417_flatbelow_to2_hu1_k2_U7R3;
+                     unconditional form R s416_lineroute_hu1_k2_U7R3]
+           ⟸ FlatGfp(2): HU_1 ∧ AH_1 ⟹ no cycle  [P c1World_two_of_flatGfp, general k c1World_of_flatGfp, §⁴¹⁷]
+               [O, 2 enc 72, 84, 92, 96 with power; ⟸ ARoute P noCycle_of_aRoute_ah]
+               ⟹ [HU_1 ∧ AH_1 ∧ TK_1 ⟹ no cycle] ⟸ EdgeJoinStage_2 [P noCycle_of_edgeJoinStage_ah_tk]
+               anchored witnesses FlatGfpJ, FlatCap, FlatCap-join (± ⊤ ∉ R_2) [R s417_flatgfpj_*, s417_flatcap*]
            §⁴⁰¹: EVERY rung from here down at k = 2 (TopBandW, TopBandK, TopBandA, DualAB, MeetFlatFull, BridgeAny, FullU,
            ResLine, the JoinTop/TraceJoinTop/RegionJoinTop family, the triangle chain to SomeFull/QE, EJB/UJB, the pin family,
            Bridge(2) at height 3) is REFUTED on gen28 (28 elements) or gl_U8_R4_s3 (48 elements), or POINTLESS (its only
@@ -990,6 +999,13 @@ full row of R_{k−2} (§34.3z³⁶⁵).
 
 ## 7. Corpora and testers
 
+**§34.3z⁴¹⁷: the generic lattices are distributive.** gen28 and every gl_* lattice except gl_U8_R0_s0 is a ring of sets
+with distinct join-irreducibles (7–8 of them), so F can be encoded by bits "JI p ≤ F(x,y)": brief417/probes/bk417.py
+(stages by upward closure) and verdict417/enc417.py (stages exact, world as HU_1 ∧ R_3 tight). They decide at 72–96 in
+minutes what the order encoding (ej401/ej416) never finished at 72. Sizes: gl_U8_R3_s2 84 (H 8, w 21), gl_U8_R5_s6 92
+(H 8, w 21), gl_U7_R8_s8 96 (H 7, w 25), gl_U8_R6_s7 128 (H 8, w 30), gl_U7_R5_s5 128 (H 7, w 35). Not usable on the
+closure lattices #11/#14/#18 or on gen410, which are non-distributive.
+
 **Generators** are `tight_probe.lattices` in `experiments/amalgamation/tight_probe.py`.
 - `closure n m sd cnt`: a closure system on n points from m random sets, seed sd, cnt lattices.
 - `tall n m sd cnt`: a random maximal chain on n points plus m random sets, meet-closed, so the height is exactly n.
@@ -1146,27 +1162,35 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴¹⁶ (direct round at 72: FlatBelow refuted as stated; the 72-element runs still unfinished)
+## 8. NEXT — after §34.3z⁴¹⁷ (verdict on brief run 65: C1 (world)(2) and FlatGfp(2) hold in two encodings on 72–96)
 
-- §34.3z⁴¹⁶: FlatBelow(2) (brief run 64's next step) is refuted under HU_1 at 72, but by a model with ⊤ ∈ R_2, outside
-  the C1 world; FlatBelow under ⊤ ∉ R_2 is open (gen28 only). The C1 (world) search at 72 has one slice decided (least
-  row ≥ 15, unsat). ARoute / EdgeJoinStage_2 at 72: three slices stopped at ~5.6 h. This round added no rung.
+- §34.3z⁴¹⁷: the generic lattices are distributive, and two Birkhoff encodings (bk417, enc417) decide in minutes what the
+  order encoding never finished. C1 (world)(2), FlatGfp(2), EntryC1(2), AHC1(2), EdgeJoinStage_2(2) and ARoute(2) all
+  have no counterexample at 72 in two encodings; C1 (world) and FlatGfp also at 84, 92, 96. The HU_1-alone mutant has
+  cycle models on every lattice. FlatBelow_TO2, the anchored flat witnesses and ARoute-for-all are refuted (banked).
+  StageTight(2) is the target restated.
 
-Next round: **one more direct round at 72, with finer cubes**, then brief run 65 if it adds no rung:
-1. The C1 (world) search at 72 (ej416b HU1+T3_3 NCCr): slices for least rows 12–14 and 6–11, split further into landing
-   sub-cubes S(q) ∧ LD(q, z) (3–5 per row). A SAT model refutes C1 at k = 2.
-2. FlatBelow_TO2(2) at 72 (LB with HU1+TO2), with the mutant (HU_0, F fixed to `m_ej401_JE2_HU0mut_U7R3`), and a second
-   encoding (cc416 + a TO2 flag) on gen28 and gl_U8_R4_s3.
-3. ARoute(2) / EdgeJoinStage_2(2) at 72 in sub-cubes (owed since §34.3z⁴⁰¹).
-4. EntryC1(2) and AHC1(2) at 72 (owed, not yet run).
+Next round: **direct round on FlatGfp(2)'s open step** (a flat y with a high post-fixed point, not placed relative to
+the cycle):
+1. D2 HingeTopRoute (brief): for some internal edge p → c, T = hingeTop F ⊥ λ_p λ_c (least F(⊥,·)-prefixed point
+   ≥ λ_p ⊔ λ_c) lies below a(y) for a flat y. Bank and samples only so far; build the column (T as a least prefixed point)
+   in both encodings, exact at 72–96, with the all-edges form as the mutant. If it holds it points the proof at
+   `hubHinge_region`.
+2. Ablate FlatGfp's hypothesis: AH_1 only at flat y whose gfp lies above some internal edge join (the D1 form, ARoute
+   for some edge, already holds at 72), and AH_1 only at flat y ≥ some atom below a row of S; mutants as in §2c.
+3. A Lean attempt on the contradiction form: AH_1 makes every a(y), y flat, of height ≤ 3; under HU_1 show some
+   internal edge join has a(·)-cover from R_1 (`highGfp_of_aRoute` is the payoff).
+4. The 128-element lattices (gl_U8_R6_s7, gl_U7_R5_s5) for C1 (world) and FlatGfp, in both encodings, run long.
 
 Owed:
 0. Killed by a worker restart in §34.3z⁴⁰¹: ej401 EdgeJoinStage_2 on gl_U8_R2_s1 (gl_U7_R3_s4: done §34.3z⁴¹⁵); EntryC1 and AHC1 on
-   gl_U8_R2_s1 (ARoute on #18: done in §34.3z⁴⁰², 8993 s).
-1. EntryC1(2) and AHC1(2) on gl_U8_R2_s1, gl_U7_R3_s4 and #18 (two encodings); EdgeJoinStage_2(2) on #14 and on a wider
+   gl_U8_R2_s1 (ARoute on #18: done in §34.3z⁴⁰², 8993 s). (bk417 and enc417 make these cheap on every distributive lattice.)
+1. EntryC1(2) and AHC1(2) on #18 (two encodings; gl_U7_R3_s4 done in §34.3z⁴¹⁷); EdgeJoinStage_2(2) on #14 and on a wider
    generic lattice (gl_U8_R3_s2, 84 elements; gl_U7_R5_s5, 128).
 2. Generic lattices with room at k = 3: every k = 3 rung (MaxDepth, RelUpBand, TopBandH(3), Bridge(3), CycleBridge,
    StageC1(3), FlatLineGap(3)) was decided on #11/#18 only, the kind of corpus that just failed at k = 2.
+   §34.3z⁴¹⁷: bk417 at K = 3 has C1 (world)(3) unsat on 48, 53 and HU_2 ∧ AH_2 unsat on 48, 53, 84, with no mutant run
+   (silent); enc417 is k = 2 only.
 3. A second SAT encoding of each §34.3z⁴⁰¹ refutation is not needed (each is a replayed model), but the triangle models
    (abs401) were found by one search only; a worker abstract search on gen28's shape would show how common they are.
 4. Carried over, moot unless a surviving rung needs them: everything listed as owed under §34.3z³⁷⁵–⁴⁰⁰ (TraceResChange,

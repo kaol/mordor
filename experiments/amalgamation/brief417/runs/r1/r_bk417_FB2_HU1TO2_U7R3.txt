@@ -1,0 +1,8 @@
+bk417 K=2 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=FB2 flags=HU1+TO2 cube=[] neg=[] FIX=False
+  SAT = a cycle set S in which NO internal edge join j has a y in R_1 with y <= j <= a(y) (FlatBelow(2) fails)
+  vars=41112 clauses=630301 build 1.4s
+RESULT FB2 HU1+TO2 cube=[] neg=[]: SAT 15.9s
+  replay: monotone ok; lam = {7: 24, 8: 22, 9: 25, 12: 20, 13: 31, 15: 34, 16: 31, 17: 32} S = [7, 8, 9, 12, 13, 15, 16, 17]
+  replay: every internal edge join avoids the stage ( FB2 )
+  R1 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 25, 29, 30, 33]  maxh R2 = 6  maxh R3 = 7  a(bot) = 0  top in R2: False
+  model -> m_FB2_HU1TO2_U7R3.json

@@ -1,0 +1,4 @@
+bk417 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=CY flags=W cube=[] neg=[] FIX=False
+  SAT = a cycle set S (nonempty, S within X, every member has an out-edge into S) exists under the flags W = EH2+AH2+TK2 (+HU1 by hu_of_world, +AB by aBot_eq_bot_of_cycle_hu2)
+  vars=40056 clauses=288827 build 0.3s
+RESULT CY W cube=[] neg=[]: UNSAT 51.8s

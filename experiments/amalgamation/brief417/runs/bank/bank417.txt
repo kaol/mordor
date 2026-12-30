@@ -1,0 +1,114 @@
+s388_hingeglue_hu0_k2_c722_18.json n=69 notHU1 R3tight=False topR2=True a(bot)=0 J=67(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 13, 28, 29, 30] DescJ=True y*=38 a(y*)=67
+s388_jdb_hu0_k2_c7_18.json n=63 notHU1 R3tight=False topR2=True a(bot)=0 J=53(h4) FlatGfp=True FlatGfpJ=True witJ=[12, 16, 18] DescJ=False y*=19 a(y*)=20
+s388_jtmh_none_k2_c6_3.json n=24 notHU1 R3tight=False topR2=True a(bot)=0 J=21(h5) FlatGfp=True FlatGfpJ=True witJ=[11, 12, 14, 15, 17, 19] DescJ=True y*=2 a(y*)=23
+s388_jtmh_none_k2_c6_6.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=25(h5) FlatGfp=True FlatGfpJ=True witJ=[14, 15, 16, 17, 21, 22] DescJ=False y*=4 a(y*)=0
+s389_rgs_hu0_k2_c718_14.json n=68 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[11, 18, 23, 26, 29, 31] DescJ=True y*=42 a(y*)=67
+s390_ncr_none_k2_c6_2.json n=24 notHU1 R3tight=False topR2=True a(bot)=0 J=18(h4) FlatGfp=True FlatGfpJ=True witJ=[10, 12, 13, 14, 15, 18] DescJ=True y*=18 a(y*)=23
+s390_ncrhub_none_k2_c6_2.json n=24 notHU1 R3tight=False topR2=True a(bot)=0 J=18(h4) FlatGfp=True FlatGfpJ=True witJ=[10, 12, 13, 14, 15, 18] DescJ=True y*=18 a(y*)=23
+s390_rgsh_hu0_k2_c718_14.json n=68 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[12, 23, 26, 29, 31, 32] DescJ=True y*=42 a(y*)=67
+s391_oa1_none_k2_c6_1.json n=25 notHU1 R3tight=False topR2=True a(bot)=0 J=23(h4) FlatGfp=True FlatGfpJ=True witJ=[8, 16, 18, 22, 23] DescJ=True y*=23 a(y*)=24
+s392_runjoin_noht_k2_c6_3.json n=24 notHU1 R3tight=False topR2=True a(bot)=0 J=22(h5) FlatGfp=True FlatGfpJ=True witJ=[11, 14, 15, 16, 18, 19] DescJ=True y*=22 a(y*)=23
+s393_outputq_none_k2_c722_18.json n=69 notHU1 R3tight=False topR2=True a(bot)=0 J=67(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 13, 28, 29, 30] DescJ=True y*=38 a(y*)=67
+s393_outputqj_none_k2_c722_18.json n=69 notHU1 R3tight=False topR2=True a(bot)=0 J=67(h6) FlatGfp=True FlatGfpJ=True witJ=[28, 29, 30, 31, 32, 33] DescJ=True y*=67 a(y*)=68
+s393_planecap_all_none_k2_c718_14.json n=68 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[12, 20, 26, 29, 31, 32] DescJ=True y*=66 a(y*)=67
+s394_fjpl_none_k2_c718_14.json n=68 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[8, 23, 26, 29, 31, 32] DescJ=True y*=66 a(y*)=67
+s394_fjpo_none_k2_c718_14.json n=68 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[26, 29, 31, 32, 34, 36] DescJ=True y*=66 a(y*)=67
+s395_fjoutj_none_k2_c718_14.json n=68 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[16, 26, 29, 31, 32, 37] DescJ=True y*=66 a(y*)=67
+s395_fjprv_none_k2_c718_14.json n=68 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[26, 29, 31, 32, 34, 36] DescJ=True y*=66 a(y*)=67
+s395_hgoth_none_k2_c718_14.json n=68 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[23, 26, 29, 31, 32, 34] DescJ=True y*=66 a(y*)=67
+s396_hgxj_none_k2_c718_14.json n=68 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[15, 26, 29, 31, 32, 34] DescJ=True y*=66 a(y*)=67
+s397_fjnxt_none_k2_abs22.json n=22 notHU1 R3tight=False topR2=True a(bot)=0 J=20(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=20 a(y*)=20
+s397_onehead_none_k2_abs26.json n=26 notHU1 R3tight=False topR2=True a(bot)=0 J=24(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 14, 15, 16] DescJ=True y*=24 a(y*)=24
+s397_planecape_wpc_k2_abs27.json n=27 notHU1 R3tight=False topR2=True a(bot)=0 J=24(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=24 a(y*)=26
+s397_planecape_wpc_k2_abs29.json n=29 notHU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=26 a(y*)=28
+s397_qj_wpc_k2_abs25.json n=25 notHU1 R3tight=False topR2=True a(bot)=0 J=23(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=23 a(y*)=23
+s397_winoutq_none_k2_abs21.json n=21 notHU1 R3tight=False topR2=True a(bot)=0 J=19(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=19 a(y*)=19
+s398_qchain_wpc_k2_abs29.json n=29 notHU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=26 a(y*)=28
+s399_qe_noht_k2_abs24.json n=24 notHU1 R3tight=False topR2=True a(bot)=0 J=19(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=19 a(y*)=23
+s400_qeown_k2_abs24.json n=24 notHU1 R3tight=False topR2=True a(bot)=0 J=19(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=19 a(y*)=23
+s401_cyccover_ht0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=10 a(y*)=27
+s401_dualab_hu1_k2_gen28.json n=28 HU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=10 a(y*)=26
+s401_ejs2_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=False a(bot)=0 J=36(h5) FlatGfp=True FlatGfpJ=False witJ=[] DescJ=False y*=5 a(y*)=4
+s401_ejs2_noworld_k2_U8R4.json n=48 notHU1 R3tight=False topR2=False a(bot)=0 J=24(h4) FlatGfp=True FlatGfpJ=False witJ=[] DescJ=False y*=2 a(y*)=0
+s401_lineroute_hu1to2_k2_gen28.json n=28 HU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10] DescJ=True y*=10 a(y*)=26
+s401_qe_wpc_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 17, 18, 19] DescJ=True y*=26 a(y*)=26
+s401_somefull_wpc_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=26 a(y*)=26
+s401_someheadgapq_wpc_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 16] DescJ=True y*=26 a(y*)=26
+s401_stagec1p_bifixed_k2_gen28.json n=28 HU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=10 a(y*)=26
+s401_stagec1p_k2_U8R4.json n=48 HU1 R3tight=False topR2=False a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[6, 9, 13, 14, 15, 16] DescJ=True y*=16 a(y*)=44
+s401_stagec1p_k2_gen28.json n=28 HU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=10 a(y*)=26
+s401_topbandk_bifixed_k2_gen28.json n=28 HU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=10 a(y*)=26
+s401_topbandk_k2_gen28.json n=28 HU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=10 a(y*)=26
+s401_topbandw_k2_U8R4.json n=48 HU1 R3tight=False topR2=False a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[13, 14, 15, 16, 17, 18] DescJ=True y*=13 a(y*)=39
+s401_trianglereg_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 15, 16] DescJ=True y*=10 a(y*)=26
+s403_chaincross1_hu1_k2_c718_14.json n=68 HU1 R3tight=False topR2=True a(bot)=0 J=67(h7) FlatGfp=True FlatGfpJ=True witJ=[11, 13, 14, 23, 24, 25] DescJ=False y*=6 a(y*)=0
+s403_chaincross_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=False a(bot)=0 J=25(h5) FlatGfp=True FlatGfpJ=True witJ=[15] DescJ=False y*=7 a(y*)=0
+s403_joinpost0j_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=24(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 13, 14, 16] DescJ=False y*=5 a(y*)=0
+s403_joinpost0p_hu0_k2_c7_18.json n=63 notHU1 R3tight=False topR2=True a(bot)=0 J=55(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 12, 24, 25, 26, 27] DescJ=False y*=23 a(y*)=40
+s403_ustage1_hu1_k2_gen28.json n=28 HU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 13, 14, 15, 16] DescJ=True y*=10 a(y*)=27
+s404_flatorbridge_hu1_k2_gen28.json n=28 HU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=10 a(y*)=26
+s404_linej_hu1_k2_gen28.json n=28 HU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 13, 15, 16] DescJ=True y*=10 a(y*)=26
+s404_lineu_hu1_k2_gen28.json n=28 HU1 R3tight=False topR2=False a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 14, 15, 16] DescJ=True y*=10 a(y*)=26
+s404_maxflat_hu1_k2_gen28.json n=28 HU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=True y*=10 a(y*)=27
+s404_ustage2_hu1_k2_U8R4.json n=48 HU1 R3tight=False topR2=False a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[6, 13, 15, 16, 17, 19] DescJ=True y*=16 a(y*)=39
+s405_crossstep2_hu1_k2_U8R4.json n=48 HU1 R3tight=False topR2=False a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[11, 13, 14, 15, 16, 17] DescJ=True y*=13 a(y*)=44
+s405_jflatne_hu0_k2_U8R2.json n=53 notHU1 R3tight=False topR2=True a(bot)=0 J=44(h5) FlatGfp=True FlatGfpJ=True witJ=[7, 9, 10, 14, 16, 17] DescJ=False y*=2 a(y*)=0
+s406_jbridge_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=25(h4) FlatGfp=True FlatGfpJ=True witJ=[13, 16, 18, 21] DescJ=False y*=4 a(y*)=0
+s406_jbt_noworld_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=25(h4) FlatGfp=True FlatGfpJ=True witJ=[5, 13, 16, 18, 21, 25] DescJ=True y*=25 a(y*)=47
+s406_jfp_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=31(h4) FlatGfp=True FlatGfpJ=True witJ=[12, 20, 21, 22] DescJ=False y*=2 a(y*)=0
+s406_jfq_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[4, 10, 11, 12, 13, 14] DescJ=False y*=2 a(y*)=0
+s406_jfr_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=24(h5) FlatGfp=True FlatGfpJ=True witJ=[7, 14, 16] DescJ=False y*=1 a(y*)=1
+s406_jft_noworld_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[13, 14, 15, 16, 17, 18] DescJ=False y*=2 a(y*)=0
+s406_jpu_noworld_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=False y*=2 a(y*)=0
+s407_bjp_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=31(h4) FlatGfp=True FlatGfpJ=True witJ=[12, 20, 21, 22] DescJ=False y*=1 a(y*)=0
+s407_bjp_hu0_k2_down48.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=32(h4) FlatGfp=True FlatGfpJ=True witJ=[11, 17, 19, 22, 27] DescJ=False y*=5 a(y*)=0
+s407_closedcover_hu0_k2_U8R4.json n=48 HU1 R3tight=False topR2=False a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[13, 14, 15, 16, 17, 18] DescJ=True y*=13 a(y*)=39
+s407_jointprefix_hu0_k2_U8R4.json n=48 HU1 R3tight=False topR2=True a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[13, 14, 15, 16, 17, 18] DescJ=True y*=16 a(y*)=47
+s407_jointprefixp_hu0_k2_U8R4.json n=48 HU1 R3tight=False topR2=True a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[8, 13, 14, 15, 16, 17] DescJ=True y*=13 a(y*)=47
+s407_pjp_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=24(h4) FlatGfp=True FlatGfpJ=True witJ=[6, 13, 15, 20] DescJ=False y*=4 a(y*)=0
+s407_tjbcal_hu0_k2_U8R2.json n=53 notHU1 R3tight=False topR2=True a(bot)=0 J=43(h5) FlatGfp=True FlatGfpJ=True witJ=[17, 20, 21, 23, 25, 28] DescJ=True y*=29 a(y*)=52
+s407_tjbcal_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=29(h4) FlatGfp=True FlatGfpJ=True witJ=[12, 17, 18, 19] DescJ=False y*=2 a(y*)=0
+s407_tjbcal_hu0_k2_down48.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=42(h5) FlatGfp=True FlatGfpJ=True witJ=[11, 17, 18, 19, 21, 22] DescJ=False y*=5 a(y*)=0
+s407_topjoin_hu0_k2_down48.json n=48 notHU1 R3tight=False topR2=False a(bot)=0 J=47(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 13, 16, 17, 18] DescJ=True y*=26 a(y*)=44
+s408_zbc_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=26(h6) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 14, 15] DescJ=False y*=5 a(y*)=0
+s408_zbd_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=17(h4) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 13] DescJ=False y*=1 a(y*)=0
+s408_zbi_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=27(h4) FlatGfp=True FlatGfpJ=True witJ=[14, 16, 19] DescJ=False y*=3 a(y*)=0
+s408_zbi_hu0_k2_down48.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=33(h4) FlatGfp=True FlatGfpJ=True witJ=[11, 15, 17, 20, 23, 28] DescJ=False y*=4 a(y*)=0
+s408_zbm_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=23(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 15] DescJ=False y*=1 a(y*)=0
+s408_zbs_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=23(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 15] DescJ=False y*=4 a(y*)=10
+s408_zbu_hu0_k2_down48.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=39(h4) FlatGfp=True FlatGfpJ=True witJ=[16, 22, 23, 26, 30] DescJ=False y*=2 a(y*)=0
+s408_zfc_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=24(h5) FlatGfp=True FlatGfpJ=True witJ=[11, 13, 14] DescJ=False y*=3 a(y*)=0
+s408_zfu_hu0_k2_down48.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=43(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 17, 18, 20, 21, 23] DescJ=True y*=26 a(y*)=47
+s409_zoj_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=25(h5) FlatGfp=True FlatGfpJ=True witJ=[5, 10, 12, 14, 15, 16] DescJ=False y*=7 a(y*)=0
+s409_zol_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=17(h4) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 13] DescJ=False y*=1 a(y*)=0
+s409_zos_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=25(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 12, 14, 15, 16] DescJ=True y*=10 a(y*)=27
+s409_zot_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=31(h4) FlatGfp=True FlatGfpJ=True witJ=[20, 21, 22] DescJ=False y*=2 a(y*)=0
+s409_zot_hu0_k2_down48.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=45(h5) FlatGfp=True FlatGfpJ=True witJ=[18, 19, 20, 25, 26, 29] DescJ=False y*=1 a(y*)=0
+s409_zou_hu0_k2_down48.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=38(h4) FlatGfp=True FlatGfpJ=True witJ=[15, 21, 23, 25] DescJ=False y*=1 a(y*)=0
+s409_zox_hu0_k2_gen28.json n=28 notHU1 R3tight=False topR2=True a(bot)=0 J=23(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 11, 12, 13, 15] DescJ=False y*=1 a(y*)=0
+s410_joutoaf_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[12, 13, 14, 15, 16, 17] DescJ=False y*=2 a(y*)=0
+s410_jouttop_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=27(h4) FlatGfp=True FlatGfpJ=True witJ=[11, 14, 16, 19] DescJ=False y*=1 a(y*)=0
+s410_oafbj_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=34(h5) FlatGfp=True FlatGfpJ=True witJ=[13, 15, 20, 21, 22] DescJ=False y*=9 a(y*)=3
+s411_localoaf_hu0_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=33(h5) FlatGfp=True FlatGfpJ=True witJ=[12, 13, 14, 16, 17, 18] DescJ=False y*=5 a(y*)=14
+s411_nextoaf_hu0_k2_U8R2.json n=53 notHU1 R3tight=False topR2=True a(bot)=0 J=47(h5) FlatGfp=True FlatGfpJ=True witJ=[21, 22, 23, 24, 25, 26] DescJ=False y*=7 a(y*)=0
+s412_alllow_hu0ho_closed_k2_g56.json n=56 notHU1 R3tight=False topR2=True a(bot)=0 J=51(h6) FlatGfp=True FlatGfpJ=True witJ=[16, 26, 29] DescJ=True y*=26 a(y*)=55
+s412_atompj_hu0ho_closed_k2_g56.json n=56 HU1 R3tight=False topR2=True a(bot)=0 J=51(h6) FlatGfp=True FlatGfpJ=True witJ=[26] DescJ=False y*=5 a(y*)=5
+s412_edgecross_hu0ho_closed_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[13, 14, 15, 16, 17, 18] DescJ=True y*=16 a(y*)=47
+s412_pj_hu0ho_closed_k2_g56.json n=56 HU1 R3tight=False topR2=True a(bot)=0 J=51(h6) FlatGfp=True FlatGfpJ=True witJ=[26] DescJ=False y*=5 a(y*)=5
+s412_rowcross_hu0ho_closed_k2_U8R4.json n=48 notHU1 R3tight=False topR2=True a(bot)=0 J=39(h6) FlatGfp=True FlatGfpJ=True witJ=[13, 14, 15, 16, 17, 18] DescJ=True y*=16 a(y*)=47
+s412_rowfloor_open_hu0ho_k2_g56.json n=56 HU1 R3tight=False topR2=True a(bot)=0 J=51(h6) FlatGfp=True FlatGfpJ=True witJ=[22, 27] DescJ=True y*=22 a(y*)=55
+s413_rowfloor_hotop_closed_k2_g56.json n=56 notHU1 R3tight=False topR2=True a(bot)=0 J=46(h5) FlatGfp=True FlatGfpJ=True witJ=[6, 19, 20] DescJ=False y*=1 a(y*)=1
+s414_adjfloor_honb_k2_g56.json n=56 notHU1 R3tight=False topR2=True a(bot)=0 J=48(h5) FlatGfp=True FlatGfpJ=True witJ=[7, 22, 23] DescJ=False y*=3 a(y*)=15
+s414_edgefloor_oaf_hoco_k2_g56.json n=56 notHU1 R3tight=False topR2=True a(bot)=0 J=48(h5) FlatGfp=True FlatGfpJ=True witJ=[10, 23, 26] DescJ=False y*=5 a(y*)=15
+s414_edgefloor_oaf_k2_g56.json n=56 notHU1 R3tight=False topR2=True a(bot)=0 J=48(h5) FlatGfp=True FlatGfpJ=True witJ=[7, 22, 23] DescJ=False y*=3 a(y*)=15
+s415_bj_hu0ho_closed_k2_U7R3.json n=72 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[6, 12, 14, 15, 18, 19] DescJ=True y*=24 a(y*)=71
+s415_bj_hu1_closed_k2_U7R3.json n=72 HU1 R3tight=False topR2=True a(bot)=0 J=70(h6) FlatGfp=True FlatGfpJ=True witJ=[15, 22, 24, 25, 26, 27] DescJ=True y*=27 a(y*)=71
+s415_chaincross_hu1_closed_k2_U7R3.json n=72 HU1 R3tight=False topR2=False a(bot)=0 J=67(h6) FlatGfp=True FlatGfpJ=True witJ=[6, 18, 19, 22, 26, 30] DescJ=True y*=33 a(y*)=51
+s415_jbridge_hu1_closed_k2_U7R3.json n=72 HU1 R3tight=False topR2=True a(bot)=0 J=70(h6) FlatGfp=True FlatGfpJ=True witJ=[7, 15, 22, 23, 24, 25] DescJ=True y*=27 a(y*)=71
+s415_joinstage2_hu0ho_closed_k2_U7R3.json n=72 notHU1 R3tight=False topR2=False a(bot)=0 J=69(h6) FlatGfp=True FlatGfpJ=True witJ=[9, 20, 32] DescJ=False y*=3 a(y*)=0
+s415_joinstage2_hu1_closed_k2_U7R3.json n=72 HU1 R3tight=False topR2=False a(bot)=0 J=70(h6) FlatGfp=True FlatGfpJ=True witJ=[23] DescJ=False y*=2 a(y*)=0
+s415_jout_hu0ho_closed_k2_U7R3.json n=72 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[6, 12, 14, 15, 18, 19] DescJ=True y*=24 a(y*)=71
+s415_lowreach_hu0ho_closed_k2_U7R3.json n=72 notHU1 R3tight=False topR2=True a(bot)=0 J=66(h6) FlatGfp=True FlatGfpJ=True witJ=[15, 24, 27, 30] DescJ=True y*=24 a(y*)=71
+s415_reachht_hu0hohtj_closed_k2_U7R3.json n=72 notHU1 R3tight=False topR2=True a(bot)=0 J=69(h6) FlatGfp=True FlatGfpJ=True witJ=[27] DescJ=True y*=27 a(y*)=71
+s416_lineroute_hu1_k2_U7R3.json n=72 HU1 R3tight=False topR2=True a(bot)=0 J=71(h7) FlatGfp=True FlatGfpJ=True witJ=[25, 27] DescJ=False y*=4 a(y*)=0
+SUMMARY models with stored S: 113  in HU_1 world with a cycle set: 27  failures: FlatGfp 0 FlatGfpJ 0 DescJ 5

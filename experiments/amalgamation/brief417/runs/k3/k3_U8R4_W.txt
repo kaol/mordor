@@ -1,0 +1,2 @@
+RESULT CY W cube=[] neg=[]: UNSAT 3.1s
+RESULT CY Wbare cube=[] neg=[]: UNSAT 3.5s

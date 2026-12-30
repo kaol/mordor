@@ -2644,5 +2644,68 @@
   "source": "direct416/ej416.py LB (order encoding, cube S(6)), replayed by vrf416",
   "statement": "refutes FlatBelow(2) (brief run 64's next step, not §34.3z⁴⁰¹'s LineRoute) and LB: some internal edge join j has a flat / R_1 point y <= j <= a(y) under HU1 at 72: closed S = [6,7,8,10,11,12,13,17], no edge has such a y; a(⊥) = ⊥, R_1 = flat set. Degenerate: flat 25, 27 have a = ⊤, so ⊤ ∈ R_2 = L; ARoute and EdgeJoinStage_2 hold trivially; R_3 not tight (outside the C1 world)",
   "world": "HU1 (HU0), monotone, distributive 72-element lattice gl_U7_R3_s4"
+ },
+ {
+  "file": "s417_arouteall_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁷",
+  "source": "brief417/cex/aroute_alledges_hu1_k2_U7R3.json (bk417), replayed by verdict417/vrf417w.py",
+  "statement": "ARoute-for-all(2): every internal edge join of a cycle set lies in R_1 ∪ ↓a(R_1); refuted (an escaping edge)",
+  "world": "HU_1"
+ },
+ {
+  "file": "s417_arouteall_closed_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁷",
+  "source": "brief417/cex/aroute_alledges_closed_hu1_k2_U7R3.json (bk417), replayed by verdict417/vrf417w.py",
+  "statement": "ARoute-for-all on closed cycles(2): every internal edge on a directed cycle of S has its join in R_1 ∪ ↓a(R_1); refuted (edge 16→17)",
+  "world": "HU_1"
+ },
+ {
+  "file": "s417_flatbelow_to2_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁷",
+  "source": "brief417/cex/flatbelow_hu1to2_k2_U7R3.json (bk417), replayed by verdict417/vrf417w.py",
+  "statement": "FlatBelow_TO2(2): under ⊤ ∉ R_2 some internal edge join j has a flat y with y ≤ j ≤ a(y); refuted",
+  "world": "HU_1 ∧ ⊤ ∉ R_2"
+ },
+ {
+  "file": "s417_flatbelow_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁷",
+  "source": "brief417/cex/flatbelow_hu1_k2_U7R3.json (bk417), replayed by verdict417/vrf417w.py",
+  "statement": "FlatBelow(2) as stated (second model; ⊤ ∈ R_2)",
+  "world": "HU_1"
+ },
+ {
+  "file": "s417_flatgfpj_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁷",
+  "source": "brief417/cex/flatgfpJ_hu1_k2_U7R3.json (bk417), replayed by verdict417/vrf417w.py",
+  "statement": "FlatGfpJ(2): some flat y ≤ J (join of the lines of S) has h(a y) ≥ 4; refuted",
+  "world": "HU_1"
+ },
+ {
+  "file": "s417_flatgfpj_to2_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁷",
+  "source": "brief417/cex/flatgfpJ_hu1to2_k2_U7R3.json (bk417), replayed by verdict417/vrf417w.py",
+  "statement": "FlatGfpJ(2) under ⊤ ∉ R_2; refuted",
+  "world": "HU_1 ∧ ⊤ ∉ R_2"
+ },
+ {
+  "file": "s417_flatcap_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁷",
+  "source": "brief417/cex/flatcap_hu1_k2_U7R3.json (bk417), replayed by verdict417/vrf417w.py",
+  "statement": "FlatCap(2): some flat y above two distinct rows of S has h(a y) ≥ 4; refuted",
+  "world": "HU_1"
+ },
+ {
+  "file": "s417_flatcapjoin_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁷",
+  "source": "brief417/cex/flatcapjoin_hu1_k2_U7R3.json (bk417), replayed by verdict417/vrf417w.py",
+  "statement": "FlatCap-join(2): some flat y = c ⊔ e (c ≠ e in S) has h(a y) ≥ 4; refuted",
+  "world": "HU_1"
+ },
+ {
+  "file": "s417_flatcapjoin_to2_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁷",
+  "source": "brief417/cex/flatcapjoin_hu1to2_k2_U7R3.json (bk417), replayed by verdict417/vrf417w.py",
+  "statement": "FlatCap-join(2) under ⊤ ∉ R_2; refuted",
+  "world": "HU_1 ∧ ⊤ ∉ R_2"
  }
 ]

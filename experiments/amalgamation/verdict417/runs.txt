@@ -1,0 +1,35 @@
+§34.3z⁴¹⁷ verdict round on brief run 65 (brief417). Worker's runs.
+
+Tester: enc417.py (worker's second distributive encoding, written from the statements; shares no code with
+brief417/probes/bk417.py). Differences from bk417: stages are encoded EXACTLY (both directions: r[j][y] iff
+r[j-1][y] or some x in r[j-1] with y <= a(x) or F(x,y) <= x), lines by a frozen descent with one-hot selectors
+(D[q][i+1] = F(q, D[q][i]) while high, frozen once low; lam_q = D[q][H-2]), the world written literally as
+HU1 + EH3 (R_3 of height <= 3) rather than bk417's EH2+AH2+TK2. Every SAT model is replayed by vrf416/vrf405
+(brute force) and the encoded stages are checked equal to the brute-force stages.
+Replay of brief417's counterexamples: vrf417w.py (worker's brute force on vrf405.load).
+Solver: CaDiCaL 1.9.5 (pysat 'cd19').
+
+Calibration, gen28 (all agree with bk417 and the frontier):
+  CY SAT; HU1 SAT; HU1+EH3 (C1 world) UNSAT 1.0 s; HU1+AH1 (FlatGfp) UNSAT 0.7 s; EH2 (EntryC1) UNSAT 0.7 s;
+  TK2+AH2 (AHC1) UNSAT 1.1 s; TK2 SAT; AH1 SAT; HU1+EJS2 UNSAT; HU1+AR2 UNSAT; EJS2 (no world) UNSAT; AR2 (no world) SAT;
+  HU1+TO3 UNSAT.
+
+gl_U7_R3_s4 (72):
+  HU1+EH3  C1 (world)        UNSAT 153.6 s    (bk417 W 51.8 s)
+  HU1+AH1  FlatGfp(2)        UNSAT  62.4 s    (bk417 44.7 s)
+  EH2      EntryC1(2)        UNSAT 107.8 s    (bk417 35.3 s)
+  TK2+AH2  AHC1(2)           UNSAT 136.3 s    (bk417 89.8 s)
+  HU1+EJS2 EdgeJoinStage_2   UNSAT  96.3 s    (bk417 179.4 s)
+  HU1+AR2  ARoute(2)         UNSAT  88.7 s    (bk417 116.2 s)
+  mutants: HU1 SAT 6.9 s (S=[6,8,9,10,12,13,14,17]); TK2 SAT 12.1 s; AH1 SAT 4.9 s; each replay ok (stages exact)
+
+gl_U8_R3_s2 (84):  HU1+EH3 UNSAT 2989.2 s; HU1+AH1 UNSAT 656.9 s; mutant HU1 SAT 7.8 s, replay ok
+gl_U8_R5_s6 (92):  HU1+EH3 UNSAT 4098.1 s; HU1+AH1 UNSAT 1438.2 s; mutant HU1 SAT 29.8 s, replay ok
+gl_U7_R8_s8 (96):  HU1+EH3 UNSAT 5591.8 s; HU1+AH1 UNSAT 2014.4 s; mutant HU1 SAT 22.2 s (11 rows), replay ok
+gl_U8_R6_s7 (128): mutant HU1 SAT 59.3 s (10 rows), replay ok; HU1+EH3 stopped unfinished at 2 h 32 min, HU1+AH1 stopped
+  unfinished at 1 h 33 min (r_enc_*_U8R6_stopped.txt): not decided
+gl_U8_R3_s2 (84), enc417 only: HU1+EJS2 (EdgeJoinStage_2) UNSAT 1713.4 s; HU1+AR2 (ARoute) UNSAT 2104.2 s
+TopBandW form, gl_U7_R3_s4: HU1+TO3 UNSAT 132.5 s (bk417 52.5 s): two encodings, so R_3 = L in every HU_1 cycle model at 72.
+
+brief417 cex/ (9 models) replayed by vrf417w.py: every model has HU_1, S a cycle set, a(bot) = bot, R_3 = L, AH_1
+false, and its claimed failure (FB2, JAA, JAC, AHP1, AHQ1, AHJ1, and TO2 where claimed) holds.

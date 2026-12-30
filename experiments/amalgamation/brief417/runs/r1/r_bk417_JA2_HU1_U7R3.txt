@@ -1,0 +1,4 @@
+bk417 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=JA2 flags=HU1 cube=[] neg=[] FIX=False
+  SAT = a cycle set S in which NO internal edge join lies in R_1 or below a(y), y in R_1 (ARoute(2) fails)
+  vars=41112 clauses=630300 build 2.3s
+RESULT JA2 HU1 cube=[] neg=[]: UNSAT 116.2s

@@ -2637,5 +2637,12 @@
   "source": "brief415 desc415 NRH (exact SAT 94.2 s, E6); brief lr415; worker vrf415w (world only)",
   "statement": "Refutes ReachHT(2) with HT on B ≤ J, BJ true",
   "world": "HU_0 ∧ HO, k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive), edge-meet HT on columns ≤ J"
+ },
+ {
+  "file": "s416_lineroute_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁶",
+  "source": "direct416/ej416.py LB (order encoding, cube S(6)), replayed by vrf416",
+  "statement": "refutes FlatBelow(2) (brief run 64's next step, not §34.3z⁴⁰¹'s LineRoute) and LB: some internal edge join j has a flat / R_1 point y <= j <= a(y) under HU1 at 72: closed S = [6,7,8,10,11,12,13,17], no edge has such a y; a(⊥) = ⊥, R_1 = flat set. Degenerate: flat 25, 27 have a = ⊤, so ⊤ ∈ R_2 = L; ARoute and EdgeJoinStage_2 hold trivially; R_3 not tight (outside the C1 world)",
+  "world": "HU1 (HU0), monotone, distributive 72-element lattice gl_U7_R3_s4"
  }
 ]

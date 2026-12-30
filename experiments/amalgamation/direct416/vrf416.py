@@ -1,8 +1,8 @@
-"""§34.3z⁴¹⁶ independent replay for the LB / LineRoute / ARoute models (stages and lines from vrf405.load, statements
+"""§34.3z⁴¹⁶ independent replay for the LB / FlatBelow / ARoute models (stages and lines from vrf405.load, statements
 from their definitions): for every internal edge c -> e of S (e != c, e <= lam_c, lam_e != lam_c) with join j:
   LB-witness  = some x ∈ R_1 with x <= j <= a(x)           (LB SAT needs none at every edge)
   JA2-witness = j ∈ R_1, or some x ∈ R_1 with j <= a(x)      (ARoute)
-  LR-witness  = some flat y (F(⊥,y) = ⊥) with y <= j <= a(y)  (brief run 64's LineRoute shape)
+  LR-witness  = some flat y (F(⊥,y) = ⊥) with y <= j <= a(y)  (FlatBelow(2), brief run 64's shape)
   EJ2         = j ∈ R_2                                       (EdgeJoinStage_2 at that edge)
 Also: lattice, monotonicity, HU_0/HU_1, S successor-closed, a(⊥), R_1 = flat set?, R_3 tight (h <= 3 on R_3)."""
 import json, sys

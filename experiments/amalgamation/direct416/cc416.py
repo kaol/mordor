@@ -1,6 +1,6 @@
 """§34.3z⁴¹⁶ (direct) cc416.py = direct402/cc8c.py (one-hot F) + (worker, from the statements):
   * column LB: SAT = a nonempty successor-closed S of height-k rows in which NO internal edge c -> e has x ∈ R_1 with
-    x <= λ_c ⊔ λ_e <= a(x) (ARoute below the join; under a(⊥) = ⊥ R_1 is the flat set: brief run 64's LineRoute shape).
+    x <= λ_c ⊔ λ_e <= a(x) (ARoute below the join; under a(⊥) = ⊥ R_1 is the flat set: brief run 64's FlatBelow(2) shape).
   * cube split (environment): CUBE=q1,q2,.. solves with S(q) assumed for each row in turn, adding ¬S(q) after each unsat
     cube; NEG=x1,.. assumes ¬S(x) throughout. Slices by least row of S partition the search exactly.
 """

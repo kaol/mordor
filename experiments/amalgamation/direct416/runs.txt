@@ -6,11 +6,12 @@ Testers (worker, written from the statements):
             throughout; slice i = rows R_i with '~' = all earlier rows, so the slices partition the search exactly.
   ej416b.py = ej416 + '^' landing sub-cubes S(q) ∧ LD(q,z) (exact partition; unused so far).
   cc416.py  = direct402/cc8c.py (one-hot F) + column LB + CUBE/NEG environment split.
-  vrf416.py = independent replay: per internal edge, the LB / JA2 / LineRoute / EJ2 witnesses; lattice, monotone, HU, S closed,
+  vrf416.py = independent replay: per internal edge, the LB / JA2 / FlatBelow (key LR) / EJ2 witnesses; lattice, monotone, HU, S closed,
             a(⊥), R_1 = flat?, R_3 tight.
 Columns (SAT meaning):
   LB   SAT = a nonempty successor-closed S of height-2 rows with NO internal edge c -> e having x ∈ R_1, x <= λ_c ⊔ λ_e <= a(x).
-       Under a(⊥) = ⊥, R_1 = flat set, so LB SAT refutes brief run 64's LineRoute shape (some edge join below a(y), flat y <= join).
+       Under a(⊥) = ⊥, R_1 = flat set, so LB SAT refutes FlatBelow(2), brief run 64's suggested next step (some edge join
+       j with a flat y, y <= j <= a(y)); named FlatBelow here to keep it apart from §34.3z⁴⁰¹'s LineRoute(2) (own line / lower cell).
   JA2  SAT = such an S with no internal edge join in ↓(R_1 ∪ a(R_1)) (ARoute(2) fails). ARoute ⟹ EdgeJoinStage_2 by
        mem_succ_of_a, so JA2 unsat also settles EdgeJoinStage_2 on that lattice in this encoding.
   NCCr SAT = some cycle (nonempty successor-closed S); with world HU1+T3_3 a SAT model refutes C1 (world).
@@ -22,11 +23,23 @@ gen28 cube-split check: '@6..11+~0' and '^' sub-cubes reproduce the whole-search
   rows 15-17   unsat (S(15) 1647 s, S(16) 50 s, S(17) 0 s)                         r_ej416_LB_HU1_U7R3_c15_16_17.txt
   rows 6-8     SAT at cube S(6), 12883 s, replay ok, S = [6,7,8,10,11,12,13,17]      r_ej416_LB_HU1_U7R3_c6_7_8.txt
   rows 9-11, 12-14  stopped as moot after the SAT (~3.6 h)                             r_ej416_LB_HU1_U7R3_c*_stopped.txt
-  vrf416 on the model: lattice, monotone, HU0, HU1, S closed, a(⊥) = ⊥, R_1 = flat set; no edge has an LB or LineRoute
-  witness: LineRoute(2) and LB are REFUTED under HU1 at 72. But a(25) = a(27) = ⊤ for flat 25, 27 (TA1 fails), so ⊤ ∈ R_2,
+  vrf416 on the model: lattice, monotone, HU0, HU1, S closed, a(⊥) = ⊥, R_1 = flat set; no edge has an LB or FlatBelow
+  witness: FlatBelow(2) and LB are REFUTED under HU1 at 72. But a(25) = a(27) = ⊤ for flat 25, 27 (TA1 fails), so ⊤ ∈ R_2,
   R_2 = L, every edge join is in R_2 and below a(25): ARoute and EdgeJoinStage_2 hold trivially, R_3 is not tight, the model is
-  outside the C1 world. The refutation is of the unconditional LineRoute only; LineRoute under ⊤ ∉ R_2 (TO2) is open.
+  outside the C1 world. The refutation is of the unconditional FlatBelow only; FlatBelow under ⊤ ∉ R_2 (TO2) is open (gen28: unsat).
   Mutant / power: LB and JA2 SAT under HU0 with F fixed to m_ej401_JE2_HU0mut_U7R3 (30 s).
 
 72, C1 (world) search, NCCr under HU1+T3_3 (ej416 slices):
   rows 15-17   unsat (S(15) 2968 s, S(16) 100 s, S(17) 0 s)                        r_ej416_C1_HU1T33_U7R3_c15_16_17.txt
+  rows 12-14   stopped unfinished at 7.9 h (cube S(12) never returned)              r_ej416_C1_HU1T33_U7R3_c12_13_14_stopped.txt
+  rows 6-11    not started.
+
+72, ARoute (JA2) under HU1 (ej416 slices):
+  rows 6-8, 9-11, 12-17  stopped unfinished at 5.6 h / 5.5 h / 5.6 h (no cube returned)  r_ej416_JA2_HU1_U7R3_c*_stopped.txt
+  (the first 9-11 launch lost its worker to an out-of-memory kill: the two stopped LB slices had left their worker processes
+  running because only the parents were killed; relaunched, r_ej416_JA2_HU1_U7R3_c9_10_11_oomkilled.txt is the dead launch.)
+
+Owed (unchanged from §415 except FlatBelow): EdgeJoinStage_2 / ARoute at 72 (any encoding), the C1 (world) search at 72
+(slices for rows 6-14), EntryC1 and AHC1 at 72, FlatBelow under TO2 (LB with HU1+TO2; gen28 unsat, 72 not run), the
+one-hot cc416 at 72 (not run). The least-row slices 15-17 finish in under an hour; the slices with small least row do not,
+so the next split is ej416b's landing sub-cubes, or a faster encoding.

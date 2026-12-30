@@ -5,7 +5,7 @@
     the slices together are exactly the least-row partition of the search, so the column is UNSAT iff every slice is.
   * column LB (ARoute below the join): SAT = a nonempty successor-closed S of height-2 rows in which NO internal edge
     c -> e has an x ∈ R_1 with x <= λ_c ⊔ λ_e <= a(x). Under a(⊥) = ⊥, R_1 = the flat elements, so LB refutes brief run
-    64's LineRoute shape "some edge join lies below a(y) for a flat y <= the join". One-directional encoding as JA2
+    64's FlatBelow(2) shape "some edge join lies below a(y) for a flat y <= the join". One-directional encoding as JA2
     (R(1,·) and Q(x,·) forced true by membership / post-fixed points), so UNSAT is sound; SAT is replayed exactly.
 """
 """§34.3z⁴⁰¹ ej401b.py = ej401.py + LineRoute columns LRa / LRb / LR (HU world as given):

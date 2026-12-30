@@ -1,0 +1,32 @@
+§34.3z⁴¹⁶ direct round: the routes that survive at 72 (gl_U7_R3_s4, distributive, 72 elements, 12 height-2 rows 6..17).
+
+Testers (worker, written from the statements):
+  ej416.py  = verdict401/ej401b.py (order encoding) + column LB + cube split by least row of S:
+            '@q1,..' assumes S(q) for each listed row in turn (adding ¬S(q) after each unsat cube), '~x1,..' assumes ¬S(x)
+            throughout; slice i = rows R_i with '~' = all earlier rows, so the slices partition the search exactly.
+  ej416b.py = ej416 + '^' landing sub-cubes S(q) ∧ LD(q,z) (exact partition; unused so far).
+  cc416.py  = direct402/cc8c.py (one-hot F) + column LB + CUBE/NEG environment split.
+  vrf416.py = independent replay: per internal edge, the LB / JA2 / LineRoute / EJ2 witnesses; lattice, monotone, HU, S closed,
+            a(⊥), R_1 = flat?, R_3 tight.
+Columns (SAT meaning):
+  LB   SAT = a nonempty successor-closed S of height-2 rows with NO internal edge c -> e having x ∈ R_1, x <= λ_c ⊔ λ_e <= a(x).
+       Under a(⊥) = ⊥, R_1 = flat set, so LB SAT refutes brief run 64's LineRoute shape (some edge join below a(y), flat y <= join).
+  JA2  SAT = such an S with no internal edge join in ↓(R_1 ∪ a(R_1)) (ARoute(2) fails). ARoute ⟹ EdgeJoinStage_2 by
+       mem_succ_of_a, so JA2 unsat also settles EdgeJoinStage_2 on that lattice in this encoding.
+  NCCr SAT = some cycle (nonempty successor-closed S); with world HU1+T3_3 a SAT model refutes C1 (world).
+
+gen28 smoke (both encodings agree): LB, JA2 SAT with no world; unsat under HU1 (ej416 37 s, cc416 197 s); unsat under HU1+TO2.
+gen28 cube-split check: '@6..11+~0' and '^' sub-cubes reproduce the whole-search answers.
+
+72, LB under HU1 (ej416, four slices by least row):
+  rows 15-17   unsat (S(15) 1647 s, S(16) 50 s, S(17) 0 s)                         r_ej416_LB_HU1_U7R3_c15_16_17.txt
+  rows 6-8     SAT at cube S(6), 12883 s, replay ok, S = [6,7,8,10,11,12,13,17]      r_ej416_LB_HU1_U7R3_c6_7_8.txt
+  rows 9-11, 12-14  stopped as moot after the SAT (~3.6 h)                             r_ej416_LB_HU1_U7R3_c*_stopped.txt
+  vrf416 on the model: lattice, monotone, HU0, HU1, S closed, a(⊥) = ⊥, R_1 = flat set; no edge has an LB or LineRoute
+  witness: LineRoute(2) and LB are REFUTED under HU1 at 72. But a(25) = a(27) = ⊤ for flat 25, 27 (TA1 fails), so ⊤ ∈ R_2,
+  R_2 = L, every edge join is in R_2 and below a(25): ARoute and EdgeJoinStage_2 hold trivially, R_3 is not tight, the model is
+  outside the C1 world. The refutation is of the unconditional LineRoute only; LineRoute under ⊤ ∉ R_2 (TO2) is open.
+  Mutant / power: LB and JA2 SAT under HU0 with F fixed to m_ej401_JE2_HU0mut_U7R3 (30 s).
+
+72, C1 (world) search, NCCr under HU1+T3_3 (ej416 slices):
+  rows 15-17   unsat (S(15) 2968 s, S(16) 100 s, S(17) 0 s)                        r_ej416_C1_HU1T33_U7R3_c15_16_17.txt

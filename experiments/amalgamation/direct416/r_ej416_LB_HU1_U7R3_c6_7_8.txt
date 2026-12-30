@@ -1,0 +1,7 @@
+k 2 cols ['LB'] corpus ['file', 'gl_U7_R3_s4.json']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    cube S(6): SAT 12883s
+    LB replay ok: S=[6, 7, 8, 10, 11, 12, 13, 17]
+  [H1=HU1+@6,7,8] #0 n=72 H=7 w=18 LB:SAT(X=[] sinks=[] good=[]) 12914s
+TOTAL {('H1', 'LB', 'SAT'): 1}

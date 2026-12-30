@@ -2574,5 +2574,68 @@
   "source": "direct414 desc414b NEF, flags HU0,JNT,CLOSED,OAF (exact, SAT 126.5 s); vrf414, vrf412",
   "statement": "Refutes EdgeFloor(2) under OAF alone (no outputs imposed): OAF holds, outputs fail at (8→9, t=1) and (10→8, t=1); EdgeFloor fails at rows 14, 15",
   "world": "HU_0, k = 2, S closed, J ≠ ⊤, sm_U7_R2_s13 (56 elements)"
+ },
+ {
+  "file": "s415_bj_hu1_closed_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁵",
+  "source": "brief415 enc415 NBJ, FIXDESC=E9 (exact SAT); worker vrf415w (vrf405, vrf410, vrf412) + monotonicity",
+  "statement": "Refutes the target HingeOut-BJ_closed(2) at J ≠ ⊤, and BJ(2), EdgeBJ(2), JoinPost0(2), JoinPost0_tr(2), FlatCross(2), HingeJOut(2), all under HU_1: J = 70, x = 69 with F(69,J) ≤ 69, J ≰ 69; chain [0,27,69]; only JOut failure (16→14, t=4), hingeTop ≰ J; R_3 = L; also EdgeFlatCross(2) (HU_1 gives edge-meet HT; chain point 69 not flat, J ≰ 69)",
+  "world": "HU_1 (so HU_0, trace/edge HT, HO, OAF), k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive)"
+ },
+ {
+  "file": "s415_bj_hu0ho_closed_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁵",
+  "source": "brief415 enc415 NBJ, FIXDESC=R5 (exact SAT); worker vrf415w",
+  "statement": "Refutes HingeOut-BJ_closed(2) at J ≠ ⊤ under HU_0 ∧ HO (HU_1 fails): BJ fails, JOut fails at (13→16, t=5)",
+  "world": "HU_0 ∧ HO, k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive)"
+ },
+ {
+  "file": "s415_jout_hu0ho_closed_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁵",
+  "source": "brief415 enc415 NJOUT, FIXDESC=R5 (exact SAT); worker vrf415w",
+  "statement": "Refutes HingeJOut(2) under HU_0 ∧ HO with BJ true: JOut fails at (13→16, t=5)",
+  "world": "HU_0 ∧ HO, k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive)"
+ },
+ {
+  "file": "s415_jbridge_hu1_closed_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁵",
+  "source": "brief415 enc415 NJB, FIXDESC=E9fix (exact SAT); worker vrf415w",
+  "statement": "Refutes TraceJBridge(2) and JBridge(2) under HU_1: no flat y with J ≤ F(y,J); BJ, J ∈ R_2 hold; also refutes JoinPost(2) (J ≰ F(u,J), u = F(⊥,⊤)) under HU_1 (worker vrf405 check)",
+  "world": "HU_1 (so HU_0, trace/edge HT, HO, OAF), k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive)"
+ },
+ {
+  "file": "s415_joinstage2_hu1_closed_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁵",
+  "source": "brief415 enc415 NGB (exact SAT 223.8 s, G6); worker vrf415w",
+  "statement": "Refutes JoinStage₂(2) (= GfpBridge(2)) under HU_1: J = 70 ∉ R_2, ⊤ ∉ R_2, R_3 = L; every internal edge join lies in R_2; also refutes PJ(2) (F(⊥,J) = 41 ≰ J), JFlat≠⊤(2) and JFlat_tr(2) (p = 41, F(⊥,p) ≠ ⊥) under HU_1 (worker vrf405 check)",
+  "world": "HU_1 (so HU_0, trace/edge HT, HO, OAF), k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive)"
+ },
+ {
+  "file": "s415_joinstage2_hu0ho_closed_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁵",
+  "source": "brief415 enc415 NGB (exact SAT 837.1 s, G3); worker vrf415w",
+  "statement": "Refutes JoinStage₂(2) / GfpBridge(2) under HU_0 ∧ HO: J ∉ R_2, ⊤ ∉ R_2",
+  "world": "HU_0 ∧ HO, k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive)"
+ },
+ {
+  "file": "s415_chaincross_hu1_closed_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁵",
+  "source": "brief415 enc415 NCC (exact SAT 645.9 s, C1); worker vrf415w",
+  "statement": "Refutes ChainCross_2(2) under HU_1: J = 67, chain [0,33,68,71], 68 ∉ R_2 and J ≰ 68; every internal edge join in R_2; R_3 = L",
+  "world": "HU_1 (so HU_0, trace/edge HT, HO, OAF), k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive), a(⊥) = ⊥"
+ },
+ {
+  "file": "s415_lowreach_hu0ho_closed_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁵",
+  "source": "brief415 desc415 NLR (exact SAT 48.7 s, R5); brief lr415; worker vrf415w (world only)",
+  "statement": "Refutes LowReach(2) (brief descent normal form of BJ) with BJ true",
+  "world": "HU_0 ∧ HO, k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive)"
+ },
+ {
+  "file": "s415_reachht_hu0hohtj_closed_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁵",
+  "source": "brief415 desc415 NRH (exact SAT 94.2 s, E6); brief lr415; worker vrf415w (world only)",
+  "statement": "Refutes ReachHT(2) with HT on B ≤ J, BJ true",
+  "world": "HU_0 ∧ HO, k = 2, S closed, J ≠ ⊤ a coatom, gl_U7_R3_s4 (72 elements, H 7, distributive), edge-meet HT on columns ≤ J"
  }
 ]

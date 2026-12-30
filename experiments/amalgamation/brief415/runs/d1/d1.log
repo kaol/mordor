@@ -1,0 +1,4 @@
+# enc410 gl_U7_R3_s4.json n=72 H=7 flags=['ABOT', 'HU0', 'HU1'] column=NEJ
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes EdgeJoinStage_2 (every edge of S has its line join outside R_2; needs ABOT)
+# vars=973190 clauses=21793741
+RESULT UNSAT (NEJ, flags ['ABOT', 'HU0', 'HU1']) 8797.3s

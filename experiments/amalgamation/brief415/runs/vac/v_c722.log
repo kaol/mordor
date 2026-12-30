@@ -1,0 +1,5 @@
+# desc412 c722_18.json n=69 H=7 |U|=7 union-closed=False flags=['CLOSED', 'HO', 'HU0', 'JNT'] column=NONE
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT = the world has a model (vacuity check)
+# vars=1148611 clauses=4651418
+RESULT SAT (NONE, flags ['CLOSED', 'HO', 'HU0', 'JNT']) 113.6s S=[8, 11, 12, 15, 20, 21] descents={8: [68, 63, 52, 28], 11: [68, 64, 55, 37], 12: [68, 67, 62, 29], 15: [68, 67, 63, 54, 30], 20: [68, 67, 64, 55, 41], 21: [68, 67, 63, 56, 40]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 67, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'AP': True, 'RF_bad': [], 'EF_bad': [], 'AF_bad': [], 'PHub_bad': [], 'ECJ_bad': [], 'OAF': True, 'BJ': True, 'dist': None, 'LR': {'NLR': [], 'NLRz': [], 'NLRm': [], 'EY': 51}, 'HOd': True, 'csel': [], 'HOr': [None]}
+REPLAY OK

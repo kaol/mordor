@@ -1,0 +1,5 @@
+# enc410 gl_U7_R3_s4.json n=72 H=7 flags=['ABOT', 'HU0'] column=NEJ
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes EdgeJoinStage_2 (every edge of S has its line join outside R_2; needs ABOT)
+# vars=973190 clauses=21793610
+RESULT SAT (NEJ, flags ['ABOT', 'HU0']) 87.9s S=[10, 16, 17] replay={'S_ok': True, 'J': 49, 'hJ': 4, 'top': 71, 'HU0': True, 'HO': False, 'HOU': False, 'bJ': 71, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': False, 'JB': [], 'GB': [], 'aBot': True, 'topR2': False, 'chain': [0, 13, 71], 'CC2': True, 'JinR2': False, 'JinR3': True, 'EJ2': [], 'change_edges': [], 'edges': [(10, 17), (16, 10), (17, 16)], 'lines': {10: 28, 16: 27, 17: 35}, 'EC_bad': [(10, 17, 5), (16, 10, 5), (17, 16, 5)], 'RC': False, 'ECJ_bad': [(10, 17, 5), (16, 10, 5), (17, 16, 5)], 'AP': False, 'lm412_HO': False, 'lm412_HU0': True, 'lm412_AllLow': False, 'lm412_PJ': False}
+REPLAY OK

@@ -1,0 +1,45 @@
+§34.3z⁴¹⁵ verdict on brief run 64 — worker runs (verdict415/)
+
+Testers
+  vrf415w.py  worker replay (not the brief's vrf415): vrf405 (stages R_0..R_3, a, b, chain, JBridge, GfpBridge = JARoute,
+              JoinStage2/3, JoinPost0, ChainCross_2, HU_0/HU_1, a⊥, b⊤), vrf410 (BJ via prefixed x with J ≰ x, JOut, HO,
+              AllLow, OAF, distributivity), vrf412 (PHub, RowFloor), plus: lattice (unique joins), F monotone in both
+              arguments, FlatCross, EJ2_out (internal edges of S whose line join is not in R_2).
+  vrf405.py, vrf410.py, vrf412.py  copies of the worker's earlier checkers (verdict405, verdict410, verdict412).
+  ej401.py    copy of verdict401/ej401.py (order encoding, exact iff stages R_0..R_3), column JE2: SAT = a nonempty
+              successor-closed S of height-2 rows in which every internal edge join λ_c ⊔ λ_e lies outside R_2.
+              No a(⊥) = ⊥ assumption (the brief's D1 assumed it).
+
+Audit replays (vrf415w on all 11 brief models in brief415/cex/; log r_vrf415w.txt and the bj_hu1 line below):
+  every model: a lattice, F monotone, S closed, HU_0, HO everywhere (0 failures), OAF, J ≠ ⊤ with h(J) = 6, a(⊥) = ⊥,
+  R_3 = L, EJ2_out = [] (every internal edge join in R_2).
+  b415_bj_hu1        HU_1; BJ fails (x = 69); JOut fails only at (16→14, t=4), AllLow fails there; JoinPost0, FlatCross fail;
+                     JBridge, GfpBridge, J ∈ R_2, ChainCross_2 hold; PHub, RowFloor hold.
+  b415_bj_hu0ho      HU_1 fails; BJ fails; JOut fails at (13→16, t=5); JoinPost0, FlatCross fail.
+  b415_jout_hu0ho    BJ holds; JOut fails at (13→16, t=5).
+  b415_jbridge_hu1   HU_1; JBridge fails; BJ, GfpBridge, J ∈ R_2 hold.
+  b415_joinstage2_hu1  HU_1; J ∉ R_2, ⊤ ∉ R_2, GfpBridge, JBridge fail; ChainCross_2 and JoinPost0 hold.
+                     Worker addition: p = F(⊥,J) = 41 ≰ J (PJ fails) and F(⊥,p) ≠ ⊥ (JFlat≠⊤, JFlat_tr fail).
+  b415_joinstage2_hu0ho  J ∉ R_2; PJ, JFlat fail.
+  b415_chaincross_hu1  HU_1; ChainCross_2 fails (chain [0,33,68,71], 68 ∉ R_2, J = 67 ≰ 68); J ∉ R_2; BJ holds.
+  b415_lowreach / b415_reachht / the two lrmutant models: world as claimed (their LowReach/ReachHT failures are the
+                     brief's lr415 replays; BJ holds in all four).
+  Mechanism claim (bj_hu1): vrf410 AllLow_fail = JOut_fail = [(16, 14, 4)], xs = [69], J = 70: confirmed.
+
+Lean (brief): Gfp415.lean, Reach415.lean compile at the pin; #print axioms ⊆ {propext, Classical.choice, Quot.sound};
+  no sorry/native_decide/bv_decide. Not installed: Reach415's hypotheses are refuted at 72, Gfp415 places only refuted rungs.
+
+Second encoding of the lead EdgeJoinStage_2(2) on gl_U7_R3_s4 (72; same file as brief412/runs/vac/, cmp OK):
+  ej401 JE2, world HU1        r_ej401_JE2_HU1_U7R3.txt      (owed since §34.3z⁴⁰¹, when a worker restart killed it at ~1.6 h)
+  ej401 JE2, world HU0 (mutant: no HT at atoms)   r_ej401_JE2_HU0mut_U7R3.txt
+
+Results (gl_U7_R3_s4, 72 elements):
+  ej401 JE2 HU0 (mutant)   SAT 341 s, replay ok: S = [8, 9, 10], single internal edge join 47 ∉ R_2; vrf405 confirms
+                           (HU_0 True, HU_1 False, S ok, joins [(47, False)×3]); model m_ej401_JE2_HU0mut_U7R3.json
+                           -> the order encoding has power at 72 for EdgeJoinStage_2.
+  ej401 JE2 HU1            STOPPED unfinished at ~5.9 h (r_ej401_JE2_HU1_U7R3_stopped.txt): owed (second encoding of the lead).
+P2 (C1 itself) — not untestable: ej401 world T3_3 = R_3 tight (every z ∈ R_3 has h ≤ 3).
+  ej401 NCCr HU1+T3_3      STOPPED unfinished at ~5.9 h (r_ej401_C1_HU1_T33_U7R3_stopped.txt): owed. SAT would refute C1 (world)
+                           at k = 2. Mutant (R_3 tightness dropped) = the s415 HU_1 cycle models (R_3 = L).
+P3:
+  ej401 NCCr T2_3 (EntryC1) and TK2+AH2 (AHC1)   STOPPED unfinished at ~5.9 h (r_ej401_EntryC1_AHC1_U7R3_stopped.txt): owed.

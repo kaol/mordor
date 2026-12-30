@@ -1,0 +1,5 @@
+# desc412 sm_U7_R2_s13.json n=56 H=7 |U|=7 union-closed=True flags=['CLOSED', 'HO', 'HTJ', 'HU0', 'JNT'] column=NONE
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT = the world has a model (vacuity check)
+# vars=145325 clauses=650597
+RESULT SAT (NONE, flags ['CLOSED', 'HO', 'HTJ', 'HU0', 'JNT']) 92.4s S=[7, 8, 10, 11, 13, 14, 15] descents={7: [55, 54, 37, 21], 8: [55, 44, 25], 10: [55, 51, 44, 35, 20], 11: [55, 51, 45, 42, 27], 13: [55, 51, 45, 28], 14: [55, 51, 39, 22], 15: [55, 51, 45, 42, 30]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 51, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'AP': True, 'RF_bad': [], 'EF_bad': [], 'AF_bad': [], 'PHub_bad': [], 'ECJ_bad': [], 'OAF': True, 'BJ': True, 'dist': True, 'LR': {'NLR': [], 'NLRz': [], 'NLRm': [], 'EY': 31, 'NRH': [], 'HTJfail': []}, 'HOlh': {'low': True, 'high': True, 'nlow': 8, 'nitems': 8, 'ho_fail': []}, 'HTF': True, 'HOd': True, 'csel': [], 'HOr': [None]}
+REPLAY OK

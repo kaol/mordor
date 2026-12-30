@@ -1,0 +1,5 @@
+# desc412 gl_U7_R3_s4.json n=72 H=7 |U|=7 union-closed=True flags=['CLOSED', 'HO', 'HTJ', 'HU0', 'JNT'] column=NLR
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes LowReach(2) (ALL form)
+# vars=242747 clauses=1105354
+RESULT SAT (NLR, flags ['CLOSED', 'HO', 'HTJ', 'HU0', 'JNT']) 56.9s S=[6, 7, 8, 10, 11, 14, 16] descents={6: [71, 55, 36, 19], 7: [71, 67, 36, 22], 8: [71, 67, 62, 44, 26], 10: [71, 66, 61, 47, 27], 11: [71, 67, 36, 18], 14: [71, 68, 65, 29], 16: [71, 56, 45, 33]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 66, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': False, 'PJ': True, 'JOut': True, 'EC_bad': [(14, 11, 3)], 'RC': True, 'AP': True, 'RF_bad': [], 'EF_bad': [], 'AF_bad': [], 'PHub_bad': [], 'ECJ_bad': [(7, 8, 1), (11, 7, 3), (14, 11, 3)], 'OAF': True, 'BJ': True, 'dist': None, 'LR': {'NLR': [61, 70], 'NLRz': [70], 'NLRm': [61, 70], 'EY': None, 'NRH': [], 'HTJfail': []}, 'HOlh': {'low': True, 'high': True, 'nlow': 7, 'nitems': 8, 'ho_fail': []}, 'HTF': True, 'HOd': True, 'csel': [], 'HOr': [None]}
+REPLAY OK

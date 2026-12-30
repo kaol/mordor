@@ -1,0 +1,5 @@
+# enc410 gl_U8_R4_s3.json n=48 H=8 flags=['JNT'] column=NGB
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes GfpBridge (no y with F(bot,y) = bot and J <= a(y))
+# vars=263248 clauses=5072089
+RESULT SAT (NGB, flags ['JNT']) 4.5s S=[5, 9, 11] replay={'S_ok': True, 'J': 25, 'hJ': 4, 'top': 47, 'HU0': False, 'HO': False, 'HOU': False, 'bJ': 0, 'BJ': False, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'JB': [], 'GB': [], 'change_edges': [], 'edges': [(5, 11), (9, 5), (11, 9)], 'lines': {5: 16, 9: 13, 11: 21}, 'EC_bad': [], 'RC': True, 'ECJ_bad': [], 'AP': True, 'lm412_HO': False, 'lm412_HU0': False, 'lm412_AllLow': True, 'lm412_PJ': True}
+REPLAY OK

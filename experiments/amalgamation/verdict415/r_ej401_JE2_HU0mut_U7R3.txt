@@ -1,0 +1,6 @@
+k 2 cols ['JE2'] corpus ['file', 'gl_U7_R3_s4.json']  [] part None
+quantifier: for each variant V (world flags) and column C: SAT = a model of V in which C holds (for NCCr: some
+  cycle of height-k rows q < lam_q, edge c->e iff e != c, e <= lam_c, lam_e != lam_c); UNSAT = V excludes every such cycle.
+    JE2 replay ok: S=[8, 9, 10] joins=[47]
+  [H0=HU0] #0 n=72 H=7 w=18 JE2:SAT(X=[13, 16, 17] sinks=[13, 16, 17] good=[13, 17]) 341s
+TOTAL {('H0', 'JE2', 'SAT'): 1}

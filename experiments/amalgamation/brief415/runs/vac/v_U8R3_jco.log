@@ -1,0 +1,4 @@
+# desc412 gl_U8_R3_s2.json n=84 H=8 |U|=8 union-closed=True flags=['CLOSED', 'HO', 'HU0', 'JCO', 'JNT'] column=NONE
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT = the world has a model (vacuity check)
+# vars=510340 clauses=2313001
+RESULT UNSAT (NONE, flags ['CLOSED', 'HO', 'HU0', 'JCO', 'JNT']) 804.0s

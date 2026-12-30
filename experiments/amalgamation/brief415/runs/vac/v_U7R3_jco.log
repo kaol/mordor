@@ -1,0 +1,5 @@
+# desc412 gl_U7_R3_s4.json n=72 H=7 |U|=7 union-closed=True flags=['CLOSED', 'HO', 'HU0', 'JCO', 'JNT'] column=NONE
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT = the world has a model (vacuity check)
+# vars=242416 clauses=1083640
+RESULT SAT (NONE, flags ['CLOSED', 'HO', 'HU0', 'JCO', 'JNT']) 41.4s S=[8, 9, 10, 14, 15, 17] descents={8: [71, 66, 61, 44, 26], 9: [71, 66, 61, 43, 25], 10: [71, 67, 62, 46, 28], 14: [71, 66, 37, 23], 15: [71, 70, 63, 53, 33], 17: [71, 62, 46, 34]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 70, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'AP': True, 'RF_bad': [], 'EF_bad': [], 'AF_bad': [], 'PHub_bad': [], 'ECJ_bad': [(8, 10, 1), (9, 8, 1), (14, 9, 4)], 'OAF': True, 'BJ': True, 'dist': None, 'LR': {'NLR': [], 'NLRz': [], 'NLRm': [], 'EY': 43}, 'HOd': True, 'csel': [], 'HOr': [None]}
+REPLAY OK

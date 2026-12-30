@@ -1,0 +1,4 @@
+# enc410 gl_U7_R3_s4.json n=72 H=7 flags=['CLOSED', 'HU0', 'JNT', 'THT'] column=NGB
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes GfpBridge (no y with F(bot,y) = bot and J <= a(y))
+# vars=973286 clauses=22110967
+KILLED by briefer: redundant after g6 (HU1 implies trace HT; g6 SAT)

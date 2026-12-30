@@ -1,0 +1,4 @@
+# enc410 sm_U7_R2_s13.json n=56 H=7 flags=['CLOSED', 'HO', 'HU0', 'JNT'] column=NGB
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes GfpBridge (no y with F(bot,y) = bot and J <= a(y))
+# vars=485649 clauses=8873899
+RESULT UNSAT (NGB, flags ['CLOSED', 'HO', 'HU0', 'JNT']) 1059.1s

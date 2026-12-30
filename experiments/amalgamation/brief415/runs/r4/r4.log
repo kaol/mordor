@@ -1,0 +1,5 @@
+# desc412 sm_U7_R2_s13.json n=56 H=7 |U|=7 union-closed=True flags=['CLOSED', 'HO', 'HU0', 'JNT'] column=NLRm
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes the deliberately false mutant (no item step)
+# vars=145569 clauses=658317
+RESULT SAT (NLRm, flags ['CLOSED', 'HO', 'HU0', 'JNT']) 33.2s S=[6, 7, 8, 13, 14, 16] descents={6: [55, 53, 20], 7: [55, 51, 43, 37, 21], 8: [55, 46, 18], 13: [55, 45, 42, 29], 14: [55, 52, 32, 22], 16: [55, 52, 42, 30]} replay={'mono': True, 'sameD': True, 'cyc': True, 'closed': True, 'J': 51, 'Jtop': False, 'HU0': True, 'HO': True, 'HOtop': True, 'AllLow': True, 'PJ': True, 'JOut': True, 'EC_bad': [], 'RC': True, 'AP': True, 'RF_bad': [], 'EF_bad': [], 'AF_bad': [], 'PHub_bad': [], 'ECJ_bad': [(16, 14, 4)], 'OAF': True, 'BJ': True, 'dist': True, 'LR': {'NLR': [], 'NLRz': [], 'NLRm': [19, 34, 43], 'EY': 31}, 'HOd': True, 'csel': [], 'HOr': [None]}
+REPLAY OK

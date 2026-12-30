@@ -1,0 +1,4 @@
+# desc412 gl_U8_R2_s1.json n=53 H=8 |U|=8 union-closed=True flags=['CLOSED', 'HO', 'HU0', 'JNT'] column=NLR
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes LowReach(2) (ALL form)
+# vars=143470 clauses=659296
+RESULT UNSAT (NLR, flags ['CLOSED', 'HO', 'HU0', 'JNT']) 266.7s

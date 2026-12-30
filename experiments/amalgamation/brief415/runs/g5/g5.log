@@ -1,0 +1,5 @@
+# enc410 gl_U8_R4_s3.json n=48 H=8 flags=['CLOSED', 'HO', 'HU0', 'JNT', 'ROOM'] column=NONE
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT = the world has a model
+# vars=263304 clauses=4859153
+RESULT SAT (NONE, flags ['CLOSED', 'HO', 'HU0', 'JNT', 'ROOM']) 68.1s S=[5, 7, 8, 9, 10, 12] replay={'S_ok': True, 'J': 39, 'hJ': 6, 'top': 47, 'HU0': True, 'HO': True, 'HOU': True, 'bJ': 47, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': True, 'JOUT': True, 'LOWA': True, 'JB': [6, 11, 13, 17, 18], 'GB': [6, 11, 13, 17, 18, 20], 'aBot': True, 'topR2': False, 'change_edges': [], 'edges': [(5, 10), (7, 5), (8, 7), (9, 12), (10, 9), (12, 8)], 'lines': {5: 15, 7: 14, 8: 19, 9: 21, 10: 20, 12: 18}, 'EC_bad': [], 'RC': True, 'ECJ_bad': [(8, 7, 1)], 'AP': True, 'lm412_HO': True, 'lm412_HU0': True, 'lm412_AllLow': True, 'lm412_PJ': True}
+REPLAY OK

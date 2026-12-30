@@ -1,0 +1,5 @@
+# enc410 gl_U7_R3_s4.json n=72 H=7 flags=['ABOT', 'CLOSED', 'HU0', 'HU1', 'JNT'] column=NCC
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes ChainCross_2 (a column-J chain point not above J and not in R_2; needs ABOT)
+# FIXDESC m_g6.json S [8, 9, 10, 14, 16, 17]
+# vars=1045286 clauses=22467129
+RESULT UNSAT (NCC, flags ['ABOT', 'CLOSED', 'HU0', 'HU1', 'JNT']) 11.8s

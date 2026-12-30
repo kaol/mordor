@@ -1,0 +1,6 @@
+# enc410 gl_U7_R3_s4.json n=72 H=7 flags=['CLOSED', 'EHT', 'HO', 'HU0', 'JNT'] column=NBJ
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes "world => J <= b(J)" (a prefixed x of column J with J !<= x)
+# FIXDESC m_e9.json S [8, 9, 10, 14, 16, 17]
+# vars=973358 clauses=21665867
+RESULT SAT (NBJ, flags ['CLOSED', 'EHT', 'HO', 'HU0', 'JNT']) 11.4s S=[8, 9, 10, 14, 16, 17] replay={'S_ok': True, 'J': 70, 'hJ': 6, 'top': 71, 'HU0': True, 'HO': True, 'HOU': True, 'bJ': 69, 'BJ': False, 'x': [69], 'x_prefixed': [True], 'EHT': True, 'THT': True, 'OAF': True, 'JOUT': False, 'LOWA': False, 'change_edges': [], 'edges': [(8, 10), (9, 8), (10, 17), (14, 9), (16, 14), (17, 16)], 'lines': {8: 26, 9: 25, 10: 28, 14: 23, 16: 33, 17: 35}, 'EC_bad': [(16, 14, 4)], 'RC': True, 'ECJ_bad': [(14, 9, 4), (16, 14, 4), (17, 16, 5)], 'AP': True, 'lm412_HO': True, 'lm412_HU0': True, 'lm412_AllLow': False, 'lm412_PJ': True}
+REPLAY OK

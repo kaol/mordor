@@ -1,0 +1,4 @@
+# desc412 sm_U7_R2_s13.json n=56 H=7 |U|=7 union-closed=True flags=['CLOSED', 'HO', 'HTJ', 'HU0', 'JNT'] column=NRH
+# quantifier: exists S-descents (hence F#, equivalently some monotone F) and S; SAT refutes ReachHT(2)
+# vars=146268 clauses=665162
+RESULT UNSAT (NRH, flags ['CLOSED', 'HO', 'HTJ', 'HU0', 'JNT']) 256.6s

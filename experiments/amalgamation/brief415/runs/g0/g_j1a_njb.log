@@ -1,0 +1,6 @@
+# enc410 gl_U7_R3_s4.json n=72 H=7 flags=['CLOSED', 'HU0', 'JNT', 'THT'] column=NJB
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes JBridge (no y with F(bot,y) = bot and J <= F(y,J))
+# FIXDESC m_j1a.json S [8, 9, 10, 14, 16, 17]
+# vars=973286 clauses=21720184
+RESULT SAT (NJB, flags ['CLOSED', 'HU0', 'JNT', 'THT']) 15.1s S=[8, 9, 10, 14, 16, 17] replay={'S_ok': True, 'J': 70, 'hJ': 6, 'top': 71, 'HU0': True, 'HO': True, 'HOU': True, 'bJ': 71, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': True, 'THT': True, 'OAF': True, 'JOUT': False, 'LOWA': False, 'JB': [], 'GB': [2, 6, 7, 11, 12, 13, 15, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34], 'change_edges': [], 'edges': [(8, 10), (9, 8), (10, 17), (14, 9), (16, 14), (17, 16)], 'lines': {8: 26, 9: 25, 10: 28, 14: 23, 16: 33, 17: 35}, 'EC_bad': [(16, 14, 4)], 'RC': True, 'ECJ_bad': [(14, 9, 4), (16, 14, 4), (17, 16, 5)], 'AP': True, 'lm412_HO': True, 'lm412_HU0': True, 'lm412_AllLow': False, 'lm412_PJ': True}
+REPLAY OK

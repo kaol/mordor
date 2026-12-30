@@ -1,0 +1,5 @@
+# enc410 gl_U7_R3_s4.json n=72 H=7 flags=['CLOSED', 'EHT', 'HO', 'HU0', 'JNT'] column=NBJ
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes "world => J <= b(J)" (a prefixed x of column J with J !<= x)
+# FIXDESC m_r5.json S [7, 8, 9, 10, 11, 13, 16]
+# vars=973358 clauses=21665870
+RESULT UNSAT (NBJ, flags ['CLOSED', 'EHT', 'HO', 'HU0', 'JNT']) 17.3s

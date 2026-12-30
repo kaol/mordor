@@ -1,0 +1,5 @@
+# enc410 gl_U8_R4_s3.json n=48 H=8 flags=['ABOT', 'JNT'] column=NCC
+# quantifier: exists F (monotone), S (cycle set), and the column witness; SAT refutes ChainCross_2 (a column-J chain point not above J and not in R_2; needs ABOT)
+# vars=295296 clauses=5230074
+RESULT SAT (NCC, flags ['ABOT', 'JNT']) 10.0s S=[5, 6, 7, 10] replay={'S_ok': True, 'J': 32, 'hJ': 5, 'top': 47, 'HU0': False, 'HO': False, 'HOU': False, 'bJ': 47, 'BJ': True, 'x': [], 'x_prefixed': [], 'EHT': False, 'THT': False, 'OAF': False, 'JOUT': False, 'LOWA': True, 'JB': [15, 26], 'GB': [8, 13, 15, 16, 19, 23, 26, 27, 37], 'aBot': True, 'topR2': False, 'chain': [0, 1, 7, 17, 23, 33, 40, 46, 47], 'CC2': False, 'JinR2': True, 'JinR3': True, 'change_edges': [], 'edges': [(5, 7), (6, 5), (7, 6), (10, 5)], 'lines': {5: 14, 6: 13, 7: 17, 10: 15}, 'EC_bad': [], 'RC': True, 'ECJ_bad': [], 'AP': True, 'lm412_HO': False, 'lm412_HU0': False, 'lm412_AllLow': True, 'lm412_PJ': True}
+REPLAY OK

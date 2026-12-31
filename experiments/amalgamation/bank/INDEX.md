@@ -419,3 +419,5 @@
 | s423_hcf_hu1_k2_U7R3.json | mutant HCF (flat y, y <= F(y,y), cycle-edge hinge cover) fails; gives HCA/HC2 power at 72 | §34.3z⁴²³ | HU_1 | 72 | 7 | 18 | 2 | b | 2 cycle | 12 |
 | s423_hjf_hu1_k2_U7R3.json | mutant HJF (flat y with y <= F(y, J_C v y) and J_C <= covJ(y)) fails; gives HJ2 power at 72 | §34.3z⁴²³ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 12 |
 | s423_dmz_hu1_jh6_k2_U8R6.json | mutant DMZ (flat z with DOM(z)) fails on the room branch h(J_C) = 6; gl_U8_R6_s7 | §34.3z⁴²³ | HU_1 | 128 | 8 | 30 | 2 | b | 3 fixed | 13 |
+| s424_hxd_hu1_k2_U7R3.json | HXd: some y in R_2 with J_C <= a(y) (a CGS witness) has y not<= F(y, J_C v y); CGS and HJ2 hold; gl_U7_R3_s4 (72) | §34.3z⁴²⁴ | HU_1 | 72 | 7 | 18 | 1 | g | 1 fixed | 12 |
+| s424_hxc_hu1_k2_gen28.json | HXc: some CGS witness y has J_C not<= covJ(y) (the hinge cover fails at a CGS witness); HJ2 holds; gen28 | §34.3z⁴²⁴ | HU_1 | 28 | 7 | 7 | 1 | g | 1 fixed | 6 |

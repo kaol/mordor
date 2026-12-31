@@ -1,0 +1,14 @@
+§34.3z⁴²⁴ direct round on HJ2. Lattices copied from verdict423.
+1. Line closure: not a search question. land_capture_row (TightPoly.lean) gives it for every landing (F x)^[i] ⊤ and
+   every s ≤ x; lean/Mordor/HingeCover.lean adds landing_closed, hcl_of_landing, hingeCoverX_gfp_land,
+   c1World_of_hingeCoverX_land (HJ2 with lines as landings ⟹ C1 (world), no closure hypothesis).
+2. enc424.py = verdict423/enc423.py + exact (two-way) versions of every HJ literal when an HX column is on, and columns
+   HXd  SAT = a simple HU_1 cycle with some y in R_2, J_C <= a(y) (a CGS witness), y not<= F(y, J_C v y)
+   HXc  SAT = ... some CGS witness y with J_C not<= covJ(y)
+   HXb  SAT = ... some CGS witness y failing the diagonal or the cover
+   vrf423w.py (copy, + HXd/HXc/HXb: every CGS witness satisfies the condition).
+   gen28: HU1+SC+HXd UNSAT 0.6 s; HU1+SC+HXc SAT 0.9 s (replay ok; s424_hxc_hu1_k2_gen28); HU1+SC+HXb SAT 1.1 s;
+          SC+HXb (no world) SAT 0.1 s.
+   72 gl_U7_R3_s4: HU1+SC+HXd SAT 20.0 s (replay ok; s424_hxd_hu1_k2_U7R3).
+3. gl_U7_R5_s5 HJ2 by slices (bk423 LEAST=q: q in S, no row below q): L8, L9, L10, L11 each stopped unfinished at
+   70 min (no result); the remaining slices were not started. Undecided.

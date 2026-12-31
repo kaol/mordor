@@ -166,4 +166,53 @@ theorem jointAtom_gfp {H : ℕ} (hn : NoChain α (H + 1)) (c : ℕ → α) (L : 
   refine ⟨T, hLT, le_antisymm hΦT hTΦ, fun s hdom => ?_⟩
   exact le_a (hTΦ.trans (iSup_le hdom))
 
+/-- **Lines are closed** (§34.3z⁴²⁴; from `land_capture_row`). A landing `(F x)^[i] ⊤` of `x` is closed for the row of
+every `s ≤ x`: `A ≤ F s A ⊔ (F x)^[i] ⊤` forces `A ≤ (F x)^[i] ⊤`. So the line-closure hypotheses of the cycle gfp
+lemmas (`hcl` of `cycleAtom_gfp`, `hcl0`/`hcl1` of `hingeCoverX_gfp`) hold whenever the lines are landings of their
+rows, as the line λ_c is by definition. -/
+theorem landing_closed {s x A : α} {i : ℕ} (hsx : s ≤ x) (hA : A ≤ F s A ⊔ (F x)^[i] (⊤ : α)) :
+    A ≤ (F x)^[i] (⊤ : α) :=
+  land_capture_row hsx le_rfl hA
+
+/-- The cycle form of `landing_closed`: if every line `L (c i)` is a landing of its row, `hcl` holds. -/
+theorem hcl_of_landing (c : ℕ → α) (L : α → α) (ν : ℕ → ℕ) (hland : ∀ i, L (c i) = (F (c i))^[ν i] (⊤ : α)) :
+    ∀ i, ∀ t, t ≤ c i → ∀ A, A ≤ F t A ⊔ L (c i) → A ≤ L (c i) := fun i t ht A hA => by
+  rw [hland i] at hA ⊢; exact landing_closed ht hA
+
+/-- **`hingeCoverX_gfp` with landings** (§34.3z⁴²⁴): when each line is a landing of its row, the closure hypotheses are
+discharged. -/
+theorem hingeCoverX_gfp_land {H : ℕ} (hn : NoChain α (H + 1)) {ι : Sort*} (b0 b1 : ι → α) (i0 i1 : ι → ℕ) (Jt y : α)
+    (hu : HU F H 2 1)
+    (hs : ∀ e, height H (b0 e ⊓ b1 e) = 1) (hsy : ∀ e, b0 e ⊓ b1 e ≤ y)
+    (hL0 : ∀ e, height H ((F (b0 e))^[i0 e] ⊤) = 3) (hL1 : ∀ e, height H ((F (b1 e))^[i1 e] ⊤) ≤ 3)
+    (hb : ∀ e, height H (b1 e) = 2)
+    (hbL0 : ∀ e, b1 e ≤ (F (b0 e))^[i0 e] ⊤) (hbL1 : ∀ e, b1 e ≤ (F (b1 e))^[i1 e] ⊤)
+    (hnle : ∀ e, ¬ (F (b1 e))^[i1 e] ⊤ ≤ (F (b0 e))^[i0 e] ⊤)
+    (hLJ : ∀ e, (F (b0 e))^[i0 e] ⊤ ⊔ (F (b1 e))^[i1 e] ⊤ ≤ Jt ⊔ y)
+    (hpre : y ≤ F y (Jt ⊔ y))
+    (hcov : ∀ x, y ≤ x → (∀ e, b1 e ≤ x) → Jt ≤ x) : Jt ≤ a F y :=
+  hingeCoverX_gfp hn b0 b1 (fun e => (F (b0 e))^[i0 e] ⊤) (fun e => (F (b1 e))^[i1 e] ⊤) Jt y hu hs hsy hL0 hL1 hb
+    hbL0 hbL1 hnle (fun _ _ hA => landing_closed inf_le_left hA) (fun _ _ hA => landing_closed inf_le_right hA)
+    hLJ hpre hcov
+
+/-- **HJ2 with landings ⟹ C1 (world)** (§34.3z⁴²⁴): `c1World_of_hingeCoverX` with every line a landing of its row, so
+no closure hypothesis remains. -/
+theorem c1World_of_hingeCoverX_land {H : ℕ} (IH : ∀ H' < 2, OHAt.{u} H') (hn : NoChain α (H + 1)) (Cyc : Prop)
+    (hHX : HU F H 2 1 → Cyc → ∃ x₀ x₁ : α, height H x₀ = 3 ∧ height H x₁ = 3 ∧ x₁ ≠ x₀ ∧
+      ∃ Jt : α, x₀ ⊔ x₁ ≤ Jt ∧ ∃ (ι : Type u) (b0 b1 : ι → α) (i0 i1 : ι → ℕ) (y : α), y ∈ Rk F 2 ∧
+        (∀ e, height H (b0 e ⊓ b1 e) = 1) ∧ (∀ e, b0 e ⊓ b1 e ≤ y) ∧
+        (∀ e, height H ((F (b0 e))^[i0 e] ⊤) = 3) ∧ (∀ e, height H ((F (b1 e))^[i1 e] ⊤) ≤ 3) ∧
+        (∀ e, height H (b1 e) = 2) ∧
+        (∀ e, b1 e ≤ (F (b0 e))^[i0 e] ⊤) ∧ (∀ e, b1 e ≤ (F (b1 e))^[i1 e] ⊤) ∧
+        (∀ e, ¬ (F (b1 e))^[i1 e] ⊤ ≤ (F (b0 e))^[i0 e] ⊤) ∧
+        (∀ e, (F (b0 e))^[i0 e] ⊤ ⊔ (F (b1 e))^[i1 e] ⊤ ≤ Jt ⊔ y) ∧ y ≤ F y (Jt ⊔ y) ∧
+        (∀ x, y ≤ x → (∀ e, b1 e ≤ x) → Jt ≤ x))
+    (hk1 : ∀ z ∈ Rk F 3, height H z ≤ 3) : ¬ Cyc := by
+  refine c1World_of_cycleGfpStage IH hn Cyc ?_ hk1
+  intro hu hc
+  obtain ⟨x₀, x₁, h0, h1, hne, Jt, hJt, ι, b0, b1, i0, i1, y, hy, hs, hsy, hL0, hL1, hb, hbL0, hbL1, hnle,
+    hLJ, hpre, hcov⟩ := hHX hu hc
+  exact ⟨x₀, x₁, h0, h1, hne, y, hy,
+    hJt.trans (hingeCoverX_gfp_land hn b0 b1 i0 i1 Jt y hu hs hsy hL0 hL1 hb hbL0 hbL1 hnle hLJ hpre hcov)⟩
+
 end Mordor.OrbitHeight

@@ -2882,5 +2882,19 @@
   "source": "brief423/cex/dmz_refuted_hu1_jh6_k2_U8R6.json (brief run 67), replayed by verdict423/vrf423w.py",
   "statement": "mutant DMZ (flat z with DOM(z)) fails on the room branch h(J_C) = 6; gl_U8_R6_s7",
   "world": "HU_1"
+ },
+ {
+  "file": "s424_hxd_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²⁴",
+  "source": "direct424/m_HXd_U7R3.json (enc424), replayed by direct424/vrf423w.py",
+  "statement": "HXd: some y in R_2 with J_C <= a(y) (a CGS witness) has y not<= F(y, J_C v y); CGS and HJ2 hold; gl_U7_R3_s4 (72)",
+  "world": "HU_1"
+ },
+ {
+  "file": "s424_hxc_hu1_k2_gen28.json",
+  "section": "§34.3z⁴²⁴",
+  "source": "direct424/m_HU1+SC+HXc_g28.json (enc424), replayed by direct424/vrf423w.py",
+  "statement": "HXc: some CGS witness y has J_C not<= covJ(y) (the hinge cover fails at a CGS witness); HJ2 holds; gen28",
+  "world": "HU_1"
  }
 ]

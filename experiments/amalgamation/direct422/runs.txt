@@ -1,0 +1,28 @@
+§34.3z⁴²² direct round: naming the CycleGfpARoute(2) witness. A witness is a flat z with J_C <= a(z) or J_C <= a(a(z)),
+C one simple directed cycle of rows (flag SC). Testers (SAT = no witness of the named shape; every SAT replayed in the
+tester and by vrf422.py):
+  enc422.py   worker's exact-stage encoding (direct421/enc421) + columns CWR (z a row of C), CWB (z below a row of C),
+              CWS (z <= s_C), CWA (a(z) >= some row of C), CWF (a(z) >= some flat row of C), CWX (CWS and CWA),
+              CWU (z above a row of C), CWE (mutant: a(z) >= every row of C).  wit[z] is forced true when z is a
+              witness; leS[z] is forced true when z <= s_C (atoms selected exactly from the chosen successor map).
+  enc422b.py  enc422 + CWL (lam_c <= a(z) for a flat row c of C) and CWM (z above both edge atoms of a flat row c of C
+              with c <= a(z)).
+  bk422.py    brief's bk421 + CWF, CWA (witness / cover literals forced true from below).
+  bk422b.py   bk422 + CWL (lam_c <= a(z) through the exact landing literals Lm).
+
+gen28 (enc422): CWR SAT, CWB SAT (vrf422: every witness has height 3, below no cycle row) -> bank s422_cwb_hu1_k2_gen28;
+  CWS, CWA, CWF, CWX, CWU, CWE UNSAT; CWL, CWM UNSAT; SC+CWL (no world) SAT.  bk422: CWF, CWA UNSAT; CWF no world SAT.
+
+                          72 gl_U7_R3_s4           96 gl_U7_R8_s8            128 gl_U8_R6_s7
+CWS  enc422               SAT 19.5 s (refuted; bank s422_cws)
+CWX  enc422               SAT 36.0 s (refuted)
+CWU  enc422               SAT 30.3 s (refuted; bank s422_cwu)
+CWM  enc422b              SAT 9.4 s (refuted; bank s422_cwm; CWL holds there)
+CWE  enc422 (mutant)      SAT 21.0 s               SAT 54.1 s                SAT 522.0 s   (bank s422_cwe_*; vrf422: CWE False, CWL True)
+CWA  enc422 / bk422       UNSAT 70.5 s / 48.7 s    UNSAT 931.7 s / -
+CWF  enc422 / bk422       UNSAT 39.9 s / 52.4 s    UNSAT 729.0 s / 562.6 s   UNSAT 2311.9 s / 2824.6 s
+CWL  enc422b / bk422b     UNSAT 45.0 s / 63.3 s    UNSAT 787.8 s / 734.3 s   UNSAT 2248.0 s / 2874.7 s
+Strength: CWL => CWF => CWA => CGA.
+
+Note: run.sh was edited (ENC variable added) while two run.sh jobs at 96 were running; process start times show neither
+re-ran and both results stand.

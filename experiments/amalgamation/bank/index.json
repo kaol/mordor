@@ -2770,5 +2770,54 @@
   "source": "direct421/m_HU1+SC+CGB_U7R3.json (enc421), replayed by direct421/vrf421.py",
   "statement": "CycleGfpBRoute(2) on gl_U7_R3_s4 (72): a simple HU_1 cycle where no y with b(y) flat (F(x,y) <= x for a flat x) has J_C <= a(y); CycleGfpStage and CycleGfpARoute hold (the witness is a-route only)",
   "world": "HU_1"
+ },
+ {
+  "file": "s422_cwb_hu1_k2_gen28.json",
+  "section": "§34.3z⁴²²",
+  "source": "direct422/m_HU1+SC+CWB_g28.json (enc422/enc422b), replayed by direct422/vrf422.py",
+  "statement": "CycleGfpARoute witness below a cycle row (CWB; also covers \"z a cycle row\", CWR) on gen28: every witness z has height 3 and lies below no row of the simple cycle",
+  "world": "HU_1"
+ },
+ {
+  "file": "s422_cws_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²²",
+  "source": "direct422/m_HU1+SC+CWS_U7R3.json (enc422/enc422b), replayed by direct422/vrf422.py",
+  "statement": "CycleGfpARoute witness below s_C (CWS) on gl_U7_R3_s4: no witness z lies below the join of the edge atoms",
+  "world": "HU_1"
+ },
+ {
+  "file": "s422_cwu_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²²",
+  "source": "direct422/m_HU1+SC+CWU_U7R3.json (enc422/enc422b), replayed by direct422/vrf422.py",
+  "statement": "CycleGfpARoute witness above a cycle row (CWU) on gl_U7_R3_s4: no witness z lies above a row of the cycle",
+  "world": "HU_1"
+ },
+ {
+  "file": "s422_cwm_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²²",
+  "source": "direct422/m_HU1+SC+CWM_U7R3.json (enc422/enc422b), replayed by direct422/vrf422.py",
+  "statement": "CycleGfpARoute witness above both edge atoms of a flat row c with c <= a(z) (CWM) on gl_U7_R3_s4: fails, while CWL holds",
+  "world": "HU_1"
+ },
+ {
+  "file": "s422_cwe_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²²",
+  "source": "direct422/m_HU1+SC+CWE_U7R3.json (enc422/enc422b), replayed by direct422/vrf422.py",
+  "statement": "mutant CWE (a witness z with a(z) above EVERY row of the cycle) on gl_U7_R3_s4: fails; gives CWA/CWF/CWL power at 72",
+  "world": "HU_1"
+ },
+ {
+  "file": "s422_cwe_hu1_k2_U7R8.json",
+  "section": "§34.3z⁴²²",
+  "source": "direct422/m_HU1+SC+CWE_U7R8.json (enc422), replayed by direct422/vrf422.py",
+  "statement": "mutant CWE (a CGA witness z with a(z) above EVERY row of the cycle) fails on gl_U7_R8_s8 (96); gives LineGfpRow / FlatRowGfp / RowGfp power there",
+  "world": "HU_1"
+ },
+ {
+  "file": "s422_cwe_hu1_k2_U8R6.json",
+  "section": "§34.3z⁴²²",
+  "source": "direct422/m_HU1+SC+CWE_U8R6.json (enc422), replayed by direct422/vrf422.py",
+  "statement": "mutant CWE (a CGA witness z with a(z) above EVERY row of the cycle) fails on gl_U8_R6_s7 (128); gives LineGfpRow / FlatRowGfp / RowGfp power there",
+  "world": "HU_1"
  }
 ]

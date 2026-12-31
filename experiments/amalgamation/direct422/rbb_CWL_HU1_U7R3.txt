@@ -1,0 +1,4 @@
+bk417 K=2 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=CWL flags=HU1 cube=[] neg=[] FIX=False
+  SAT = a simple cycle with NO flat z having lam_c <= a(z) for a flat row c of C and J_C <= a(z) or a(a(z))
+  vars=42110 clauses=557773 build 2.3s
+RESULT CWL HU1 cube=[] neg=[]: UNSAT 63.3s

@@ -2735,5 +2735,33 @@
   "source": "direct419/m_HU1+XFA_U7R3.json (enc419), replayed by direct419/vrf419.py",
   "statement": "\"Under HU_1 every flat atom has a low gfp\" (sample pattern of §34.3z⁴¹⁸); refuted: an HU_1 cycle model with a flat atom of high gfp (D2MS holds at all 8 edges)",
   "world": "HU_1"
+ },
+ {
+  "file": "s420_atomjoinstage_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²⁰",
+  "source": "brief420/cex/s420_atomjoinstage_hu1_k2_U7R3.json (brief run 66, bk420), replayed by verdict420/vrf420w.py",
+  "statement": "AtomJoinStage(2): s_C (join of the edge atoms of a simple cycle) ∈ R_2; refuted (s_C = 56, h 5, J_C = ⊤, ⊤ ∉ R_2); also CycleGfpFlat fails, CycleGfpStage holds",
+  "world": "HU_1"
+ },
+ {
+  "file": "s420_atomjoinstage_hu1_k2_U7R8.json",
+  "section": "§34.3z⁴²⁰",
+  "source": "brief420/cex/s420_atomjoinstage_hu1_k2_U7R8.json (brief run 66, bk420), replayed by verdict420/vrf420w.py",
+  "statement": "AtomJoinStage(2) at 96 (s_C = 62, h 4, J_C = ⊤, ⊤ ∉ R_2); also CycleGfpFlat fails, CycleGfpStage holds",
+  "world": "HU_1"
+ },
+ {
+  "file": "s420_cyclegfpflat_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²⁰",
+  "source": "brief420/cex/s420_cyclegfpflat_hu1_k2_U7R3.json (brief run 66, bk420), replayed by verdict420/vrf420w.py",
+  "statement": "CycleGfpFlat(2): some flat y has J_C ≤ a(y); refuted with s_C ∈ R_2 (CycleGfpStage holds)",
+  "world": "HU_1"
+ },
+ {
+  "file": "s420_cyclegfpflat_hu1_k2_U8R6.json",
+  "section": "§34.3z⁴²⁰",
+  "source": "verdict420/m_HU1+SC+CGF_U8R6.json (enc420), replayed by verdict420/vrf420w.py",
+  "statement": "CycleGfpFlat(2) on gl_U8_R6_s7 (128): a simple HU_1 cycle with no flat y having J_C ≤ a(y) (s_C ∈ R_2; CycleGfpStage holds); gives the CGS mutant power at 128",
+  "world": "HU_1"
  }
 ]

@@ -221,3 +221,4 @@ import Mordor.DarkCycle
 import Mordor.DarkGlue
 import Mordor.FSharp
 import Mordor.FlatGfp
+import Mordor.CycleAtom

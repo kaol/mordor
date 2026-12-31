@@ -1,0 +1,21 @@
+§34.3z⁴²⁰ verdict on brief run 66 (brief420). Testers:
+  enc420.py  worker's exact-stage Birkhoff encoding (direct419/enc419b) + flag SC (S is ONE simple directed cycle:
+             chosen successor permutation on S with one out / one in per row, a chosen root, every row reachable
+             within |rows| chosen steps) + columns CGS (SAT = no y in R_2 with J_S <= a(y)) and CGF (mutant: R_1).
+             Replay: brute-force stages, J_S, the chosen permutation is a single cycle of edges.
+  bk420.py   brief's tester (copy of brief420/probes/bk420.py; bk419b + forced simple cycle; column CGS).
+  vrf420w.py worker's brute force for any model: finds the simple cycle on S, s_C, J_C, CGS, CGS1, J_C <= a(s_C).
+Brief's three cex (brief420/cex): vrf420w confirms HU_1, a simple cycle, s_C notin R_2 (AJS fails) for the two
+  atomjoinstage models, CGS1 fails on all three, CGS and J_C <= a(s_C) hold on all three.  Banked as s420_*.
+
+gen28 (enc420): HU1+SC+CGS UNSAT, HU1+SC+CGF UNSAT, SC+CGS (no world) SAT (replayed), HU1+CGS UNSAT.
+
+CycleGfpStage(2)    enc420                bk420              mutant CGF (enc420)
+  72  gl_U7_R3_s4   UNSAT 54.2 s          UNSAT 40.7 s (brief) SAT 16.9 s (replayed; vrf420w: CGS1 False)
+  84  gl_U8_R3_s2   UNSAT 787.9 s         UNSAT 505.9 s      UNSAT 340.7 s (silent)
+  92  gl_U8_R5_s6   UNSAT 836.7 s         UNSAT 410.6 s      UNSAT 465.3 s (silent)
+  96  gl_U7_R8_s8   UNSAT 1004.4 s        UNSAT 732.6 s (brief) fails on s420_atomjoinstage_hu1_k2_U7R8 (vrf420w)
+  128 gl_U8_R6_s7   UNSAT 2330.4 s        UNSAT 2511.4 s           SAT 221.7 s (replayed; vrf420w: CGS1 False; banked
+                                                             s420_cyclegfpflat_hu1_k2_U8R6)
+  128 gl_U7_R5_s5   stopped 2 h 34 min    stopped 2 h 16 min SAT 46.3 s (replayed; vrf420w: CGS1 False)
+                    (undecided; logs *_stopped.txt)

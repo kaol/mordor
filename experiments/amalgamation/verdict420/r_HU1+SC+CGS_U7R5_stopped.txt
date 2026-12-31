@@ -1,0 +1,2 @@
+enc417 gl_U7_R5_s5.json HU1+SC+CGS: n=128 H=7 |JI|=7 vars=224297 clauses=1726544
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))

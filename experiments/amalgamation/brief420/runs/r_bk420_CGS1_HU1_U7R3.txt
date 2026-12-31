@@ -1,0 +1,11 @@
+bk417 K=2 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=CGS1 flags=HU1 cube=[] neg=[] FIX=False
+  SAT = a simple directed cycle C with NO flat y (R_1) having J_C <= a(y) (mutant CycleGfpFlat)
+  vars=40310 clauses=290653 build 0.3s
+RESULT CGS1 HU1 cube=[] neg=[]: SAT 4.9s
+  cycle successor map: {6: 12, 7: 8, 8: 6, 12: 13, 13: 17, 15: 7, 17: 15}
+  replay: monotone ok; lam = {6: 20, 7: 22, 8: 19, 12: 31, 13: 32, 15: 24, 17: 34} S = [6, 7, 8, 12, 13, 15, 17]
+  CGS replay: J_C = 71 h 7  witnesses in R_1: []  in R_2: [10, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 33, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 57, 58, 60, 61, 63, 65, 66, 68]
+  vrf420 replay: {'HU0': True, 'HU1': True, 'edges_ok': True, 'single_cycle': True, 'cycle': [6, 12, 13, 17, 15, 7, 8], 'atoms': [2, 2, 5, 5, 3, 1, 1], 'atoms_are_atoms': True, 's': 38, 'h_s': 4, 's_in_R1': False, 's_in_R2': True, 'J': 71, 'J_in_R2': False, 'CAG': True, 's_aroute': True, 'top_in_R2': False, 'R3_tight': False, 'aBot': True}
+  vrf420 verdict: ok
+  R1 = [0, 1, 2, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 15, 16, 17, 18, 20, 30, 32, 34, 35]  maxh R2 = 6  maxh R3 = 7  a(bot) = 0  top in R2: False
+  model -> U7R3_CGS1.json

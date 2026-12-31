@@ -1,0 +1,10 @@
+bk417 K=2 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=AJ flags=HU1 cube=[] neg=[] FIX=False
+  SAT = a simple directed cycle whose meet-atom join s_C is NOT in R_2 (AtomJoinStage fails)
+  vars=40219 clauses=287790 build 0.4s
+RESULT AJ HU1 cube=[] neg=[]: SAT 9.1s
+  cycle successor map: {8: 10, 9: 8, 10: 17, 11: 14, 13: 11, 14: 9, 17: 13}
+  replay: monotone ok; lam = {6: 19, 7: 22, 8: 26, 9: 25, 10: 28, 11: 29, 12: 29, 13: 30, 14: 23, 17: 32} S = [8, 9, 10, 11, 13, 14, 17]
+  vrf420 replay: {'HU0': True, 'HU1': True, 'edges_ok': True, 'single_cycle': True, 'cycle': [8, 10, 17, 13, 11, 14, 9], 'atoms': [1, 5, 5, 2, 3, 4, 1], 'atoms_are_atoms': True, 's': 56, 'h_s': 5, 's_in_R1': False, 's_in_R2': False, 'J': 71, 'J_in_R2': False, 'CAG': True, 's_aroute': False, 'top_in_R2': False, 'R3_tight': False, 'aBot': True}
+  vrf420 verdict: ok
+  R1 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 23]  maxh R2 = 6  maxh R3 = 7  a(bot) = 0  top in R2: False
+  model -> U7R3_AJ.json

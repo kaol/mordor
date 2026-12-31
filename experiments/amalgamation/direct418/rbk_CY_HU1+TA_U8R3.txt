@@ -1,0 +1,4 @@
+bk417 K=2 gl_U8_R3_s2.json n=84 H=8 JI=8 rows=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] col=CY flags=HU1+TA cube=[] neg=[] FIX=False
+  SAT = a cycle set S (nonempty, S within X, every member has an out-edge into S) exists under the flags
+  vars=62916 clauses=518003 build 0.5s
+RESULT CY HU1+TA cube=[] neg=[]: UNSAT 700.0s

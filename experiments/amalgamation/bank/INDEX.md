@@ -394,3 +394,6 @@
 | s417_flatcap_hu1_k2_U7R3.json | FlatCap(2): some flat y above two distinct rows of S has h(a y) ≥ 4; refuted | §34.3z⁴¹⁷ | HU_1 | 72 | 7 | 18 | 2 | b | 4 fixed | 12 |
 | s417_flatcapjoin_hu1_k2_U7R3.json | FlatCap-join(2): some flat y = c ⊔ e (c ≠ e in S) has h(a y) ≥ 4; refuted | §34.3z⁴¹⁷ | HU_1 | 72 | 7 | 18 | 2 | b | 4 fixed | 12 |
 | s417_flatcapjoin_to2_hu1_k2_U7R3.json | FlatCap-join(2) under ⊤ ∉ R_2; refuted | §34.3z⁴¹⁷ | HU_1 ∧ ⊤ ∉ R_2 | 72 | 7 | 18 | 1 | g | 1 fixed | 10 |
+| s418_flatgfph2_hu1_k2_U7R3.json | FlatGfp_h≤2(2): HU_1 ∧ AH_1 at flat y of height ≤ 2 ⟹ no cycle; refuted (every flat y of height ≤ 2 has low gfp; the witnesses have height 3) | §34.3z⁴¹⁸ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 12 |
+| s418_flatgfpna_hu1_k2_U7R3.json | FlatGfp with AH_1 only at flat y above no trace atom (an atom below a row of S); refuted (TraceFlatGfp's mutant) | §34.3z⁴¹⁸ | HU_1 | 72 | 7 | 18 | 2 | b | 2 cycle | 12 |
+| s418_d2all_hu1_k2_U7R8.json | D2 at every internal edge (hinge top over ⊥ in R_1 ∪ ↓a(R_1)); refuted on gl_U7_R8_s8 (96): D2 holds at 7 of 8 edges | §34.3z⁴¹⁸ | HU_1 | 96 | 7 | 25 | 1 | g | 1 fixed | 16 |

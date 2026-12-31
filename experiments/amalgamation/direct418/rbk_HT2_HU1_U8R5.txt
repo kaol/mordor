@@ -1,0 +1,4 @@
+bk417 K=2 gl_U8_R5_s6.json n=92 H=8 JI=8 rows=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] col=HT2 flags=HU1 cube=[] neg=[] FIX=False
+  SAT = a cycle set S in which NO internal edge has its hinge top (least F(bot,.)-prefixed z >= j) in R_1 or below a(y), y in R_1 (D2 fails)
+  vars=81245 clauses=643214 build 0.7s
+RESULT HT2 HU1 cube=[] neg=[]: UNSAT 848.5s

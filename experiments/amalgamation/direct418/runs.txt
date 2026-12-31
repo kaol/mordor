@@ -1,0 +1,35 @@
+§34.3z⁴¹⁸ direct round on FlatGfp(2)'s open step.  Testers (SAT = counterexample to the named statement):
+  enc418.py  verdict417/enc417.py (worker's exact-stage Birkhoff encoding) + flags HAd, TA, NA and columns HT2, HT2A
+  bk418.py   brief417/probes/bk417.py (brief's upward-closure Birkhoff encoding) + the same flags and column HT2
+  vrf418.py  worker's brute force (vrf405.load) for every SAT model of both
+  desct418.py  canonical descent witnesses checked on all stored models (each failure is a replayed counterexample)
+  anat418.py   samples only
+Statements:
+  FlatGfp_h≤d   HU_1 ∧ AH_1 at flat y with h(y) ≤ d ⟹ no cycle            (flag HAd)
+  TraceFlatGfp  HU_1 ∧ AH_1 at flat y above a trace atom (an atom below a row of S) ⟹ no cycle   (TA)
+     mutant     AH_1 only at flat y above NO trace atom (NA)
+  D2 HingeTopRoute: some internal edge p -> c has T = hingeTop F bot lam_p lam_c in R_1 ∪ ↓a(R_1)   (HT2 SAT = fails)
+     mutant     every internal edge has it (HT2A SAT = fails)
+
+gen28 (enc418 / bk418): HU1+HA1 SAT, HU1+HA2 SAT/SAT, HU1+HA3 UNSAT (= AH_1), HU1+TA UNSAT/UNSAT, HU1+NA SAT/SAT,
+  HU1+HT2 UNSAT/UNSAT, HU1+HT2A UNSAT (no power on gen28), HT2 no world SAT, HA1 no world SAT.
+
+                      72                    84                      92                      96
+TraceFlatGfp  enc418  UNSAT 68.3 s          UNSAT 1407.6 s          UNSAT 1092.6 s          UNSAT 3055.4 s
+              bk418   UNSAT 61.3 s          UNSAT 700.0 s           UNSAT 499.4 s           UNSAT 1029.0 s
+  mutant NA   enc418  SAT 12.7 s            SAT 18.7 s              SAT 46.1 s              SAT 22.5 s
+              bk418   SAT 6.2 s             -                       -
+D2            enc418  UNSAT 106.4 s         UNSAT 2197.1 s          UNSAT 1981.2 s          UNSAT 3085.0 s
+              bk418   UNSAT 73.4 s          UNSAT 944.9 s           UNSAT 848.5 s           UNSAT 1718.4 s
+  mutant HT2A enc418  SAT 24.9 s (7/10)     UNSAT 1387.1 s          UNSAT 1463.7 s          SAT 60.2 s (7/8)
+                      -> D2 has power at 72 and 96 (every-edge D2 holds on 84 and 92; at 72 it is also refuted by
+                         bank s417_arouteall_hu1_k2_U7R3, where D2 holds at 6 of 9 edges)
+FlatGfp_h≤2   enc418  SAT 9.5 s; bk418 SAT 6.8 s (witness height 3 in both models, vrf418)
+FlatGfp_h≤1   enc418  SAT 9.9 s
+Every SAT model above: replay ok in-tester and by vrf418 (HU_1, S a cycle set, a(bot) = bot, R_1 = flat set, the
+flag's restricted AH_1, D2 edge counts).
+
+desct418.py over all stored models (bank, verdict417, direct418, brief417 cex): 59 HU_1 cycle models with a(bot) = bot.
+  DescT  (y* = last nonzero point of row bot's descent from T; some edge has T <= a(y*)): fails on 54
+  DescTall: fails on 59; DescJe (same with j): fails on 58; D2 (FlatT): fails on 0.
+Samples only: in every stored HU_1 cycle model every flat atom has a low gfp (the least flat witness has height 2 or 3).

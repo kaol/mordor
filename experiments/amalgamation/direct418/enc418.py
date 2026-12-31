@@ -1,0 +1,309 @@
+"""§34.3z⁴¹⁸ direct round: enc417 plus FlatGfp ablation columns and the D2 HingeTopRoute column.
+New flags (all need R_1; with a(bot) = bot, forced by HU_1 and a cycle, R_1 is the flat set):
+  HAd   AH_1 only at y in R_1 with h(y) <= d            (SAT = a cycle with every such y of low gfp)
+  TA    AH_1 only at y in R_1 above some trace atom (an atom below a row of S)
+  NA    AH_1 only at y in R_1 above no trace atom
+  HT2   every internal edge p -> c of S has T = hingeTop F bot lam_p lam_c (least F(bot,.)-prefixed z >= lam_p v lam_c)
+        outside R_1 u down a(R_1)                        (SAT = D2 HingeTopRoute fails)
+  HT2A  some internal edge has that                      (the all-edges form fails: the mutant)
+
+§34.3z⁴¹⁷ second distributive encoding (worker's; written from the statements, shares no code with brief417/bk417.py).
+
+Usage: python3 enc417.py LATTICE.json FLAGS [OUT.json]      FLAGS = '+'-joined, e.g. HU1+EH3 (= C1 (world))
+
+Representation.  L must be distributive: element x <-> the down-set mask(x) of its join-irreducibles (JIs, elements
+with exactly one lower cover); h(x) = |mask(x)|.  Variables f[x][y][p] = "JI p <= F(x,y)", down-closed in p and monotone
+along covers in x and in y.  Exact by Birkhoff.
+
+Stages, EXACT (both directions; bk417 uses upward closure only):
+  pf[x][w] <-> w <= F(x,w);   ga[x][y] <-> OR_{w >= y} pf[x][w]  (y <= a(x));   pre[x][y] <-> F(x,y) <= x  (b(y) <= x)
+  r[0] = {bot};  r[j][y] <-> r[j-1][y] OR OR_x (r[j-1][x] AND (ga[x][y] OR pre[x][y]))
+  (R_{j+1} = down(R_j u a(R_j) u b^-1(R_j)); b(y) in R_j iff some x in R_j has F(x,y) <= x.)
+
+Lines.  For each height-2 q: D[q][0] = top; sel[q][i][x] <-> D[q][i] = mask(x); if x high (h >= 4)
+D[q][i+1] = F(q,x), else D[q][i+1] = x (frozen).  After I = H-2 steps the chain has landed iff D[q][I] is low,
+and then lam_q = D[q][I].  X[q] <-> lam_q exists and q < lam_q (q is a row).
+Cycle set S (rows): nonempty, each c in S has e in S with e != c, e <= lam_c, lam_e != lam_c.
+
+Flags (world / column):
+  HUj   for h(s) <= j, B >= s, h(B) >= 4: not F(s,B) <= s
+  EHj   no y with h(y) >= 4 in R_j                    AHj  x in R_j => no high w <= F(x,w)
+  TKj   x in R_j, h(y) >= 4 => not F(x,y) <= x        TOj  top not in R_j
+  CY    a cycle set exists (always on)
+  EJS2  every internal edge join of S is outside R_2            (SAT = EdgeJoinStage_2 fails)
+  AR2   every internal edge join is outside R_1 u down(a(R_1))  (SAT = ARoute fails)
+  C1(world) = HU1+EH3.   FlatGfp = HU1+AH1.   EntryC1 = EH2.   AHC1 = TK2+AH2.
+Every SAT model is replayed by brute force (vrf416/vrf405, independent of this file) before it is reported.
+SAT means: a cycle set exists under the flags (and the columns' failure conditions)."""
+import json, sys, time
+from itertools import combinations
+from pysat.solvers import Solver
+
+def lattice(path):
+    m = json.load(open(path)); sets = m['sets']; n = len(sets)
+    le = [[(sets[i] & sets[j]) == sets[i] for j in range(n)] for i in range(n)]
+    lt = [[le[i][j] and i != j for j in range(n)] for i in range(n)]
+    cov = [[lt[i][j] and not any(lt[i][k] and lt[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+    ji = [x for x in range(n) if sum(cov[y][x] for y in range(n)) == 1]
+    mask = [frozenset(p for p in ji if le[p][x]) for x in range(n)]
+    assert len(set(mask)) == n, 'JI masks not injective: not distributive'
+    # every down-set of the JI poset is a mask
+    jl = len(ji); downs = 0
+    for b in range(1 << jl):
+        s = {ji[i] for i in range(jl) if b >> i & 1}
+        if all(q in s for p in s for q in ji if le[q][p]): downs += 1
+    assert downs == n, ('not distributive', downs, n)
+    h = [len(mask[x]) for x in range(n)]
+    for i in range(n):
+        for j in range(n):
+            if cov[i][j]: assert h[j] == h[i] + 1
+    top = max(range(n), key=lambda x: h[x]); bot = min(range(n), key=lambda x: h[x])
+    return m, n, le, cov, ji, mask, h, top, bot
+
+def main():
+    path, flags = sys.argv[1], sys.argv[2].split('+') if sys.argv[2] else []
+    out = sys.argv[3] if len(sys.argv) > 3 else None
+    m, n, le, cov, ji, mask, h, top, bot = lattice(path)
+    H = h[top]; hi = [x for x in range(n) if h[x] >= 4]; lo = [x for x in range(n) if h[x] <= 3]
+    byset = {mask[x]: x for x in range(n)}
+    join = lambda x, y: byset[mask[x] | mask[y]]
+    cnt = [0]
+    def nv():
+        cnt[0] += 1; return cnt[0]
+    C = []
+    f = [[{p: nv() for p in ji} for y in range(n)] for x in range(n)]
+    for x in range(n):
+        for y in range(n):
+            for p in ji:
+                for q in ji:
+                    if q != p and le[q][p]: C.append([-f[x][y][p], f[x][y][q]])
+                for x2 in range(n):
+                    if cov[x][x2]: C.append([-f[x][y][p], f[x2][y][p]])
+                for y2 in range(n):
+                    if cov[y][y2]: C.append([-f[x][y][p], f[x][y2][p]])
+    # pf, ga, pre
+    pf = [[nv() for w in range(n)] for x in range(n)]
+    pre = [[nv() for y in range(n)] for x in range(n)]
+    ga = [[nv() for y in range(n)] for x in range(n)]
+    for x in range(n):
+        for w in range(n):
+            ps = mask[w]
+            for p in ps: C.append([-pf[x][w], f[x][w][p]])
+            C.append([pf[x][w]] + [-f[x][w][p] for p in ps])
+            out_ = [p for p in ji if p not in mask[x]]
+            for p in out_: C.append([-pre[x][w], -f[x][w][p]])
+            C.append([pre[x][w]] + [f[x][w][p] for p in out_])
+        for y in range(n):
+            ws = [w for w in range(n) if le[y][w]]
+            C.append([-ga[x][y]] + [pf[x][w] for w in ws])
+            for w in ws: C.append([ga[x][y], -pf[x][w]])
+    need = {int(t[2:]) for t in flags if t[:2] in ('EH', 'AH', 'TK', 'TO')}
+    if 'EJS2' in flags: need.add(2)
+    if 'AR2' in flags: need.add(1)
+    if any(t[:2] in ('HA', 'TA', 'NA', 'HT') for t in flags): need.add(1)
+    J = max(need | {1})
+    TRUE = nv(); C.append([TRUE])
+    r = [[TRUE if y == bot else -TRUE for y in range(n)]]
+    for j in range(1, J + 1):
+        rj = [nv() for y in range(n)]
+        for y in range(n):
+            terms = [r[j - 1][y]]
+            C.append([-r[j - 1][y], rj[y]])
+            for x in range(n):
+                if r[j - 1][x] == -TRUE: continue
+                g = nv()   # g <-> ga[x][y] or pre[x][y]
+                C += [[-g, ga[x][y], pre[x][y]], [g, -ga[x][y]], [g, -pre[x][y]]]
+                t = nv()   # t <-> r[j-1][x] and g
+                C += [[-t, r[j - 1][x]], [-t, g], [t, -r[j - 1][x], -g]]
+                C.append([-t, rj[y]]); terms.append(t)
+            C.append([-rj[y]] + terms)
+        r.append(rj)
+    # world flags
+    for t in flags:
+        k = t[2:]
+        if t[:2] == 'HU':
+            for s in range(n):
+                if h[s] <= int(k):
+                    for B in hi:
+                        if le[s][B]: C.append([f[s][B][p] for p in ji if p not in mask[s]])
+        elif t[:2] == 'EH':
+            for y in hi: C.append([-r[int(k)][y]])
+        elif t[:2] == 'AH':
+            for x in range(n):
+                for w in hi: C.append([-r[int(k)][x], -pf[x][w]])
+        elif t[:2] == 'TK':
+            for x in range(n):
+                for y in hi: C.append([-r[int(k)][x], -pre[x][y]])
+        elif t[:2] == 'TO':
+            C.append([-r[int(k)][top]])
+        elif t in ('EJS2', 'AR2', 'CY', '', 'TA', 'NA', 'HT2', 'HT2A') or t[:2] == 'HA': pass
+        else: raise SystemExit('unknown flag ' + t)
+    # lines
+    Q = [q for q in range(n) if h[q] == 2]
+    I = H - 2
+    lam = {}; X = {}
+    for q in Q:
+        D = [{p: (TRUE if True else None) for p in ji}]
+        D = [{p: TRUE for p in ji}]
+        sels = {0: {top: TRUE}}
+        for i in range(I):
+            cur = D[i]; nxt = {p: nv() for p in ji}
+            if i == 0:
+                for p in ji:
+                    C += [[-nxt[p], f[q][top][p]], [nxt[p], -f[q][top][p]]]
+            else:
+                sl = {}
+                for x in range(n):
+                    s = nv(); sl[x] = s
+                    mis = [-cur[p] if p in mask[x] else cur[p] for p in ji]
+                    for lit in mis: C.append([-s, -lit])
+                    C.append([s] + mis)
+                    for p in ji:
+                        src = f[q][x][p] if h[x] >= 4 else (TRUE if p in mask[x] else -TRUE)
+                        C += [[-s, -nxt[p], src], [-s, nxt[p], -src]]
+                sels[i] = sl
+            D.append(nxt)
+        last = D[I]; sl = {}
+        for x in range(n):
+            s = nv(); sl[x] = s
+            mis = [-last[p] if p in mask[x] else last[p] for p in ji]
+            for lit in mis: C.append([-s, -lit])
+            C.append([s] + mis)
+        lam[q] = {y: sl[y] for y in lo}
+        X[q] = nv()
+        ok = [y for y in lo if le[q][y] and y != q]
+        C.append([-X[q]] + [lam[q][y] for y in ok])
+        for y in ok: C.append([X[q], -lam[q][y]])
+    # cycle set
+    S = {q: nv() for q in Q}
+    C.append([S[q] for q in Q])
+    for q in Q: C.append([-S[q], X[q]])
+    for c in Q:
+        alts = []
+        for e in Q:
+            if e == c: continue
+            sg = nv(); alts.append(sg)
+            C += [[-sg, S[e]], [-sg, X[e]]]
+            C.append([-sg] + [lam[c][y] for y in lo if le[e][y]])
+            for y in lo: C.append([-sg, -lam[c][y], -lam[e][y]])
+        C.append([-S[c]] + alts)
+    # §418 flags
+    for t in flags:
+        if t[:2] == 'HA':
+            for y in range(n):
+                if h[y] <= int(t[2:]):
+                    for w in hi: C.append([-r[1][y], -pf[y][w]])
+    if 'TA' in flags or 'NA' in flags:
+        atoms = [t for t in range(n) if h[t] == 1]
+        tr = {t: nv() for t in atoms}
+        for t in atoms:
+            cs = [c for c in Q if le[t][c]]
+            C.append([-tr[t]] + [S[c] for c in cs])
+            for c in cs: C.append([tr[t], -S[c]])
+        for y in range(n):
+            below = [t for t in atoms if le[t][y]]
+            for w in hi:
+                if 'TA' in flags:
+                    for t in below: C.append([-tr[t], -r[1][y], -pf[y][w]])
+                if 'NA' in flags: C.append([-r[1][y], -pf[y][w]] + [tr[t] for t in below])
+    if 'HT2' in flags or 'HT2A' in flags:
+        pp = [nv() for z in range(n)]
+        for z in range(n):
+            outz = [p for p in ji if p not in mask[z]]
+            for p in outz: C.append([-pp[z], -f[bot][z][p]])
+            C.append([pp[z]] + [f[bot][z][p] for p in outz])
+        inA2 = [nv() for z in range(n)]; dz = [nv() for z in range(n)]; up = [nv() for z in range(n)]
+        for z in range(n):
+            ts = []
+            for y in range(n):
+                tv = nv(); ts.append(tv)
+                C += [[-tv, r[1][y]], [-tv, ga[y][z]], [tv, -r[1][y], -ga[y][z]]]
+            C.append([-inA2[z], r[1][z]] + ts); C.append([inA2[z], -r[1][z]])
+            for tv in ts: C.append([inA2[z], -tv])
+            C += [[-dz[z], pp[z]], [-dz[z], inA2[z]], [dz[z], -pp[z], -inA2[z]]]
+        for j in range(n):
+            zs = [z for z in range(n) if le[j][z]]
+            C.append([-up[j]] + [dz[z] for z in zs])
+            for z in zs: C.append([up[j], -dz[z]])
+        if 'HT2A' in flags:
+            wsel = []
+            for c in Q:
+                for e in Q:
+                    if e == c: continue
+                    wv = nv(); wsel.append(wv)
+                    C += [[-wv, S[c]], [-wv, S[e]], [-wv, X[c]], [-wv, X[e]]]
+                    C.append([-wv] + [lam[c][y] for y in lo if le[e][y]])
+                    for y in lo: C.append([-wv, -lam[c][y], -lam[e][y]])
+                    for y1 in lo:
+                        for y2 in lo:
+                            if y1 != y2: C.append([-wv, -lam[c][y1], -lam[e][y2], -up[join(y1, y2)]])
+            C.append(wsel)
+    # columns on internal edges
+    if 'AR2' in flags:
+        inA = [nv() for y in range(n)]
+        for y in range(n):
+            for x in range(n): C.append([inA[y], -r[1][x], -ga[x][y]])
+            C.append([inA[y], -r[1][y]])
+    for c in Q:
+        for e in Q:
+            if e == c: continue
+            for y1 in lo:
+                if not le[e][y1]: continue
+                for y2 in lo:
+                    if y2 == y1: continue
+                    j = join(y1, y2); base = [-S[c], -S[e], -lam[c][y1], -lam[e][y2]]
+                    if 'EJS2' in flags: C.append(base + [-r[2][j]])
+                    if 'AR2' in flags: C.append(base + [-inA[j]])
+                    if 'HT2' in flags: C.append(base + [-up[j]])
+    print(f'enc417 {path} {"+".join(flags)}: n={n} H={H} |JI|={len(ji)} vars={cnt[0]} clauses={len(C)}', flush=True)
+    print('SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / '
+          'outside R_1 u down a(R_1))', flush=True)
+    t0 = time.time()
+    with Solver(name='cd19', bootstrap_with=C) as s:
+        res = s.solve(); dt = time.time() - t0
+        if not res:
+            print(f'RESULT UNSAT {dt:.1f}s', flush=True); return
+        M = set(l for l in s.get_model() if l > 0)
+    Fv = [[byset[frozenset(p for p in ji if f[x][y][p] in M)] for y in range(n)] for x in range(n)]
+    Sv = sorted(q for q in Q if S[q] in M)
+    model = dict(sets=m['sets'], F=Fv, k=2, S=Sv, source=f'enc417 {path} {"+".join(flags)}')
+    # brute-force replay (vrf416 / vrf405: independent stages, lines, edges)
+    from vrf416 import check
+    from vrf405 import load
+    rep = check(model, Sv); L = load(model)
+    Rb, a = L['R'], L['a']
+    hu = lambda j: rep['HU1'] if j == 1 else rep['HU0']
+    viol = []
+    for t in flags:
+        k = t[2:]
+        if t[:2] == 'HU' and not hu(int(k)): viol.append(t)
+        if t[:2] == 'EH' and any(h[y] >= 4 for y in Rb[int(k)]): viol.append(t)
+        if t[:2] == 'AH' and any(h[a(x)] >= 4 for x in Rb[int(k)]): viol.append(t)
+        if t[:2] == 'TK' and any(le[Fv[x][y]][x] for x in Rb[int(k)] for y in hi): viol.append(t)
+        if t[:2] == 'TO' and top in Rb[int(k)]: viol.append(t)
+    if 'EJS2' in flags and rep['EJ2_holds']: viol.append('EJS2')
+    if 'AR2' in flags and rep['JA2_holds']: viol.append('AR2')
+    if not rep['S_ok'] or not rep['monotone'] or not rep['lattice']: viol.append('S/mono/lattice')
+    flatlow = lambda y: h[a(y)] <= 3
+    if any(t[:2] == 'HA' for t in flags):
+        d = int([t for t in flags if t[:2] == 'HA'][0][2:])
+        if not all(flatlow(y) for y in Rb[1] if h[y] <= d): viol.append('HA')
+    trs = {t for t in range(n) if h[t] == 1 and any(le[t][c] for c in Sv)}
+    if 'TA' in flags and not all(flatlow(y) for y in Rb[1] if any(le[t][y] for t in trs)): viol.append('TA')
+    if 'NA' in flags and not all(flatlow(y) for y in Rb[1] if not any(le[t][y] for t in trs)): viol.append('NA')
+    def d2(j):
+        T = min((z for z in range(n) if le[j][z] and le[Fv[bot][z]][z]), key=lambda z: h[z])
+        assert all(le[T][z] for z in range(n) if le[j][z] and le[Fv[bot][z]][z])
+        return T in Rb[1] or any(le[T][a(y)] for y in Rb[1])
+    D2 = [d2(e['j']) for e in rep['edges']]
+    if 'HT2' in flags and any(D2): viol.append('HT2')
+    if 'HT2A' in flags and all(D2): viol.append('HT2A')
+    # stage exactness check: encoded r == brute-force R
+    for j in range(1, J + 1):
+        if {y for y in range(n) if r[j][y] in M} != Rb[j]: viol.append(f'r{j}!=R{j}')
+    print(f'RESULT SAT {dt:.1f}s S={Sv} replay={"ok" if not viol else "FAIL " + str(viol)} '
+          f'D2edges={sum(D2)}/{len(D2)} HU1={rep["HU1"]} R3tight={rep["R3_tight"]} aBot={rep["aBot"]} EJ2={rep["EJ2_holds"]} JA2={rep["JA2_holds"]}', flush=True)
+    if out: json.dump(model, open(out, 'w'))
+
+if __name__ == '__main__':
+    main()

@@ -3,6 +3,7 @@ import Mordor.FeederStage
 import Mordor.BiFixed
 import Mordor.StageHinge
 import Mordor.LateParent
+import Mordor.HingeRegion
 
 /-!
 # FlatGfp (brief run 65, §34.3z⁴¹⁷): placements of the lead rung
@@ -102,5 +103,23 @@ theorem c1World_two_of_flatGfp {H : ℕ} (hn : NoChain α (H + 1)) (Cyc : Prop)
     (hFG : HU F H 2 1 → (∀ x ∈ Rk F 1, height H (a F x) ≤ 3) → ¬ Cyc)
     (hk1 : ∀ z ∈ Rk F 3, height H z ≤ 3) : ¬ Cyc :=
   c1World_of_flatGfp (k := 2) (fun H' h' => ohAt_lt_four H' (by omega)) hn (by omega) Cyc hFG hk1
+
+/-- The hinge top lies above both lines. -/
+theorem sup_le_hingeTop (s L₀ L₁ : α) : L₀ ⊔ L₁ ≤ hingeTop F s L₀ L₁ :=
+  le_sInf fun _ hT => sup_le hT.1 hT.2.1
+
+/-- **HingeTopRoute(2) ⟹ FlatGfp(2)** (§34.3z⁴¹⁸; brief run 65's D2): if every cycle yields two distinct height-3
+points whose hinge top over `⊥` lies in `R_1 ∪ ↓a(R_1)`, then `AH_1` excludes cycles. Through ARoute: the join is below
+the hinge top. -/
+theorem noCycle_of_hingeTopRoute_ah {H : ℕ} (hn : NoChain α (H + 1)) (Cyc : Prop) (hu : HU F H 2 1)
+    (hD2 : Cyc → ∃ x y : α, height H x = 3 ∧ height H y = 3 ∧ y ≠ x ∧
+      (hingeTop F ⊥ x y ∈ Rk F 1 ∨ ∃ z ∈ Rk F 1, hingeTop F ⊥ x y ≤ a F z))
+    (hah : ∀ x ∈ Rk F 1, height H (a F x) ≤ 3) : ¬ Cyc :=
+  noCycle_of_aRoute_ah hn Cyc hu (fun hc => by
+    obtain ⟨x, y, hx, hy, hne, hT⟩ := hD2 hc
+    refine ⟨x, y, hx, hy, hne, ?_⟩
+    rcases hT with h1 | ⟨z, hz, hza⟩
+    · exact Or.inl (Rk_down 1 (sup_le_hingeTop (F := F) ⊥ x y) h1)
+    · exact Or.inr ⟨z, hz, (sup_le_hingeTop (F := F) ⊥ x y).trans hza⟩) hah
 
 end Mordor.OrbitHeight

@@ -1,0 +1,37 @@
+§34.3z⁴¹⁹ direct round: combining D2 (HingeTopRoute) with the witness's place. Testers (SAT = the statement fails at
+EVERY internal edge p -> c of S; j = lam_p v lam_c; m = p meet c; T_s = least F(s,.)-prefixed point >= j):
+  enc419.py / enc419b.py  worker's exact-stage Birkhoff encoding (direct418/enc418 + columns D2T, D2M, D2S, D2MS
+                          [+ D2MST in enc419b], flag XFA)
+  bk419.py / bk419b.py    brief's upward-closure encoding (direct418/bk418 + the same columns, flag XFA)
+  vrf419.py               worker's brute force on vrf405.load: per-edge counts of every column, HU_1, S, a(bot), XFA
+  anat419.py              samples only
+Statements (each "some internal edge has a flat y with ..."):
+  D2    T_bot <= a(y)                                (§34.3z⁴¹⁸)
+  D2T   y above a trace atom, T_bot <= a(y)
+  D2M   y >= m, T_bot <= a(y)
+  D2S   T_m <= a(y)                                  (T_bot <= T_m: hingeTop_mono_row)
+  D2MS  y >= m, T_m <= a(y)
+  D2MST m <= y <= T_m <= a(y)                         (strongest)
+  mutant of each: the same at EVERY internal edge.
+  XFA   flag: some flat atom has a high post-fixed point (tests the §34.3z⁴¹⁸ sample "every flat atom has low gfp")
+
+gen28 (both encodings): all six columns UNSAT under HU1, SAT without a world (positive controls); XFA UNSAT.
+
+                       72                 84                 92                 96
+D2T    enc419          UNSAT 66.2 s
+       bk419           UNSAT 52.5 s
+D2M    enc419          UNSAT 76.4 s
+       bk419           UNSAT 51.2 s
+D2S    enc419          UNSAT 50.2 s
+       bk419           UNSAT 59.9 s
+D2MS   enc419          UNSAT 67.0 s       UNSAT 1254.8 s     UNSAT 1409.8 s     UNSAT 3437.9 s
+       bk419           UNSAT 62.1 s       UNSAT 1111.6 s     UNSAT 1117.9 s     UNSAT 2777.7 s
+D2MST  enc419b         UNSAT 34.9 s       UNSAT 1052.6 s     UNSAT 1477.1 s     UNSAT 2947.6 s
+       bk419b          UNSAT 36.8 s       UNSAT 850.6 s      UNSAT 1013.2 s     UNSAT 1351.8 s
+Power (every-edge mutants): vrf419 on stored HU_1 cycle models -- 72: s417_arouteall (D2MS 6/9, D2MST 5/9 edges),
+  direct418/m_HU1+HT2A_U7R3 (7/10, 6/10); 96: s418_d2all (7/8, 7/8). 84 and 92 are silent for the every-edge mutant
+  (§34.3z⁴¹⁸: every-edge D2 unsat there).
+XFA    enc419 HU1+XFA at 72: SAT 11.0 s (replayed: HU_1, cycle, a flat atom of high gfp; D2MST holds at 8/8 edges)
+       -> "every flat atom has low gfp" REFUTED (bank s419_flatatomhigh_hu1_k2_U7R3); at 84 UNSAT 232.8 s.
+Samples only (anat419, 59 stored HU_1 cycle models, 436 internal edges): at every D2MS edge m is an atom (never bot); no
+  witness lies below lam_p meet lam_c, below p or below c; every model has an edge with a witness <= T_m (53 with one <= j).

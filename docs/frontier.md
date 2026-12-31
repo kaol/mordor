@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴¹⁸
+# Frontier — kaol/mordor @ §34.3z⁴¹⁹
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴¹⁸, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴¹⁹, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(390 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(391 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -261,6 +261,8 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | **FlatGfp(2)** (lead of brief run 65, §34.3z⁴¹⁷): HU_1 ∧ AH_1 (every x ∈ R_1 has h(a x) ≤ 3) ⟹ no cycle set. Contrapositive: under HU_1 (a ⊥ = ⊥, R_1 = flat set) every cycle set forces a flat y with a high post-fixed point (⟹ C1 (world): `c1World_two_of_flatGfp`; ⟸ ARoute(2): `noCycle_of_aRoute_ah`) | two encodings with power: gen28 (bk417 0.4 s, enc417 0.7 s); 72 (44.7 s / 62.4 s); 84 (1009 s / 657 s); 92 (753 s / 1438 s); 96 (1353 s / 2014 s); also bk417 on 48, 53. Mutants: HU_1 alone (cycle models on all), AH_1 alone SAT at 72, bk417's anchored relatives (FlatGfpJ, FlatCap, FlatCap-join, FlatBelow) SAT at 72–96. Open step: produce the flat witness without placing it relative to the cycle (every anchored form refuted, §2c). 128: not decided | §34.3z⁴¹⁷ |
 | **TraceFlatGfp(2)** (§34.3z⁴¹⁸): HU_1 ∧ AH_1 at the flat points above a trace atom (an atom below a row of S) ⟹ no cycle; the flat witness can be taken above a trace atom (⟹ FlatGfp, weaker hypothesis) | two encodings with power: 72 (enc418 68 s, bk418 61 s), 84 (1408 s / 700 s), 92 (1093 s / 499 s), 96 (3055 s / 1029 s); mutant (AH_1 only above no trace atom) SAT on gen28, 72, 84, 92, 96 (`s418_flatgfpna_hu1_k2_U7R3`) | §34.3z⁴¹⁸ |
 | **D2 HingeTopRoute(2)** (brief run 65, tested §34.3z⁴¹⁸): some internal edge p → c has hingeTop F ⊥ λ_p λ_c (least F(⊥,·)-prefixed point ≥ λ_p ⊔ λ_c) in R_1 ∪ ↓a(R_1) (⟹ ARoute ⟹ FlatGfp: `noCycle_of_hingeTopRoute_ah`) | two encodings at 72 (enc418 106 s, bk418 73 s), 84 (2197 s / 945 s), 92 (1981 s / 849 s), 96 (3085 s / 1718 s). Power at 72 and 96: the every-edge form is SAT at 72 and 96 (`s418_d2all_hu1_k2_U7R8`) but unsat at 84 and 92 | §34.3z⁴¹⁸ |
+| **D2MST(2)** (§34.3z⁴¹⁹): under HU_1 some internal edge p → c has a flat y with m ≤ y ≤ T_m ≤ a(y), m = p ⊓ c, T_m = hingeTop F m λ_p λ_c (⟹ D2MS ⟹ D2S ⟹ D2: `hingeTop_mono_row`, `noCycle_of_hingeTopRoute_row_ah`) | two encodings (enc419b / bk419b): 72 (35 s / 37 s), 84 (1053 s / 851 s), 92 (1477 s / 1013 s), 96 (2948 s / 1352 s); every-edge mutant fails at 72 and 96 on stored models | §34.3z⁴¹⁹ |
+| D2MS(2): same with y ≥ m only; D2T, D2M, D2S (weaker, §34.3z⁴¹⁹) | D2MS two encodings 72–96 (96: 3438 s / 2778 s); D2T, D2M, D2S two encodings at 72 | §34.3z⁴¹⁹ |
 | **EdgeJoinStage_2(2)** (lead of brief run 58, §34.3z⁴⁰¹): under HU_1 every nonempty successor-closed set S of height-2 rows (q < λ_q, any stage) has an internal edge c → e with λ_c ⊔ λ_e ∈ R_2 (⟹ C1 (world): `c1World_of_edgeJoinStage_k`; ⟹ "HU_1 ∧ EH_2 ⟹ no cycle": `entryC1_of_edgeJoinStage`) | two encodings with power: gen28 (cc8b HU_1 100 s, ej401 26–36 s, also under HU_0 and without HT), gl_U8_R4_s3 (cc8b 3699 s, ej401 1771 s) and closure 7 14 10 20 #18 (cc8b 8279 s, ej401 4770 s); one encoding on gl_U8_R2_s1 (cc8b 7476 s; ej401 run killed, owed); mutant JE1 fails on all four in both encodings (ej401 with F fixed). HT-free and HU_0 forms refuted (`s401_ejs2_noworld_k2_U8R4`, `s401_ejs2_hu0_k2_U8R4`). Open step LineRoute(2) **§34.3z⁴¹⁵, gl_U7_R3_s4 (72, the lattice where every column rung fails):** brief enc415 one-hot unsat (D1, 8797.3 s, assumes a(⊥) = ⊥; HU_0 mutant SAT 87.9 s); worker ej401 order (no a(⊥) = ⊥): HU_0 mutant SAT 341 s (`verdict415/m_ej401_JE2_HU0mut_U7R3.json`, replayed by vrf405), HU_1 run stopped unfinished at ~5.9 h, owed. Every internal edge join lies in R_2 in all nine s415 models (samples) **§34.3z⁴¹⁷: 72 decided in two more encodings** (bk417 unsat 179.4 s, enc417 96.3 s); 84 enc417 unsat 1713 s (one encoding). | §34.3z⁴⁰¹, ⁴¹⁵ |
 | **ARoute(2)** (worker, §34.3z⁴⁰¹): under HU_1 every cycle set S has an internal edge whose join lies in ↓(R_1 ∪ a(R_1)) (⟹ EdgeJoinStage_2 by `mem_succ_of_a`) | two encodings: gen28 (ej401b 57 s, cc8c 148 s), gl_U8_R4_s3 (ej401b 2117 s, cc8c ~5600 s); #18 order unsat 8993 s; no-world sibling SAT on all three. Replaces LineRoute(2), refuted (`s401_lineroute_hu1to2_k2_gen28`). **§34.3z⁴¹⁶: at 72 (ej416 JA2, three least-row slices) stopped unfinished at ~5.6 h; holds at every edge of `s416_lineroute_hu1_k2_U7R3` (trivially, ⊤ ∈ R_2)** **§34.3z⁴¹⁷: 72 decided in two encodings** (bk417 unsat 116.2 s, enc417 88.7 s); 84 enc417 unsat 2104 s, one encoding); the for-every-edge form is refuted (§2c). | §34.3z⁴⁰¹–⁴⁰², ⁴¹⁶ |
 | HubRoute(2) ⟸ **LineHub(2)** ⟸ **JoinPost(2)** (§34.3z⁴⁰²): some internal join ≤ a(u) ⟸ every line λ_c ≤ a(u) ⟸ J ≤ F(u, J), u = F(⊥,⊤), J = ⋁_{c∈S} λ_c | HubRoute: gen28 two enc, U8R4 one-hot; LineHub: gen28 two enc, U8R4 order 2566 s; JoinPost: gen28, U8R4 order 2172 s. HU_0 siblings SAT on gen28 **§34.3z⁴¹⁵: JoinPost(2) refuted at 72 under HU_1 (`s415_jbridge_hu1_closed_k2_U7R3`); LineHub, HubRoute and ARoute hold in the eight 72-element s415 models (samples only)** | §34.3z⁴⁰², ⁴¹⁵ |
@@ -348,6 +350,7 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | ARoute-for-all(2): every internal edge join in R_1 ∪ ↓a(R_1); also for every edge on a directed cycle of S | gl_U7_R3_s4, HU_1: an escaping edge (16→17 on a cycle) | `s417_arouteall_hu1_k2_U7R3`, `s417_arouteall_closed_hu1_k2_U7R3` §34.3z⁴¹⁷ |
 | FlatGfp_h≤2(2), FlatGfp_h≤1(2): AH_1 only at flat y of height ≤ 2 (≤ 1) | gl_U7_R3_s4 and gen28, HU_1: every flat y of height ≤ 2 has low gfp, the witnesses have height 3 (both encodings) | `s418_flatgfph2_hu1_k2_U7R3` §34.3z⁴¹⁸ |
 | DescT / DescJe: the last nonzero point y* of row ⊥'s descent from the hinge top T (from j) is a witness, T ≤ a(y*) at some edge | fails on 54 (58) of the 59 stored HU_1 cycle models (direct418/desct418.py) | bank s401–s418 §34.3z⁴¹⁸ |
+| FlatAtomLow(2): under HU_1 every flat atom has a low gfp (§34.3z⁴¹⁸ sample pattern) | gl_U7_R3_s4: HU_1 cycle model with a flat atom of high gfp (enc419, replayed) | `s419_flatatomhigh_hu1_k2_U7R3` §34.3z⁴¹⁹ |
 | BackGood(1,2), BackGood(2,2), hence BackGood(j, m ≥ 2) of §34.3z²⁵⁷ | goodness cannot be certified backwards across a non-tight stage | `s344_backgood12_closure6_h6`, `s344_backgood22_tall9_h9` §34.3z³⁴⁴ |
 | DiagTopK; AheadGood | no diagonal element of R_k in the residue | `s344_diagtopk_tall8_h8` §34.3z³⁴⁴ |
 | CertAtomK with r = ⊥ (CKb) | fails on every lattice in both encodings (runs only) | §34.3z³⁴⁴ |
@@ -629,6 +632,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                anchored witnesses FlatGfpJ, FlatCap, FlatCap-join (± ⊤ ∉ R_2) [R s417_flatgfpj_*, s417_flatcap*]
                ⟸ TraceFlatGfp(2): witness above a trace atom [trivial; O, 2 enc 72, 84, 92, 96 with power, §⁴¹⁸]
                ⟸ D2 HingeTopRoute(2) [P noCycle_of_hingeTopRoute_ah; O, 2 enc 72–96, power at 72 and 96, §⁴¹⁸]
+                  ⟸ D2MS ⟸ D2MST(2): m ≤ y ≤ T_m ≤ a(y), m = p ⊓ c [P hingeTop_mono_row, noCycle_of_hingeTopRoute_row_ah; O, 2 enc 72–96, §⁴¹⁹]
                witness of height ≤ 2, canonical descent witness y*(T) [R s418_flatgfph2_hu1_k2_U7R3; DescT §⁴¹⁸]
            §⁴⁰¹: EVERY rung from here down at k = 2 (TopBandW, TopBandK, TopBandA, DualAB, MeetFlatFull, BridgeAny, FullU,
            ResLine, the JoinTop/TraceJoinTop/RegionJoinTop family, the triangle chain to SomeFull/QE, EJB/UJB, the pin family,
@@ -1169,22 +1173,19 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴¹⁸ (direct round on FlatGfp: TraceFlatGfp and D2 hold in two encodings; descent witnesses refuted)
+## 8. NEXT — after §34.3z⁴¹⁹ (direct round: D2MST holds in two encodings on 72–96; FlatAtomLow refuted)
 
-- §34.3z⁴¹⁸: the flat witness of FlatGfp(2) can be taken above a trace atom (TraceFlatGfp, 2 enc 72–96, mutant SAT
-  everywhere) and some edge's hinge top over ⊥ lies below its gfp (D2, 2 enc 72–96, power at 72 and 96). It cannot be
-  taken of height ≤ 2, nor as the last nonzero point of row ⊥'s descent from T or j.
-- §34.3z⁴¹⁷: C1 (world)(2), FlatGfp(2), EntryC1, AHC1, EdgeJoinStage_2, ARoute hold in two Birkhoff encodings at 72
-  (C1 and FlatGfp also 84, 92, 96).
+- §34.3z⁴¹⁹: the strongest D2 form tested, D2MST(2) (some internal edge p → c has a flat y with p ⊓ c ≤ y ≤ T_{p⊓c}
+  ≤ a(y)), holds in two encodings on 72, 84, 92, 96, with power at 72 and 96. D2MST ⟹ D2MS ⟹ D2 ⟹ FlatGfp is proved.
+  "Every flat atom has a low gfp" is refuted. Samples only: m is always an atom; no witness lies below p, c or
+  λ_p ⊓ λ_c.
+- §34.3z⁴¹⁸: TraceFlatGfp(2) and D2 hold in two encodings on 72–96; witnesses of height ≤ 2 and descent witnesses refuted.
 
-Next round: **one more direct round** (this one added rungs), then brief run 66 if it adds none:
-1. Combine the two: D2 with the witness above a trace atom; then above the meet atom p ⊓ c of the D2 edge, and with
-   s = that meet atom in place of ⊥ in the hinge top (the form `hubHinge_region` controls). Exact in both encodings at
-   72–92, each with its mutant.
-2. "Under HU_1 every flat atom has a low gfp" (all stored models; samples only): an exact run, and a Lean attempt if it
-   holds; it would explain why the witness has height ≥ 2.
-3. A Lean attempt on D2 from `hubHinge_region` (it controls F ⊥ on exactly the hinge top).
-4. The 128-element lattices for C1 (world) and FlatGfp, run long (both encodings stopped unfinished, §34.3z⁴¹⁷).
+Next round: **brief run 66** on proving D2MST(2) (two direct rounds have narrowed the witness to an interval
+[m, T_m] and its gfp to above T_m, without naming it; that is the cue for an outside brief). Inputs: the column-J
+hinge lemmas (`hubHinge_region`: F(⊥, T) meets the edge's lower point nontrivially; `hingeK_gen_U`), the refuted canonical
+witnesses (descent y*, height ≤ 2, below J, meet atom itself when its gfp is low), and the two encodings.
+Owed alongside: the 128-element lattices for C1 (world) and FlatGfp, run long.
 
 Owed:
 0. Killed by a worker restart in §34.3z⁴⁰¹: ej401 EdgeJoinStage_2 on gl_U8_R2_s1 (gl_U7_R3_s4: done §34.3z⁴¹⁵); EntryC1 and AHC1 on

@@ -2728,5 +2728,12 @@
   "source": "direct418/m_HU1+HT2A_U7R8.json (enc418), replayed by direct418/vrf418.py",
   "statement": "D2 at every internal edge (hinge top over ⊥ in R_1 ∪ ↓a(R_1)); refuted on gl_U7_R8_s8 (96): D2 holds at 7 of 8 edges",
   "world": "HU_1"
+ },
+ {
+  "file": "s419_flatatomhigh_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴¹⁹",
+  "source": "direct419/m_HU1+XFA_U7R3.json (enc419), replayed by direct419/vrf419.py",
+  "statement": "\"Under HU_1 every flat atom has a low gfp\" (sample pattern of §34.3z⁴¹⁸); refuted: an HU_1 cycle model with a flat atom of high gfp (D2MS holds at all 8 edges)",
+  "world": "HU_1"
  }
 ]

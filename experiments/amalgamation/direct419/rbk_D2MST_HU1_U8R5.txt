@@ -1,0 +1,4 @@
+bk417 K=2 gl_U8_R5_s6.json n=92 H=8 JI=8 rows=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] col=D2MST flags=HU1 cube=[] neg=[] FIX=False
+  SAT = no internal edge has a flat y with m <= y <= T_m <= a(y)
+  vars=81539 clauses=643456 build 0.7s
+RESULT D2MST HU1 cube=[] neg=[]: UNSAT 1013.2s

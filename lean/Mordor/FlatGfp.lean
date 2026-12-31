@@ -122,4 +122,18 @@ theorem noCycle_of_hingeTopRoute_ah {H : ℕ} (hn : NoChain α (H + 1)) (Cyc : P
     · exact Or.inl (Rk_down 1 (sup_le_hingeTop (F := F) ⊥ x y) h1)
     · exact Or.inr ⟨z, hz, (sup_le_hingeTop (F := F) ⊥ x y).trans hza⟩) hah
 
+/-- The hinge top is monotone in the row: an `F s'`-prefixed bound is `F s`-prefixed for `s ≤ s'`. -/
+theorem hingeTop_mono_row {s s' : α} (hs : s ≤ s') (L₀ L₁ : α) : hingeTop F s L₀ L₁ ≤ hingeTop F s' L₀ L₁ :=
+  le_sInf fun T hT => sInf_le ⟨hT.1, hT.2.1, (F.mono hs T).trans hT.2.2⟩
+
+/-- **D2MS ⟹ D2** (§34.3z⁴¹⁹): a hinge top over any row `s` below a gfp gives the hinge top over `⊥` below it. So
+D2MS (witness above the meet atom `m`, hinge top over `m`), D2S and D2M all imply D2, hence FlatGfp under `AH_1`. -/
+theorem noCycle_of_hingeTopRoute_row_ah {H : ℕ} (hn : NoChain α (H + 1)) (Cyc : Prop) (hu : HU F H 2 1)
+    (hD2 : Cyc → ∃ x y s : α, height H x = 3 ∧ height H y = 3 ∧ y ≠ x ∧
+      ∃ z ∈ Rk F 1, hingeTop F s x y ≤ a F z)
+    (hah : ∀ x ∈ Rk F 1, height H (a F x) ≤ 3) : ¬ Cyc :=
+  noCycle_of_hingeTopRoute_ah hn Cyc hu (fun hc => by
+    obtain ⟨x, y, s, hx, hy, hne, z, hz, hza⟩ := hD2 hc
+    exact ⟨x, y, hx, hy, hne, Or.inr ⟨z, hz, (hingeTop_mono_row (F := F) bot_le x y).trans hza⟩⟩) hah
+
 end Mordor.OrbitHeight

@@ -397,3 +397,4 @@
 | s418_flatgfph2_hu1_k2_U7R3.json | FlatGfp_h≤2(2): HU_1 ∧ AH_1 at flat y of height ≤ 2 ⟹ no cycle; refuted (every flat y of height ≤ 2 has low gfp; the witnesses have height 3) | §34.3z⁴¹⁸ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 12 |
 | s418_flatgfpna_hu1_k2_U7R3.json | FlatGfp with AH_1 only at flat y above no trace atom (an atom below a row of S); refuted (TraceFlatGfp's mutant) | §34.3z⁴¹⁸ | HU_1 | 72 | 7 | 18 | 2 | b | 2 cycle | 12 |
 | s418_d2all_hu1_k2_U7R8.json | D2 at every internal edge (hinge top over ⊥ in R_1 ∪ ↓a(R_1)); refuted on gl_U7_R8_s8 (96): D2 holds at 7 of 8 edges | §34.3z⁴¹⁸ | HU_1 | 96 | 7 | 25 | 1 | g | 1 fixed | 16 |
+| s419_flatatomhigh_hu1_k2_U7R3.json | "Under HU_1 every flat atom has a low gfp" (sample pattern of §34.3z⁴¹⁸); refuted: an HU_1 cycle model with a flat atom of high gfp (D2MS holds at all 8 edges) | §34.3z⁴¹⁹ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 12 |

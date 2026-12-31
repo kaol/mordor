@@ -1,0 +1,4 @@
+bk417 K=2 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=D2S flags=HU1 cube=[] neg=[] FIX=False
+  SAT = D2 with the hinge top over m = p meet c fails at every internal edge
+  vars=43920 clauses=321780 build 0.5s
+RESULT D2S HU1 cube=[] neg=[]: UNSAT 59.9s

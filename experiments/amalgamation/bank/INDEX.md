@@ -402,3 +402,4 @@
 | s420_atomjoinstage_hu1_k2_U7R8.json | AtomJoinStage(2) at 96 (s_C = 62, h 4, J_C = ⊤, ⊤ ∉ R_2); also CycleGfpFlat fails, CycleGfpStage holds | §34.3z⁴²⁰ | HU_1 | 96 | 7 | 25 | 2 | b | 3 fixed | 13 |
 | s420_cyclegfpflat_hu1_k2_U7R3.json | CycleGfpFlat(2): some flat y has J_C ≤ a(y); refuted with s_C ∈ R_2 (CycleGfpStage holds) | §34.3z⁴²⁰ | HU_1 | 72 | 7 | 18 | 2 | b | 4 fixed | 10 |
 | s420_cyclegfpflat_hu1_k2_U8R6.json | CycleGfpFlat(2) on gl_U8_R6_s7 (128): a simple HU_1 cycle with no flat y having J_C ≤ a(y) (s_C ∈ R_2; CycleGfpStage holds); gives the CGS mutant power at 128 | §34.3z⁴²⁰ | HU_1 | 128 | 8 | 30 | 2 | b | 3 fixed | 15 |
+| s421_cgbroute_hu1_k2_U7R3.json | CycleGfpBRoute(2) on gl_U7_R3_s4 (72): a simple HU_1 cycle where no y with b(y) flat (F(x,y) <= x for a flat x) has J_C <= a(y); CycleGfpStage and CycleGfpARoute hold (the witness is a-route only) | §34.3z⁴²¹ | HU_1 | 72 | 7 | 18 | 2 | b | 3 no landing | 12 |

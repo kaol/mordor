@@ -2763,5 +2763,12 @@
   "source": "verdict420/m_HU1+SC+CGF_U8R6.json (enc420), replayed by verdict420/vrf420w.py",
   "statement": "CycleGfpFlat(2) on gl_U8_R6_s7 (128): a simple HU_1 cycle with no flat y having J_C ≤ a(y) (s_C ∈ R_2; CycleGfpStage holds); gives the CGS mutant power at 128",
   "world": "HU_1"
+ },
+ {
+  "file": "s421_cgbroute_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²¹",
+  "source": "direct421/m_HU1+SC+CGB_U7R3.json (enc421), replayed by direct421/vrf421.py",
+  "statement": "CycleGfpBRoute(2) on gl_U7_R3_s4 (72): a simple HU_1 cycle where no y with b(y) flat (F(x,y) <= x for a flat x) has J_C <= a(y); CycleGfpStage and CycleGfpARoute hold (the witness is a-route only)",
+  "world": "HU_1"
  }
 ]

@@ -16,6 +16,8 @@ distributive lattice when the atoms are not all equal). Hence `L (c 0) ⊔ L (c 
   the situation of `noClosedCycleK_region`, not re-derived here).
 * `noCycle_of_atomJoinStage_world`: an edge-atom upper bound `s ∈ R_2` contradicts `R_3` tight (k = 2).
 * `noCycle_of_atomJoinFlat_ah`: an edge-atom upper bound `s ∈ R_1` contradicts `AH_1`.
+* `edgeAtom_mem_one`, `row_mem_one_of_atoms_ne`, `someRow_mem_one` (§34.3z⁴²¹): every edge atom of a cycle is in `R_1`
+  (no world); a row with two distinct edge atoms is flat (no world); under HU_1 some row of every cycle is in `R_1`.
 * `hingeTop_le_a_iff`: for `s ≤ y`, the hinge top over `s` lies below `a F y` iff the line join does (so D2 is ARoute(2)
   restated, and D2M = D2MS).
 -/
@@ -221,5 +223,126 @@ theorem c1World_of_cycleGfpStage {H : ℕ} (IH : ∀ H' < 2, OHAt.{u} H') (hn : 
   have := height_lt_sup_of_ne hn hx hy hne
   have := hk1 _ hmem
   omega
+
+/-- **Edge atoms of a cycle lie in `R_1`** (§34.3z⁴²¹; no world hypothesis). The row `c (j+1)` lies on its own line and
+on its predecessor's, two distinct `F ⊥`-closed lines, so it is `F ⊥`-closed (`closed_point`). Then
+`F ⊥ (L (c (i+1))) ≤ c (i+1) ⊓ c (i+2)` (`line_image_le_edge`), so the edge atom `m` has `F ⊥ m ≤ m`: either
+`F ⊥ m = ⊥` (flat, `flat_bot_mem_one`) or `F ⊥ m = m` and `m ≤ a F ⊥` (`mem_succ_of_a`). -/
+theorem edgeAtom_mem_one {H : ℕ} (hn : NoChain α (H + 1)) (c : ℕ → α) (L : α → α)
+    (hk : ∀ i, height H (c i) = 2) (hL : ∀ i, height H (L (c i)) = 3)
+    (hself : ∀ i, c i ≤ L (c i)) (hedge : ∀ i, c (i + 1) ≤ L (c i))
+    (hne : ∀ i, L (c (i + 1)) ≠ L (c i))
+    (hat : ∀ i, height H (c i ⊓ c (i + 1)) = 1)
+    (hcl0 : ∀ i, ∀ A, A ≤ F ⊥ A ⊔ L (c i) → A ≤ L (c i))
+    (hpre : ∀ i, F ⊥ (L (c i)) ≤ L (c i)) (i : ℕ) :
+    c (i + 1) ⊓ c (i + 1 + 1) ∈ Rk F 1 := by
+  have hrow : ∀ j, ∀ A, A ≤ F ⊥ A ⊔ c (j + 1) → A ≤ c (j + 1) := fun j =>
+    closed_point (φ := F ⊥) hn (hk (j + 1)) (by rw [hL j]) (by rw [hL (j + 1)]) (hne j).symm (hedge j)
+      (hself (j + 1)) (hcl0 j) (hcl0 (j + 1))
+  have himg : F ⊥ (L (c (i + 1))) ≤ c (i + 1) ⊓ c (i + 1 + 1) :=
+    line_image_le_edge (φ := F ⊥) hn (hk (i + 1)) (hk (i + 1 + 1)) (by rw [hL (i + 1)]) (hself (i + 1))
+      (hedge (i + 1)) (hpre (i + 1)) (hrow i) (hrow (i + 1))
+  have hm : F ⊥ (c (i + 1) ⊓ c (i + 1 + 1)) ≤ c (i + 1) ⊓ c (i + 1 + 1) :=
+    ((F ⊥).mono (inf_le_left.trans (hself (i + 1)))).trans himg
+  by_cases h0 : F ⊥ (c (i + 1) ⊓ c (i + 1 + 1)) = ⊥
+  · exact flat_bot_mem_one h0.le
+  · have hlt : (⊥ : α) < F ⊥ (c (i + 1) ⊓ c (i + 1 + 1)) := bot_lt_iff_ne_bot.2 h0
+    have h1 := height_strictMono hn hlt
+    rw [height_bot_eq_zero] at h1
+    have he : F ⊥ (c (i + 1) ⊓ c (i + 1 + 1)) = c (i + 1) ⊓ c (i + 1 + 1) :=
+      eq_of_le_of_height_ge hn hm (by rw [hat (i + 1)]; omega)
+    exact mem_succ_of_a (show (⊥ : α) ∈ Rk F 0 from le_rfl) (le_a he.ge)
+
+/-- **A row with two different edge atoms is flat** (§34.3z⁴²¹; no world hypothesis). `F ⊥ (c (i+2))` lies below the
+image of both lines through `c (i+2)`, hence below both edge atoms (`line_image_le_edge`, rows `F ⊥`-closed as in
+`edgeAtom_mem_one`); two distinct atoms meet in `⊥`. So in a cycle whose edge atoms are not all equal some row is in
+`R_1` (SomeRowFlat); the constant-atom case is `noClosedCycleK_region`'s. -/
+theorem row_mem_one_of_atoms_ne {H : ℕ} (hn : NoChain α (H + 1)) (c : ℕ → α) (L : α → α)
+    (hk : ∀ i, height H (c i) = 2) (hL : ∀ i, height H (L (c i)) = 3)
+    (hself : ∀ i, c i ≤ L (c i)) (hedge : ∀ i, c (i + 1) ≤ L (c i))
+    (hne : ∀ i, L (c (i + 1)) ≠ L (c i))
+    (hat : ∀ i, height H (c i ⊓ c (i + 1)) = 1)
+    (hcl0 : ∀ i, ∀ A, A ≤ F ⊥ A ⊔ L (c i) → A ≤ L (c i))
+    (hpre : ∀ i, F ⊥ (L (c i)) ≤ L (c i)) (i : ℕ)
+    (hdist : c (i + 1) ⊓ c (i + 1 + 1) ≠ c (i + 1 + 1) ⊓ c (i + 1 + 1 + 1)) :
+    F ⊥ (c (i + 1 + 1)) = ⊥ ∧ c (i + 1 + 1) ∈ Rk F 1 := by
+  have hrow : ∀ j, ∀ A, A ≤ F ⊥ A ⊔ c (j + 1) → A ≤ c (j + 1) := fun j =>
+    closed_point (φ := F ⊥) hn (hk (j + 1)) (by rw [hL j]) (by rw [hL (j + 1)]) (hne j).symm (hedge j)
+      (hself (j + 1)) (hcl0 j) (hcl0 (j + 1))
+  have h1 : F ⊥ (L (c (i + 1))) ≤ c (i + 1) ⊓ c (i + 1 + 1) :=
+    line_image_le_edge (φ := F ⊥) hn (hk (i + 1)) (hk (i + 1 + 1)) (by rw [hL (i + 1)]) (hself (i + 1))
+      (hedge (i + 1)) (hpre (i + 1)) (hrow i) (hrow (i + 1))
+  have h2 : F ⊥ (L (c (i + 1 + 1))) ≤ c (i + 1 + 1) ⊓ c (i + 1 + 1 + 1) :=
+    line_image_le_edge (φ := F ⊥) hn (hk (i + 1 + 1)) (hk (i + 1 + 1 + 1)) (by rw [hL (i + 1 + 1)])
+      (hself (i + 1 + 1)) (hedge (i + 1 + 1)) (hpre (i + 1 + 1)) (hrow (i + 1)) (hrow (i + 1 + 1))
+  have hle : F ⊥ (c (i + 1 + 1)) ≤ (c (i + 1) ⊓ c (i + 1 + 1)) ⊓ (c (i + 1 + 1) ⊓ c (i + 1 + 1 + 1)) :=
+    le_inf (((F ⊥).mono (hedge (i + 1))).trans h1) (((F ⊥).mono (hself (i + 1 + 1))).trans h2)
+  have hbot : (c (i + 1) ⊓ c (i + 1 + 1)) ⊓ (c (i + 1 + 1) ⊓ c (i + 1 + 1 + 1)) = ⊥ := by
+    by_contra h0
+    have hlt : (⊥ : α) < (c (i + 1) ⊓ c (i + 1 + 1)) ⊓ (c (i + 1 + 1) ⊓ c (i + 1 + 1 + 1)) :=
+      bot_lt_iff_ne_bot.2 h0
+    have hh := height_strictMono hn hlt
+    rw [height_bot_eq_zero] at hh
+    have e1 := eq_of_le_of_height_ge hn (inf_le_left :
+      (c (i + 1) ⊓ c (i + 1 + 1)) ⊓ (c (i + 1 + 1) ⊓ c (i + 1 + 1 + 1)) ≤ c (i + 1) ⊓ c (i + 1 + 1))
+      (by rw [hat (i + 1)]; omega)
+    have e2 := eq_of_le_of_height_ge hn (inf_le_right :
+      (c (i + 1) ⊓ c (i + 1 + 1)) ⊓ (c (i + 1 + 1) ⊓ c (i + 1 + 1 + 1)) ≤ c (i + 1 + 1) ⊓ c (i + 1 + 1 + 1))
+      (by rw [hat (i + 1 + 1)]; omega)
+    exact hdist (e1.symm.trans e2)
+  have hflat : F ⊥ (c (i + 1 + 1)) = ⊥ := le_bot_iff.1 (hbot ▸ hle)
+  exact ⟨hflat, flat_bot_mem_one hflat.le⟩
+
+/-- **SomeRowFlat (§34.3z⁴²¹).** Under HU_1 (and the line-closure hypothesis), every periodic cycle of rows has a row in
+`R_1`. If no row were, all consecutive edge atoms would be equal (`row_mem_one_of_atoms_ne`), so one atom `s` lies below
+every row, and HU_1 at `s` contradicts `noClosedCycleK_region`. -/
+theorem someRow_mem_one {H : ℕ} (hn : NoChain α (H + 1)) (c : ℕ → α) (L : α → α) (n : ℕ) (hn0 : 0 < n)
+    (hper : ∀ i, c (i + n) = c i)
+    (hk : ∀ i, height H (c i) = 2) (hL : ∀ i, height H (L (c i)) = 3)
+    (hself : ∀ i, c i ≤ L (c i)) (hedge : ∀ i, c (i + 1) ≤ L (c i))
+    (hne : ∀ i, L (c (i + 1)) ≠ L (c i))
+    (hat : ∀ i, height H (c i ⊓ c (i + 1)) = 1)
+    (hcl : ∀ i, ∀ t, t ≤ c i → ∀ A, A ≤ F t A ⊔ L (c i) → A ≤ L (c i))
+    (hpre : ∀ i, F ⊥ (L (c i)) ≤ L (c i))
+    (hu : HU F H 2 1) : ∃ j, c j ∈ Rk F 1 := by
+  by_contra hno
+  push_neg at hno
+  have hcl0 : ∀ i, ∀ A, A ≤ F ⊥ A ⊔ L (c i) → A ≤ L (c i) := fun i => hcl i ⊥ bot_le
+  have heq : ∀ i, c (i + 1) ⊓ c (i + 1 + 1) = c (i + 1 + 1) ⊓ c (i + 1 + 1 + 1) := by
+    intro i
+    by_contra hd
+    exact hno _ (row_mem_one_of_atoms_ne hn c L hk hL hself hedge hne hat hcl0 hpre i hd).2
+  have hconst : ∀ j, c (j + 1) ⊓ c (j + 1 + 1) = c 1 ⊓ c (1 + 1) := by
+    intro j
+    induction j with
+    | zero => rfl
+    | succ j ih => rw [← ih]; exact (heq j).symm
+  set s := c 1 ⊓ c (1 + 1) with hs
+  have hsc : ∀ j, s ≤ c j := by
+    intro j
+    rcases j with _ | j
+    · have e : c 0 = c (n - 1 + 1) := by
+        rw [Nat.sub_add_cancel hn0]; have := hper 0; rw [Nat.zero_add] at this; exact this.symm
+      rw [e, ← hconst (n - 1)]; exact inf_le_left
+    · rw [← hconst j]; exact inf_le_left
+  have hs1 : height H s = 1 := hat 1
+  refine noClosedCycleK_region (F := F) (k := 2) hn (s := s) (by rw [hs1]) L (Set.range c) ⟨c 0, 0, rfl⟩
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · rintro p ⟨i, rfl⟩ _ _ _ _ B hB hLB _
+    exact hu s (by rw [hs1]) B (((hsc i).trans (hself i)).trans hLB) hB
+  · rintro _ ⟨i, rfl⟩; exact hcl i s (hsc i)
+  · rintro _ ⟨i, rfl⟩; rw [hL i]
+  · rintro _ ⟨i, rfl⟩; exact hk i
+  · rintro _ ⟨i, rfl⟩; exact hsc i
+  · rintro _ ⟨i, rfl⟩; exact hself i
+  · rintro _ ⟨i, rfl⟩; exact ⟨c (i + 1), ⟨i + 1, rfl⟩, hedge i, hne i⟩
+  · rintro _ ⟨i, rfl⟩
+    refine ⟨c (i + n - 1), ⟨i + n - 1, rfl⟩, ?_, ?_⟩
+    · have h1 := hedge (i + n - 1)
+      have e : i + n - 1 + 1 = i + n := by omega
+      rw [e, hper] at h1; exact h1
+    · have h1 := hne (i + n - 1)
+      have e : i + n - 1 + 1 = i + n := by omega
+      rw [e, hper] at h1; exact h1
 
 end Mordor.OrbitHeight

@@ -1,0 +1,27 @@
+§34.3z⁴²¹ direct round on CycleGfpStage(2)'s open step. Testers:
+  enc421.py  worker's exact-stage encoding (verdict420/enc420 lineage; flag SC = S is ONE simple directed cycle) + columns
+             (SAT = the statement fails): CGA (no flat y with J_S <= a(y) and no flat z with J_S <= a(a(z))),
+             CGB (no y with F(x,y) <= x for a flat x and J_S <= a(y)), EAF (some edge atom of the chosen cycle not in
+             R_1), EAB (mutant: some atom below a row of S not in R_1), SRF (no row of S in R_1), ARF (mutant: some row of
+             S not in R_1).  Every SAT replayed by brute force in the tester and by vrf421.py.
+  bk421.py   copy of brief420 bk420 + EAF, SRF (same semantics; negative stage literals); CGSA = brief's CycleGfpARoute.
+  anat421.py SAMPLES ONLY (stored simple-cycle HU_1 models).
+
+gen28 (enc421): HU1+SC+{CGA,CGB,EAF,EAB,SRF} UNSAT; HU1+SC+ARF SAT; SC+EAF UNSAT; SC+SRF SAT; SC+CGA SAT.
+
+                     72 gl_U7_R3_s4          96 gl_U7_R8_s8           128 gl_U8_R6_s7
+CGA  enc421          UNSAT 45.3 s            UNSAT 1004.1 s           UNSAT 2037.5 s
+CGSA bk421           UNSAT 50.1 s (brief)    UNSAT 797.8 s            UNSAT 3241.9 s
+  mutant CGF         SAT (§420)              fails (§420 bank)        SAT (§420, banked)
+CGB  enc421          SAT 10.8 s: refuted (vrf421: CGS, CGA hold; CGB False) -> bank s421_cgbroute_hu1_k2_U7R3
+EAF  enc421 HU1      UNSAT 10.8 s            UNSAT 51.9 s             UNSAT 251.6 s
+EAF  enc421 no world UNSAT 6.5 s             UNSAT 42.9 s             UNSAT 69.4 s
+EAF  bk421 HU1/none  UNSAT 7.7 s / 3.2 s     UNSAT 26.2 s / 13.6 s    -
+  mutant EAB         SAT 8.3 s               SAT 16.8 s               SAT 43.0 s
+  => PROVED: CycleAtom.lean edgeAtom_mem_one (no world)
+SRF  enc421 HU1      UNSAT 9.2 s             UNSAT 58.3 s             UNSAT 475.1 s
+SRF  bk421 HU1       UNSAT 7.0 s             UNSAT 40.9 s             UNSAT 140.0 s
+SRF  no world        SAT (enc 2.5 s, bk 0.6 s; constant-atom triangles, atoms [4,4,4])
+  mutant ARF         SAT 6.5 s               SAT 28.8 s               SAT 108.0 s
+  => PROVED: CycleAtom.lean someRow_mem_one (HU_1 + line closure): row_mem_one_of_atoms_ne (no world) for a row with
+     two distinct edge atoms; the constant-atom case (every no-world SRF counterexample) by noClosedCycleK_region.

@@ -1,0 +1,4 @@
+enc417 gl_U7_R8_s8.json HU1+SC+ARF: n=96 H=7 |JI|=7 vars=105345 clauses=835095
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))
+J_S 95 h 7
+RESULT SAT 28.8s S=[7, 9, 10, 13, 15, 16, 17, 20, 21] replay=ok D2edges=9/9 HU1=True R3tight=False aBot=True EJ2=True JA2=True

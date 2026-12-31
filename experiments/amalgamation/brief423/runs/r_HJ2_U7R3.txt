@@ -1,0 +1,4 @@
+bk417 K=2 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=HJ2 flags=HU1 cube=[] neg=[] FIX=False
+  SAT = a simple cycle C where NO y in R_2 has y <= F(y, J_C v y) and J_C <= covJ(y); covJ(y) = y v join{b1 : b0->b1 a real row-graph edge, atom b0^b1 <= y, lam_b0, lam_b1 <= J_C v y} (HingeCoverX stage form fails)
+  vars=43665 clauses=315078 build 0.3s
+RESULT HJ2 HU1 cube=[] neg=[]: UNSAT 45.1s

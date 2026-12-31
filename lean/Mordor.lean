@@ -222,3 +222,4 @@ import Mordor.DarkGlue
 import Mordor.FSharp
 import Mordor.FlatGfp
 import Mordor.CycleAtom
+import Mordor.HingeCover

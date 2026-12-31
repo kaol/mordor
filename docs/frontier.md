@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴²²
+# Frontier — kaol/mordor @ §34.3z⁴²³
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴²², rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴²³, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(403 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(412 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -259,12 +259,13 @@ from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md
 | SinkCell | must stay a disjunction: SKr (no sink rises) and SKf (no sink is fed) are each SAT on 24/24 lattices (ex4, one encoding) | §34.3z³⁵⁵ |
 | C1 in the world | k = 2: two encodings. k = 3: #11 full world unsat (ex5), #18 full world hit the time cap. Implied on both by StageC1(3). **k = 2 on gl_U7_R3_s4 (72), §34.3z⁴¹⁵:** direct search ej401 HU1+T3_3 (R_3 tight) NCCr stopped unfinished at ~5.9 h, owed; mutant (tightness dropped) = the s415 HU_1 cycle models (R_3 = L). **§34.3z⁴¹⁶ (ej416, slices by least row of S):** least row ≥ 15 unsat (2968 s); least rows 12–14 stopped at 7.9 h; rows 6–11 not run **§34.3z⁴¹⁷: k = 2 decided on every generic distributive lattice 72–96 in two encodings** (brief bk417 and worker enc417, exact stages): gl_U7_R3_s4 (72) unsat 51.8 s / 153.6 s, gl_U8_R3_s2 (84) 1444 s / 2989 s, gl_U8_R5_s6 (92) 1361 s / 4098 s, gl_U7_R8_s8 (96) 1453 s / 5592 s; mutant HU_1 alone has replayed cycle models on all four and on 128; 128 (gl_U8_R6_s7, gl_U7_R5_s5) not decided. Equivalent to StageTight(2) (`c1World_iff_stageTight_two`). | §34.3z³⁵³, ³⁶¹, ⁴¹⁵, ⁴¹⁶ |
 | **CycleGfpStage(2)** (brief run 66, §34.3z⁴²⁰): under HU_1 every simple directed cycle C of rows has some y ∈ R_2 with J_C ≤ a(y) (J_C = join of its lines) (⟹ C1 (world): `c1World_of_cycleGfpStage`) | two encodings (enc420 / bk420) at 72 (54 s / 41 s), 84 (788 s / 506 s), 92 (837 s / 411 s), 96 (1004 s / 733 s), **128 gl_U8_R6_s7 (2330 s / 2511 s)**; mutant (y ∈ R_1) fails at 72, 96, 128 (`s420_atomjoinstage_hu1_k2_U7R8`, `s420_cyclegfpflat_hu1_k2_U8R6`) and on gl_U7_R5_s5, holds at 84 and 92 (silent there) | §34.3z⁴²⁰ |
-| **CycleAtomGfp** (proved, §34.3z⁴²⁰): under HU_1 and the line-closure hypothesis, every simple cycle has J_C ≤ a(s_C), s_C = join of its edge atoms (distributive with non-constant atoms; `hstart` in general) | `cycleAtom_gfp`, `cycleAtom_gfp_dom`, `cycleAtom_gfp_dist` (CycleAtom.lean) | §34.3z⁴²⁰ |
+| **HingeCoverStage-X(2) = HJ2** (brief run 67, §34.3z⁴²³): under HU_1 every simple cycle C has y ∈ R_2 with y ≤ F(y, J_C ⊔ y) and J_C ≤ y ⊔ ⋁{b1 : b0 → b1 an edge of the full row graph, atom b0 ⊓ b1 ≤ y, λ_b0 ⊔ λ_b1 ≤ J_C ⊔ y} (⟹ CGS: `cgs_of_hingeCoverX`; ⟹ C1 (world): `c1World_of_hingeCoverX`, HingeCover.lean, given line closure for the rows used) | two encodings (enc423 / bk423) at 72 (36.8 s / 45.1 s), 96 (1110 s / 515 s), 128 gl_U8_R6_s7 (2744 s / 2764 s); gl_U7_R5_s5 undecided (both encodings stopped at ≈ 2.5 h). Mutant (flat y) fails at 72 and 96 by search in both encodings, at 128 on banked models (vrf423w). Brief: unsat at 84, 92 (silent) | §34.3z⁴²³ |
+| **CycleAtomGfp** (proved, §34.3z⁴²⁰): under HU_1 and the line-closure hypothesis (assumed per row; no lemma derives it from the world and no tester checks it, §34.3z⁴²³ correction), every simple cycle has J_C ≤ a(s_C), s_C = join of its edge atoms (distributive with non-constant atoms; `hstart` in general) | `cycleAtom_gfp`, `cycleAtom_gfp_dom`, `cycleAtom_gfp_dist` (CycleAtom.lean) | §34.3z⁴²⁰ |
 | **EdgeAtomFlat** (proved, §34.3z⁴²¹, no world): every edge atom c_i ⊓ c_{i+1} of a cycle of rows is in R_1 (rows on two F(⊥,·)-closed lines are closed; F(⊥, λ_c) ≤ edge atom) | `edgeAtom_mem_one` (CycleAtom.lean) | §34.3z⁴²¹ |
 | **SomeRowFlat** (proved, §34.3z⁴²¹): under HU_1 every periodic cycle of rows has a row in R_1; without the world, every row whose two edge atoms differ has F(⊥, c) = ⊥ | `someRow_mem_one`, `row_mem_one_of_atoms_ne` (CycleAtom.lean) | §34.3z⁴²¹ |
 | **CycleGfpARoute(2)** (CGA, §34.3z⁴²⁰–⁴²¹): under HU_1 every simple cycle has a flat z with J_C ≤ a(a(z)) (or a flat y with J_C ≤ a(y)) (⟹ CGS) | two encodings (enc421 / bk421) at 72 (45 s / 50 s), 96 (1004 s / 798 s) and 128 gl_U8_R6_s7 (2038 s / 3242 s); mutant (flat y only) fails at 72, 96, 128 | §34.3z⁴²¹ |
-| **LineGfpRow(2)** (§34.3z⁴²²): some CGA witness z (flat, J_C ≤ a(z) or a(a(z))) has λ_c ≤ a(z) for a flat row c of C (⟹ FlatRowGfp ⟹ RowGfp ⟹ CGA) | two encodings (enc422b / bk422b) at 72 (45 s / 63 s) and 96 (788 s / 734 s); and 128 (2248 s / 2875 s); mutant (a(z) above every row) fails at 72, 96, 128 | §34.3z⁴²² |
-| FlatRowGfp(2) / RowGfp(2) (§34.3z⁴²²): the same with c ≤ a(z) for a flat row c / any row c | FlatRowGfp: two encodings at 72, 96 (729 s / 563 s), 128 (2312 s / 2825 s); RowGfp: two at 72, worker's at 96 | §34.3z⁴²² |
+| LineGfpRow(2) (§34.3z⁴²²; **anatomy, not a proof target**: no lemma consumes its extra conjunct, §34.3z⁴²³ audit): some CGA witness z (flat, J_C ≤ a(z) or a(a(z))) has λ_c ≤ a(z) for a flat row c of C (⟹ FlatRowGfp ⟹ RowGfp ⟹ CGA) | two encodings (enc422b / bk422b) at 72 (45 s / 63 s) and 96 (788 s / 734 s); and 128 (2248 s / 2875 s); mutant (a(z) above every row) fails at 72, 96, 128 | §34.3z⁴²² |
+| FlatRowGfp(2) / RowGfp(2) (§34.3z⁴²²; anatomy, as LineGfpRow): the same with c ≤ a(z) for a flat row c / any row c | FlatRowGfp: two encodings at 72, 96 (729 s / 563 s), 128 (2312 s / 2825 s); RowGfp: two at 72, worker's at 96 | §34.3z⁴²² |
 | **FlatGfp(2)** (lead of brief run 65, §34.3z⁴¹⁷): HU_1 ∧ AH_1 (every x ∈ R_1 has h(a x) ≤ 3) ⟹ no cycle set. Contrapositive: under HU_1 (a ⊥ = ⊥, R_1 = flat set) every cycle set forces a flat y with a high post-fixed point (⟹ C1 (world): `c1World_two_of_flatGfp`; ⟸ ARoute(2): `noCycle_of_aRoute_ah`) | two encodings with power: gen28 (bk417 0.4 s, enc417 0.7 s); 72 (44.7 s / 62.4 s); 84 (1009 s / 657 s); 92 (753 s / 1438 s); 96 (1353 s / 2014 s); also bk417 on 48, 53. Mutants: HU_1 alone (cycle models on all), AH_1 alone SAT at 72, bk417's anchored relatives (FlatGfpJ, FlatCap, FlatCap-join, FlatBelow) SAT at 72–96. Open step: produce the flat witness without placing it relative to the cycle (every anchored form refuted, §2c). 128: not decided | §34.3z⁴¹⁷ |
 | **TraceFlatGfp(2)** (§34.3z⁴¹⁸): HU_1 ∧ AH_1 at the flat points above a trace atom (an atom below a row of S) ⟹ no cycle; the flat witness can be taken above a trace atom (⟹ FlatGfp, weaker hypothesis) | two encodings with power: 72 (enc418 68 s, bk418 61 s), 84 (1408 s / 700 s), 92 (1093 s / 499 s), 96 (3055 s / 1029 s); mutant (AH_1 only above no trace atom) SAT on gen28, 72, 84, 92, 96 (`s418_flatgfpna_hu1_k2_U7R3`) | §34.3z⁴¹⁸ |
 | D2 HingeTopRoute(2) — **= ARoute(2) restated** (`hingeTop_le_a_iff`, §34.3z⁴²⁰; the D2/HT2 runs are ARoute(2) runs) (brief run 65, tested §34.3z⁴¹⁸): some internal edge p → c has hingeTop F ⊥ λ_p λ_c (least F(⊥,·)-prefixed point ≥ λ_p ⊔ λ_c) in R_1 ∪ ↓a(R_1) (⟹ ARoute ⟹ FlatGfp: `noCycle_of_hingeTopRoute_ah`) | two encodings at 72 (enc418 106 s, bk418 73 s), 84 (2197 s / 945 s), 92 (1981 s / 849 s), 96 (3085 s / 1718 s). Power at 72 and 96: the every-edge form is SAT at 72 and 96 (`s418_d2all_hu1_k2_U7R8`) but unsat at 84 and 92 | §34.3z⁴¹⁸ |
@@ -361,6 +362,8 @@ Bank files are in `experiments/amalgamation/bank/`. Each was re-checked by a bru
 | AtomJoinStage(2): s_C ∈ R_2 for a simple cycle (the natural CycleAtomGfp witness) | gl_U7_R3_s4 and gl_U7_R8_s8, HU_1: s_C of height 5 / 4 outside R_2, J_C = ⊤ ∉ R_2 (bk420; replayed) | `s420_atomjoinstage_hu1_k2_U7R3`, `_U7R8` §34.3z⁴²⁰ |
 | CycleGfpFlat(2): some flat y has J_C ≤ a(y) | gl_U7_R3_s4 in both encodings (bk420, enc420), and at 96 | `s420_cyclegfpflat_hu1_k2_U7R3` §34.3z⁴²⁰ |
 | CycleGfpBRoute(2): some y with b(y) flat (F(x, y) ≤ x for a flat x) has J_C ≤ a(y) (the b-route into R_2) | gl_U7_R3_s4 (enc421; replayed): CGS and CGA hold there | `s421_cgbroute_hu1_k2_U7R3` §34.3z⁴²¹ |
+| Gap-one and cycle-edge hinge covers (brief run 67, §34.3z⁴²³): GOA (flat z ≤ a(z), a(z) misses no two consecutive edge atoms), GO2 (y ∈ R_2, y ≤ F(y,y), gap ≤ 1), HCA (flat z ≤ a(z), J_C ≤ a(z) ⊔ ⋁{c_{i+1} : m_i ≤ a(z)}), HC2 (y ∈ R_2, y ≤ F(y,y), same cover), and HJA (flat z ≤ a(z) with the full-graph cover at a(z)) | gl_U7_R5_s5 (bk423; replayed by vrf423w): cycles of length 8–9, one edge atom on three consecutive edges; CGS, CGA (and HJ2) hold in each model. Payoff lemmas proved (`gapOne_gfp`, `hingeCover_gfp`, brief423/GapOne423.lean) | `s423_goa_*`, `s423_hca_*`, `s423_hc2_*`, `s423_hja_*` §34.3z⁴²³ |
+| DomRoute (§34.3z⁴²³): a flat z with F(m_i, T_y) ≤ F(y, T_y) at every edge atom, y = z or a(z), T_y the least F(y,·)-prefixed bound of J_C (⟹ CGA by `cycleAtom_gfp_dom`) | collapses onto CGA when J_C = ⊤; refuted on gl_U8_R6_s7's room branch h(J_C) = H − 2 (bk423; replayed) | `s423_dma_hu1_jh6_k2_U8R6` §34.3z⁴²³ |
 | Named CGA witnesses (§34.3z⁴²²): z a row of C or below one; z ≤ s_C (also with a(z) above a row); z above a row of C; z above both edge atoms of a flat row c with c ≤ a(z) | gen28 / gl_U7_R3_s4 (enc422, enc422b; replayed by vrf422) | `s422_cwb_hu1_k2_gen28`, `s422_cws_*`, `s422_cwu_*`, `s422_cwm_*` §34.3z⁴²² |
 | BackGood(1,2), BackGood(2,2), hence BackGood(j, m ≥ 2) of §34.3z²⁵⁷ | goodness cannot be certified backwards across a non-tight stage | `s344_backgood12_closure6_h6`, `s344_backgood22_tall9_h9` §34.3z³⁴⁴ |
 | DiagTopK; AheadGood | no diagonal element of R_k in the residue | `s344_diagtopk_tall8_h8` §34.3z³⁴⁴ |
@@ -640,9 +643,13 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
            ⟸ CycleGfpStage(2): every simple cycle has y ∈ R_2 with J_C ≤ a(y)  [P c1World_of_cycleGfpStage §⁴²⁰;
                O, 2 enc 72–128, power at 72, 96, 128, §⁴²⁰]; seed: J_C ≤ a(s_C) [P cycleAtom_gfp_dist]
                ⟸ CycleGfpARoute(2): flat z with J_C ≤ a(z) or ≤ a(a(z)) [O, 2 enc 72, 96, 128, power at all three,
-                  §⁴²¹]   ~~CycleGfpBRoute~~ (b-route only) [R s421_cgbroute_hu1_k2_U7R3]
-                  ⟸ RowGfp(2) ⟸ FlatRowGfp(2) ⟸ LineGfpRow(2): a witness z with λ_c ≤ a(z), c a flat row of C
+                  §⁴²¹]   ~~CycleGfpBRoute~~ (b-route only) [R s421_cgbroute_hu1_k2_U7R3]   ~~DomRoute~~ [collapses at J_C = ⊤; R s423_dma_*]
+                  ⟸ RowGfp(2) ⟸ FlatRowGfp(2) ⟸ LineGfpRow(2) (anatomy: no lemma consumes the extra conjunct): a witness z with λ_c ≤ a(z), c a flat row of C
                      [O, 2 enc 72, 96, 128, power at all three; §⁴²²]; named z (a row, below/above a row, ≤ s_C, above both atoms of c) [R §⁴²²]
+               ⟸ HJ2 = HingeCoverStage-X(2): y ∈ R_2, y ≤ F(y, J_C ⊔ y), J_C ≤ y ⊔ ⋁{b1 : row-graph edge, atom ≤ y, lines ≤ J_C ⊔ y}
+                  [P cgs_of_hingeCoverX, c1World_of_hingeCoverX (line closure assumed); O, 2 enc 72, 96, 128 gl_U8_R6_s7, power; §⁴²³]
+                  ⟸ ~~HC2~~ (cycle edges, y ≤ F(y,y)) [R s423_hc2_*]   ~~HJA~~ (y = a(z)) [R s423_hja_*]   ~~GOA, HCA~~ [R s423_goa_*, s423_hca_*]
+                  open: CGS ⟹ HJ2? (would make HJ2 a restatement)
                facts on the cycle: edge atoms in R_1 [P edgeAtom_mem_one, no world]; some row in R_1 [P someRow_mem_one]
                ⟸ ~~AtomJoinStage(2)~~ s_C ∈ R_2 [R s420_atomjoinstage_*]   ~~CycleGfpFlat~~ [R s420_cyclegfpflat_*]
            ⟸ FlatGfp(2): HU_1 ∧ AH_1 ⟹ no cycle  [P c1World_two_of_flatGfp, general k c1World_of_flatGfp, §⁴¹⁷]
@@ -1034,7 +1041,7 @@ full row of R_{k−2} (§34.3z³⁶⁵).
 with distinct join-irreducibles (7–8 of them), so F can be encoded by bits "JI p ≤ F(x,y)": brief417/probes/bk417.py
 (stages by upward closure) and verdict417/enc417.py (stages exact, world as HU_1 ∧ R_3 tight). They decide at 72–96 in
 minutes what the order encoding (ej401/ej416) never finished at 72. Sizes: gl_U8_R3_s2 84 (H 8, w 21), gl_U8_R5_s6 92
-(H 8, w 21), gl_U7_R8_s8 96 (H 7, w 25), gl_U8_R6_s7 128 (H 8, w 30), gl_U7_R5_s5 128 (H 7, w 35). Not usable on the
+(H 8, w 21), gl_U7_R8_s8 96 (H 7, w 25), gl_U8_R6_s7 128 (H 8, w 30), gl_U7_R5_s5 128 (H 7, w 35; 7 join-irreducibles: the Boolean lattice 2⁷). **Room vector for cycle statements (§34.3z⁴²³):** h(⊤) − h(J_C) ≥ 2 occurs at 84, 92 and gl_U8_R6_s7 but not at 72 or 96 (no HU_1 simple cycle with h(J_C) ≤ H − 2: unsat in bk423 and enc423); simple cycles of length 9 with one edge atom on three consecutive edges occur at gl_U7_R5_s5, where every cycle-local and gfp-form certificate tried fails. Not usable on the
 closure lattices #11/#14/#18 or on gen410, which are non-distributive.
 
 **Generators** are `tight_probe.lattices` in `experiments/amalgamation/tight_probe.py`.
@@ -1193,16 +1200,23 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴²² (direct round: LineGfpRow(2) holds in two encodings on 72–128; four named witnesses refuted)
+## 8. NEXT — after §34.3z⁴²³ (verdict on brief run 67: HJ2 is a new conjecture in two encodings with power; payoff to C1 (world) proved)
 
-- §34.3z⁴²²: the CGA witness z is not a cycle row, not below or above one, not below s_C. What holds (two encodings at 72,
-  96 and 128, with power): a(z) covers the line λ_c of a flat row c of C (LineGfpRow(2)). A flat row exists (`someRow_mem_one`).
+- §34.3z⁴²³: HingeCoverStage-X(2) (HJ2: y ∈ R_2, y ≤ F(y, J_C ⊔ y), J_C below y and the targets of the row-graph edges
+  whose atom lies below y and whose lines lie below J_C ⊔ y) holds in two encodings at 72, 96 and 128 gl_U8_R6_s7, with
+  power; `hingeCoverX_gfp` and `c1World_of_hingeCoverX` (HingeCover.lean) give HJ2 ⟹ CGS ⟹ C1 (world), given line
+  closure for the rows used. Refuted: the gap-one, cycle-edge and gfp forms (GOA, GO2, HCA, HC2, HJA, all on
+  gl_U7_R5_s5) and DomRoute (room branch of gl_U8_R6_s7). LineGfpRow, FlatRowGfp, RowGfp are anatomy.
 
-Next round: **brief run 67** (two direct rounds have narrowed the statement; naming z further returns refuted shapes):
-prove LineGfpRow(2) or CycleGfpARoute(2): from a flat row c (`someRow_mem_one`, `row_mem_one_of_atoms_ne`), a flat z
-with λ_c ≤ a(z) and J_C ≤ a(a(z)). Inputs: `cycleAtom_gfp_dom` (domination form), `edgeAtom_mem_one`, the refuted
-shapes. Owed with it: gl_U7_R5_s5;
-non-distributive lattices.
+Next round: a **direct round** on HJ2 (this verdict added a rung):
+1. Line closure (`hcl`: every t ≤ c and every A with A ≤ F(t, A) ⊔ λ_c have A ≤ λ_c) is assumed by every cycle gfp
+   lemma and checked by no tester. Test it exactly under HU_1 (SAT = a cycle model where it fails for some row and atom),
+   in two encodings; if it holds, look for its proof; if it fails, HJ2's payoff needs it as a conjunct.
+2. Decide gl_U7_R5_s5 (the Boolean lattice 2⁷) for HJ2 by slices (bk423 takes LEAST=q / CUBE=), which would also decide
+   CGS there.
+3. The exchange step: from y ∈ R_2 with the diagonal and an incomplete cover, a y′ ∈ R_2 with a larger cover; test the
+   brief's candidates (y ⊔ the missing atom's flat row; a(y ⊓ flat); a b-route point) exactly at 72 and 96.
+Owed with it: a mutant with power at 84 and 92; non-distributive lattices.
 
 Owed:
 0. Killed by a worker restart in §34.3z⁴⁰¹: ej401 EdgeJoinStage_2 on gl_U8_R2_s1 (gl_U7_R3_s4: done §34.3z⁴¹⁵); EntryC1 and AHC1 on

@@ -2819,5 +2819,68 @@
   "source": "direct422/m_HU1+SC+CWE_U8R6.json (enc422), replayed by direct422/vrf422.py",
   "statement": "mutant CWE (a CGA witness z with a(z) above EVERY row of the cycle) fails on gl_U8_R6_s7 (128); gives LineGfpRow / FlatRowGfp / RowGfp power there",
   "world": "HU_1"
+ },
+ {
+  "file": "s423_goa_hu1_k2_U7R5.json",
+  "section": "§34.3z⁴²³",
+  "source": "brief423/cex/goa_refuted_hu1_k2_U7R5.json (brief run 67), replayed by verdict423/vrf423w.py",
+  "statement": "GapOneGfp(2) (GOA: a flat z <= a(z) whose gfp misses no two consecutive edge atoms) fails, with GO2 (y in R_2, y <= F(y,y), gap <= 1); CGS and CGA hold; gl_U7_R5_s5 (128), cycle length 9",
+  "world": "HU_1"
+ },
+ {
+  "file": "s423_hca_hu1_k2_U7R5.json",
+  "section": "§34.3z⁴²³",
+  "source": "brief423/cex/hca_refuted_hu1_k2_U7R5.json (brief run 67), replayed by verdict423/vrf423w.py",
+  "statement": "HingeCoverGfp (HCA: flat z <= a(z) with J_C <= a(z) v join{c_{i+1} : m_i <= a(z)}) fails; CGA holds; gl_U7_R5_s5",
+  "world": "HU_1"
+ },
+ {
+  "file": "s423_hc2_hu1_k2_U7R5.json",
+  "section": "§34.3z⁴²³",
+  "source": "brief423/cex/hc2_refuted_hu1_k2_U7R5.json (brief run 67), replayed by verdict423/vrf423w.py",
+  "statement": "HingeCoverStage(2) (HC2: y in R_2, y <= F(y,y), cycle-edge hinge cover) fails, with HCA, GOA, GO2; CGS and HJ2 hold; gl_U7_R5_s5",
+  "world": "HU_1"
+ },
+ {
+  "file": "s423_hja_hu1_k2_U7R5.json",
+  "section": "§34.3z⁴²³",
+  "source": "brief423/cex/hja_refuted_hu1_k2_U7R5.json (brief run 67), replayed by verdict423/vrf423w.py",
+  "statement": "HJA (flat z <= a(z) with J_C <= covJ(a(z)), the gfp form of the lead) fails; HJ2, CGA, CGS hold; gl_U7_R5_s5, cycle length 8",
+  "world": "HU_1"
+ },
+ {
+  "file": "s423_dma_hu1_jh6_k2_U8R6.json",
+  "section": "§34.3z⁴²³",
+  "source": "brief423/cex/dma_refuted_hu1_jh6_k2_U8R6.json (brief run 67), replayed by verdict423/vrf423w.py",
+  "statement": "DomRoute (flat z with F(m_i,T) <= F(y,T) for all i at T = least F(y,.)-prefixed bound of J_C, y = z or a(z)) fails on the room branch h(J_C) = 6 = H-2; CGA, CGS, HJ2 hold; gl_U8_R6_s7",
+  "world": "HU_1"
+ },
+ {
+  "file": "s423_ajd_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²³",
+  "source": "brief423/cex/ajd_refuted_hu1_k2_U7R3.json (brief run 67), replayed by verdict423/vrf423w.py",
+  "statement": "mutant AJD (gap 0: a flat z <= a(z) with every edge atom <= a(z)) fails; gives GOA power at 72",
+  "world": "HU_1"
+ },
+ {
+  "file": "s423_hcf_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²³",
+  "source": "brief423/cex/hcf_refuted_hu1_k2_U7R3.json (brief run 67), replayed by verdict423/vrf423w.py",
+  "statement": "mutant HCF (flat y, y <= F(y,y), cycle-edge hinge cover) fails; gives HCA/HC2 power at 72",
+  "world": "HU_1"
+ },
+ {
+  "file": "s423_hjf_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²³",
+  "source": "brief423/cex/hjf_refuted_hu1_k2_U7R3.json (brief run 67), replayed by verdict423/vrf423w.py",
+  "statement": "mutant HJF (flat y with y <= F(y, J_C v y) and J_C <= covJ(y)) fails; gives HJ2 power at 72",
+  "world": "HU_1"
+ },
+ {
+  "file": "s423_dmz_hu1_jh6_k2_U8R6.json",
+  "section": "§34.3z⁴²³",
+  "source": "brief423/cex/dmz_refuted_hu1_jh6_k2_U8R6.json (brief run 67), replayed by verdict423/vrf423w.py",
+  "statement": "mutant DMZ (flat z with DOM(z)) fails on the room branch h(J_C) = 6; gl_U8_R6_s7",
+  "world": "HU_1"
  }
 ]

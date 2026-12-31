@@ -1,0 +1,23 @@
+§34.3z⁴²³ verdict on brief run 67 (worker side). Lattices copied from direct421/direct422.
+enc423.py = direct422/enc422b.py + columns (written from the statement, not from brief423/probes/bk423.py):
+  HJ2  SAT = a simple HU_1 cycle C (flag SC) with NO y in R_2 having y <= F(y, J_C v y) and J_C <= covJ(y),
+       covJ(y) = y v join{b1 : b0 -> b1 an edge of the full row graph (both rows, b1 <= lam(b0), lam(b1) != lam(b0)),
+       b0 meet b1 an atom <= y, lam(b0) v lam(b1) <= J_C v y}. Distributive: J_C <= covJ(y) iff every JI p <= J_C is
+       <= y or <= an admissible b1. Literals used under negation (diag, cover, E, LB, lineOK, eqE) are forced TRUE
+       whenever their property holds; inJ[p] (p <= J_C) is exact.
+  HJF  mutant: the same with y flat (R_1).    HJA: y = a(z) for a flat z (eqa forced TRUE when y = a(z)).
+  JHd  room flag: J_C <= some z of height <= d.
+  Every SAT model is replayed by vrf423w.py (sigma taken from the encoding's cycle edges).
+vrf423w.py = brute force on vrf405.load (no code shared with brief423/probes): HJ2, HJA, HJF, GOA, GO2, AJD, HCA, HC2,
+  HCF, DMA, DMZ, CGS, CGA, lem.
+
+Replays (vrf423w): all nine brief423/cex models are HU_1 and fail exactly their column (banked s423_*).
+  s420_atomjoinstage_hu1_k2_U7R8 (96): HJ2 True, HJF False.  s420_cyclegfpflat_hu1_k2_U8R6 (128): HJ2 True, HJF False.
+
+run                                   72 gl_U7_R3_s4     96 gl_U7_R8_s8      128 gl_U8_R6_s7     128 gl_U7_R5_s5
+HU1+SC+HJ2 (enc423)                   UNSAT 36.8 s       UNSAT 1109.9 s      UNSAT 2744.2 s      stopped at 2 h 31 min
+HJ2 (bk423, brief / bkp rerun)        UNSAT 45.1 s       UNSAT 514.7 s       UNSAT 2763.9 s      brief: stopped 90 min; bkp rerun: stopped at 2 h 30 min
+HU1+SC+HJF (enc423, mutant)           SAT 15.7 s         SAT 35.5 s          (banked model)      (banked models)
+HU1+SC+JH5 (enc423, room)             UNSAT 11.5 s       UNSAT 53.8 s
+HU1+SC+JH6 (enc423)                   SAT 8.2 s
+gen28: HU1+SC+HJ2 / HJF / HJA UNSAT (0.7 s each); SC+HJ2 (no world) SAT, replay ok (HJ2 False); HU1+SC SAT.

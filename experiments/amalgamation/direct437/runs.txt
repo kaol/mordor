@@ -1,0 +1,22 @@
+§34.3z⁴³⁷ direct round on HubStage_HO: can the flat witness for u be named from the hinge output?
+Worker testers: enc437.py (= verdict436/enc436w + columns UCN, FDN), brute force vrf437.py (= vrf436 + HubUc, HubFd).
+UCN: SAT = d an atom in two sigma-rows and NO flat z <= U_c (c a sigma-row through d, U_c = hingeTop(d, lam_c, lam_p))
+  routes u (u <= a(z) or F(z,u) <= z).  FDN (stronger conclusion): the same with z <= F(d, U_c).
+  Encoding: UC(t,c,T0) forced TRUE when T0 = U_c (escapes as in HO2); RW(z) forced TRUE when z routes u; r[1] exact.
+
+Samples (anat437.py; 23 stored models with HU_0, XE, J_C = top, d an atom in two sigma-rows, HO2): SAMPLES ONLY
+  no output x routes u (0/23); x v d routes in 9; join of all outputs v d routes in 7; a routing z <= some U_c in 23/23;
+  U_c is never equal across the rows through d (0/23).
+
+Exact, world SC+JTOP+HU0+XE+HO2, gl_U7_R3_s4 (72):
+  UCN  SAT 12.8s -> t_UCN_72.json; vrf437: HU_1 true, HO2 true, guard2 true, HubStage true, HubUc FALSE (refuted;
+       banked s437_hubuc_hu1_k2_U7R3; its routing points are a-route points of heights 2-3, none below any U_c)
+  FDN  SAT 10.4s -> t_FDN_72.json; vrf437: HubFd FALSE (implied by the UCN refutation since F(d,U_c) <= U_c)
+Refuted by stored models (the worker's anat437 reads each model directly):
+  "some flat z >= an output x routes u" and "some flat z >= d v x routes u": s423_ajd_hu1_k2_U7R3
+  "join of the outputs v d routes u": 16 of 23, e.g. s423_ajd_hu1_k2_U7R3, s423_hc2_hu1_k2_U7R5
+  "U_c is the same at every row through d": all 23
+Question (ii) was already answered by the brief: HOE (the output at some row through d) is refuted by 6 bank models.
+Under HU_1 the a-route alone and the b-route alone are refuted (§34.3z⁴³¹, stored HU_1 models); HU_1 implies HO2
+  (hingeOut_cycle), so both single routes are refuted under HubStage_HO's hypothesis too.
+No rung added.

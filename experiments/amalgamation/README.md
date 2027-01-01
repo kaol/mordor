@@ -296,3 +296,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z⁴³⁴: direct434/ (enc434, bk434 with flags XDE / XDO / XD2, vrf434, scan434; HubStage_2 UNSAT at 72, 96, 2⁷ in both, edge-column forms refuted on A9; runs.txt).
 - §34.3z⁴³⁵: direct435/ (enc435 / enc435p, bk435 with flags XDH / XH2 / XHP, vrf435, scan435; HubStage_H2 UNSAT at 72, 96, 2⁷ in both; runs.txt).
 - §34.3z⁴³⁶: brief436/ (brief run 72: hinge output, HubStage_HO, HOW, contradiction mode; Hinge436.lean) and verdict436/ (enc436w, bk436w with flag HO2, vrf436; HubStage_HO UNSAT at 72, 96, 2⁷ in both; runs.txt).
+- §34.3z⁴³⁷: direct437/ (enc437 columns UCN/FDN, vrf437, anat437 samples; HubUc refuted at 72; runs.txt).

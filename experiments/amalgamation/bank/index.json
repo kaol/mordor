@@ -3183,5 +3183,12 @@
   "source": "direct434/t_XDO_A9.json (enc434 XDO), replayed by direct434/vrf434.py",
   "statement": "HubStage_O refuted: HU_0, XE, HT at d on the edge columns of the out-edges of the sigma-rows through d, J_C = top, u not in R_2",
   "world": "HU_0+XE+XDO"
+ },
+ {
+  "file": "s437_hubuc_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴³⁷",
+  "source": "direct437 enc437 UCN (replayed by vrf437)",
+  "statement": "refutes HubUc: under HU_0, XE, HO2 (here HU_1), J_C = top, d an atom in two sigma-rows, no flat z below any U_c = hingeTop(d, lam_c, lam_p) routes u into R_2 (HubStage holds; witnesses are a-route points of height 2-3)",
+  "world": "HU1 k2 gl_U7_R3_s4"
  }
 ]

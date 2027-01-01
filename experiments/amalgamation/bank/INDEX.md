@@ -440,3 +440,15 @@
 | s430_ufoff_hu1_k2_U7R3.json | UF off the branch refuted: simple cycle with J_C != top under HU_1 and F(F(bot,top),top) != top | §34.3z⁴³⁰ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 12 |
 | s430_uf_hu0_k2_U7R5.json | UF under HU_0 alone refuted (mutant): J_C = top, F(F(bot,top),top) != top; HT fails at an edge atom of the chosen cycle | §34.3z⁴³⁰ | HU_0 | 128 | 7 | 35 | 1 | g | 1 fixed | 21 |
 | s430_uf_xe_k2_U7R3.json | UF under edge-atom HT alone refuted (mutant): J_C = top, HT at every edge atom of the chosen cycle, HU_0 false, F(F(bot,top),top) != top | §34.3z⁴³⁰ | HT at edge atoms | 72 | 7 | 18 | 0 | g | 1 fixed | 12 |
+| s431_hubstage_hu0xe_k2_U7R5_A9.json | HubStage_e refuted: simple cycle, J_C = top, HU_0 and HT at the edge atoms, d = F(bot,u) an atom with HT failing at d, u = F(bot,top) not in R_2 (h(u) = 4) | §34.3z⁴³¹ | HU_0 + edge-atom HT | 128 | 7 | 35 | 2 | b | 3 cycle | 21 |
+| s431_hubstage_hu0xe_k2_U7R5_A20.json | HubStage_e refuted (as A9): u not in R_2, HT fails at the atom d | §34.3z⁴³¹ | HU_0 + edge-atom HT | 128 | 7 | 35 | 2 | b | 3 no landing | 17 |
+| s431_hubstage_hu0xe_k2_U7R5_A24.json | HubStage_e refuted (as A9): u not in R_2, HT fails at the atom d | §34.3z⁴³¹ | HU_0 + edge-atom HT | 128 | 7 | 35 | 2 | b | 5 fixed | 18 |
+| s431_hubstage_hu0xe_k2_U7R5_B.json | HubStage_e refuted (as A9): u not in R_2, HT fails at the atom d | §34.3z⁴³¹ | HU_0 + edge-atom HT | 128 | 7 | 35 | 2 | b | 3 no landing | 16 |
+| s431_hubstage_hu0xe_k2_U7R5_A9w.json | HubStage_e refuted in the worker encoding: HU_0, XE, XDA false, u not in R_2, TopCore true | §34.3z⁴³¹ | HU_0 + edge-atom HT | 128 | 7 | 35 | 2 | b | 3 cycle | 21 |
+| s431_huborcore_hu0xe_k2_U7R5_A24.json | HubOrCore and TopCore_XD refuted: HU_0 + edge-atom HT, J_C = top, no flat z with F(a z, top) = top and b(u) not in R_1 (F(d,u) not <= d); CGS_top holds | §34.3z⁴³¹ | HU_0 + edge-atom HT | 128 | 7 | 35 | 2 | b | 4 cycle | 18 |
+| s431_huborcore_hu0xe_k2_U7R5_B.json | HubOrCore and TopCore_XD refuted (as A24) | §34.3z⁴³¹ | HU_0 + edge-atom HT | 128 | 7 | 35 | 2 | b | 3 cycle | 16 |
+| s431_topcore_d_hu0xe_k2_U7R5_B.json | TopCore_d refuted: HU_0, HT at the edge atoms and at d, J_C = top, no flat z with F(a z, top) = top; u in R_2 (HubStage_d holds) | §34.3z⁴³¹ | HU_0 + edge-atom HT + HT at d | 128 | 7 | 35 | 2 | g | 2 fixed | 19 |
+| s431_cgstop_xe_k2_U7R8.json | CGS_top under edge-atom HT alone refuted: HU_0 false, J_C = top, no y in R_2 with F(y,top) = top (UF false too) | §34.3z⁴³¹ | HT at edge atoms | 96 | 7 | 25 | 1 | b | 1 fixed | 16 |
+| s431_hubstage_hu0_k2_U7R3.json | HubStage under HU_0 alone refuted (mutant): J_C = top, u not in R_2, HT fails at an edge atom | §34.3z⁴³¹ | HU_0 | 72 | 7 | 18 | 2 | g | 2 fixed | 11 |
+| s431_bu_hu1_k2_U7R3.json | b-route at the hub refuted (mutant of HubStage_d): HU_1, single cycle, J_C = top, b(u) not in R_1; u in R_2 by the a-route | §34.3z⁴³¹ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 12 |
+| s431_bu_hu1_k2_U7R8.json | b-route at the hub refuted at 96: HU_1, J_C = top, b(u) not in R_1, u in R_2 by the a-route (h(u) = 5, h(d) = 2) | §34.3z⁴³¹ | HU_1 | 96 | 7 | 25 | 2 | a | 3 fixed | 16 |

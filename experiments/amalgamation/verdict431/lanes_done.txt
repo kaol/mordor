@@ -1,0 +1,27 @@
+bA24_HS :: RESULT HSX HU0+XE+XDA cube=[] neg=[]: UNSAT 206.8s
+eA24_HS :: RESULT UNSAT 224.4s
+b96_HS :: RESULT HSX HU0+XE+XDA cube=[] neg=[]: UNSAT 393.8s
+e96_HS :: RESULT UNSAT 395.7s
+bA5_HS :: RESULT HSX HU0+XE+XDA cube=[] neg=[]: UNSAT 181.9s
+eA5_HS :: RESULT UNSAT 191.1s
+eB_HS :: RESULT UNSAT 424.3s
+bB_HS :: RESULT HSX HU0+XE+XDA cube=[] neg=[]: UNSAT 478.6s
+b96_BU :: RESULT BUX HU0+XE+XDA cube=[] neg=[]: SAT 6.2s
+bA9_HSe :: RESULT HSX HU0+XE cube=[] neg=[]: SAT 56.0s
+LANE L4.txt DONE
+bA9_HS :: RESULT HSX HU0+XE+XDA cube=[] neg=[]: UNSAT 181.9s
+eA9_HS :: RESULT UNSAT 170.7s
+eA20_HS :: RESULT UNSAT 168.9s
+LANE L1.txt DONE
+bA20_HS :: RESULT HSX HU0+XE+XDA cube=[] neg=[]: UNSAT 197.1s
+LANE L2.txt DONE
+e96_AU :: RESULT UNSAT 414.1s
+eA9_HSe :: RESULT SAT 62.2s S=[8, 10, 11, 14, 18, 19, 24, 26, 27] replay=ok D2edges=8/9 HU1=False R3tight=False aBot=True EJ2=True JA2=True
+LANE L3.txt DONE
+b72_CG :: RESULT CGX HU0+XE cube=[] neg=[]: UNSAT 19.2s
+b96_CGxe :: RESULT CGX XE cube=[] neg=[]: SAT 25.6s
+LANE L5.txt DONE
+b96_CG :: RESULT CGX HU0+XE cube=[] neg=[]: UNSAT 394.8s
+LANE L6.txt DONE
+bB_CG :: RESULT CGX HU0+XE cube=[] neg=[]: UNSAT 612.5s
+LANE L7.txt DONE

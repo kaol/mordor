@@ -1,0 +1,4 @@
+eA24_HS|SYMW=3,6,12,24|python3 enc431w.py gl_U7_R5_s5.json SC+JTOP+HU0+XE+XDA+HSN t_HS_A24.json
+eB_HS|SYMW=3,6,10|python3 enc431w.py gl_U7_R5_s5.json SC+JTOP+HU0+XE+XDA+HSN t_HS_B.json
+e96_AU|X=0|python3 enc431w.py gl_U7_R8_s8.json SC+JTOP+HU0+XE+XDA+AUN t_AU_96.json
+eA9_HSe|SYMW=3,6,12,9|python3 enc431w.py gl_U7_R5_s5.json SC+JTOP+HU0+XE+HSN t_HSe_A9.json

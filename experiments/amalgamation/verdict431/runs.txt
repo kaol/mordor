@@ -1,0 +1,40 @@
+§34.3z⁴³¹ verdict round on brief run 70 (brief431).  Worker encodings, columns written from the statement (not from
+brief431's scripts):
+  enc431w.py = direct430/enc430t.py + columns HSN (SAT = u = F(bot,top) not in R_2; stages r exact), AUN (SAT = no z in
+               R_1 has u <= a(z)), BUN (SAT = b(u) not in R_1) and world flag XDA (d = F(bot,u) an atom -> HT at d)
+  bk431w.py  = direct430/bk430.py + columns HSX (= HSN), BUX (= BUN), flag XDA; stage literals negative only
+  bk431x.py  = bk431w.py + column CGX (SAT = no y in R_2 has F(y,top) = top; P2 negated)
+  vrf431.py  = brute force: exact R_0..R_2, u, d, HubStage, XDA, BU, AU, CGS_top, top in R_2, sigma a single cycle of
+               real row-graph edges (plus vrf430: XE on the chosen cycle, HU_0, HU_1, TopCore)
+All runs: simple cycle (SC), J_C = top (JTOP / Jb).  2^7 = gl_U7_R5_s5 by the symmetry cubes (SYMW for enc, SYMV for bk;
+A5 = 3,6,12,5  A9 = 3,6,12,9  A20 = 3,6,12,20  A24 = 3,6,12,24  B' = 3,6,10; both logs print the same prefix indices).
+
+HubStage_d (lead): HU_0 + XE + XDA  =>  u in R_2            SAT = counterexample
+  lattice        enc431w HSN          bk431w HSX
+  72  U7R3       UNSAT 23.8s          UNSAT 14.8s
+  96  U7R8       UNSAT 395.7s         UNSAT 393.8s
+  2^7 A5         UNSAT 191.1s         UNSAT 181.9s
+      A9         UNSAT 170.7s         UNSAT 181.9s
+      A20        UNSAT 168.9s         UNSAT 197.1s
+      A24        UNSAT 224.4s         UNSAT 206.8s
+      B'         UNSAT 424.3s         UNSAT 478.6s
+Mutants (each SAT model replayed by vrf431):
+  BU only (b(u) in R_1), HU_1, 72:        enc SAT 3.3s t_BU_72.json; bk SAT 2.3s b_BU_72.json
+        -> HU_1, single cycle, J top, BU false, HubStage true via AU (a-route)
+  BU only, HU_0+XE+XDA, 96:               bk SAT 6.2s b_BU_96.json -> HU_1 true, BU false, AU true
+  HubStage_e (drop XDA), HU_0+XE, A9:     enc SAT 62.2s t_HSe_A9.json; bk SAT 56.0s b_HSe_A9.json
+        -> HU_0, XE, XDA false, h(u) = 4, h(d) = 1, u not in R_2, top not in R_2, TopCore true
+  AU only (some flat z, u <= a(z)), HU_0+XE+XDA, 96: enc UNSAT 414.1s  (brief run 32 found SAT without XDA; not a mutant
+        failure here: AU under XDA holds at 96; AU is refuted under HU_1 on stored 128 models s423_hc2, s425_hj2a)
+  -> HubStage_d holds with power in two worker encodings at 72, 96, 2^7 (every cube).
+
+P2 = CGS_top_e: HU_0 + XE  =>  some y in R_2 with F(y,top) = top      (bk431x CGX; brief's E1 = the other encoding)
+  72   UNSAT 19.2s;  96  UNSAT 394.8s;  2^7 B'  UNSAT 612.5s
+  mutant XE alone (no HU_0), 96: SAT 25.6s b_CGxe_96.json -> HU_0 false, XE on sigma, UF false, CGS_top false
+  -> two encodings at 72, 96, B'; one (brief E1) on A5, A9, A20, A24.
+
+Brief cex replayed by vrf431 (sigma a single cycle of real edges in each): hubstage_hu0xe_k2_U7R5_{A9,A20,A24,B}
+(HU_0, XE, XDA false, u not in R_2), huborcore_hu0xe_k2_U7R5_{A24,B} (TopCore false, BU false), topcore_d_hu0xe_k2_U7R5_B
+(HU_0, XE, XDA true, TopCore false, HubStage true), cgstop_xe_k2_U7R8 (XE, HU_0 false, CGS_top false),
+hubstage_hu0_k2_U7R3 (HU_0 only).  TopJoin(2) refuted: bank s423_ajd_hu1_k2_U7R3, s423_goa/hc2/hca/hja_hu1_k2_U7R5,
+s425_hj2a_hu1_k2_U7R5(_b), s428_auat_hu1_k2_U7R3 all have HU_1, a single cycle, J_C = top, top not in R_2 (and u in R_2).

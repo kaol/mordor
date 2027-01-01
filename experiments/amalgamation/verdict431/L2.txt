@@ -1,0 +1,4 @@
+b96_HS|X=0|python3 bk431w.py gl_U7_R8_s8.json HSX HU0+XE+XDA b_HS_96.json
+bA5_HS|SYMV=3,6,12,5|python3 bk431w.py gl_U7_R5_s5.json HSX HU0+XE+XDA b_HS_A5.json
+bA9_HS|SYMV=3,6,12,9|python3 bk431w.py gl_U7_R5_s5.json HSX HU0+XE+XDA b_HS_A9.json
+bA20_HS|SYMV=3,6,12,20|python3 bk431w.py gl_U7_R5_s5.json HSX HU0+XE+XDA b_HS_A20.json

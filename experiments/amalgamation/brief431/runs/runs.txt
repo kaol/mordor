@@ -1,0 +1,71 @@
+brief431 (brief run 70) — every exact run, in order. Encoders: E1 = probes/enc431t.py (JI-bit, exact stages r[j],
+copy of direct430/enc430t.py + columns U2N/AUN/BUN/URN/UR1N/D1N, flags XD/XDA, replay by lib431); E2 = probes/bk431.py
+(element encoder, upward-forced stages used only negatively, copy of direct430/bk430.py + column U2X, flags XD/XDA/NBU,
+replay by lib431). Columns: SAT = counterexample. Flags: SC = one simple cycle, JTOP = J_C = top, HU0, HU1,
+XE = HT at the chosen cycle's edge atoms, XT = HT at trace atoms, XD = (d = bot or F(d,u) not<= d),
+XDA = HT at d when d is an atom, NBU = b(u) not in R_1; u = F(bot,top), d = F(bot,u).
+  U2N/U2X  SAT = u not in R_2                  AUN SAT = no flat z with u <= a(z)      BUN SAT = b(u) not in R_1
+  URN      SAT = no y in R_2 with F(y,top)=top  UR1N same with R_1                      D1N SAT = h(d) >= 2
+  JSU/TCX  SAT = no flat z with F(a z, top) = top (TopCore fails)
+  JSU+BUN  SAT = TopCore fails and b(u) not in R_1 (HubOrCore fails);  E2: TCX with flag NBU
+Lattices: 72 = gl_U7_R3_s4, 96 = gl_U7_R8_s8, 128 = gl_U7_R5_s5 by SYMW cubes A5=3,6,12,5 A9=3,6,12,9 A20=3,6,12,20
+A24=3,6,12,24 B'=3,6,10 (E1). Every SAT model was replayed by lib431/chk431 (independent brute force): replay=ok.
+Logs: rt_*.txt (background runs); foreground runs (72) printed to console only and are listed here.
+
+--- 72 (gl_U7_R3_s4) ---
+ 1 E1 HU0+XE+U2N            UNSAT 17.7s
+ 2 E1 HU0+XE+BUN            SAT   (model has HU1; u in R2 by AU)               m_BUN_HU0XE_72.json
+ 3 E1 HU0+XE+AUN            SAT   (u in R2 by BU)                              m_AUN_HU0XE_72.json
+ 4 E1 HU0+U2N               SAT                                                cex/hubstage_hu0_k2_U7R3.json
+ 5 E1 XE+U2N                UNSAT 22.1s
+ 6 E1 HU1+U2N               UNSAT 19.9s
+ 7 E1 (no world)+U2N        SAT   vacuity helper                               m_U2N_none_72.json
+ 8 E1 HU1+AUN               UNSAT 23.7s
+ 9 E1 HU1+BUN               SAT   (b-route at u alone fails under HU_1)         m_BUN_HU1_72.json
+10 E2 U2X HU0               SAT   replay ok                                    b_U2X_HU0_72.json
+11 E2 U2X HU1               UNSAT 14.8s
+12 E2 U2X HU0+XE            UNSAT 14.8s
+13 E1 (no world)+URN        SAT                                                m_URN_none_72.json
+14 E1 (no world)+UR1N       SAT                                                m_UR1N_none_72.json
+15 E1 HU0+URN               SAT                                                m_URN_HU0_72.json
+16 E1 XE+URN                UNSAT 23.4s
+17 E1 HU0+XE+URN            UNSAT 28.4s
+18 E1 HU0+XE+JSU            SAT   TopCore_e fails (as banked s429_topcore_hu0xe) m_mut_HU0+XE+JSU_72.json
+19 E1 XE+JSU                SAT                                                m_mut_XE+JSU_72.json
+20 E1 XE+UR1N               SAT                                                m_mut_XE+UR1N_72.json
+21 E1 HU0+XE+XDA+JSU        UNSAT 26.4s   (TopCore_d)
+22 E1 HU0+XDA+U2N           SAT                                                m_U2N_HU0XDA_72.json
+23 E1 HU0+XE+XD+JSU         UNSAT 20.6s   (TopCore_XD)
+24 E2 TCX HU0+XE+XD         UNSAT 14.8s   (TopCore_XD, 2nd encoding)
+25 E2 TCX HU0+XE            SAT   replay (chk431): TopCore false, XD false      b_TCX_HU0XE_72.json
+26 E1 HU0+XE+D1N            SAT   h(d) = 2, model has HU1                      m_D1N_HU0+XE_72.json
+27 E1 HU0+D1N               SAT   h(d) = 3                                     m_D1N_HU0_72.json
+28 E1 HU0+XE+JSU+BUN        UNSAT 19.4s   (HubOrCore, lead)
+29 E2 TCX HU0+XE+NBU        UNSAT 14.7s   (HubOrCore, lead, 2nd encoding)
+30 E2 TCX HU0+NBU           SAT   replay ok (lib431)                           b_TCX_HU0NBU_72.json
+
+--- 96 (gl_U7_R8_s8) ---
+31 E1 HU0+XE+U2N            UNSAT 297.1s                                       rt_U2N_HU0XE_96.txt
+32 E1 HU0+XE+AUN            SAT                                                rt_AUN_HU0XE_96.txt
+33 E1 HU0+XE+BUN            SAT                                                rt_BUN_HU0XE_96.txt
+34 E1 HU1+U2N               UNSAT 387.9s                                       rt_U2N_HU1_96.txt
+35 E1 XE+URN                SAT   (refutes CGS-top under XE alone; XT holds too) cex/cgstop_xe_k2_U7R8.json
+36 E1 HU0+XE+URN            UNSAT 508.9s                                       rt_URN_HU0XE_96.txt
+37 E1 HU0+XE+XD+JSU         UNSAT 523.2s  (TopCore_XD)                     rt_JSU_HU0XEXD_96.txt
+38 E1 HU0+XE+JSU+BUN        UNSAT 469.6s  (HubOrCore)                      rt_HOC_96.txt
+
+--- 128 (gl_U7_R5_s5, five SYMW cubes) ---
+39 E1 HU0+XE+U2N    A5 UNSAT 173.2s | A9 SAT 74.4s | A20 SAT 117.5s | A24 SAT 101.5s | B' SAT 153.8s
+                    (cex/hubstage_hu0xe_k2_U7R5_{A9,A20,A24,B}.json; every one has HT failing at d only)
+40 E1 HU1+U2N       A5 UNSAT 156.1s | A9 UNSAT 182.7s | A20 UNSAT 223.0s | A24 UNSAT 195.3s | B' UNSAT 385.8s
+41 E1 HU0+XE+URN    A5 UNSAT 240.1s | A9 UNSAT 637.5s | A20 UNSAT 252.7s | A24 UNSAT 435.0s | B' UNSAT 665.8s
+42 E1 HU0+XE+XDA+U2N A5 UNSAT 176.2s | A9 UNSAT 169.4s | A20 UNSAT 173.6s | A24 UNSAT 212.8s | B' UNSAT 389.6s
+43 E1 HU0+XE+JSU+BUN A5 UNSAT 195.8s | A24 SAT 112.4s | B' SAT 68.7s | A9, A20 stopped after the refutation
+                    (cex/huborcore_hu0xe_k2_U7R5_{A24,B}.json: XD holds, HT(d) fails, TopCore and BU fail -> also refute TopCore_XD)
+--- added after the first draft ---
+44 E1 72 HU0+XE+XDA+NH1     SAT 5.5s  vacuity: the lead's world has models with HU_1 false (replay ok)  m_vac_HU0XEXDA_NH1_72.json
+45 E2 96 U2X HU0+XE+XDA     UNSAT 399.4s  (lead, 2nd encoding)             rb_U2X_HU0XEXDA_96.txt
+46 E2 128 U2X HU0+XE+XDA    SYMV cubes: A5 UNSAT 161.4s | A9 UNSAT 161.0s | A20 UNSAT 149.5s | A24 UNSAT 229.0s | B' UNSAT 433.8s
+48 E1 72 HU0+XE+UR1N        SAT 4.4s  flat-level mutant of CGS-top_e (model has HU_1)  m_mut_HU0+XE+UR1N_72.json
+47 E1 TopCore_d HU0+XE+XDA+JSU  128 B' SAT 58.3s (cex/topcore_d_hu0xe_k2_U7R5_B.json; u in R_2 by BU, TopCore false);
+                    the other TopCore_d runs (96, A5, A9, A20, A24) were stopped after this refutation

@@ -3029,5 +3029,89 @@
   "source": "direct430/t_UF_XE_72.json (enc430t; bk430 finds the same), replayed by direct430/vrf430.py",
   "statement": "UF under edge-atom HT alone refuted (mutant): J_C = top, HT at every edge atom of the chosen cycle, HU_0 false, F(F(bot,top),top) != top",
   "world": "HT at edge atoms"
+ },
+ {
+  "file": "s431_hubstage_hu0xe_k2_U7R5_A9.json",
+  "section": "§34.3z⁴³¹",
+  "source": "brief431 (E1 enc431t, cube A9), replayed by verdict431/vrf431.py",
+  "statement": "HubStage_e refuted: simple cycle, J_C = top, HU_0 and HT at the edge atoms, d = F(bot,u) an atom with HT failing at d, u = F(bot,top) not in R_2 (h(u) = 4)",
+  "world": "HU_0 + edge-atom HT"
+ },
+ {
+  "file": "s431_hubstage_hu0xe_k2_U7R5_A20.json",
+  "section": "§34.3z⁴³¹",
+  "source": "brief431 (E1, cube A20), replayed by verdict431/vrf431.py",
+  "statement": "HubStage_e refuted (as A9): u not in R_2, HT fails at the atom d",
+  "world": "HU_0 + edge-atom HT"
+ },
+ {
+  "file": "s431_hubstage_hu0xe_k2_U7R5_A24.json",
+  "section": "§34.3z⁴³¹",
+  "source": "brief431 (E1, cube A24), replayed by verdict431/vrf431.py",
+  "statement": "HubStage_e refuted (as A9): u not in R_2, HT fails at the atom d",
+  "world": "HU_0 + edge-atom HT"
+ },
+ {
+  "file": "s431_hubstage_hu0xe_k2_U7R5_B.json",
+  "section": "§34.3z⁴³¹",
+  "source": "brief431 (E1, cube B'), replayed by verdict431/vrf431.py",
+  "statement": "HubStage_e refuted (as A9): u not in R_2, HT fails at the atom d",
+  "world": "HU_0 + edge-atom HT"
+ },
+ {
+  "file": "s431_hubstage_hu0xe_k2_U7R5_A9w.json",
+  "section": "§34.3z⁴³¹",
+  "source": "verdict431/t_HSe_A9.json (enc431w, cube A9; bk431w finds one too), replayed by vrf431.py",
+  "statement": "HubStage_e refuted in the worker encoding: HU_0, XE, XDA false, u not in R_2, TopCore true",
+  "world": "HU_0 + edge-atom HT"
+ },
+ {
+  "file": "s431_huborcore_hu0xe_k2_U7R5_A24.json",
+  "section": "§34.3z⁴³¹",
+  "source": "brief431 (E1, cube A24), replayed by verdict431/vrf431.py",
+  "statement": "HubOrCore and TopCore_XD refuted: HU_0 + edge-atom HT, J_C = top, no flat z with F(a z, top) = top and b(u) not in R_1 (F(d,u) not <= d); CGS_top holds",
+  "world": "HU_0 + edge-atom HT"
+ },
+ {
+  "file": "s431_huborcore_hu0xe_k2_U7R5_B.json",
+  "section": "§34.3z⁴³¹",
+  "source": "brief431 (E1, cube B'), replayed by verdict431/vrf431.py",
+  "statement": "HubOrCore and TopCore_XD refuted (as A24)",
+  "world": "HU_0 + edge-atom HT"
+ },
+ {
+  "file": "s431_topcore_d_hu0xe_k2_U7R5_B.json",
+  "section": "§34.3z⁴³¹",
+  "source": "brief431 (E1, cube B'), replayed by verdict431/vrf431.py",
+  "statement": "TopCore_d refuted: HU_0, HT at the edge atoms and at d, J_C = top, no flat z with F(a z, top) = top; u in R_2 (HubStage_d holds)",
+  "world": "HU_0 + edge-atom HT + HT at d"
+ },
+ {
+  "file": "s431_cgstop_xe_k2_U7R8.json",
+  "section": "§34.3z⁴³¹",
+  "source": "brief431 (E1 at 96), replayed by verdict431/vrf431.py (bk431x finds one too)",
+  "statement": "CGS_top under edge-atom HT alone refuted: HU_0 false, J_C = top, no y in R_2 with F(y,top) = top (UF false too)",
+  "world": "HT at edge atoms"
+ },
+ {
+  "file": "s431_hubstage_hu0_k2_U7R3.json",
+  "section": "§34.3z⁴³¹",
+  "source": "brief431 (E1 at 72), replayed by verdict431/vrf431.py",
+  "statement": "HubStage under HU_0 alone refuted (mutant): J_C = top, u not in R_2, HT fails at an edge atom",
+  "world": "HU_0"
+ },
+ {
+  "file": "s431_bu_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴³¹",
+  "source": "verdict431/t_BU_72.json (enc431w; bk431w finds one too), replayed by vrf431.py",
+  "statement": "b-route at the hub refuted (mutant of HubStage_d): HU_1, single cycle, J_C = top, b(u) not in R_1; u in R_2 by the a-route",
+  "world": "HU_1"
+ },
+ {
+  "file": "s431_bu_hu1_k2_U7R8.json",
+  "section": "§34.3z⁴³¹",
+  "source": "verdict431/b_BU_96.json (bk431w under HU_0 + XE + XDA; HU_1 holds), replayed by vrf431.py",
+  "statement": "b-route at the hub refuted at 96: HU_1, J_C = top, b(u) not in R_1, u in R_2 by the a-route (h(u) = 5, h(d) = 2)",
+  "world": "HU_1"
  }
 ]

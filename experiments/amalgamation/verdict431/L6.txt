@@ -1,0 +1,1 @@
+b96_CG|X=0|python3 bk431x.py gl_U7_R8_s8.json CGX HU0+XE b_CG_96.json

@@ -1,0 +1,1 @@
+bB_CG|SYMV=3,6,10|python3 bk431x.py gl_U7_R5_s5.json CGX HU0+XE b_CG_B.json

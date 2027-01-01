@@ -1,0 +1,5 @@
+  SYMV cycle prefix (indices): []
+bk417 K=2 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=HJ2A flags=HU1 cube=[] neg=[] FIX=False
+  SAT = a simple cycle C where NO y below a(z), z flat, has y <= F(y, J_C v y) and J_C <= covJ(y) (A-route HingeCover fails)
+  vars=48849 clauses=340062 build 0.3s
+RESULT HJ2A HU1 cube=[] neg=[]: UNSAT 25.1s

@@ -1,0 +1,25 @@
+§34.3z⁴²⁵ verdict on brief run 68 (brief425). Lattices copied from brief425/runs.
+Testers: enc425w.py = direct424/enc424 + worker-written columns HDA (HJDa) / HDF (mutant: flat y) with exact T_y
+(meet of the F(y,.)-prefixed points above J v y), exact F(y,T_y), forced-TRUE line-below-T and domination literals,
+and SYMW=v0,v1,.. worker-written cycle-prefix units; vrf425w.py = vrf423w + HDA/HDF/HDlem, HJ2A, HJ2AT (brute force).
+symcheck425.py: pure-combinatorics check of the S_7 x rotation reduction on 2^7 (no solver).
+
+1. Symmetry reduction (audit). Hand check of the brief's case split (A: some m_{i-1} != m_i -> cubes A5 A9 A20 A24;
+   B': m_{i-1} = m_i -> cube 3,6,10); the encodings' root literal is any row of S (not its minimum), so forcing the
+   root at c0 is sound. symcheck425.py 6: every simple cycle of length <= 6 on 7 points (45052 rotation classes) maps
+   onto one of the five cubes (0 uncovered).
+2. HJ2 on gl_U7_R5_s5, enc425w with SYMW (worker units): A5 UNSAT 178.8 s, A9 225.2 s, A20 193.5 s, A24 314.8 s,
+   B' 723.9 s. Mutant HJF in cube A9: SAT 45.4 s, replay ok (vrf423w HJF False, HJ2 True).
+3. HJDa (HDA), enc425w:
+   72 gl_U7_R3_s4: UNSAT 54.3 s | HDF SAT 21.8 s (vrf425w HDF False, HDA True; also vrf425 HJDF False)
+   gl_U7_R5_s5 cubes: A5 205.7 s, A9 221.5 s, A20 228.4 s, A24 352.2 s, B' 930.9 s, all UNSAT | HDF in A9 SAT 90.3 s
+     (vrf425w and brief's vrf425: HJDF False, HJDA True)
+   84 gl_U8_R3_s2: UNSAT 585.3 s | HDF SAT 106.7 s (replay ok)
+   92 gl_U8_R5_s6: UNSAT 993.3 s | HDF SAT 138.0 s (replay ok)
+   96 gl_U7_R8_s8: UNSAT 1177.7 s | HDF SAT 58.1 s (replay ok); brief's cex/hjdf_mutant_hu1_k2_U7R8: vrf425w HDF False
+   128 gl_U8_R6_s7: UNSAT 2822.2 s | HDF False on banked search models s420_cyclegfpflat_hu1_k2_U8R6 and s423_dma_hu1_jh6_k2_U8R6 (h(J_C) = 6, room branch), vrf425w (HDA True on both)
+   gen28: HU1+SC+HDA UNSAT 0.8 s, HU1+SC+HDF UNSAT 0.7 s (silent), SC+HDA (no world) SAT 0.7 s (replay: HDA False).
+4. Brief's cex hj2a_hu1_k2_U7R5(.json, _b.json): vrf425w HU1 True, N 9, HJ2 True, HJ2A False, HJ2AT False, HDA True.
+   Banked as s425_hj2a_hu1_k2_U7R5, s425_hj2a_hu1_k2_U7R5_b.
+5. Lean: brief425/HingeGen425.lean installed as lean/Mordor/HingeDom.lean (imports HingeCover, EdgeJoinStage), plus
+   the worker's c1World_of_hingeCoverD_land (dominated cover with landings at any y in R_2 => C1 (world)).

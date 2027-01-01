@@ -1,0 +1,110 @@
+{'f': 's401_dualab_hu1_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 0, 0, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's401_lineroute_hu1to2_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 2, 'maxflat_ok': [1, 0], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's401_stagec1p_bifixed_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 's401_stagec1p_k2_U8R4.json', 'N': 6, 'hJ': 6, 'nmaxflat': 10, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 's401_stagec1p_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 's401_topbandk_bifixed_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 's401_topbandk_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+s401_topbandw_k2_U8R4.json SKIP no Hamiltonian cycle on S
+s403_chaincross1_hu1_k2_c718_14.json SKIP no Hamiltonian cycle on S
+{'f': 's403_ustage1_hu1_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 6, 'maxflat_ok': [1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 's404_flatorbridge_hu1_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 's404_linej_hu1_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 4, 'maxflat_ok': [1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 's404_lineu_hu1_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 5, 'maxflat_ok': [1, 0, 0, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's404_maxflat_hu1_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+s404_ustage2_hu1_k2_U8R4.json SKIP no Hamiltonian cycle on S
+{'f': 's405_crossstep2_hu1_k2_U8R4.json', 'N': 6, 'hJ': 6, 'nmaxflat': 8, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 's407_closedcover_hu0_k2_U8R4.json', 'N': 6, 'hJ': 6, 'nmaxflat': 9, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+s407_jointprefix_hu0_k2_U8R4.json SKIP no Hamiltonian cycle on S
+{'f': 's407_jointprefixp_hu0_k2_U8R4.json', 'N': 6, 'hJ': 6, 'nmaxflat': 10, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 's412_atompj_hu0ho_closed_k2_g56.json', 'N': 6, 'hJ': 6, 'nmaxflat': 1, 'maxflat_ok': [1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 's412_pj_hu0ho_closed_k2_g56.json', 'N': 6, 'hJ': 6, 'nmaxflat': 1, 'maxflat_ok': [1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+s412_rowfloor_open_hu0ho_k2_g56.json SKIP no Hamiltonian cycle on S
+{'f': 's415_bj_hu1_closed_k2_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 18, 'maxflat_ok': [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 's415_chaincross_hu1_closed_k2_U7R3.jso', 'N': 6, 'hJ': 6, 'nmaxflat': 11, 'maxflat_ok': [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], 'HJ2A': True, 'HJ2B': False, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's415_jbridge_hu1_closed_k2_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 18, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 's415_joinstage2_hu1_closed_k2_U7R3.jso', 'N': 6, 'hJ': 6, 'nmaxflat': 9, 'maxflat_ok': [0, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+s416_lineroute_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+{'f': 's417_arouteall_closed_hu1_k2_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 11, 'maxflat_ok': [0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+s417_arouteall_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+s417_flatbelow_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+s417_flatbelow_to2_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+s417_flatcap_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+s417_flatcapjoin_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+s417_flatcapjoin_to2_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+s417_flatgfpj_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+{'f': 's417_flatgfpj_to2_hu1_k2_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 9, 'maxflat_ok': [0, 1, 1, 1, 0, 0, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+s418_d2all_hu1_k2_U7R8.json SKIP no Hamiltonian cycle on S
+s418_flatgfph2_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+s418_flatgfpna_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+s419_flatatomhigh_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+m_HU1_U7R3.json SKIP no Hamiltonian cycle on S
+m_HU1_U7R8.json SKIP no Hamiltonian cycle on S
+m_HU1_U8R3.json SKIP no Hamiltonian cycle on S
+m_HU1_U8R5.json SKIP no Hamiltonian cycle on S
+m_HU1_U8R6.json SKIP no Hamiltonian cycle on S
+m_TK2_U7R3.json SKIP no Hamiltonian cycle on S
+m_HU1+HA1_U7R3.json SKIP no Hamiltonian cycle on S
+m_HU1+HA2_U7R3.json SKIP no Hamiltonian cycle on S
+m_HU1+HT2A_U7R3.json SKIP no Hamiltonian cycle on S
+m_HU1+HT2A_U7R8.json SKIP no Hamiltonian cycle on S
+m_HU1+NA_U7R3.json SKIP no Hamiltonian cycle on S
+m_HU1+NA_U7R8.json SKIP no Hamiltonian cycle on S
+m_HU1+NA_U8R3.json SKIP no Hamiltonian cycle on S
+m_HU1+NA_U8R5.json SKIP no Hamiltonian cycle on S
+m_HU1+XFA_U7R3.json SKIP no Hamiltonian cycle on S
+{'f': 'aroute_alledges_closed_hu1_k2_U7R3.jso', 'N': 7, 'hJ': 7, 'nmaxflat': 11, 'maxflat_ok': [0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+aroute_alledges_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+flatbelow_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+flatbelow_hu1to2_k2_U7R3.json SKIP no Hamiltonian cycle on S
+flatcap_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+flatcapjoin_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+flatcapjoin_hu1to2_k2_U7R3.json SKIP no Hamiltonian cycle on S
+flatgfpJ_hu1_k2_U7R3.json SKIP no Hamiltonian cycle on S
+{'f': 'flatgfpJ_hu1to2_k2_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 9, 'maxflat_ok': [0, 1, 1, 1, 0, 0, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+m_desc413_NEF_open_U8R2.json SKIP no Hamiltonian cycle on S
+m_desc413_NEF_open_g56.json SKIP no Hamiltonian cycle on S
+{'f': 'b412_atompj_hu0ho_closed_k2_g56.json', 'N': 6, 'hJ': 6, 'nmaxflat': 1, 'maxflat_ok': [1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 'b412_pj_hu0ho_closed_k2_g56.json', 'N': 6, 'hJ': 6, 'nmaxflat': 1, 'maxflat_ok': [1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+b412_rowfloor_hu0ho_open_k2_g56.json SKIP no Hamiltonian cycle on S
+{'f': 'b415_bj_hu1_closed_k2_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 18, 'maxflat_ok': [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 'b415_chaincross_hu1_closed_k2_U7R3.jso', 'N': 6, 'hJ': 6, 'nmaxflat': 11, 'maxflat_ok': [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], 'HJ2A': True, 'HJ2B': False, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 'b415_jbridge_hu1_closed_k2_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 18, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 'b415_joinstage2_hu1_closed_k2_U7R3.jso', 'N': 6, 'hJ': 6, 'nmaxflat': 9, 'maxflat_ok': [0, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 'b415_lrmutant_hu0ho_closed_k2_U8R4.jso', 'N': 6, 'hJ': 6, 'nmaxflat': 1, 'maxflat_ok': [1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 'fix_pj_hu0ho_closed.json', 'N': 6, 'hJ': 6, 'nmaxflat': 1, 'maxflat_ok': [1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+fix_rf_open_g56.json SKIP no Hamiltonian cycle on S
+{'f': 's420_atomjoinstage_hu1_k2_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 6, 'maxflat_ok': [0, 0, 0, 1, 1, 0], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's420_atomjoinstage_hu1_k2_U7R8.json', 'N': 7, 'hJ': 7, 'nmaxflat': 9, 'maxflat_ok': [0, 1, 0, 1, 0, 0, 1, 0, 0], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's420_cyclegfpflat_hu1_k2_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 's420_cyclegfpflat_hu1_k2_U8R6.json', 'N': 7, 'hJ': 7, 'nmaxflat': 12, 'maxflat_ok': [1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's421_cgbroute_hu1_k2_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 15, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': False, 'HJ2F': False, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 's422_cwb_hu1_k2_gen28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 0, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's422_cwe_hu1_k2_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 9, 'maxflat_ok': [0, 0, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's422_cwe_hu1_k2_U7R8.json', 'N': 7, 'hJ': 7, 'nmaxflat': 12, 'maxflat_ok': [0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's422_cwe_hu1_k2_U8R6.json', 'N': 7, 'hJ': 7, 'nmaxflat': 14, 'maxflat_ok': [0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's422_cwm_hu1_k2_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 5, 'maxflat_ok': [0, 1, 0, 0, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 's422_cws_hu1_k2_U7R3.json', 'N': 8, 'hJ': 7, 'nmaxflat': 13, 'maxflat_ok': [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 's422_cwu_hu1_k2_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [0, 0, 1, 0, 0, 0, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+ARF_U7R3.json', 'N': 8, 'hJ': 7, 'nmaxflat': 14, 'maxflat_ok': [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+ARF_U7R8.json', 'N': 9, 'hJ': 7, 'nmaxflat': 20, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+ARF_U8R6.json', 'N': 8, 'hJ': 7, 'nmaxflat': 21, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+CGB_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 15, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': False, 'HJ2F': False, 'allmax': True, 'HJ2AT': True, 'topR2': False}
+{'f': 'm_HU1+SC+EAB_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 4, 'maxflat_ok': [1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+EAB_U7R8.json', 'N': 6, 'hJ': 6, 'nmaxflat': 9, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+EAB_U8R6.json', 'N': 6, 'hJ': 6, 'nmaxflat': 12, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+CWB_g28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 0, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 'm_HU1+SC+CWE_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 9, 'maxflat_ok': [0, 0, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 'm_HU1+SC+CWE_U7R8.json', 'N': 7, 'hJ': 7, 'nmaxflat': 12, 'maxflat_ok': [0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 'm_HU1+SC+CWE_U8R6.json', 'N': 7, 'hJ': 7, 'nmaxflat': 14, 'maxflat_ok': [0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 'm_HU1+SC+CWM_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 5, 'maxflat_ok': [0, 1, 0, 0, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+CWR_g28.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': True, 'allmax': True, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+CWS_U7R3.json', 'N': 8, 'hJ': 7, 'nmaxflat': 13, 'maxflat_ok': [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+CWU_U7R3.json', 'N': 6, 'hJ': 6, 'nmaxflat': 7, 'maxflat_ok': [0, 0, 1, 0, 0, 0, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+CWX_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 14, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': True}
+{'f': 'm_HU1+SC+CGF_U7R3.json', 'N': 8, 'hJ': 7, 'nmaxflat': 12, 'maxflat_ok': [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 'm_HU1+SC+CGF_U7R5.json', 'N': 8, 'hJ': 7, 'nmaxflat': 16, 'maxflat_ok': [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 'm_HU1+SC+CGF_U8R6.json', 'N': 7, 'hJ': 7, 'nmaxflat': 12, 'maxflat_ok': [1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's420_atomjoinstage_hu1_k2_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 6, 'maxflat_ok': [0, 0, 0, 1, 1, 0], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's420_atomjoinstage_hu1_k2_U7R8.json', 'N': 7, 'hJ': 7, 'nmaxflat': 9, 'maxflat_ok': [0, 1, 0, 1, 0, 0, 1, 0, 0], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': False, 'HJ2AT': True, 'topR2': False}
+{'f': 's420_cyclegfpflat_hu1_k2_U7R3.json', 'N': 7, 'hJ': 7, 'nmaxflat': 7, 'maxflat_ok': [1, 1, 1, 1, 1, 1, 1], 'HJ2A': True, 'HJ2B': True, 'HJ2F': False, 'allmax': True, 'HJ2AT': True, 'topR2': False}

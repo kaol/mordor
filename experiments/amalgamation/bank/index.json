@@ -2896,5 +2896,19 @@
   "source": "direct424/m_HU1+SC+HXc_g28.json (enc424), replayed by direct424/vrf423w.py",
   "statement": "HXc: some CGS witness y has J_C not<= covJ(y) (the hinge cover fails at a CGS witness); HJ2 holds; gen28",
   "world": "HU_1"
+ },
+ {
+  "file": "s425_hj2a_hu1_k2_U7R5.json",
+  "section": "§34.3z⁴²⁵",
+  "source": "brief425/cex/hj2a_hu1_k2_U7R5.json (brief run 68, bk425), replayed by brief425/probes/vrf425.py and verdict425/vrf425w.py",
+  "statement": "HJ2A and HJ2AT refuted: no flat z and y <= a(z) with HJ2 data (diag+cover), nor with the T-relaxed data; HJ2 holds via b-route witnesses; HJDa holds; gl_U7_R5_s5 (128), symmetry cube A9",
+  "world": "HU_1"
+ },
+ {
+  "file": "s425_hj2a_hu1_k2_U7R5_b.json",
+  "section": "§34.3z⁴²⁵",
+  "source": "brief425/cex/hj2a_hu1_k2_U7R5_b.json (brief run 68, bk425), replayed by brief425/probes/vrf425.py and verdict425/vrf425w.py",
+  "statement": "HJ2A and HJ2AT refuted (second model); HJ2 holds via b-route witnesses; HJDa holds; gl_U7_R5_s5 (128), symmetry cube A20",
+  "world": "HU_1"
  }
 ]

@@ -1,0 +1,61 @@
+nd_U6_R11_s14 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.7s 
+nd_U6_R11_s14 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 1.4s 
+nd_U6_R11_s18 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 12.0s 
+nd_U6_R11_s18 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 13.3s 
+nd_U6_R11_s4 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 32.9s 
+nd_U6_R11_s4 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 37.8s 
+nd_U6_R13_s10 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.3s 
+nd_U6_R13_s10 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 0.3s 
+nd_U6_R13_s15 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 4.3s 
+nd_U6_R13_s15 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 7.9s 
+nd_U6_R13_s22 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 1.9s 
+nd_U6_R13_s22 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 4.0s 
+nd_U6_R13_s4 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 48.0s 
+nd_U6_R13_s4 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 58.6s 
+nd_U6_R13_s8 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 9.9s 
+nd_U6_R13_s8 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 9.8s 
+nd_U6_R9_s23 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.9s 
+nd_U6_R9_s23 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 1.4s 
+nd_U7_R11_s12 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 1.1s 
+nd_U7_R11_s12 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 2.9s 
+nd_U7_R11_s17 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.6s 
+nd_U7_R11_s17 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 0.7s 
+nd_U7_R11_s21 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 8.7s 
+nd_U7_R11_s21 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 11.3s 
+nd_U7_R11_s4 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 25.9s 
+nd_U7_R11_s4 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 42.8s 
+nd_U7_R13_s10 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 23.4s 
+nd_U7_R13_s10 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 33.4s 
+nd_U7_R13_s15 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 1.4s 
+nd_U7_R13_s15 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 2.7s 
+nd_U7_R13_s19 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 19.8s 
+nd_U7_R13_s19 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 23.7s 
+nd_U7_R13_s4 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 40.9s 
+nd_U7_R13_s4 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 57.0s 
+nd_U7_R7_s10 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.6s 
+nd_U7_R7_s10 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 0.9s 
+nd_U7_R9_s13 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.3s 
+nd_U7_R9_s13 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 0.4s 
+nd_U7_R9_s21 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 2.9s 
+nd_U7_R9_s21 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 3.0s 
+nd_U8_R11_s11 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.4s 
+nd_U8_R11_s11 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 0.4s 
+nd_U8_R11_s17 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 3.0s 
+nd_U8_R11_s17 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 3.4s 
+nd_U8_R11_s20 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.5s 
+nd_U8_R11_s20 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 0.6s 
+nd_U8_R11_s5 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.8s 
+nd_U8_R11_s5 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 1.6s 
+nd_U8_R13_s20 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 12.5s 
+nd_U8_R13_s20 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 22.6s 
+nd_U8_R13_s4 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 45.3s 
+nd_U8_R13_s4 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 46.3s 
+nd_U8_R9_s1 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.9s 
+nd_U8_R9_s1 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 1.0s 
+nd_U8_R9_s14 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 0.4s 
+nd_U8_R9_s14 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 0.3s 
+nd_U8_R9_s3 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 18.7s 
+nd_U8_R9_s3 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 21.3s 
+nd_U8_R9_s9 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 5.2s 
+nd_U8_R9_s9 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 8.3s 
+DONE

@@ -222,5 +222,15 @@ theorem ty_iff_fixed (Jt y : α) :
   · intro h; exact le_antisymm hpre (sInf_le ⟨h, (F y).mono hpre⟩)
   · intro h; rw [h]; exact hJT
 
+/-- **TopCore in post-fixed form** (§34.3z⁴²⁹, worker): `⊤ ≤ F (a z) ⊤` iff some `w` post-fixed in row `z`
+(`w ≤ F z w`) has `⊤ ≤ F w ⊤`.  `F` is monotone in its row and `w ≤ a z` for post-fixed `w`; conversely `a z` is
+post-fixed in its own row.  This is the form the brief's encoder (`bk429`, column `TCX`) uses, so its stage literal
+occurs only negatively. -/
+theorem topCore_iff_post (z : α) : (⊤ : α) ≤ F (a F z) ⊤ ↔ ∃ w, w ≤ F z w ∧ (⊤ : α) ≤ F w ⊤ := by
+  constructor
+  · intro h; exact ⟨a F z, (row_a (F := F) z).ge, h⟩
+  · rintro ⟨w, hw, ht⟩
+    exact ht.trans (F.mono (le_a hw) ⊤)
+
 end Mordor.OrbitHeight
 

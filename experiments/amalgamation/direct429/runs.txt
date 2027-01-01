@@ -1,0 +1,84 @@
+§34.3z⁴²⁹ direct round: the owed non-distributive test of C1 (world); TopCore as a proof target (which world it uses).
+
+FILES
+  enc429.py     brief410 enc410.py (element-based: F one-hot over elements, monotone on covers, exact descents, rows,
+                edges, cycle set S; works on ANY finite lattice) + worker flags HU1, TIGHT (stages r(j,.) upward-forced:
+                R_{j+1} >= R_j, down-closed, contains u with u <= F(x,u) and w with F(x,w) <= x for x in R_j; R_3 below
+                height 3) + bf_world (worker's brute force, any lattice: lines by descent, rows, cycle set, HU_0/HU_1,
+                stages by exact gfp/lfp iteration, R_2/R_3 tight). Column NONE: SAT = a cycle set in the world given.
+                Upward-forced stages are sound both ways for TIGHT: a real model satisfies the clauses with its exact
+                stages; inflated stages only strengthen tightness.
+  gen410.py, lat410.py, oa410.py   copied from brief410/probes (generator; enc410's model class, only imported).
+  nd/           119 gen410 closure-system lattices (28-46 elements, height 5-7, non-distributive, >= 4 height-2 points).
+  ndd/          41 non-distributive lattices = a distributive corpus lattice minus one or two meet-irreducible
+                members (still meet-closed): 27 from gen28 (26-27 elements), 8 from gl_U8_R4_s3, 6 from
+                gl_U8_R2_s1_down48 (47 elements each).
+  nd_models/    every SAT model of enc429 (HU1 cycle models on ndd/*), each replayed by bf_world (REPLAY OK).
+  batch.sh, batch2.sh, batch_*.txt, b2_*.txt   the runs and their raw output.
+  enc429t.py    verdict428/brief428 enc428 (distributive, JI bits; my lineage: enc426 -> enc428) + column JSU
+                (SAT = no flat z at all has T* <= F(a z, T*); with JTOP, T* = top, so SAT = TopCore fails) + world
+                flags XT (HT at every atom below a row of S) and XE (HT at the cycle's edge atoms only).
+  bk429.py      brief425/bk427 (the brief's encoder) + column TCX (SAT = simple cycle with J_C = top and no flat z with
+                F(a z, top) = top, via the post-fixed form: some w <= F(z,w) with top <= F(w,top); the stage literal
+                r(1,.) occurs only negatively, so upward forcing is sound) + flag XT.
+  vrf429t.py    worker brute force (vrf405.load): J_C, HU_0, HU_1, XT, XE, TopCore, a(bot); "simple" = induced cycle
+                (stricter than the encoders' chosen successor permutation).
+  vrf428w.py, vrf427w.py, vrf405.py, vrf416.py   copied from verdict428 (paths moved).
+
+A. C1 (world) on non-distributive lattices (enc429, column NONE; one encoding: the JI encoders cannot take these)
+   quantifier: exists F monotone, S a cycle set; SAT = a cycle set in the world
+   gen28 calibration: HU1 SAT 2.8s (replay OK); HU1,TIGHT UNSAT 3.8s; HU0,TIGHT UNSAT 4.0s.
+   nd/ (119 random closure systems): HU1 UNSAT on all 119, HU1,TIGHT UNSAT on all 119 -> silent (no HU_1 cycle).
+   ndd/g28_* (27): HU1 UNSAT on all -> silent.
+   ndd/ 47-element (14):
+     lattice        | HU1 (mutant world)   | HU1,TIGHT = C1 (world)
+     U8R4_del109    | SAT 14.9s replay OK  | UNSAT 117.8s
+     U8R4_del119    | SAT 17.4s replay OK  | UNSAT 124.3s
+     U8R4_del127    | SAT 15.8s replay OK  | UNSAT 103.3s
+     U8R4_del187    | SAT 26.7s replay OK  | UNSAT 106.7s
+     U8R4_del191    | SAT 1.6s replay OK   | UNSAT 108.0s
+     U8R4_del239    | SAT 18.1s replay OK  | UNSAT 110.4s
+     U8R4_del31     | SAT 29.1s replay OK  | UNSAT 88.4s
+     U8R4_del54     | UNSAT 68.8s          | UNSAT 147.9s   (silent)
+     d48_del31      | SAT 24.9s replay OK  | UNSAT 277.3s
+     d48_del47      | SAT 32.7s replay OK  | UNSAT 220.6s
+     d48_del54      | UNSAT 144.9s         | UNSAT 187.8s   (silent)
+     d48_del55      | UNSAT 145.9s         | UNSAT 197.2s   (silent)
+     d48_del59      | SAT 40.0s replay OK  | UNSAT 287.4s
+     d48_del61      | SAT 15.6s replay OK  | UNSAT 184.4s
+   -> C1 (world) holds with power (world relaxed to HU1 has replayed cycle models) on 10 non-distributive lattices,
+      ONE encoding. HDX / TY on these: not built (needs exact T_y in the element encoder) — owed.
+
+B. TopCore on the branch J_C = top (some flat z with F(a z, top) = top), world ablations
+   enc429t quantifier: SAT = a simple cycle S with J_C = top and no flat z with T* <= F(a z, T*) (T* = top)
+   bk429 TCX quantifier: SAT = a simple cycle with J_C = top and no flat z with F(a z, top) = top
+   vacuity (SC+JTOP, no world, enc429t): 84 UNSAT 0.3s, 92 UNSAT 0.3s, gl_U8_R6_s7 UNSAT 0.8s -> no J_C = top cycle there
+     (TopCore vacuous on those three); 72, 96, gl_U7_R5_s5 SAT.
+   72 (gl_U7_R3_s4):
+     world        | enc429t            | bk429
+     HU1          | UNSAT 15.6s        | UNSAT 10.3s
+     HU0+XT       | UNSAT 16.2s        | UNSAT 11.6s
+     XT           | UNSAT 17.7s        | UNSAT 11.8s
+     HU0+XE       | SAT 9.2s           |                 vrf429t: induced cycle, J top, HU0, XE, XT False, TopCore False
+     XE           | SAT 9.6s           |                 vrf429t: same, HU0 False
+     HU0          | SAT 3.7s           | SAT 2.5s        vrf429t: J top, HU0, XT False, TopCore False (both)
+     none         | SAT 4.4s           | SAT 1.3s        vrf429t: TopCore False (both)
+     (restricted to rising z: JSA under HU0 SAT 3.6s, no world SAT 3.2s; JSF under HU1 SAT 5.2s — lib428/vrf428w replay)
+   96 (gl_U7_R8_s8):
+     XT           | SAT 21.6s          | SAT 31.0s       vrf429t: induced cycle, J top, XT True, HU0 False, TopCore False (both)
+     HU0          | SAT 19.2s          |                 vrf429t: J top, HU0, XT False, TopCore False
+     HU0+XT       | UNSAT 352.1s       | UNSAT 243.6s
+   128 (gl_U7_R5_s5 = 2^7), by the five symmetry cubes (SYMW / SYMV; the statement is automorphism-invariant):
+     HU0          | SAT 24.7s (unsplit)|                 vrf429t: J top, HU0, XT False, TopCore False
+     HU0+XT  A5   | UNSAT 469.8s       | UNSAT 355.7s
+             A9   | UNSAT 300.1s       | UNSAT 313.2s
+             A20  | UNSAT 298.8s       | UNSAT 227.3s
+             A24  | UNSAT 410.6s       | UNSAT 355.0s
+             B'   | UNSAT 930.4s       | UNSAT 820.0s
+   -> TopCore_tr: on a simple cycle with J_C = top, HU_0 and HT at the trace atoms give a flat z with F(a z, top) = top.
+      Holds in two encodings at 72, 96, 128 (2^7) with power (HU_0 alone fails at 72, 96, 128; XT alone fails at 96;
+      HU_0 + edge-atom HT fails at 72). TopCore_tr is weaker than HU_1 (the hypothesis drops HT at atoms off the cycle).
+
+C. Lean: topCore_iff_post (JointDom.lean): top <= F (a z) top iff some w <= F z w has top <= F w top (the TCX form).
+   Samples only: in all 18 stored HU_1 models with J_C = top (72, 96, 128), h(F(bot, top)) = 4; witnesses z are flat
+   points off the cycle (height 2 or 3, above a row in the height-3 cases).

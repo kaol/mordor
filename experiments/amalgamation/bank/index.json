@@ -2973,5 +2973,33 @@
   "source": "brief428/cex/b428_jsa_hu1_k2_U8R6.json (brief run 69), replayed by verdict428/vrf428w.py",
   "statement": "JointDom (rising and unrestricted) refuted: no flat z has T* <= F(a z, T*), T* the joint bound (= top here, J_C a coatom); TopCore-form false, HDX and TY true; HU_1, HDX, CycleGfpStage(2) hold",
   "world": "HU_1"
+ },
+ {
+  "file": "s429_topcore_xt_k2_U7R8.json",
+  "section": "§34.3z⁴²⁹",
+  "source": "direct429/t_XT_96.json (enc429t, SC+JTOP+XT+JSU on gl_U7_R8_s8); same refutation found by bk429 (b_TCX_XT_96.json); replayed by direct429/vrf429t.py",
+  "statement": "TopCore_tr with HT only at the trace atoms (no HU_0) refuted: simple cycle, J_C = top, HT at every atom below a row of S, no flat z has F(a z, top) = top; HU_0 fails",
+  "world": "HT at trace atoms (HU_0 fails)"
+ },
+ {
+  "file": "s429_topcore_hu0xe_k2_U7R3.json",
+  "section": "§34.3z⁴²⁹",
+  "source": "direct429/t_SC+JTOP+HU0+XE+JSU_72.json (enc429t), replayed by direct429/vrf429t.py",
+  "statement": "TopCore with HU_0 and HT only at the cycle edge atoms refuted: simple induced cycle, J_C = top, no flat z has F(a z, top) = top; HT fails at a trace atom",
+  "world": "HU_0 + HT at edge atoms"
+ },
+ {
+  "file": "s429_topcore_hu0_k2_U7R3.json",
+  "section": "§34.3z⁴²⁹",
+  "source": "direct429/t_SC+JTOP+HU0+JSU_72.json (enc429t), replayed by direct429/vrf429t.py (the HU_0 mutant; bk429 finds the same, b_TCX_HU0_72.json)",
+  "statement": "TopCore under HU_0 alone refuted (mutant): J_C = top, no flat z has F(a z, top) = top",
+  "world": "HU_0"
+ },
+ {
+  "file": "s429_topcore_hu0_k2_U7R5.json",
+  "section": "§34.3z⁴²⁹",
+  "source": "direct429/t_HU0_128b.json (enc429t on gl_U7_R5_s5 = 2^7), replayed by direct429/vrf429t.py",
+  "statement": "TopCore under HU_0 alone refuted (mutant) on the Boolean lattice: J_C = top, no flat z has F(a z, top) = top",
+  "world": "HU_0"
  }
 ]

@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴²⁸
+# Frontier — kaol/mordor @ §34.3z⁴²⁹
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴²⁸, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴²⁹, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(425 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(429 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -651,6 +651,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                         [O, 2 enc (enc426 / bk427) 72, 84, 92, 96, both 128, power via HDF/HJDF; §⁴²⁶, §⁴²⁷; P cga_of_hingeCoverD_rise drops D1]   ~~each missing row via its own atom (HXM)~~ [R s423_dma_* stored; §⁴²⁷]
                      ⟹ **TY**: rising flat z, J_C ⊔ a z ≤ F(a z, T_{a z}) (⟺ T_{a z} fixed, P ty_iff_fixed) [P HDX ⟹ TY ty_of_hingeCoverD; TY ⟹ rising CGA le_a_of_ty; untestable on the corpus; §⁴²⁸]
                      on J_C = ⊤: HDX ⟺ some rising maximal flat z with F(a z,⊤) = ⊤; HJDa ⟺ **TopCore** (some flat z, F(a z,⊤) = ⊤) [P c1World_of_topCore; §⁴²⁸]
+                        ⟸ **TopCore_tr**: HU_0 ∧ HT at every trace atom ⟹ TopCore [O, 2 enc (enc429t / bk429) 72, 96, 128 (2⁷ cubes), power: HU_0 alone fails at all three; §⁴²⁹]
+                        (vacuous on 84, 92, gl_U8_R6_s7: no J_C = ⊤ cycle)   ~~XT alone~~ [R s429_topcore_xt_k2_U7R8]   ~~HU_0 + edge-atom HT~~ [R s429_topcore_hu0xe_k2_U7R3]   normal form [P topCore_iff_post]
                      canonical columns: ~~JointDom (T* = jointBound)~~ [R s428_jsa_* 128]  ~~JBridge-A (J_C)~~ [R s428_jpa_* 72, 96, 128]  ~~AU, AUR~~ [R s428_au*_* 72]   ~~every (rising) maximal flat z~~ [R s426_hdu_*, s426_hdw_*]   ~~every atom dominated~~ [R s423_dma_* stored]
                   ⟸ RowGfp(2) ⟸ FlatRowGfp(2) ⟸ LineGfpRow(2) (anatomy: no lemma consumes the extra conjunct): a witness z with λ_c ≤ a(z), c a flat row of C
                      [O, 2 enc 72, 96, 128, power at all three; §⁴²²]; named z (a row, below/above a row, ≤ s_C, above both atoms of c) [R §⁴²²]
@@ -993,6 +995,9 @@ full row of R_{k−2} (§34.3z³⁶⁵).
 - §34.3z⁴²⁸: gen28 has no HU_1 cycle with J_C = ⊤; gl_U7_R3_s4 (72) has one (brief run 69, 3.3 s). On J_C = ⊤ the
   rungs HDX / HJDa / JointDom / JBridge-A / TY coincide with (rising maximal) TopCore. TY and TopCore are implied by HDX,
   so they are untestable on every lattice where HDX is decided.
+- §34.3z⁴²⁹: TopCore stops being untestable once the world is relaxed: under HU_0 alone it fails at 72, 96, 128, so
+  TopCore_tr (HU_0 ∧ trace-atom HT) is tested with power there. No simple cycle with J_C = ⊤ exists on gl_U8_R3_s2 (84),
+  gl_U8_R5_s6 (92) or gl_U8_R6_s7 (128) even without a world: the J_C = ⊤ branch is vacuous on those three.
 
 - **NB at heights ≤ 4** is untestable. It is the case b ⊤ = ⊤ of OHAt on [⊥, u], and OHAt is a theorem there: with standard
   axioms for h < 4, and with `bv_decide` at h = 4. The 59-lattice no-world runs of §34.3z³⁶³ are therefore not evidence.
@@ -1061,7 +1066,10 @@ with distinct join-irreducibles (7–8 of them), so F can be encoded by bits "JI
 (stages by upward closure) and verdict417/enc417.py (stages exact, world as HU_1 ∧ R_3 tight). They decide at 72–96 in
 minutes what the order encoding (ej401/ej416) never finished at 72. Sizes: gl_U8_R3_s2 84 (H 8, w 21), gl_U8_R5_s6 92
 (H 8, w 21), gl_U7_R8_s8 96 (H 7, w 25), gl_U8_R6_s7 128 (H 8, w 30), gl_U7_R5_s5 128 (H 7, w 35; 7 join-irreducibles: the Boolean lattice 2⁷). **Room vector for cycle statements (§34.3z⁴²³):** h(⊤) − h(J_C) ≥ 2 occurs at 84, 92 and gl_U8_R6_s7 but not at 72 or 96 (no HU_1 simple cycle with h(J_C) ≤ H − 2: unsat in bk423 and enc423); simple cycles of length 9 with one edge atom on three consecutive edges occur at gl_U7_R5_s5, where every cycle-local and gfp-form certificate tried fails. Not usable on the
-closure lattices #11/#14/#18 or on gen410, which are non-distributive.
+closure lattices #11/#14/#18 or on gen410, which are non-distributive. §34.3z⁴²⁹: the element encoder enc429
+(brief410 enc410 + HU1/TIGHT) finds no HU_1 cycle on 119 gen410 lattices (28–46) nor on gen28 minus one or two
+meet-irreducibles; gl_U8_R4_s3 and gl_U8_R2_s1_down48 minus one meet-irreducible (47 elements, non-distributive) have
+HU_1 cycles on 10 of 14, and C1 (world) is UNSAT on all 14 (one encoding).
 
 **Generators** are `tight_probe.lattices` in `experiments/amalgamation/tight_probe.py`.
 - `closure n m sd cnt`: a closure system on n points from m random sets, seed sd, cnt lattices.
@@ -1219,20 +1227,25 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴²⁸ (verdict on brief run 69: canonical columns refuted; TY and TopCore placed in Lean)
+## 8. NEXT — after §34.3z⁴²⁹ (direct round: C1 (world) on non-distributive lattices; TopCore_tr)
 
-- C1 (world) at k = 2 holds on every generic lattice of the corpus by search plus proved lemmas; a proof is what remains.
-- Open rungs, top down: HDX [2 enc, power] ⟹ TY [P] ⟹ rising CGA [P] ⟹ CGS ⟹ C1 (world). On J_C = ⊤ everything is
-  TopCore: some flat z with F(a z, ⊤) = ⊤ (⟹ C1 on that branch, `c1World_of_topCore`).
-- Signature (sharpened): the certificate column cannot be named canonically (T* and J_C refuted).
+- C1 (world) at k = 2 holds on every generic lattice of the corpus by search plus proved lemmas, and on ten
+  non-distributive 47-element lattices with HU_1 cycles (one encoding); a proof is what remains.
+- Open rungs, top down: HDX [2 enc, power] ⟹ TY [P] ⟹ rising CGA [P] ⟹ CGS ⟹ C1 (world). On J_C = ⊤: TopCore_tr
+  (HU_0 ∧ HT at the trace atoms ⟹ some flat z with F(a z, ⊤) = ⊤) [2 enc, 72–128, power] ⟹ C1 on that branch.
+- Signature (sharpened): the certificate column cannot be named canonically (T* and J_C refuted); TopCore uses HT at
+  every trace atom and HU_0 (neither edge atoms nor trace atoms alone suffice).
 
-Next round: direct round. (1) The owed non-distributive test: an element-based encoder (F as a monotone table, no
-join-irreducible coordinates) for HDX / TY / C1 (world) on gen410 lattices with room for a cycle, with a replay by
-vrf428w-style brute force; (2) TopCore as a proof target: which hypotheses of the world it uses (exact ablations on the
-J_C = ⊤ branch at 72, where such cycles exist), then a Lean attempt; (3) whether TY is strictly weaker than rising CGA
-(needs a lattice where rising CGA holds and HDX fails, so only in a relaxed world).
+Next round: this round added a rung (TopCore_tr) and a corpus (non-distributive), so one more direct round is allowed:
+(1) a Lean attempt on TopCore_tr, starting from the samples (h(F(⊥,⊤)) = 4 in every stored J_C = ⊤ model; witnesses are
+flat points off the cycle) — first an exact check of whether h(F(⊥,⊤)) = 4 is forced on the branch; (2) the off-⊤
+branch: which world HDX uses (XT / XE ablations, as here); (3) a second non-distributive encoding (e.g. an order
+encoding over elements written from the definitions), and HDX in the element encoder. If (1) finds no proof shape,
+commission brief run 70 on TopCore_tr.
 
 Owed:
+-1. §34.3z⁴²⁹: a second encoding of C1 (world) on the ten non-distributive 47-element lattices; HDX / TY in the element
+   encoder (exact T_y) on the same lattices.
 0. Killed by a worker restart in §34.3z⁴⁰¹: ej401 EdgeJoinStage_2 on gl_U8_R2_s1 (gl_U7_R3_s4: done §34.3z⁴¹⁵); EntryC1 and AHC1 on
    gl_U8_R2_s1 (ARoute on #18: done in §34.3z⁴⁰², 8993 s). (bk417 and enc417 make these cheap on every distributive lattice.)
 1. EntryC1(2) and AHC1(2) on #18 (two encodings; gl_U7_R3_s4 done in §34.3z⁴¹⁷); EdgeJoinStage_2(2) on #14 and on a wider

@@ -432,3 +432,7 @@
 | s428_jpa_hu1_k2_U7R8.json | JBridge-A refuted: no flat z has J_C <= F(a z, J_C); HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 96 | 7 | 25 | 1 | g | 1 fixed | 16 |
 | s428_jpa_hu1_k2_U8R6.json | JBridge-A refuted: no flat z has J_C <= F(a z, J_C); HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 128 | 8 | 30 | 2 | g | 1 fixed | 16 |
 | s428_jsa_hu1_k2_U8R6.json | JointDom (rising and unrestricted) refuted: no flat z has T* <= F(a z, T*), T* the joint bound (= top here, J_C a coatom); TopCore-form false, HDX and TY true; HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 128 | 8 | 30 | 2 | a | 2 no landing | 13 |
+| s429_topcore_xt_k2_U7R8.json | TopCore_tr with HT only at the trace atoms (no HU_0) refuted: simple cycle, J_C = top, HT at every atom below a row of S, no flat z has F(a z, top) = top; HU_0 fails | §34.3z⁴²⁹ | HT at trace atoms (HU_0 fails) | 96 | 7 | 25 | 2 | b | 4 fixed | 15 |
+| s429_topcore_hu0xe_k2_U7R3.json | TopCore with HU_0 and HT only at the cycle edge atoms refuted: simple induced cycle, J_C = top, no flat z has F(a z, top) = top; HT fails at a trace atom | §34.3z⁴²⁹ | HU_0 + HT at edge atoms | 72 | 7 | 18 | 2 | g | 2 fixed | 12 |
+| s429_topcore_hu0_k2_U7R3.json | TopCore under HU_0 alone refuted (mutant): J_C = top, no flat z has F(a z, top) = top | §34.3z⁴²⁹ | HU_0 | 72 | 7 | 18 | 1 | b | 1 fixed | 11 |
+| s429_topcore_hu0_k2_U7R5.json | TopCore under HU_0 alone refuted (mutant) on the Boolean lattice: J_C = top, no flat z has F(a z, top) = top | §34.3z⁴²⁹ | HU_0 | 128 | 7 | 35 | 2 | g | 2 fixed | 18 |

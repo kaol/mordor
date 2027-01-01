@@ -1,0 +1,15 @@
+U8R4_del109 HU1 :: RESULT SAT (NONE, flags ['HU1']) 14.9s bf429={'cycle_set': True, 'S': [5, 6, 8, 9, 11, 12], 'rows': 6, 'HU0': True, 'HU1': True, 'R2tight': False, 'R3tight': False, 'maxhR3': 8, 'H': 8} REPLAY OK 
+U8R4_del109 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 117.8s 
+U8R4_del127 HU1 :: RESULT SAT (NONE, flags ['HU1']) 15.8s bf429={'cycle_set': True, 'S': [5, 7, 8, 9, 10, 11, 12], 'rows': 8, 'HU0': True, 'HU1': True, 'R2tight': False, 'R3tight': False, 'maxhR3': 8, 'H': 8} REPLAY OK 
+U8R4_del127 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 103.3s 
+U8R4_del191 HU1 :: RESULT SAT (NONE, flags ['HU1']) 1.6s bf429={'cycle_set': True, 'S': [5, 6, 8, 9, 11, 12], 'rows': 6, 'HU0': True, 'HU1': True, 'R2tight': False, 'R3tight': False, 'maxhR3': 8, 'H': 8} REPLAY OK 
+U8R4_del191 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 108.0s 
+U8R4_del31 HU1 :: RESULT SAT (NONE, flags ['HU1']) 29.1s bf429={'cycle_set': True, 'S': [5, 7, 8, 9, 10, 12], 'rows': 6, 'HU0': True, 'HU1': True, 'R2tight': False, 'R3tight': False, 'maxhR3': 8, 'H': 8} REPLAY OK 
+U8R4_del31 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 88.4s 
+d48_del31 HU1 :: RESULT SAT (NONE, flags ['HU1']) 24.9s bf429={'cycle_set': True, 'S': [6, 8, 9, 10, 12, 13, 16], 'rows': 7, 'HU0': True, 'HU1': True, 'R2tight': False, 'R3tight': False, 'maxhR3': 6, 'H': 6} REPLAY OK 
+d48_del31 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 277.3s 
+d48_del54 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 144.9s 
+d48_del54 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 187.8s 
+d48_del59 HU1 :: RESULT SAT (NONE, flags ['HU1']) 40.0s bf429={'cycle_set': True, 'S': [6, 7, 8, 9, 11, 13, 15, 16], 'rows': 9, 'HU0': True, 'HU1': True, 'R2tight': False, 'R3tight': False, 'maxhR3': 6, 'H': 6} REPLAY OK 
+d48_del59 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 287.4s 
+DONE

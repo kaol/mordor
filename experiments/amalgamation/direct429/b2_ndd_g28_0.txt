@@ -1,0 +1,13 @@
+g28_del27_47 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 2.7s 
+g28_del27_47 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 3.7s 
+g28_del31 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 3.0s 
+g28_del31 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 4.7s 
+g28_del45 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 2.8s 
+g28_del45 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 3.6s 
+g28_del45_55 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 2.4s 
+g28_del45_55 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 3.5s 
+g28_del47_63 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 1.1s 
+g28_del47_63 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 2.5s 
+g28_del54_55 HU1 :: RESULT UNSAT (NONE, flags ['HU1']) 2.5s 
+g28_del54_55 HU1,TIGHT :: RESULT UNSAT (NONE, flags ['HU1', 'TIGHT']) 3.0s 
+DONE

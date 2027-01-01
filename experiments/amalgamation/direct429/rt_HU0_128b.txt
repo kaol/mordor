@@ -1,0 +1,5 @@
+enc417 gl_U7_R5_s5.json SC+JTOP+HU0+JSU: n=128 H=7 |JI|=7 vars=210528 clauses=1775456
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))
+  lib428 replay: {'JSA': False, 'JSAR': False, 'JSR': True, 'JSF': False, 'JSW': False, 'JSWR': False, 'JUN': True, 'JUNR': False, 'AUR': False, 'AUM': False, 'AUA': True, 'DIRU': False, 'JPA': False, 'JPF': False, 'JPW': False, 'HDX': True, 'CGS': True, 'PHI': False, 'Jtop': True, 'Ttop': True} HU1 False N 9 h(J) 7 H 7 T* 127
+J_S 127 h 7
+RESULT SAT 24.7s S=[12, 13, 15, 21, 22, 24, 25, 26, 28] replay=ok D2edges=4/12 HU1=False R3tight=False aBot=True EJ2=True JA2=True

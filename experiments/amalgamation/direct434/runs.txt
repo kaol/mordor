@@ -1,0 +1,31 @@
+§34.3z⁴³⁴ direct round on HubStage_R (§34.3z⁴³³). Testers: enc434.py (= verdict433/enc433w + world flags XDE, XDO, XD2;
+the join table JN), bk434.py (= verdict433/bk433w + flag XD2), brute force vrf434.py (= vrf433 + XDE, XDO, XD2, rows_d,
+the heights of the edge columns), scan434.py (bank scan for a separation model).
+No solver needed: F(d,.) is monotone, so a pin F(d,B) <= d at a column B >= lam_c passes to every column B' with
+lam_c <= B' <= B; hence XDR is equivalent to XDR on the height-4 columns. On a sigma-edge c -> e, lam_c meet lam_e = e
+(height 2), so lam_c v lam_e has height 4 in these modular lattices (vrf434 edge_col_h = [4] on both models below).
+Flags (d = F(bot,u) an atom; sigma the chosen simple cycle):
+  XDE: F(d, lam_c v lam_e) not <= d for every sigma-edge c -> e with d <= c or d <= e   (the edge columns)
+  XDO: the same, only for d <= c (the out-edges of the rows through d)
+  XD2: XDR, imposed only when d lies in two distinct sigma-rows
+World of every run: simple cycle, J_C = top, HU_0, edge-atom HT on sigma; SAT = u not in R_2.
+
+HubStage_E (XDE) | 72, 2^7 A9 exact
+  72 enc UNSAT 48.4s;  A9 enc SAT 352.6s t_XDE_A9.json (vrf434: HU_0, XE, d an atom in 3 sigma-rows, XDE true, XDR false,
+  u not in R_2) -> refuted.  (A5 run killed by the kernel for memory; not rerun, the statement is refuted.)
+HubStage_O (XDO) | 72, A9 exact
+  72 enc UNSAT 39.0s;  A9 enc SAT 116.2s t_XDO_A9.json (replayed: XDO true, XDE false, XDR false) -> refuted.
+HubStage_2 (XD2) | 72, 96, 2^7 (5 cubes) exact
+  72   enc UNSAT 42.7s  | bk UNSAT 25.1s
+  96   enc UNSAT 696.6s | bk UNSAT 465.1s
+  A5   enc UNSAT 309.5s | bk UNSAT 260.0s
+  A9   enc UNSAT 582.7s | bk UNSAT 161.3s
+  A20  enc UNSAT 470.1s | bk UNSAT 258.5s
+  A24  enc UNSAT 521.7s | bk UNSAT 288.7s
+  B'   enc UNSAT 1472.7s| bk UNSAT 569.5s
+  mutants failing on A9: HubStage_E, HubStage_O (here), HubStage_T (§⁴³³), HubStage_e (§⁴³¹) -> holds with power on 2^7;
+  72 and 96 silent on the localization (HubStage_e UNSAT at 96, §⁴³³).
+Separation XD2 strictly weaker than XDR: bank s429_topcore_hu0xe_k2_U7R3 (replayed by scan434/vrf434): HU_0, XE, d an
+  atom in one sigma-row, XDR false, XD2 true.
+Samples only (not evidence), the 4 A9 models t_XDE, t_XDO, s433_hubstage_xdt, s431_hubstage_hu0xe_A9: every height-4 pin B
+  has F(bot,B) an atom and u not <= B; some pins lie above no line of a sigma-row through d.

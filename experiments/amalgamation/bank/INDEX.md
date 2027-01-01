@@ -460,3 +460,5 @@
 | s433_hubbelow_hu1_k2_U7R8.json | HubBelow refuted: HU_1, J_C = top, no flat z <= u with u <= a(z) or F(z,u) <= z; u in R_2 by the a-route from outside the ideal of u | §34.3z⁴³³ | HU_1 | 96 | 7 | 25 | 2 | g | 2 fixed | 16 |
 | s433_hubstage_xdt_hu0xe_k2_U7R5_A9.json | HubStage_T refuted: HU_0, XE, d an atom with F(d,top) not <= d, J_C = top, u not in R_2 (XDR false) | §34.3z⁴³³ | HU_0+XE+XDT | 128 | 7 | 35 | 2 | b | 3 no landing | 17 |
 | s433_hubstage_xdt_hu0xe_k2_U7R5_A9b.json | HubStage_T refuted (element encoding): HU_0, XE, XDT, J_C = top, u not in R_2 | §34.3z⁴³³ | HU_0+XE+XDT | 128 | 7 | 35 | 2 | b | 3 no landing | 18 |
+| s434_hubstage_xde_hu0xe_k2_U7R5_A9.json | HubStage_E refuted: HU_0, XE, d an atom in 3 sigma-rows with F(d, lam_c v lam_e) not <= d at every edge column of a sigma-edge touching d, J_C = top, u not in R_2 (XDR false) | §34.3z⁴³⁴ | HU_0+XE+XDE | 128 | 7 | 35 | 2 | b | 3 no landing | 21 |
+| s434_hubstage_xdo_hu0xe_k2_U7R5_A9.json | HubStage_O refuted: HU_0, XE, HT at d on the edge columns of the out-edges of the sigma-rows through d, J_C = top, u not in R_2 | §34.3z⁴³⁴ | HU_0+XE+XDO | 128 | 7 | 35 | 2 | b | 3 cycle | 20 |

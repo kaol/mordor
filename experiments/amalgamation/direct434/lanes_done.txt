@@ -1,0 +1,23 @@
+eA5_XDE :: 
+LANE L4.txt DONE
+eA9_XDO :: RESULT SAT 116.2s S=[8, 10, 12, 14, 18, 19, 23, 26, 28] replay=ok D2edges=8/9 HU1=False R3tight=False aBot=True EJ2=True JA2=True
+LANE L2.txt DONE
+eA9_XDE :: RESULT SAT 352.6s S=[8, 10, 12, 14, 16, 19, 25, 26, 28] replay=ok D2edges=8/9 HU1=False R3tight=False aBot=True EJ2=True JA2=True
+LANE L1.txt DONE
+eA9_XD2 :: RESULT UNSAT 582.7s
+LANE L3.txt DONE
+eA5_XD2 :: RESULT UNSAT 309.5s
+LANE L5.txt DONE
+bA5_XD2 :: RESULT HSX HU0+XE+XD2 cube=[] neg=[]: UNSAT 260.0s
+eA20_XD2 :: RESULT UNSAT 470.1s
+eB_XD2 :: RESULT UNSAT 1472.7s
+LANE L6.txt DONE
+bB_XD2 :: RESULT HSX HU0+XE+XD2 cube=[] neg=[]: UNSAT 569.5s
+eA24_XD2 :: RESULT UNSAT 521.7s
+bA20_XD2 :: RESULT HSX HU0+XE+XD2 cube=[] neg=[]: UNSAT 258.5s
+bA24_XD2 :: RESULT HSX HU0+XE+XD2 cube=[] neg=[]: UNSAT 288.7s
+b72_XD2 :: RESULT HSX HU0+XE+XD2 cube=[] neg=[]: UNSAT 25.1s
+e96_XD2 :: RESULT UNSAT 696.6s
+LANE L8.txt DONE
+b96_XD2 :: RESULT HSX HU0+XE+XD2 cube=[] neg=[]: UNSAT 465.1s
+LANE L7.txt DONE

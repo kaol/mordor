@@ -3169,5 +3169,19 @@
   "source": "verdict433/b_HT_A9.json (bk433x XDT), replayed by verdict433/vrf433.py",
   "statement": "HubStage_T refuted (element encoding): HU_0, XE, XDT, J_C = top, u not in R_2",
   "world": "HU_0+XE+XDT"
+ },
+ {
+  "file": "s434_hubstage_xde_hu0xe_k2_U7R5_A9.json",
+  "section": "§34.3z⁴³⁴",
+  "source": "direct434/t_XDE_A9.json (enc434 XDE), replayed by direct434/vrf434.py",
+  "statement": "HubStage_E refuted: HU_0, XE, d an atom in 3 sigma-rows with F(d, lam_c v lam_e) not <= d at every edge column of a sigma-edge touching d, J_C = top, u not in R_2 (XDR false)",
+  "world": "HU_0+XE+XDE"
+ },
+ {
+  "file": "s434_hubstage_xdo_hu0xe_k2_U7R5_A9.json",
+  "section": "§34.3z⁴³⁴",
+  "source": "direct434/t_XDO_A9.json (enc434 XDO), replayed by direct434/vrf434.py",
+  "statement": "HubStage_O refuted: HU_0, XE, HT at d on the edge columns of the out-edges of the sigma-rows through d, J_C = top, u not in R_2",
+  "world": "HU_0+XE+XDO"
  }
 ]

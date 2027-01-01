@@ -3001,5 +3001,33 @@
   "source": "direct429/t_HU0_128b.json (enc429t on gl_U7_R5_s5 = 2^7), replayed by direct429/vrf429t.py",
   "statement": "TopCore under HU_0 alone refuted (mutant) on the Boolean lattice: J_C = top, no flat z has F(a z, top) = top",
   "world": "HU_0"
+ },
+ {
+  "file": "s430_u4_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴³⁰",
+  "source": "direct430/t_U4_HU1_72.json (enc430t U4N; bk430 U4X finds one with h(u) = 3), replayed by direct430/vrf430.py",
+  "statement": "h(F(bot,top)) = 4 on the branch J_C = top refuted: simple cycle, J_C = top, HU_1, h(u) = 5 (TopCore and UF hold)",
+  "world": "HU_1"
+ },
+ {
+  "file": "s430_ufoff_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴³⁰",
+  "source": "direct430/t_UFo_SC+HU1_72.json (enc430t, no JTOP), replayed by direct430/vrf430.py",
+  "statement": "UF off the branch refuted: simple cycle with J_C != top under HU_1 and F(F(bot,top),top) != top",
+  "world": "HU_1"
+ },
+ {
+  "file": "s430_uf_hu0_k2_U7R5.json",
+  "section": "§34.3z⁴³⁰",
+  "source": "direct430/t_UF_HU0_128b.json (enc430t on 2^7), replayed by direct430/vrf430.py",
+  "statement": "UF under HU_0 alone refuted (mutant): J_C = top, F(F(bot,top),top) != top; HT fails at an edge atom of the chosen cycle",
+  "world": "HU_0"
+ },
+ {
+  "file": "s430_uf_xe_k2_U7R3.json",
+  "section": "§34.3z⁴³⁰",
+  "source": "direct430/t_UF_XE_72.json (enc430t; bk430 finds the same), replayed by direct430/vrf430.py",
+  "statement": "UF under edge-atom HT alone refuted (mutant): J_C = top, HT at every edge atom of the chosen cycle, HU_0 false, F(F(bot,top),top) != top",
+  "world": "HT at edge atoms"
  }
 ]

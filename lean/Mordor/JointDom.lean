@@ -232,5 +232,11 @@ theorem topCore_iff_post (z : α) : (⊤ : α) ≤ F (a F z) ⊤ ↔ ∃ w, w �
   · rintro ⟨w, hw, ht⟩
     exact ht.trans (F.mono (le_a hw) ⊤)
 
+/-- **UF reduction** (§34.3z⁴³⁰, worker): if the hub `u = F ⊥ ⊤` fixes `⊤` in its row (`⊤ ≤ F u ⊤`, UF) and `u ≤ a z`,
+then `z` is a TopCore witness.  UF holds in two encodings on the branch `J_C = ⊤` (72–128); the second hypothesis (AU)
+is refuted on stored 128-element models, so this covers only part of TopCore. -/
+theorem topCore_of_hub (z : α) (huf : (⊤ : α) ≤ F (F ⊥ ⊤) ⊤) (hz : F ⊥ ⊤ ≤ a F z) : (⊤ : α) ≤ F (a F z) ⊤ :=
+  huf.trans (F.mono hz ⊤)
+
 end Mordor.OrbitHeight
 

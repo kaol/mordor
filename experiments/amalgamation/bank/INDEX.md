@@ -436,3 +436,7 @@
 | s429_topcore_hu0xe_k2_U7R3.json | TopCore with HU_0 and HT only at the cycle edge atoms refuted: simple induced cycle, J_C = top, no flat z has F(a z, top) = top; HT fails at a trace atom | §34.3z⁴²⁹ | HU_0 + HT at edge atoms | 72 | 7 | 18 | 2 | g | 2 fixed | 12 |
 | s429_topcore_hu0_k2_U7R3.json | TopCore under HU_0 alone refuted (mutant): J_C = top, no flat z has F(a z, top) = top | §34.3z⁴²⁹ | HU_0 | 72 | 7 | 18 | 1 | b | 1 fixed | 11 |
 | s429_topcore_hu0_k2_U7R5.json | TopCore under HU_0 alone refuted (mutant) on the Boolean lattice: J_C = top, no flat z has F(a z, top) = top | §34.3z⁴²⁹ | HU_0 | 128 | 7 | 35 | 2 | g | 2 fixed | 18 |
+| s430_u4_hu1_k2_U7R3.json | h(F(bot,top)) = 4 on the branch J_C = top refuted: simple cycle, J_C = top, HU_1, h(u) = 5 (TopCore and UF hold) | §34.3z⁴³⁰ | HU_1 | 72 | 7 | 18 | 2 | a | 2 no landing | 12 |
+| s430_ufoff_hu1_k2_U7R3.json | UF off the branch refuted: simple cycle with J_C != top under HU_1 and F(F(bot,top),top) != top | §34.3z⁴³⁰ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 12 |
+| s430_uf_hu0_k2_U7R5.json | UF under HU_0 alone refuted (mutant): J_C = top, F(F(bot,top),top) != top; HT fails at an edge atom of the chosen cycle | §34.3z⁴³⁰ | HU_0 | 128 | 7 | 35 | 1 | g | 1 fixed | 21 |
+| s430_uf_xe_k2_U7R3.json | UF under edge-atom HT alone refuted (mutant): J_C = top, HT at every edge atom of the chosen cycle, HU_0 false, F(F(bot,top),top) != top | §34.3z⁴³⁰ | HT at edge atoms | 72 | 7 | 18 | 0 | g | 1 fixed | 12 |

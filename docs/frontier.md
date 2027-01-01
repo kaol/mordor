@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴²⁹
+# Frontier — kaol/mordor @ §34.3z⁴³⁰
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴²⁹, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴³⁰, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(429 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(433 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -653,6 +653,8 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                      on J_C = ⊤: HDX ⟺ some rising maximal flat z with F(a z,⊤) = ⊤; HJDa ⟺ **TopCore** (some flat z, F(a z,⊤) = ⊤) [P c1World_of_topCore; §⁴²⁸]
                         ⟸ **TopCore_tr**: HU_0 ∧ HT at every trace atom ⟹ TopCore [O, 2 enc (enc429t / bk429) 72, 96, 128 (2⁷ cubes), power: HU_0 alone fails at all three; §⁴²⁹]
                         (vacuous on 84, 92, gl_U8_R6_s7: no J_C = ⊤ cycle)   ~~XT alone~~ [R s429_topcore_xt_k2_U7R8]   ~~HU_0 + edge-atom HT~~ [R s429_topcore_hu0xe_k2_U7R3]   normal form [P topCore_iff_post]
+                        side fact **UF**: HU_0 ∧ edge-atom HT ⟹ F(F(⊥,⊤),⊤) = ⊤ on J_C = ⊤ [O, 2 enc (enc430t / bk430) 72, 96, 128 cubes, power; fails off ⊤; §⁴³⁰]
+                        UF ∧ u ≤ a(z) ⟹ TopCore at z [P topCore_of_hub]   ~~AU: some flat z, u ≤ a(z)~~ [R stored s423_hc2_*, s425_hj2a_*]   ~~h(u) = 4~~ [R s430_u4_hu1_k2_U7R3]
                      canonical columns: ~~JointDom (T* = jointBound)~~ [R s428_jsa_* 128]  ~~JBridge-A (J_C)~~ [R s428_jpa_* 72, 96, 128]  ~~AU, AUR~~ [R s428_au*_* 72]   ~~every (rising) maximal flat z~~ [R s426_hdu_*, s426_hdw_*]   ~~every atom dominated~~ [R s423_dma_* stored]
                   ⟸ RowGfp(2) ⟸ FlatRowGfp(2) ⟸ LineGfpRow(2) (anatomy: no lemma consumes the extra conjunct): a witness z with λ_c ≤ a(z), c a flat row of C
                      [O, 2 enc 72, 96, 128, power at all three; §⁴²²]; named z (a row, below/above a row, ≤ s_C, above both atoms of c) [R §⁴²²]
@@ -1227,21 +1229,21 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴²⁹ (direct round: C1 (world) on non-distributive lattices; TopCore_tr)
+## 8. NEXT — after §34.3z⁴³⁰ (direct round: the hub on J_C = ⊤)
 
 - C1 (world) at k = 2 holds on every generic lattice of the corpus by search plus proved lemmas, and on ten
-  non-distributive 47-element lattices with HU_1 cycles (one encoding); a proof is what remains.
+  non-distributive 47-element lattices (one encoding); a proof is what remains.
 - Open rungs, top down: HDX [2 enc, power] ⟹ TY [P] ⟹ rising CGA [P] ⟹ CGS ⟹ C1 (world). On J_C = ⊤: TopCore_tr
-  (HU_0 ∧ HT at the trace atoms ⟹ some flat z with F(a z, ⊤) = ⊤) [2 enc, 72–128, power] ⟹ C1 on that branch.
-- Signature (sharpened): the certificate column cannot be named canonically (T* and J_C refuted); TopCore uses HT at
-  every trace atom and HU_0 (neither edge atoms nor trace atoms alone suffice).
+  (HU_0 ∧ trace-atom HT ⟹ flat z with F(a z, ⊤) = ⊤) [2 enc, 72–128, power] ⟹ C1 on that branch.
+- New side fact: UF (the hub fixes ⊤, under HU_0 ∧ edge-atom HT) [2 enc, 72–128]; the hub route AU is refuted.
+- Signature (sharpened again): the certificate cannot be named canonically — for TopCore, the minimal point of
+  U = {y : F(y,⊤) = ⊤} below a(z) is not u in general, and no canonical choice is known.
 
-Next round: this round added a rung (TopCore_tr) and a corpus (non-distributive), so one more direct round is allowed:
-(1) a Lean attempt on TopCore_tr, starting from the samples (h(F(⊥,⊤)) = 4 in every stored J_C = ⊤ model; witnesses are
-flat points off the cycle) — first an exact check of whether h(F(⊥,⊤)) = 4 is forced on the branch; (2) the off-⊤
-branch: which world HDX uses (XT / XE ablations, as here); (3) a second non-distributive encoding (e.g. an order
-encoding over elements written from the definitions), and HDX in the element encoder. If (1) finds no proof shape,
-commission brief run 70 on TopCore_tr.
+Next round: brief run 70 on TopCore_tr (and UF), since §⁴²⁹–⁴³⁰ found no proof shape and the signature repeats. Hand it:
+TopCore_tr and UF with their worlds and evidence, topCore_iff_post / topCore_of_hub, the refuted forms (XT alone, HU_0 +
+edge-atom HT, AU, h(u) = 4, height-2 or below-u witnesses), the samples (minimal points of U lie above edge atoms, no row
+of the cycle in U, row ⊥ descends ⊤ → u → atom → ⊥), and both encoders (enc430t, bk430) with the 2⁷ symmetry cubes.
+Owed from §⁴²⁹ stands (a second non-distributive encoding; HDX in the element encoder).
 
 Owed:
 -1. §34.3z⁴²⁹: a second encoding of C1 (world) on the ten non-distributive 47-element lattices; HDX / TY in the element

@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴²⁷
+# Frontier — kaol/mordor @ §34.3z⁴²⁸
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴²⁷, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴²⁸, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(418 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(425 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -648,7 +648,10 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                   ⟸ **HJDa**: flat z, y = a(z), y ≤ F(y,T_y), J_C ≤ y ⊔ ⋁{b1 : atom edge, lines ≤ T_y, m ⊔ F(m,T_y) ≤ F(y,T_y)}
                      [P cga_of_hingeCoverD, HingeDom.lean; O, 2 enc (enc425w / bk425) 72, 84, 92, 96, both 128, power at all (mutant y = z flat); §⁴²⁵]
                      ⟸ **HDX**: z maximal flat with z ≤ a(z), J_C ≤ a(z) ⊔ ⋁{c_{i+1} : m_i ⊔ F(m_i,T) ≤ F(a z,T)} (cycle edges only; D1 automatic P diag_of_rise)
-                        [O, 2 enc (enc426 / bk427) 72, 84, 92, 96, both 128, power via HDF/HJDF; §⁴²⁶, §⁴²⁷; P cga_of_hingeCoverD_rise drops D1]   ~~each missing row via its own atom (HXM)~~ [R s423_dma_* stored; §⁴²⁷]   ~~every (rising) maximal flat z~~ [R s426_hdu_*, s426_hdw_*]   ~~every atom dominated~~ [R s423_dma_* stored]
+                        [O, 2 enc (enc426 / bk427) 72, 84, 92, 96, both 128, power via HDF/HJDF; §⁴²⁶, §⁴²⁷; P cga_of_hingeCoverD_rise drops D1]   ~~each missing row via its own atom (HXM)~~ [R s423_dma_* stored; §⁴²⁷]
+                     ⟹ **TY**: rising flat z, J_C ⊔ a z ≤ F(a z, T_{a z}) (⟺ T_{a z} fixed, P ty_iff_fixed) [P HDX ⟹ TY ty_of_hingeCoverD; TY ⟹ rising CGA le_a_of_ty; untestable on the corpus; §⁴²⁸]
+                     on J_C = ⊤: HDX ⟺ some rising maximal flat z with F(a z,⊤) = ⊤; HJDa ⟺ **TopCore** (some flat z, F(a z,⊤) = ⊤) [P c1World_of_topCore; §⁴²⁸]
+                     canonical columns: ~~JointDom (T* = jointBound)~~ [R s428_jsa_* 128]  ~~JBridge-A (J_C)~~ [R s428_jpa_* 72, 96, 128]  ~~AU, AUR~~ [R s428_au*_* 72]   ~~every (rising) maximal flat z~~ [R s426_hdu_*, s426_hdw_*]   ~~every atom dominated~~ [R s423_dma_* stored]
                   ⟸ RowGfp(2) ⟸ FlatRowGfp(2) ⟸ LineGfpRow(2) (anatomy: no lemma consumes the extra conjunct): a witness z with λ_c ≤ a(z), c a flat row of C
                      [O, 2 enc 72, 96, 128, power at all three; §⁴²²]; named z (a row, below/above a row, ≤ s_C, above both atoms of c) [R §⁴²²]
                ⟸ HJ2 = HingeCoverStage-X(2): y ∈ R_2, y ≤ F(y, J_C ⊔ y), J_C ≤ y ⊔ ⋁{b1 : row-graph edge, atom ≤ y, lines ≤ J_C ⊔ y}
@@ -825,7 +828,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                    k=2: TopBandH(2) = UpBandC1(2) [P th_zero] ⟸ GapTwo(2) at t = ⊥              [R s374_edgegap_hu1_k2_c7_18]
 ```
 
-Current open rungs (§34.3z⁴⁰¹): at k = 2 only C1 (world), StageTight(2), EntryC1(2), AHC1(2) and EdgeJoinStage_{2,3}(2)
+(Stale since §34.3z⁴¹⁷: superseded by the ladder in §3 and §8; kept as history.) Current open rungs (§34.3z⁴⁰¹): at k = 2 only C1 (world), StageTight(2), EntryC1(2), AHC1(2) and EdgeJoinStage_{2,3}(2)
 survive; everything that §34.3z³⁷⁵–⁴⁰⁰ built under TopBandK is refuted on brief run 58's generic lattices. Older note (§34.3z³⁷⁵): every rung that allows ⊤ ∈ R_k is refuted at k = 2 (all four s374 models have
 R_2 = L); every rung that forbids it (TopBandK, StageC1⁺, the height-3 bridge form) holds with power in two encodings on
 #18. The lead is MeetFlatFull with open step BridgeExtraction. Earlier note (§34.3z³⁷⁴): every HU-form (HT only at columns above the element) is refuted at k = 2 by one length-6
@@ -843,6 +846,11 @@ ExitUpExists (§34.3z³⁵³). Every C1 statement from §34.3z³⁶¹ on concern
 ## 4. Refuted routes and the recurring failure signature
 
 One line per route, in order. Banked reasons are in §2c.
+
+- **§34.3z⁴²⁸ (signature, sharpened by brief run 69):** pick the column. Every rung since §420 fixes a certificate column
+  (T_y, J_C ⊔ y, J_C) before checking a post-fixed inequality. Making the column canonical (T* = jointBound, or J_C)
+  makes the predicate monotone in z, so a witness exists iff one exists at a maximal flat point; both canonical columns
+  are refuted (JointDom at 128, JBridge-A at 72–128). What cannot be named canonically is the column, not the point.
 
 - **§34.3z⁴¹⁵ (signature, revised):** the column of J. Every rung that certified C1 through the line join J (J ≤ b(J),
   a bridge into J, J ∈ R_2, the column-J chain) held in two encodings on lattices of ≤ 56 elements and fails on
@@ -981,6 +989,10 @@ full row of R_{k−2} (§34.3z³⁶⁵).
 | NB as a separate rung | it is OHAt below k (`nb_of_ohBelow`). NB at ⊤ is different: it is the WLOG b ⊤ = ⊤, now on the CutMaps chain (`cutMaps_all_of_diagFree_bTop`, §34.3z³⁷⁷) | §34.3z³⁶³, ³⁷⁷ |
 
 ## 6. Vacuity and untestability map
+
+- §34.3z⁴²⁸: gen28 has no HU_1 cycle with J_C = ⊤; gl_U7_R3_s4 (72) has one (brief run 69, 3.3 s). On J_C = ⊤ the
+  rungs HDX / HJDa / JointDom / JBridge-A / TY coincide with (rising maximal) TopCore. TY and TopCore are implied by HDX,
+  so they are untestable on every lattice where HDX is decided.
 
 - **NB at heights ≤ 4** is untestable. It is the case b ⊤ = ⊤ of OHAt on [⊥, u], and OHAt is a theorem there: with standard
   axioms for h < 4, and with `bv_decide` at h = 4. The 59-lattice no-world runs of §34.3z³⁶³ are therefore not evidence.
@@ -1207,19 +1219,18 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴²⁷ (direct round: HDX in two encodings; HXM refuted)
+## 8. NEXT — after §34.3z⁴²⁸ (verdict on brief run 69: canonical columns refuted; TY and TopCore placed in Lean)
 
 - C1 (world) at k = 2 holds on every generic lattice of the corpus by search plus proved lemmas; a proof is what remains.
-- Most specific open rung: **HDX**, now in two encodings with power on every lattice 72–128: some rising flat z, maximal
-  in R_1, whose gfp y = a(z) covers J_C with the rows c_{i+1} whose edge atom m_i is dominated at T_y. D1 is free for
-  rising z (`cga_of_hingeCoverD_rise`), and atoms below a(z) are dominated for free (`dom_of_le`).
-- Refuted: a canonical z (§⁴²⁶), domination at every atom (§⁴²⁶), each missing row through its own atom (HXM, §⁴²⁷).
-- Samples only: at witnesses, domination of an atom outside a(z) coincides with F(m,T_y) ≤ T_y; not a lemma off witnesses.
+- Open rungs, top down: HDX [2 enc, power] ⟹ TY [P] ⟹ rising CGA [P] ⟹ CGS ⟹ C1 (world). On J_C = ⊤ everything is
+  TopCore: some flat z with F(a z, ⊤) = ⊤ (⟹ C1 on that branch, `c1World_of_topCore`).
+- Signature (sharpened): the certificate column cannot be named canonically (T* and J_C refuted).
 
-Next round: brief run 69 on proving HDX (two direct rounds since brief 68 have narrowed without naming the witness; every
-canonical choice is refuted, which is the pipeline's cue). Inputs: HDX's two encoders (enc426, bk427 with exact R_1),
-the refuted canonical forms and HXM, the witness-only PreDom pattern, `cga_of_hingeCoverD_rise`, `dom_of_le`,
-`land_capture_row`, `cycleAtom_gfp_dom`. Still owed: a non-distributive lattice (both encoders are distributive-only).
+Next round: direct round. (1) The owed non-distributive test: an element-based encoder (F as a monotone table, no
+join-irreducible coordinates) for HDX / TY / C1 (world) on gen410 lattices with room for a cycle, with a replay by
+vrf428w-style brute force; (2) TopCore as a proof target: which hypotheses of the world it uses (exact ablations on the
+J_C = ⊤ branch at 72, where such cycles exist), then a Lean attempt; (3) whether TY is strictly weaker than rising CGA
+(needs a lattice where rising CGA holds and HDX fails, so only in a relaxed world).
 
 Owed:
 0. Killed by a worker restart in §34.3z⁴⁰¹: ej401 EdgeJoinStage_2 on gl_U8_R2_s1 (gl_U7_R3_s4: done §34.3z⁴¹⁵); EntryC1 and AHC1 on

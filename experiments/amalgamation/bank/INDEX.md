@@ -425,3 +425,10 @@
 | s425_hj2a_hu1_k2_U7R5_b.json | HJ2A and HJ2AT refuted (second model); HJ2 holds via b-route witnesses; HJDa holds; gl_U7_R5_s5 (128), symmetry cube A20 | §34.3z⁴²⁵ | HU_1 | 128 | 7 | 35 | 2 | b | 2 cycle | 16 |
 | s426_hdu_hu1_k2_gen28.json | HDU refuted: not every maximal flat z has the HJDa data at a(z) (the failing z has a(z) = bot); HJDa and HDX hold; gen28 | §34.3z⁴²⁶ | HU_1 | 28 | 7 | 7 | 1 | g | 1 fixed | 6 |
 | s426_hdw_hu1_k2_gen28.json | HDW / HDWa refuted: some rising maximal flat z fails the HJDa data at a(z), even with all full-graph edges; HDX holds; gen28 | §34.3z⁴²⁶ | HU_1 | 28 | 7 | 7 | 1 | g | 1 fixed | 6 |
+| s428_aua_hu1_k2_U7R3.json | AU refuted: some edge atom lies below no a(z), z flat (J_C < top); HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 72 | 7 | 18 | 2 | b | 4 fixed | 11 |
+| s428_auat_hu1_k2_U7R3.json | AU on J_C = top (AU⊤) refuted: some edge atom lies below no a(z), z flat; HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 72 | 7 | 18 | 2 | b | 4 fixed | 12 |
+| s428_aur_hu1_k2_U7R3.json | AUR refuted: some edge atom lies below no rising flat z; HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 11 |
+| s428_jpa_hu1_k2_U7R3.json | JBridge-A refuted: no flat z has J_C <= F(a z, J_C); HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 12 |
+| s428_jpa_hu1_k2_U7R8.json | JBridge-A refuted: no flat z has J_C <= F(a z, J_C); HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 96 | 7 | 25 | 1 | g | 1 fixed | 16 |
+| s428_jpa_hu1_k2_U8R6.json | JBridge-A refuted: no flat z has J_C <= F(a z, J_C); HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 128 | 8 | 30 | 2 | g | 1 fixed | 16 |
+| s428_jsa_hu1_k2_U8R6.json | JointDom (rising and unrestricted) refuted: no flat z has T* <= F(a z, T*), T* the joint bound (= top here, J_C a coatom); TopCore-form false, HDX and TY true; HU_1, HDX, CycleGfpStage(2) hold | §34.3z⁴²⁸ | HU_1 | 128 | 8 | 30 | 2 | a | 2 no landing | 13 |

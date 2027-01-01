@@ -2924,5 +2924,54 @@
   "source": "direct426/m_HU1+SC+HDWa_g28.json (enc426/enc426b), replayed by direct426/vrf426w.py",
   "statement": "HDW / HDWa refuted: some rising maximal flat z fails the HJDa data at a(z), even with all full-graph edges; HDX holds; gen28",
   "world": "HU_1"
+ },
+ {
+  "file": "s428_aua_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²⁸",
+  "source": "brief428/cex/b428_aua_hu1_k2_U7R3.json (brief run 69), replayed by verdict428/vrf428w.py",
+  "statement": "AU refuted: some edge atom lies below no a(z), z flat (J_C < top); HU_1, HDX, CycleGfpStage(2) hold",
+  "world": "HU_1"
+ },
+ {
+  "file": "s428_auat_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²⁸",
+  "source": "brief428/cex/b428_auat_hu1_k2_U7R3.json (brief run 69), replayed by verdict428/vrf428w.py",
+  "statement": "AU on J_C = top (AU⊤) refuted: some edge atom lies below no a(z), z flat; HU_1, HDX, CycleGfpStage(2) hold",
+  "world": "HU_1"
+ },
+ {
+  "file": "s428_aur_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²⁸",
+  "source": "brief428/cex/b428_aur_hu1_k2_U7R3.json (brief run 69), replayed by verdict428/vrf428w.py",
+  "statement": "AUR refuted: some edge atom lies below no rising flat z; HU_1, HDX, CycleGfpStage(2) hold",
+  "world": "HU_1"
+ },
+ {
+  "file": "s428_jpa_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴²⁸",
+  "source": "brief428/cex/b428_jpa_hu1_k2_U7R3.json (brief run 69), replayed by verdict428/vrf428w.py",
+  "statement": "JBridge-A refuted: no flat z has J_C <= F(a z, J_C); HU_1, HDX, CycleGfpStage(2) hold",
+  "world": "HU_1"
+ },
+ {
+  "file": "s428_jpa_hu1_k2_U7R8.json",
+  "section": "§34.3z⁴²⁸",
+  "source": "brief428/cex/b428_jpa_hu1_k2_U7R8.json (brief run 69), replayed by verdict428/vrf428w.py",
+  "statement": "JBridge-A refuted: no flat z has J_C <= F(a z, J_C); HU_1, HDX, CycleGfpStage(2) hold",
+  "world": "HU_1"
+ },
+ {
+  "file": "s428_jpa_hu1_k2_U8R6.json",
+  "section": "§34.3z⁴²⁸",
+  "source": "brief428/cex/b428_jpa_hu1_k2_U8R6.json (brief run 69), replayed by verdict428/vrf428w.py",
+  "statement": "JBridge-A refuted: no flat z has J_C <= F(a z, J_C); HU_1, HDX, CycleGfpStage(2) hold",
+  "world": "HU_1"
+ },
+ {
+  "file": "s428_jsa_hu1_k2_U8R6.json",
+  "section": "§34.3z⁴²⁸",
+  "source": "brief428/cex/b428_jsa_hu1_k2_U8R6.json (brief run 69), replayed by verdict428/vrf428w.py",
+  "statement": "JointDom (rising and unrestricted) refuted: no flat z has T* <= F(a z, T*), T* the joint bound (= top here, J_C a coatom); TopCore-form false, HDX and TY true; HU_1, HDX, CycleGfpStage(2) hold",
+  "world": "HU_1"
  }
 ]

@@ -1,0 +1,11 @@
+§34.3z⁴²⁸ verdict on brief run 69 (brief428/).
+vrf428w.py = worker's brute force written from the brief's statements (not from its lib428): HU_1, cycle, J_C, edge atoms,
+  T* (least w >= J_C with F(m_i,w) <= w), JSA/JSAR, JPA, AUR, AUA, TY, TopCore, plus HDX/HDA (vrf427w) and CGS.
+Replay of the brief's 7 cex (replay_brief_cex.txt): every model has HU1 True, HDX True, TY True, CGS True, and the refuted
+  statement False: b428_jsa_U8R6 JSA/JSAR False (J_C coatom, T* = top, TopCore-form False); b428_jpa_{U7R3,U7R8,U8R6}
+  JPA False; b428_aur AUR False; b428_aua AUA False (J_C < top); b428_auat AUA False with J_C = top.
+Banked as s428_* (7). Re-checked from the bank.
+Lean: lean/Mordor/JointDom.lean = brief's JointDom428.lean (imports Mordor.HingeDom, Mordor.CycleAtom) + worker's
+  ty_of_hingeCoverD (HJDa data => TY; HDX => TY) and ty_iff_fixed (TY <=> T_y is a fixed point of F(y,.)).
+No new exact runs: TY and TopCore are implied by HDX (now in Lean: ty_of_hingeCoverD, and on J_C = top via
+  cga_of_hingeCoverD + top_le_a_iff), so search on the corpus cannot fail on them; the refutations are replays.

@@ -3141,5 +3141,33 @@
   "source": "direct432/t_HIB_72.json (enc432 HIB), replayed by direct432/vrf432.py",
   "statement": "b-route inside [d,u] refuted: HU_1, J_C = top, no flat z in [d,u] with F(z,u) <= z (u in R_2 by the a-route)",
   "world": "HU_1"
+ },
+ {
+  "file": "s433_hubatomstage_hu0xe_k2_U7R5_A9.json",
+  "section": "§34.3z⁴³³",
+  "source": "brief433 (bk/enc433 HAS_e), replayed by verdict433/vrf433.py",
+  "statement": "HAS_e refuted: HU_0, XE, J_C = top, s_u (join of the edge atoms below u) not in R_2; XDA, XDL, XDR all false",
+  "world": "HU_0+XE"
+ },
+ {
+  "file": "s433_hubbelow_hu1_k2_U7R8.json",
+  "section": "§34.3z⁴³³",
+  "source": "brief433 (HubBelow), replayed by verdict433/vrf433.py",
+  "statement": "HubBelow refuted: HU_1, J_C = top, no flat z <= u with u <= a(z) or F(z,u) <= z; u in R_2 by the a-route from outside the ideal of u",
+  "world": "HU_1"
+ },
+ {
+  "file": "s433_hubstage_xdt_hu0xe_k2_U7R5_A9.json",
+  "section": "§34.3z⁴³³",
+  "source": "verdict433/t_HT_A9.json (enc433x XDT), replayed by verdict433/vrf433.py",
+  "statement": "HubStage_T refuted: HU_0, XE, d an atom with F(d,top) not <= d, J_C = top, u not in R_2 (XDR false)",
+  "world": "HU_0+XE+XDT"
+ },
+ {
+  "file": "s433_hubstage_xdt_hu0xe_k2_U7R5_A9b.json",
+  "section": "§34.3z⁴³³",
+  "source": "verdict433/b_HT_A9.json (bk433x XDT), replayed by verdict433/vrf433.py",
+  "statement": "HubStage_T refuted (element encoding): HU_0, XE, XDT, J_C = top, u not in R_2",
+  "world": "HU_0+XE+XDT"
  }
 ]

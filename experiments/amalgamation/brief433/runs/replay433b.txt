@@ -1,0 +1,24 @@
+brief433/cex/hubatomstage_e_hu0xe_k2_U7R5_A9.json XDL False XDA False u_R2 False s_u_R2 False pinsL 2 XDR False
+brief433/runs/m_S72a.json XDL False XDA False u_R2 True s_u_R2 True pinsL 2 XDR False
+brief433/runs/m_S72b.json XDL True XDA False u_R2 True s_u_R2 True pinsL 0 XDR True
+brief433/cex/hubbelow_hu1_k2_U7R8.json XDL True XDA True u_R2 True s_u_R2 True pinsL 0 XDR True
+HU0+XE       HAS s_u in R2        models  70 failures   1
+HU0+XE       HubStage u in R2     models  70 failures   8
+HU0+XE       PIN_L                models  70 failures   0
+HU0+XE       PIN_R                models  70 failures   0
+HU0+XE+XDA   HAS s_u in R2        models  55 failures   0
+HU0+XE+XDA   HubStage u in R2     models  55 failures   0
+HU0+XE+XDA   PIN_L                models  55 failures   0
+HU0+XE+XDA   PIN_R                models  55 failures   0
+HU0+XE+XDL   HAS s_u in R2        models  56 failures   0
+HU0+XE+XDL   HubStage u in R2     models  56 failures   0
+HU0+XE+XDL   PIN_L                models  56 failures   0
+HU0+XE+XDL   PIN_R                models  56 failures   0
+HU0+XE+XDR   HAS s_u in R2        models  56 failures   0
+HU0+XE+XDR   HubStage u in R2     models  56 failures   0
+HU0+XE+XDR   PIN_L                models  56 failures   0
+HU0+XE+XDR   PIN_R                models  56 failures   0
+HU1          HAS s_u in R2        models  50 failures   0
+HU1          HubStage u in R2     models  50 failures   0
+HU1          PIN_L                models  50 failures   0
+HU1          PIN_R                models  50 failures   0

@@ -1,0 +1,3 @@
+b96_HR|X=0|python3 bk433w.py gl_U7_R8_s8.json HSX HU0+XE+XDR b_HR_96.json
+bA5_HR|SYMV=3,6,12,5|python3 bk433w.py gl_U7_R5_s5.json HSX HU0+XE+XDR b_HR_A5.json
+bA9_HR|SYMV=3,6,12,9|python3 bk433w.py gl_U7_R5_s5.json HSX HU0+XE+XDR b_HR_A9.json

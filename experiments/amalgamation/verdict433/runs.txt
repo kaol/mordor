@@ -1,0 +1,29 @@
+§34.3z⁴³³ verdict on brief run 71 (brief433/).  Worker testers: enc433w.py (= direct432/enc432 + world flag XDR, exact
+stages; FIX=/FIXS= fix F / S to a stored model), enc433x.py (+ flag XDT), bk433w.py (= direct432/bk432 + world flag XDR,
+applied after the cycle part on S and the exact line bits Lm), bk433x.py (+ flag XDT); brute force vrf433.py (= vrf432
++ XDR, XDL, XDT on sigma, s_u in R_2, HubBelow).
+XDR: d = F(bot,u) an atom, c a sigma-row with d <= c, B >= lam_c, h(B) >= 4  ->  F(d,B) not <= d.
+XDT: d an atom -> F(d,top) not <= d (the column top only; a sibling with fewer columns than XDR).
+
+Audit of the flag: the brief's separation model m_S72c (XDR true, XDL and XDA false; replayed by vrf433) fixed as F and S:
+  enc XDR SAT, enc XDA UNSAT; bk XDR SAT 0.3s, bk XDA UNSAT 0.3s  -> the XDR flag admits XDR-models that XDA excludes.
+Brief models replayed by vrf433: m_S72b, m_S96b, m_SA9b (XDL, not XDA), m_S72c, m_S96c (XDR, not XDL): as claimed.
+Brief cex replayed: hubatomstage_e_hu0xe_k2_U7R5_A9 (HU_0, XE, s_u not in R_2, XDA/XDL/XDR false),
+  hubbelow_hu1_k2_U7R8 (HU_1, no flat z <= u routes u, HubStage true).
+
+HubStage_R | 72, 96, 2^7 (5 cubes) exact | SAT = HU_0 + XE on sigma + XDR, J_C = top, u not in R_2
+  72   enc UNSAT 27.7s | bk UNSAT 22.4s
+  96   enc UNSAT 742.8s | bk UNSAT 611.0s
+  A5   enc UNSAT 336.7s | bk UNSAT 269.7s
+  A9   enc UNSAT 418.7s | bk UNSAT 204.8s
+  A20  enc UNSAT 472.7s | bk UNSAT 210.4s
+  A24  enc UNSAT 348.1s | bk UNSAT 331.8s
+  B'   enc UNSAT 849.4s | bk UNSAT 760.1s
+Mutants:
+  HubStage_T (XDT in place of XDR): enc UNSAT 96 (472.3s); A9 enc SAT 225.6s t_HT_A9.json, bk SAT 141.2s b_HT_A9.json
+    (both replayed: HU_0, XE, XDT true, XDR false, u not in R_2) -> refuted; A5/A20/A24 runs stopped once refuted.
+  HubStage_e (no HT at d): enc UNSAT 96 (411.6s) -> at 96 the HT at d is not used: 96 is silent for the localization
+    of XDR; it fails on the 2^7 cubes (§34.3z⁴³¹, s431_hubstage_hu0xe_*).
+  stronger conclusions under HU_1 fail at 96 (b-route alone §⁴³¹; HubBelow, brief cex).
+-> HubStage_R holds with power on 2^7 (both encodings); at 72 and 96 it holds in both encodings, but only the stronger-
+   conclusion mutants fail there.

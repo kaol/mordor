@@ -1,0 +1,6 @@
+  SYMW prefix [8, 14, 15]
+enc417 gl_U7_R5_s5.json SC+JTOP+HU0+XE+XDL+HSN: n=128 H=7 |JI|=7 vars=227815 clauses=1782932
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))
+brief433 SAT means: a model with (world) S is one simple cycle sigma; (world) J_C = top; (world) HT at bot; (world) HT at the edge atoms of sigma; (world) d an atom -> HT at d at high columns above a sigma-line through d; u = F(bot,top) NOT in R_2
+RESULT UNSAT 488.2s
+DONE LB

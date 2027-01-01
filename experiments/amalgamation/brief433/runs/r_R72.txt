@@ -1,0 +1,5 @@
+enc417 gl_U7_R3_s4.json SC+JTOP+HU0+XE+XDR+HSN: n=72 H=7 |JI|=7 vars=71593 clauses=491800
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))
+brief433 SAT means: a model with (world) S is one simple cycle sigma; (world) J_C = top; (world) HT at bot; (world) HT at the edge atoms of sigma; (world) d an atom -> HT at d at high columns above the line of a sigma-row through d; u = F(bot,top) NOT in R_2
+RESULT UNSAT 34.2s
+DONE R72

@@ -1,0 +1,12 @@
+s431_bu_hu1_k2_U7R3.json cycle True HU0 True HU1 True XE True XDA True XDL True XDR True | BU False HubStage True HubInt True HubBelow True
+s431_bu_hu1_k2_U7R8.json cycle True HU0 True HU1 True XE True XDA True XDL True XDR True | BU False HubStage True HubInt True HubBelow True
+s431_hubstage_hu0xe_k2_U7R5_A20.json cycle True HU0 True HU1 False XE True XDA False XDL False XDR False | BU False HubStage False HubInt False HubBelow False
+s431_hubstage_hu0xe_k2_U7R5_A24.json cycle True HU0 True HU1 False XE True XDA False XDL False XDR False | BU False HubStage False HubInt False HubBelow False
+s431_hubstage_hu0xe_k2_U7R5_A9.json cycle True HU0 True HU1 False XE True XDA False XDL False XDR False | BU False HubStage False HubInt False HubBelow False
+s431_hubstage_hu0xe_k2_U7R5_A9w.json cycle True HU0 True HU1 False XE True XDA False XDL False XDR False | BU False HubStage False HubInt False HubBelow False
+s431_hubstage_hu0xe_k2_U7R5_B.json cycle True HU0 True HU1 False XE True XDA False XDL False XDR False | BU False HubStage False HubInt False HubBelow False
+s432_hubint_hu1_k2_U7R5_B.json cycle True HU0 True HU1 True XE True XDA True XDL True XDR True | BU False HubStage True HubInt False HubBelow True
+s432_hubint_hu1_k2_U7R8.json cycle True HU0 True HU1 True XE True XDA True XDL True XDR True | BU False HubStage True HubInt False HubBelow True
+s432_hubint_hu1_k2_U7R8b.json cycle True HU0 True HU1 True XE True XDA True XDL True XDR True | BU False HubStage True HubInt False HubBelow True
+hubatomstage_e_hu0xe_k2_U7R5_A9.json cycle True HU0 True HU1 False XE True XDA False XDL False XDR False | BU False HubStage False HubInt False HubBelow False
+hubbelow_hu1_k2_U7R8.json cycle True HU0 True HU1 True XE True XDA True XDL True XDR True | BU False HubStage True HubInt False HubBelow False

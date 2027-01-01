@@ -292,3 +292,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z⁴³⁰: direct430/ — enc430t.py (U4N, UFN) and bk430.py (U4X, UFX, flag XE): the hub u = F(⊥,⊤) on J_C = ⊤; vrf430.py (XE on the chosen cycle); anat430.py (samples); runs.txt.
 - §34.3z⁴³¹: brief431/ (brief run 70: UF431.lean, enc431t, bk431, chk431) and verdict431/ (enc431w, bk431w, bk431x, vrf431; HubStage_d in two worker encodings 72–128, P2 second encoding, runs.txt).
 - §34.3z⁴³²: direct432/ (enc432, bk432, vrf432, anat432, pick432; HubInt refuted at 96 and 2⁷, runs.txt).
+- §34.3z⁴³³: brief433/ (brief run 71: HubStage_R, HAS, HubBelow; HubAtom433.lean) and verdict433/ (enc433w/x, bk433w/x with flags XDR / XDT, vrf433; HubStage_R UNSAT at 72, 96, 2⁷ in both, HubStage_T refuted on A9; runs.txt).

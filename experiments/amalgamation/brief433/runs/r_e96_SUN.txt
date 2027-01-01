@@ -1,0 +1,4 @@
+enc417 gl_U7_R8_s8.json SC+JTOP+HU0+XE+SUN: n=96 H=7 |JI|=7 vars=127137 clauses=917584
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))
+brief433 SAT means: a model with (world) S is one simple cycle sigma; (world) J_C = top; (world) HT at bot; (world) HT at the edge atoms of sigma; s_u (join of the edge atoms of sigma below u) NOT in R_2
+DONE e96_SUN

@@ -1,0 +1,1 @@
+e96_HE|X=0|python3 enc433w.py gl_U7_R8_s8.json SC+JTOP+HU0+XE+HSN t_HE_96.json

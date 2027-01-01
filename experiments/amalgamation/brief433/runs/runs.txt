@@ -1,0 +1,53 @@
+brief433 (brief run 71, outside briefer) — complete run log.  Pin f00b80f.
+Encoder: ../probes/enc433.py (= direct432/enc432.py, JI encoding, stages EXACT, one simple cycle sigma; new columns
+SUN SUF SUA SUB AJN HBN, world flags XDL XDR, separation flags XDN XLN; every SAT model replayed by vrf416/lib428
+(inherited) and by ../probes/lib433.py, my independent brute force).  Wrapper ./run.sh TAG LATTICE FLAGS [SYMW]
+(timeout 7200 s each; log r_TAG.txt, model m_TAG.json).  Cubes of gl_U7_R5_s5 via SYMW: A5=3,6,12,5 A9=3,6,12,9
+A20=3,6,12,20 A24=3,6,12,24 B'=3,6,10.  At most 4 runs at once.  All runs finished or were stopped; no process left.
+
+COUNTED EXACT RUNS (lattices >= 72), in launch order
+ #  tag       lattice / cube   flags                              result          meaning
+ 1  v72_SUN   72               SC+JTOP+HU0+XE+SUN                 UNSAT 14.1s     HAS_e holds at 72
+ 2  v72_AJN   72               SC+JTOP+HU1+AJN                    SAT 6.2s        mutant AtomJoinStage refuted (HU_1 model, replay ok)
+ 3  e96_SUN   96               SC+JTOP+HU0+XE+SUN                 STOPPED, no result (HAS_e already refuted at A9)
+ 4  e96_AJN   96               SC+JTOP+HU1+AJN                    SAT 24.6s       mutant AtomJoinStage refuted at 96 (HU_1, replay ok)
+ 5  eA9_SUN   2^7 A9           SC+JTOP+HU0+XE+SUN                 SAT 111.2s      HAS_e REFUTED -> ../cex/hubatomstage_e_hu0xe_k2_U7R5_A9.json
+ 6  eB_SUN    2^7 B'           SC+JTOP+HU0+XE+SUN                 STOPPED, no result (HAS_e already refuted)
+ 7  L72       72               SC+JTOP+HU0+XE+XDL+HSN             UNSAT 24.3s     HubStage_L holds
+ 8  L96       96               SC+JTOP+HU0+XE+XDL+HSN             UNSAT 438.2s    HubStage_L holds
+ 9  LA9       2^7 A9           SC+JTOP+HU0+XE+XDL+HSN             UNSAT 184.4s    HubStage_L holds
+10  LB        2^7 B'           SC+JTOP+HU0+XE+XDL+HSN             UNSAT 488.2s    HubStage_L holds
+11  LA20      2^7 A20          SC+JTOP+HU0+XE+XDL+HSN             UNSAT 159.8s    HubStage_L holds
+12  LA24      2^7 A24          SC+JTOP+HU0+XE+XDL+HSN             UNSAT 206.9s    HubStage_L holds
+13  H96       96               SC+JTOP+HU0+XE+XDA+HBN             SAT 28.0s       HubBelow REFUTED (HU_1) -> ../cex/hubbelow_hu1_k2_U7R8.json
+14  LA5       2^7 A5           SC+JTOP+HU0+XE+XDL+HSN             UNSAT 207.6s    HubStage_L holds
+15  R72       72               SC+JTOP+HU0+XE+XDR+HSN             UNSAT 34.2s     HubStage_R holds
+16  R96       96               SC+JTOP+HU0+XE+XDR+HSN             UNSAT 491.3s    HubStage_R holds
+17  RA9       2^7 A9           SC+JTOP+HU0+XE+XDR+HSN             UNSAT 177.0s    HubStage_R holds
+18  RB        2^7 B'           SC+JTOP+HU0+XE+XDR+HSN             UNSAT 506.1s    HubStage_R holds
+19  RA20      2^7 A20          SC+JTOP+HU0+XE+XDR+HSN             UNSAT 207.0s    HubStage_R holds
+20  RA24      2^7 A24          SC+JTOP+HU0+XE+XDR+HSN             UNSAT 227.8s    HubStage_R holds
+21  RA5       2^7 A5           SC+JTOP+HU0+XE+XDR+HSN             UNSAT 200.6s    HubStage_R holds
+=> 19 runs with a result + 2 stopped (budget 5: overrun declared in brief.md section 11).
+SAT meanings: SUN = s_u (join of sigma's edge atoms below u) not in R_2; AJN = s_C not in R_2; HSN = u not in R_2;
+HBN = no flat z <= u with u <= a(z) or F(z,u) <= z.  World flags: XDL / XDR = HT at d (if d an atom) on the high
+columns above a sigma-line through d / above the line of a sigma-row through d.
+
+SEPARATION / VACUITY CHECKS (do not count; size bound = the named lattice; SAT = the world has a model there)
+S72a  72      SC+JTOP+HU0+XE+XDN          SAT 5.8s    HU_0 ∧ XE with XDA false exists at 72 (replay ok; u in R_2)
+S72b  72      SC+JTOP+HU0+XE+XDL+XDN      SAT 6.5s    XDL ∧ ¬XDA exists at 72 (replay: XDL true, XDA false)
+S96b  96      SC+JTOP+HU0+XE+XDL+XDN      SAT 20.5s   XDL ∧ ¬XDA exists at 96
+SA9b  2^7 A9  SC+JTOP+HU0+XE+XDL+XDN      SAT 31.9s   XDL ∧ ¬XDA exists on cube A9
+S72c  72      SC+JTOP+HU0+XE+XDR+XLN      SAT 4.7s    XDR ∧ ¬XDL exists at 72 (replay: XDR true, XDL false)
+S96c  96      SC+JTOP+HU0+XE+XDR+XLN      SAT 14.4s   XDR ∧ ¬XDL exists at 96
+Vacuity of the lead's world is also witnessed by every HU_1 model (v72_AJN, e96_AJN, H96 are HU_1 and satisfy XDR).
+
+STORED-MODEL CHECKS (do not count; samples only; size bound = each stored model)
+collect433.py -> stored433.json: 107 stored models (bank + brief423..direct432 dirs), >= 72 elements, one J_C = top
+  cycle of real edges, deduplicated.  Worlds: HU0+XE 66, HU0+XE+XDA 54, HU1 49, HU0+XE with u not in R_2: 7.
+replay433.py (witness families, see brief section 9).  replay433b.py -> replay433b.txt (with the 4 new models: 70 in
+  HU0+XE): PIN_L / PIN_R 0 failures; HubStage 8 failures in HU0+XE, 0 in XDA/XDL/XDR/HU1 worlds; HAS 1 failure
+  (the new A9 model) in HU0+XE, 0 elsewhere.
+mut433.py -> mut433.txt: banked mutants s431_bu_hu1_* (HU_1, BU false), s431_hubstage_hu0xe_* (XDA/XDL/XDR false,
+  u not in R_2), s432_hubint_* (HU_1, HubInt false, HubBelow true), and the two new cex.
+chk_hbn.py on ../cex/hubbelow_hu1_k2_U7R8.json: HU_1, u in R_2, 21 witnesses of u, none below u, all a-route.

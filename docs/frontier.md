@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴³²
+# Frontier — kaol/mordor @ §34.3z⁴³³
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴³², rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴³³, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(449 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(453 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -653,12 +653,16 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                      on J_C = ⊤: HDX ⟺ some rising maximal flat z with F(a z,⊤) = ⊤; HJDa ⟺ **TopCore** (some flat z, F(a z,⊤) = ⊤) [P c1World_of_topCore; §⁴²⁸]
                         ⟸ **TopCore_tr** (= TopCore under HU_1 on the corpus: every atom is a trace atom on these distributive lattices, §⁴³¹): HU_0 ∧ HT at every trace atom ⟹ TopCore [O, 2 enc (enc429t / bk429) 72, 96, 128 (2⁷ cubes), power: HU_0 alone fails at all three; §⁴²⁹]
                         (vacuous on 84, 92, gl_U8_R6_s7: no J_C = ⊤ cycle)   ~~XT alone~~ [R s429_topcore_xt_k2_U7R8]   ~~HU_0 + edge-atom HT~~ [R s429_topcore_hu0xe_k2_U7R3]   normal form [P topCore_iff_post; cover form topCore_iff_cover_hub §⁴³¹]
-                        side fact **UF**: HU_0 ∧ edge-atom HT ⟹ F(F(⊥,⊤),⊤) = ⊤ on J_C = ⊤ [P uf_of_cycle / uf_of_cycle_hu, HubUF.lean §⁴³¹ (2 enc §⁴³⁰); fails off ⊤]
+                        side fact **UF**: HU_0 ∧ HT at the edge atoms below u ⟹ F(F(⊥,⊤),⊤) = ⊤ on J_C = ⊤ [P uf_of_cycle / uf_of_cycle_hu, HubUF.lean §⁴³¹; uf_of_cycle_hubXE, HubAtom.lean §⁴³³ (2 enc §⁴³⁰); fails off ⊤]
                         UF ∧ u ≤ a(z) ⟹ TopCore at z [P topCore_of_hub]   ~~AU: some flat z, u ≤ a(z)~~ [R stored s423_hc2_*, s425_hj2a_*]   ~~h(u) = 4~~ [R s430_u4_hu1_k2_U7R3]
                      on J_C = ⊤: C1 (world) ⟸ **UStage2⊤** (HU_1 ⟹ u = F(⊥,⊤) ∈ R_2) [P c1World_of_uStage2top (UF inside); §⁴³¹]
                         ⟸ **HubStage_d**: HU_0 ∧ edge-atom HT ∧ (d = F(⊥,u) an atom ⟹ HT at d) ⟹ u ∈ R_2 [O, 4 enc (enc431w / bk431w; brief E1 / E2)
                            72, 96, 2⁷ (5 cubes); power: b-route only fails 72, 96 (HU_1 models), drop XDA fails cube A9 (both enc); §⁴³¹]
                            under XDA with h(u) ≥ 4 the pin F(d,u) ≤ d never holds (HT at d, B = u): the pin lemma hub_mem_two_of_pin does not apply
+                        ⟸ **HubStage_R**: the same with HT at d only on the columns B (h(B) ≥ 4) above λ_c for a σ-row c ∋ d (XDR; XDA ⊋ XDL ⊋ XDR strictly) [O, 4 enc (enc433w / bk433w; brief enc433 ×2 with XDL)
+                           72, 96, 2⁷ (5 cubes); power on 2⁷ only: HubStage_e and ~~HubStage_T (HT at d at the column ⊤ only)~~ [R s433_hubstage_xdt_hu0xe_k2_U7R5_A9, _A9b] fail there; HubStage_e holds at 96, so 96 is silent on the localization; §⁴³³]
+                        ~~HAS_e: HU_0 ∧ XE ⟹ some y ∈ R_2 above the edge atoms below u~~ [R s433_hubatomstage_hu0xe_k2_U7R5_A9]   HAS (under HU_1) ⟹ C1 (world) [P c1World_of_hubAtomStage, no UF needed]   ~~HubBelow: a routing flat z ≤ u~~ [R s433_hubbelow_hu1_k2_U7R8]
+                        payoff gap: c1World_of_cycleGfpStage uses only two distinct lines below a(y), y ∈ R_2; every J_C = ⊤ rung asks ⊤ ≤ a(y) (no rung in the gap yet; §⁴³³)
                         ~~HubStage_e (no HT at d)~~ [R s431_hubstage_hu0xe_k2_U7R5_*]   ~~TopCore_d (TopCore from HU_0 + XE + HT at d)~~ [R s431_topcore_d_hu0xe_k2_U7R5_B]
                         ~~HubOrCore, TopCore_XD~~ [R s431_huborcore_*]   ~~b-route at u alone~~ [R s431_bu_hu1_k2_U7R3, _U7R8]
                         ~~HubInt: a routing flat z with d ≤ z ≤ u~~ [R s432_hubint_hu1_k2_U7R8, _U7R8b, _U7R5_B; §⁴³²]   ~~either route alone inside [d, u]; every maximal flat z in [d, u]~~ [R s432_hibroute_*, stored s423_*, s425_hj2a_*]
@@ -1237,21 +1241,21 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴³² (direct round: the hub's witness is not in [d, u])
+## 8. NEXT — after §34.3z⁴³³ (verdict on brief run 71: HT at d localized to the cycle's rows)
 
 - C1 (world) at k = 2 holds on every generic lattice of the corpus by search plus proved lemmas, and on ten
   non-distributive 47-element lattices (one encoding); a proof is what remains.
 - Off J_C = ⊤: HDX [2 enc, power] ⟹ TY [P] ⟹ rising CGA [P] ⟹ CGS ⟹ C1 (world).
-- On J_C = ⊤: C1 (world) ⟸ UStage2⊤ [P c1World_of_uStage2top] ⟸ HubStage_d (HU_0 ∧ edge-atom HT ∧ HT at the atom
-  d = F(⊥,u) ⟹ u ∈ R_2) [4 enc, 72–128, power].
-- Signature: the hub u is the canonical point, but its route into R_2 cannot be fixed (§⁴³¹) and its witness is not
-  confined to [d, u] (§⁴³²); dozens of flat witnesses exist, most with a(z) = ⊤, and none is named.
+- On J_C = ⊤: C1 (world) ⟸ UStage2⊤ [P] ⟸ HubStage_d ⟸ HubStage_R (HT at d only above the line of a σ-row through d)
+  [4 enc, power on 2⁷]. HT at d at the column ⊤ alone does not suffice (HubStage_T refuted on A9).
+- The decisive open step (brief run 71): in contradiction mode, HU_0 ∧ XE ∧ u ∉ R_2 ⟹ d is an atom with a pin
+  F(d,B) ≤ d at a column B ≥ λ_c for a σ-row c ∋ d. XDR has the shape `hingeK_U` consumes at s = d, with the line
+  closed because d ≤ c (`landing_closed`).
 
-Next round: brief run 71 on HubStage_d (and on HDX off ⊤), since §⁴³² added no rung and the signature repeats. Hand it:
-HubUF.lean (UF proved, c1World_of_uStage2top), HubStage_d and P2 with their evidence, the refuted forms (HubStage_e,
-TopCore_d, HubOrCore, either route alone, HubInt and its halves, every maximal flat point), the worker's pin observation
-(HT at d excludes F(d,u) ≤ d when h(u) ≥ 4), the encoders enc432 / bk432 with the 2⁷ cubes, and the contradiction-mode
-question: if u ∉ R_2, which HT at d fails, at which column, and what does that column force? Owed from §⁴²⁹ stands.
+Next round: a direct round on HubStage_R. (i) Exactly, in contradiction mode (world HU_0 ∧ XE ∧ u ∉ R_2, models on 2⁷):
+is d always an atom lying in two σ-rows, and is a pin always above the line of one of them (the brief's stored-model
+pattern)? (ii) Which σ-rows' columns are used: the rows through d that are adjacent to an edge atom below u, or any?
+(iii) A Lean attempt on the contradiction-mode step via hingeK_U at s = d. If that adds no rung, brief run 72.
 
 Owed:
 -1. §34.3z⁴²⁹: a second encoding of C1 (world) on the ten non-distributive 47-element lattices; HDX / TY in the element

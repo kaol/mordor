@@ -1,0 +1,8 @@
+enc417 gl_U7_R3_s4.json SC+JTOP+HU1+AJN: n=72 H=7 |JI|=7 vars=71238 clauses=481676
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))
+brief433 SAT means: a model with (world) S is one simple cycle sigma; (world) J_C = top; (world) HT at every s, h(s) <= 1; s_C (join of all edge atoms of sigma) NOT in R_2
+  lib428 replay: {'JSA': True, 'JSAR': True, 'JSR': True, 'JSF': False, 'JSW': True, 'JSWR': True, 'JUN': True, 'JUNR': True, 'AUR': True, 'AUM': False, 'AUA': True, 'DIRU': True, 'JPA': True, 'JPF': False, 'JPW': True, 'HDX': True, 'CGS': True, 'PHI': True, 'Jtop': True, 'Ttop': True} HU1 True N 7 h(J) 7 H 7 T* 127
+  lib433 replay: {'one_cycle': True, 'edges_ok': True, 'Jtop': True, 'HU0': True, 'HU1': True, 'XE': True, 'XDA': True, 'u_R2': True, 'h_u': 4, 'h_d': 1, 'h_su': 3, 'su_R1': False, 'su_R2': True, 'sC_R2': False, 'CGStop': True, 'R3tight': False}
+J_S 71 h 7
+RESULT SAT 6.2s S=[7, 8, 10, 11, 13, 16, 17] replay=ok D2edges=5/7 HU1=True R3tight=False aBot=True EJ2=True JA2=True
+DONE v72_AJN

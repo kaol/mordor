@@ -456,3 +456,7 @@
 | s432_hubint_hu1_k2_U7R8b.json | HubInt refuted (element encoding): HU_1, J_C = top, h(u) = 5, h(d) = 2, no routing flat z in [d,u] | §34.3z⁴³² | HU_1 | 96 | 7 | 25 | 2 | a | 3 cycle | 16 |
 | s432_hubint_hu1_k2_U7R5_B.json | HubInt refuted on 2^7: HU_1, J_C = top, h(u) = 4, d an atom, no routing flat z in [d,u] | §34.3z⁴³² | HU_1 | 128 | 7 | 35 | 2 | b | 3 cycle | 21 |
 | s432_hibroute_hu1_k2_U7R3.json | b-route inside [d,u] refuted: HU_1, J_C = top, no flat z in [d,u] with F(z,u) <= z (u in R_2 by the a-route) | §34.3z⁴³² | HU_1 | 72 | 7 | 18 | 2 | b | 2 cycle | 12 |
+| s433_hubatomstage_hu0xe_k2_U7R5_A9.json | HAS_e refuted: HU_0, XE, J_C = top, s_u (join of the edge atoms below u) not in R_2; XDA, XDL, XDR all false | §34.3z⁴³³ | HU_0+XE | 128 | 7 | 35 | 2 | b | 3 no landing | 18 |
+| s433_hubbelow_hu1_k2_U7R8.json | HubBelow refuted: HU_1, J_C = top, no flat z <= u with u <= a(z) or F(z,u) <= z; u in R_2 by the a-route from outside the ideal of u | §34.3z⁴³³ | HU_1 | 96 | 7 | 25 | 2 | g | 2 fixed | 16 |
+| s433_hubstage_xdt_hu0xe_k2_U7R5_A9.json | HubStage_T refuted: HU_0, XE, d an atom with F(d,top) not <= d, J_C = top, u not in R_2 (XDR false) | §34.3z⁴³³ | HU_0+XE+XDT | 128 | 7 | 35 | 2 | b | 3 no landing | 17 |
+| s433_hubstage_xdt_hu0xe_k2_U7R5_A9b.json | HubStage_T refuted (element encoding): HU_0, XE, XDT, J_C = top, u not in R_2 | §34.3z⁴³³ | HU_0+XE+XDT | 128 | 7 | 35 | 2 | b | 3 no landing | 18 |

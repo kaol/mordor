@@ -1,6 +1,6 @@
-# Frontier — kaol/mordor @ §34.3z⁴²⁶
+# Frontier — kaol/mordor @ §34.3z⁴²⁷
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴²⁶, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴²⁷, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
 (418 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
@@ -648,7 +648,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                   ⟸ **HJDa**: flat z, y = a(z), y ≤ F(y,T_y), J_C ≤ y ⊔ ⋁{b1 : atom edge, lines ≤ T_y, m ⊔ F(m,T_y) ≤ F(y,T_y)}
                      [P cga_of_hingeCoverD, HingeDom.lean; O, 2 enc (enc425w / bk425) 72, 84, 92, 96, both 128, power at all (mutant y = z flat); §⁴²⁵]
                      ⟸ **HDX**: z maximal flat with z ≤ a(z), J_C ≤ a(z) ⊔ ⋁{c_{i+1} : m_i ⊔ F(m_i,T) ≤ F(a z,T)} (cycle edges only; D1 automatic P diag_of_rise)
-                        [O, 1 enc (enc426) 72, 84, 92, 96, both 128, power via HDF; §⁴²⁶]   ~~every (rising) maximal flat z~~ [R s426_hdu_*, s426_hdw_*]   ~~every atom dominated~~ [R s423_dma_* stored]
+                        [O, 2 enc (enc426 / bk427) 72, 84, 92, 96, both 128, power via HDF/HJDF; §⁴²⁶, §⁴²⁷; P cga_of_hingeCoverD_rise drops D1]   ~~each missing row via its own atom (HXM)~~ [R s423_dma_* stored; §⁴²⁷]   ~~every (rising) maximal flat z~~ [R s426_hdu_*, s426_hdw_*]   ~~every atom dominated~~ [R s423_dma_* stored]
                   ⟸ RowGfp(2) ⟸ FlatRowGfp(2) ⟸ LineGfpRow(2) (anatomy: no lemma consumes the extra conjunct): a witness z with λ_c ≤ a(z), c a flat row of C
                      [O, 2 enc 72, 96, 128, power at all three; §⁴²²]; named z (a row, below/above a row, ≤ s_C, above both atoms of c) [R §⁴²²]
                ⟸ HJ2 = HingeCoverStage-X(2): y ∈ R_2, y ≤ F(y, J_C ⊔ y), J_C ≤ y ⊔ ⋁{b1 : row-graph edge, atom ≤ y, lines ≤ J_C ⊔ y}
@@ -1207,18 +1207,19 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴²⁶ (direct round: HDX, the cycle-edge dominated cover at a rising maximal flat z)
+## 8. NEXT — after §34.3z⁴²⁷ (direct round: HDX in two encodings; HXM refuted)
 
 - C1 (world) at k = 2 holds on every generic lattice of the corpus by search plus proved lemmas; a proof is what remains.
-- Most specific open rung: **HDX** (one encoding, power everywhere): some maximal flat z with z ≤ a(z) whose gfp y = a(z)
-  covers J_C = ⋁ c_i with the rows c_{i+1} whose edge atom m_i is dominated at T_y (m_i ⊔ F(m_i,T_y) ≤ F(y,T_y)).
-  Atoms below z are dominated for free (`dom_of_le_rise`). HDX ⟹ HJDa ⟹ CGA ⟹ CGS ⟹ C1 (world), all [P].
-- No canonical z (every maximal / every rising maximal z: refuted), and domination fails at some atoms.
+- Most specific open rung: **HDX**, now in two encodings with power on every lattice 72–128: some rising flat z, maximal
+  in R_1, whose gfp y = a(z) covers J_C with the rows c_{i+1} whose edge atom m_i is dominated at T_y. D1 is free for
+  rising z (`cga_of_hingeCoverD_rise`), and atoms below a(z) are dominated for free (`dom_of_le`).
+- Refuted: a canonical z (§⁴²⁶), domination at every atom (§⁴²⁶), each missing row through its own atom (HXM, §⁴²⁷).
+- Samples only: at witnesses, domination of an atom outside a(z) coincides with F(m,T_y) ≤ T_y; not a lemma off witnesses.
 
-Next round: direct round on HDX's open step: (1) a second encoding of HDX (bk425 plus columns); (2) which atoms are
-dominated: those ≤ a(z)? those flat with m ⊔ z flat? (exact, with mutants); (3) do the rows c_{i+1} not below a(z) all
-have dominated atoms? Then a Lean attempt on the domination step. Two direct rounds without a new rung since the last
-brief would send this back to a brief (run 69).
+Next round: brief run 69 on proving HDX (two direct rounds since brief 68 have narrowed without naming the witness; every
+canonical choice is refuted, which is the pipeline's cue). Inputs: HDX's two encoders (enc426, bk427 with exact R_1),
+the refuted canonical forms and HXM, the witness-only PreDom pattern, `cga_of_hingeCoverD_rise`, `dom_of_le`,
+`land_capture_row`, `cycleAtom_gfp_dom`. Still owed: a non-distributive lattice (both encoders are distributive-only).
 
 Owed:
 0. Killed by a worker restart in §34.3z⁴⁰¹: ej401 EdgeJoinStage_2 on gl_U8_R2_s1 (gl_U7_R3_s4: done §34.3z⁴¹⁵); EntryC1 and AHC1 on

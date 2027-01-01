@@ -277,4 +277,22 @@ theorem dom_of_le_rise {z m T : α} (hz : z ≤ a F z) (hT : a F z ≤ T) (hm : 
 theorem le_sInf_prefixed (Jt y : α) : y ≤ sInf {T | Jt ⊔ y ≤ T ∧ F y T ≤ T} :=
   le_sInf fun _ hE => le_sup_right.trans hE.1
 
+
+/-- **HJDa at a rising witness needs no diagonal** (§34.3z⁴²⁷): with `z ≤ a z` the hypothesis
+`a z ≤ F (a z) T_{a z}` of `cga_of_hingeCoverD` holds by `diag_of_rise`, so the rising form of HJDa (the form HDX
+uses) asks only for the dominated cover. -/
+theorem cga_of_hingeCoverD_rise {H : ℕ} (hn : NoChain α (H + 1)) {ι : Sort*} (b0 b1 L0 L1 : ι → α) (Jt z : α)
+    (hu : HU F H 2 1) (hz : z ≤ a F z)
+    (hs : ∀ e, height H (b0 e ⊓ b1 e) = 1)
+    (hL0 : ∀ e, height H (L0 e) = 3) (hL1 : ∀ e, height H (L1 e) ≤ 3) (hb : ∀ e, height H (b1 e) = 2)
+    (hbL0 : ∀ e, b1 e ≤ L0 e) (hbL1 : ∀ e, b1 e ≤ L1 e) (hnle : ∀ e, ¬ L1 e ≤ L0 e)
+    (hcl0 : ∀ e, ∀ A, A ≤ F (b0 e ⊓ b1 e) A ⊔ L0 e → A ≤ L0 e)
+    (hcl1 : ∀ e, ∀ A, A ≤ F (b0 e ⊓ b1 e) A ⊔ L1 e → A ≤ L1 e)
+    (hLT : ∀ e, L0 e ⊔ L1 e ≤ sInf {T | Jt ⊔ a F z ≤ T ∧ F (a F z) T ≤ T})
+    (hdom : ∀ e, b0 e ⊓ b1 e ⊔ F (b0 e ⊓ b1 e) (sInf {T | Jt ⊔ a F z ≤ T ∧ F (a F z) T ≤ T}) ≤
+      F (a F z) (sInf {T | Jt ⊔ a F z ≤ T ∧ F (a F z) T ≤ T}))
+    (hcov : ∀ x, a F z ≤ x → (∀ e, b1 e ≤ x) → Jt ≤ x) : Jt ≤ a F (a F z) :=
+  cga_of_hingeCoverD hn b0 b1 L0 L1 Jt z hu hs hL0 hL1 hb hbL0 hbL1 hnle hcl0 hcl1 hLT hdom
+    (diag_of_rise hz (le_sInf_prefixed Jt (a F z))) hcov
+
 end Mordor.OrbitHeight

@@ -1,0 +1,18 @@
+§34.3z⁴²⁷ direct round on HDX. Lattices copied from direct426.
+bk427.py = brief425/probes/bk425.py (Birkhoff encoding) + column HJDX: SAT = a simple HU_1 cycle where EVERY rising
+  (z <= a(z)) flat z maximal in R_1 has y = a(z) failing D1 or the CYCLE-edge dominated cover (Tc(b0,b1) in place of the
+  full-graph edge literal). Maximality escape r(1,w) for covers w of z; r(1,.) made exact under HJDX
+  (w in R_1 iff w <= a(bot) or F(bot,w) = bot; eqA(bot,.) exact). SAT replayed by vrf427w (brute force).
+  First build without exact r(1,.): gen28 HU1 SAT with vrf427w HDX = True (spurious, caught by replay; kept as b_HJDX_g28_HU1.json) -> fixed.
+vrf427w.py = direct426/vrf426w + HXM (every cycle row not below a(z) has its incoming edge atom dominated, at some rising
+  maximal flat z).
+gen28: HJDX HU1 UNSAT 0.2 s; HJDX no world SAT 0.1 s (vrf427w HDX False, replay ok; b_HJDX_g28_noworld.json, regenerated after I deleted the
+  first copy by mistake).
+HJDX HU1 (second encoding of HDX): 72 UNSAT 88.7 s; 84 510.2 s; 92 811.1 s; 96 986.9 s; gl_U7_R5_s5 cubes (SYMV)
+  A5 627.9 s, A9 362.2 s, A20 323.9 s, A24 495.7 s, B' 1234.8 s; 128 gl_U8_R6_s7 3117.9 s; all UNSAT.
+Mutant in bk427: HJDF HU1 at 72 SAT 9.5 s (lib425 replay HJDF False, verdict ok).
+HXM: vrf427w on the stored bank model s423_dma_hu1_jh6_k2_U8R6: HU1 True, HDX True, HXM False -> HXM refuted.
+Samples only (anat427*.py, 27 banked HU_1 simple-cycle models): at every HDX witness the cycle atoms outside a(z) are
+  dominated exactly when F(m,T_y) <= T_y (213 / 213 vs 0 / 6); that equivalence (PreDom) fails at some rising maximal z
+  that are not witnesses (11 pairs in 6 models) and at y = bot.
+Lean (HingeDom.lean): cga_of_hingeCoverD_rise.

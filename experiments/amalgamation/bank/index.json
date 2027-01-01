@@ -2910,5 +2910,19 @@
   "source": "brief425/cex/hj2a_hu1_k2_U7R5_b.json (brief run 68, bk425), replayed by brief425/probes/vrf425.py and verdict425/vrf425w.py",
   "statement": "HJ2A and HJ2AT refuted (second model); HJ2 holds via b-route witnesses; HJDa holds; gl_U7_R5_s5 (128), symmetry cube A20",
   "world": "HU_1"
+ },
+ {
+  "file": "s426_hdu_hu1_k2_gen28.json",
+  "section": "§34.3z⁴²⁶",
+  "source": "direct426/m_HU1+SC+HDU_g28.json (enc426/enc426b), replayed by direct426/vrf426w.py",
+  "statement": "HDU refuted: not every maximal flat z has the HJDa data at a(z) (the failing z has a(z) = bot); HJDa and HDX hold; gen28",
+  "world": "HU_1"
+ },
+ {
+  "file": "s426_hdw_hu1_k2_gen28.json",
+  "section": "§34.3z⁴²⁶",
+  "source": "direct426/m_HU1+SC+HDWa_g28.json (enc426/enc426b), replayed by direct426/vrf426w.py",
+  "statement": "HDW / HDWa refuted: some rising maximal flat z fails the HJDa data at a(z), even with all full-graph edges; HDX holds; gen28",
+  "world": "HU_1"
  }
 ]

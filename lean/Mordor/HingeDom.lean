@@ -260,4 +260,21 @@ theorem c1World_of_hingeCoverD_land {H : ℕ} (IH : ∀ H' < 2, OHAt.{u} H') (hn
       hL0 hL1 hb hbL0 hbL1 hnle (fun _ _ hA => landing_closed inf_le_left hA)
       (fun _ _ hA => landing_closed inf_le_right hA) hLT hdom hpre hcov)⟩
 
+
+/-- **D1 is automatic for a rising witness** (§34.3z⁴²⁶): if `z ≤ a z` and `a z ≤ T`, then `a z ≤ F (a z) T`
+(`a z = F z (a z)`). In HJDa with `z ≤ a z` only the cover condition remains. -/
+theorem diag_of_rise {z T : α} (hz : z ≤ a F z) (hT : a F z ≤ T) : a F z ≤ F (a F z) T := by
+  calc a F z = F z (a F z) := (row_a z).symm
+    _ ≤ F (a F z) (a F z) := (F.mono hz) _
+    _ ≤ F (a F z) T := (F (a F z)).mono hT
+
+/-- **Atoms below a rising witness are dominated** (§34.3z⁴²⁶): `m ≤ z ≤ a z ≤ T` gives `m ⊔ F m T ≤ F (a z) T`. -/
+theorem dom_of_le_rise {z m T : α} (hz : z ≤ a F z) (hT : a F z ≤ T) (hm : m ≤ z) :
+    m ⊔ F m T ≤ F (a F z) T :=
+  dom_of_le (hm.trans hz) (diag_of_rise hz hT)
+
+/-- The least `F y`-prefixed bound of `Jt ⊔ y` lies above `y`. -/
+theorem le_sInf_prefixed (Jt y : α) : y ≤ sInf {T | Jt ⊔ y ≤ T ∧ F y T ≤ T} :=
+  le_sInf fun _ hE => le_sup_right.trans hE.1
+
 end Mordor.OrbitHeight

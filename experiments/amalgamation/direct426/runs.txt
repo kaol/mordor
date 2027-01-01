@@ -1,0 +1,18 @@
+§34.3z⁴²⁶ direct round on HJDa. Lattices copied from verdict425.
+enc426.py = verdict425/enc425w + columns (SAT = a simple HU_1 cycle for which the named form has no witness / fails):
+  HDR  rising z only (flat z <= a(z))            HDM  maximal flat z only
+  HDC  cover from cycle edges only                HDI  cover from edges into cycle rows only
+  HDX  rising AND maximal flat z AND cycle edges only (strongest existential form)
+  HDU  SAT = SOME maximal flat z has a(z) failing (universal form refuted if SAT)
+enc426b.py + HDW (SAT = some rising maximal flat z fails, cycle edges) / HDWa (same, all edges); vrf426w(b).py brute force.
+gen28: HDR, HDM, HDC, HDI, HDX UNSAT 0.6 s (silent); SC+HDX (no world) SAT, replay ok; HDU SAT 0.5 s (replay: HDU False;
+  the failing maximal flat z has a(z) = bot) -> bank s426_hdu_hu1_k2_gen28; HDW SAT 0.7 s, HDWa SAT 0.6 s (replay:
+  HDW False, HDWa False) -> bank s426_hdw_hu1_k2_gen28.
+72 gl_U7_R3_s4: HDR 45.8 s, HDM 49.7 s, HDC 38.9 s, HDI 40.0 s, HDX 38.9 s, all UNSAT.
+gl_U7_R5_s5 cube A9: HDR 179.7 s, HDM 185.6 s, HDC 184.2 s, HDI 157.3 s, all UNSAT.
+HDX: 84 UNSAT 374.1 s; 92 538.3 s; 96 582.2 s; gl_U7_R5_s5 cubes A5 161.8 s, A9 188.5 s, A20 214.4 s, A24 256.8 s,
+  B' 718.6 s; 128 gl_U8_R6_s7 1806.5 s; all UNSAT. Power: the HDF mutant (verdict425) fails on every one of these lattices.
+Bank check (25 HU_1 simple-cycle models s420-s425, brute force): HDX true on all; J_C = join of the cycle's rows on all;
+  "every cycle atom dominated at T_{a(z)} for some rising maximal flat z" (HDD) false on s423_dma_hu1_jh6_k2_U8R6
+  (a stored model, so HDD is refuted).
+Lean (HingeDom.lean): diag_of_rise, dom_of_le_rise, le_sInf_prefixed.

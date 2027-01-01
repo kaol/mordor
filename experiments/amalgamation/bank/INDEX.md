@@ -423,3 +423,5 @@
 | s424_hxc_hu1_k2_gen28.json | HXc: some CGS witness y has J_C not<= covJ(y) (the hinge cover fails at a CGS witness); HJ2 holds; gen28 | §34.3z⁴²⁴ | HU_1 | 28 | 7 | 7 | 1 | g | 1 fixed | 6 |
 | s425_hj2a_hu1_k2_U7R5.json | HJ2A and HJ2AT refuted: no flat z and y <= a(z) with HJ2 data (diag+cover), nor with the T-relaxed data; HJ2 holds via b-route witnesses; HJDa holds; gl_U7_R5_s5 (128), symmetry cube A9 | §34.3z⁴²⁵ | HU_1 | 128 | 7 | 35 | 2 | g | 2 fixed | 15 |
 | s425_hj2a_hu1_k2_U7R5_b.json | HJ2A and HJ2AT refuted (second model); HJ2 holds via b-route witnesses; HJDa holds; gl_U7_R5_s5 (128), symmetry cube A20 | §34.3z⁴²⁵ | HU_1 | 128 | 7 | 35 | 2 | b | 2 cycle | 16 |
+| s426_hdu_hu1_k2_gen28.json | HDU refuted: not every maximal flat z has the HJDa data at a(z) (the failing z has a(z) = bot); HJDa and HDX hold; gen28 | §34.3z⁴²⁶ | HU_1 | 28 | 7 | 7 | 1 | g | 1 fixed | 6 |
+| s426_hdw_hu1_k2_gen28.json | HDW / HDWa refuted: some rising maximal flat z fails the HJDa data at a(z), even with all full-graph edges; HDX holds; gen28 | §34.3z⁴²⁶ | HU_1 | 28 | 7 | 7 | 1 | g | 1 fixed | 6 |

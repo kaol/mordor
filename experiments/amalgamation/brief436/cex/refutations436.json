@@ -1,0 +1,66 @@
+{
+ "note": "Refutations of brief436 candidates by models already in the bank (no new models). Each entry: statement HubStage_<hyp> = [simple sigma, J_C = top, HU_0, XE, <hyp>] ==> u in R_2; listed models satisfy HU_0, XE, <hyp> and have u not in R_2, as recomputed by probes/lib436.py + probes/bank436.py (independent brute force from the statements).",
+ "refuted": {
+  "HOT": [
+   "bank/s431_huborcore_hu0xe_k2_U7R5_A24.json",
+   "bank/s431_huborcore_hu0xe_k2_U7R5_B.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A20.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A24.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A9.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_B.json",
+   "bank/s433_hubatomstage_hu0xe_k2_U7R5_A9.json",
+   "bank/s433_hubstage_xdt_hu0xe_k2_U7R5_A9.json",
+   "bank/s433_hubstage_xdt_hu0xe_k2_U7R5_A9b.json",
+   "bank/s434_hubstage_xde_hu0xe_k2_U7R5_A9.json",
+   "bank/s434_hubstage_xdo_hu0xe_k2_U7R5_A9.json",
+   "verdict431/b_HSe_A9.json"
+  ],
+  "HOS": [
+   "bank/s431_huborcore_hu0xe_k2_U7R5_A24.json",
+   "bank/s431_huborcore_hu0xe_k2_U7R5_B.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A20.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A24.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A9.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_B.json",
+   "bank/s433_hubatomstage_hu0xe_k2_U7R5_A9.json",
+   "bank/s433_hubstage_xdt_hu0xe_k2_U7R5_A9.json",
+   "bank/s433_hubstage_xdt_hu0xe_k2_U7R5_A9b.json",
+   "bank/s434_hubstage_xde_hu0xe_k2_U7R5_A9.json",
+   "bank/s434_hubstage_xdo_hu0xe_k2_U7R5_A9.json",
+   "verdict431/b_HSe_A9.json"
+  ],
+  "SEPB": [
+   "bank/s431_huborcore_hu0xe_k2_U7R5_A24.json",
+   "bank/s431_huborcore_hu0xe_k2_U7R5_B.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A20.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_B.json",
+   "bank/s433_hubstage_xdt_hu0xe_k2_U7R5_A9.json",
+   "verdict431/b_HSe_A9.json"
+  ],
+  "CLP": [
+   "bank/s431_huborcore_hu0xe_k2_U7R5_A24.json",
+   "bank/s431_huborcore_hu0xe_k2_U7R5_B.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A20.json",
+   "bank/s433_hubstage_xdt_hu0xe_k2_U7R5_A9.json",
+   "verdict431/b_HSe_A9.json"
+  ],
+  "HOE": [
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A24.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A9.json",
+   "bank/s433_hubatomstage_hu0xe_k2_U7R5_A9.json",
+   "bank/s433_hubstage_xdt_hu0xe_k2_U7R5_A9b.json",
+   "bank/s434_hubstage_xde_hu0xe_k2_U7R5_A9.json",
+   "bank/s434_hubstage_xdo_hu0xe_k2_U7R5_A9.json"
+  ],
+  "HP2": [
+   "bank/s431_hubstage_hu0xe_k2_U7R5_A24.json",
+   "bank/s431_hubstage_hu0xe_k2_U7R5_B.json",
+   "bank/s433_hubatomstage_hu0xe_k2_U7R5_A9.json",
+   "bank/s433_hubstage_xdt_hu0xe_k2_U7R5_A9b.json"
+  ],
+  "HTU": [
+   "bank/s433_hubatomstage_hu0xe_k2_U7R5_A9.json",
+   "bank/s434_hubstage_xde_hu0xe_k2_U7R5_A9.json"
+  ]
+ }
+}

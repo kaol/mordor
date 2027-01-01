@@ -1,0 +1,50 @@
+brief run 72 (brief436) — complete run log. Repository /home/user/mordor at 69622b5 (read-only).
+Testers (probes/): enc436.py = direct435/enc435.py + flags HO2, HOT, HOW, HON, XHN (JI-bit encoding, exact stages;
+its replay calls lib436 + bank436); lib436.py / bank436.py = independent brute force written from the statements;
+vrf435.py (worker's brute force, copied unchanged) used as a second replay. Corpus files copied from the worker's runs:
+gl_U7_R3_s4 (72), gl_U7_R8_s8 (96), gl_U7_R5_s5 (2^7 = 128; cube by env SYMW).
+World of every run below unless stated: simple cycle sigma, J_C = top, HU_0, XE (edge-atom HT on sigma).
+NOTE: enc436 prints the inherited enc417 "SAT means" line; the flag semantics are in its header docstring.
+
+A. EXACT RUNS ON NAMED LATTICES (budget 5; used 8 -> 3 extra, listed and declared)
+ HubStage_HO (flags HO2+HSN): SAT = counterexample (HU_0, XE, HO2 at every sigma-row through d, u not in R_2)
+  1  A9   (SYMW=3,6,12,9)   UNSAT 159.9 s   [lead, reserved run]
+  2  72                     UNSAT  24.9 s
+  3  96                     UNSAT 370.4 s
+  4  B'   (SYMW=3,6,10)     UNSAT 456.0 s
+  5  A5   (SYMW=3,6,12,5)   UNSAT 332.4 s
+  6  A20  (SYMW=3,6,12,20)  UNSAT 198.6 s   EXTRA 1 (needed: 2^7 decided only by all five cubes)
+  7  A24  (SYMW=3,6,12,24)  UNSAT 214.9 s   EXTRA 2 (same reason)
+ HubStage_HOW (flags HOW+HSN): SAT = counterexample (HU_0, XE, HOW at every sigma-row through d, u not in R_2)
+  8  A9   (SYMW=3,6,12,9)   UNSAT 146.5 s   EXTRA 3 (programme 2)
+
+B. VACUITY / SEPARATION RUNS (do not count; SAT = a model of the stated world, replayed by lib436)
+  72  SC+JTOP+HU0+XE+HO2            SAT    5.5 s  m_v72_HO2.json (HU_1 model): the lead's hypothesis has models
+  72  SC+JTOP+HU0+XE+HO2+XHN        SAT   25.7 s  m_s72_HO2XHN.json: HO2 true, XH2 false (replay lib436 AND vrf435:
+                                                  XH2 False, XDH False, XD2 False, XHP True), u in R_2 -> HO2 strictly
+                                                  weaker than XH2 as a hypothesis
+  72  SC+JTOP+HU0+XE+HOW+HON        UNSAT 114.4 s no model with HOW true and HO2 false at 72 (HOW = HO2 there)
+  A9  SC+JTOP+HU0+XE+HOW+HON        UNSAT 1136.8 s no model with HOW true and HO2 false on cube A9 either (HOW = HO2)
+  96  SC+JTOP+HU0+XE+HO2+XHN        SAT  281.6 s  m_s96_HO2XHN.json: HO2 true, XH2 false (lib436; vrf435: XH2, XHP, XD2
+                                                  False), HU_0, XE, u in R_2 -> separation also at 96
+
+C. FLAG AUDITS (stored-model replays; FIX=<model> FIXS=1 pins F and sigma; do not count)
+  FIX bank/s431_hubstage_hu0xe_k2_U7R5_A9 (u not in R_2), gl_U7_R5_s5, +HSN:
+        +HO2  UNSAT 0.8 s (HO2 false there: correct)   +HOT  SAT 0.9 s (HOT true there; replay u not in R_2: correct)
+  FIX runs/m_s72_HO2XHN: enc436 +HO2 SAT (replay confirms HO2); worker enc435 +XH2 UNSAT 0.4 s (XH2 false: consistent)
+  FIX bank/s434_hubstage_xde_hu0xe_k2_U7R5_A9, +HSN:  +HOW UNSAT 1.2 s   +HO2 UNSAT 0.9 s (both false there: correct)
+  FIX bank/s433_hubatomstage_hu0xe_k2_U7R5_A9, +HSN:  +HOW UNSAT 0.7 s   +HO2 UNSAT 1.3 s (both false there: correct)
+
+D. BANK REPLAY (probes/bank436.py; no search; 121 stored models >= 72 elements with one J_C = top cycle of real
+   edges; 82 in the world HU_0 + XE, 12 of them with u not in R_2)
+  hypothesis | models of HU0+XE+hyp | of which u not in R_2 (= refutations of HubStage_hyp by the bank)
+   XDR 63 0 | XH2 68 0 | XHP 68 0 | HO2 69 0 | HOL 69 0 | HOW 69 0 | HOx 33 0 | HOy 55 0
+   HOT 82 12 | HOS 82 12 | HOE 76 6 | HP2 72 4 | HTU 71 2 | SEPB 35 6 | CLP 30 5
+  (refuting models listed in cex/refutations436.json; all are existing bank files, no new model)
+  Separation (lib436 and vrf435 agree): brief433/runs/m_S72a.json has XD2 False, XH2 True, XHP False (HU_0, XE, u in
+  R_2): XH2 strictly weaker than XD2 -> HubStage_H2 strictly stronger than HubStage_2; XH2 and XHP incomparable
+  (m_S72a: XH2 and not XHP; m_s72_HO2XHN: XHP and not XH2).
+  World facts on stored HU_1 models with d an atom in two sigma-rows (34): CLP (lam_p closed for F(d,.)) true on 5,
+  SEPB true on 5 -> the closure of lam_p, and even the weaker separation, is NOT a world property (samples only).
+
+E. SAMPLES (anatomy only, never evidence): anat436.py, route436.py over the stored models.

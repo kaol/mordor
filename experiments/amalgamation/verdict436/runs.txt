@@ -1,0 +1,27 @@
+§34.3z⁴³⁶ verdict on brief run 72 (brief436/). Worker testers: enc436w.py (= direct435/enc435 + world flag HO2, written
+from the statement), bk436w.py (= direct435/bk435 + flag HO2), brute force vrf436.py (= vrf435 + HO2).
+HO2: d = F(bot,u) an atom lying in two distinct sigma-rows -> for every sigma-row c >= d with sigma-predecessor p,
+  lam_c meet F(d, U_c) not <= d, where U_c = hingeTop(d, lam_c, lam_p) = least T >= lam_c v lam_p with F(d,T) <= T.
+Encoding: per candidate T0 >= both lines, the clause has the escapes "T0 not prefixed" (exact bits), "some prefixed T >=
+both lines with T0 not <= T" (one-directional witnesses), and the exact conclusion bits; isd / two forced TRUE.
+
+Flag audit (F and S fixed to a stored model):
+  brief436 m_s72_HO2XHN (HO2 true, XH2 false by vrf436): enc HO2 SAT, enc XH2 UNSAT; bk (column SC0) none SAT, HO2 SAT,
+    XH2 UNSAT.
+  bank s431_hubstage_hu0xe_k2_U7R5_A9 (HO2 false by vrf436): enc none SAT, enc HO2 UNSAT; bk none SAT, HO2 UNSAT.
+Replays (vrf436): m_s72_HO2XHN, m_s96_HO2XHN: HO2 true, XH2 false (HubStage_HO strictly stronger than HubStage_H2);
+  brief433 m_S72a: XH2 true, XD2 false (HubStage_H2 strictly stronger than HubStage_2; corrects §34.3z⁴³⁵ "not
+  established": scan435 did not read brief433/runs/).
+Brief's refutation list cex/refutations436.json, HOT entry (output at the column top): 12/12 models replayed by the
+  worker (HU_0, XE, HOT true, u not in R_2).
+
+HubStage_HO | 72, 96, 2^7 (5 cubes) exact | SAT = simple cycle, J_C = top, HU_0, XE on sigma, HO2, u not in R_2
+  72   enc UNSAT 22.6s  | bk UNSAT 32.5s
+  96   enc UNSAT 274.6s | bk UNSAT 543.1s
+  A5   enc UNSAT 276.8s | bk UNSAT 463.6s
+  A9   enc UNSAT 165.2s | bk UNSAT 352.0s
+  A20  enc UNSAT 155.8s | bk UNSAT 283.9s
+  A24  enc UNSAT 239.3s | bk UNSAT 277.8s
+  B'   enc UNSAT 409.7s | bk UNSAT 506.1s
+  mutants failing on A9: HubStage_e (no HT at d), HubStage_T, HubStage_E, HubStage_O (banked, replayed), HOT (12 banked
+  models) -> holds with power on 2^7; 72 and 96 silent on the localization.

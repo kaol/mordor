@@ -1,0 +1,4 @@
+  SYMW prefix [8, 14, 19, 20]
+enc417 gl_U7_R5_s5.json SC+JTOP+HU0+XE+HO2+HSN: n=128 H=7 |JI|=7 vars=227542 clauses=1751028
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))
+RESULT UNSAT 198.6s

@@ -452,3 +452,7 @@
 | s431_hubstage_hu0_k2_U7R3.json | HubStage under HU_0 alone refuted (mutant): J_C = top, u not in R_2, HT fails at an edge atom | §34.3z⁴³¹ | HU_0 | 72 | 7 | 18 | 2 | g | 2 fixed | 11 |
 | s431_bu_hu1_k2_U7R3.json | b-route at the hub refuted (mutant of HubStage_d): HU_1, single cycle, J_C = top, b(u) not in R_1; u in R_2 by the a-route | §34.3z⁴³¹ | HU_1 | 72 | 7 | 18 | 2 | b | 3 cycle | 12 |
 | s431_bu_hu1_k2_U7R8.json | b-route at the hub refuted at 96: HU_1, J_C = top, b(u) not in R_1, u in R_2 by the a-route (h(u) = 5, h(d) = 2) | §34.3z⁴³¹ | HU_1 | 96 | 7 | 25 | 2 | a | 3 fixed | 16 |
+| s432_hubint_hu1_k2_U7R8.json | HubInt refuted: HU_1, single cycle, J_C = top, no flat z with F(bot,u) <= z <= u has u <= a(z) or F(z,u) <= z; u in R_2 by the a-route through a flat z outside the interval (h(u) = 4, h(d) = 2) | §34.3z⁴³² | HU_1 | 96 | 7 | 25 | 2 | a | 2 cycle | 16 |
+| s432_hubint_hu1_k2_U7R8b.json | HubInt refuted (element encoding): HU_1, J_C = top, h(u) = 5, h(d) = 2, no routing flat z in [d,u] | §34.3z⁴³² | HU_1 | 96 | 7 | 25 | 2 | a | 3 cycle | 16 |
+| s432_hubint_hu1_k2_U7R5_B.json | HubInt refuted on 2^7: HU_1, J_C = top, h(u) = 4, d an atom, no routing flat z in [d,u] | §34.3z⁴³² | HU_1 | 128 | 7 | 35 | 2 | b | 3 cycle | 21 |
+| s432_hibroute_hu1_k2_U7R3.json | b-route inside [d,u] refuted: HU_1, J_C = top, no flat z in [d,u] with F(z,u) <= z (u in R_2 by the a-route) | §34.3z⁴³² | HU_1 | 72 | 7 | 18 | 2 | b | 2 cycle | 12 |

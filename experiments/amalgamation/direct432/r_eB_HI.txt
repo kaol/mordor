@@ -1,0 +1,6 @@
+  SYMW prefix [8, 14, 15]
+enc417 gl_U7_R5_s5.json SC+JTOP+HU0+XE+XDA+HIN: n=128 H=7 |JI|=7 vars=194016 clauses=1662448
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))
+  lib428 replay: {'JSA': True, 'JSAR': True, 'JSR': True, 'JSF': True, 'JSW': False, 'JSWR': True, 'JUN': True, 'JUNR': True, 'AUR': True, 'AUM': False, 'AUA': True, 'DIRU': True, 'JPA': True, 'JPF': True, 'JPW': False, 'HDX': True, 'CGS': True, 'PHI': True, 'Jtop': True, 'Ttop': True} HU1 True N 9 h(J) 7 H 7 T* 127
+J_S 127 h 7
+RESULT SAT 85.6s S=[8, 13, 14, 15, 20, 22, 23, 26, 28] replay=ok D2edges=9/9 HU1=True R3tight=False aBot=True EJ2=True JA2=True

@@ -1,0 +1,23 @@
+§34.3z⁴³² direct round on HubStage_d (the hub u = F(bot,top) in R_2 on J_C = top, under HU_0 + edge-atom HT + HT at the
+atom d = F(bot,u)).  Testers: enc432.py (= verdict431/enc431w + columns HIN / HIA / HIB), bk432.py (= verdict431/bk431w +
+column HIX), brute force vrf432.py (= vrf431 + HubInt), samples anat432.py, stored-model replay pick432.py.
+
+Samples (20 distinct stored models in the world HU_0 + XE + XDA with a single cycle, J_C = top; NOT evidence):
+  u <= a(d) never; u in R_1 never; b(u) <= d never (the pin is excluded, as HT at d forces when h(u) >= 4);
+  some flat z with d <= z <= u routes u (u <= a(z) or F(z,u) <= z) on 20/20 -> candidate HubInt.
+
+HubInt (HIN / HIX): some flat z with d <= z <= u has u <= a(z) or F(z,u) <= z.   SAT = counterexample
+  72   enc UNSAT 15.5s;  bk UNSAT 14.5s
+  96   enc SAT 36.6s t_HI_96.json (HU_1);  bk SAT 14.3s b_HI_96.json (HU_1)
+  2^7  A24: enc SAT 42.0s, bk SAT 28.8s;  B': enc SAT 85.6s (HU_1), bk SAT 43.2s (HU_1);  A5: enc SAT 91.7s, bk SAT 74.7s;
+       A9: bk SAT 42.8s (remaining cube runs stopped once refuted)
+  every SAT model replayed by vrf432: single cycle of real edges, J top, HU_0, XE, XDA, HubStage TRUE (u in R_2 by the
+  a-route through a flat z outside [d,u]), HubInt FALSE  -> HubInt REFUTED (at 96 and 2^7, under HU_1).
+Halves:
+  HIB (b-route only inside [d,u]): enc SAT 72 t_HIB_72.json (HU_1) -> refuted.
+  HIA (a-route only inside [d,u]): enc UNSAT 72, but refuted under HU_1 by stored models s423_hc2 / hca / hja_hu1_k2_U7R5,
+       s425_hj2a_hu1_k2_U7R5 (and _b) (pick432.py replay).
+  "every maximal flat z in [d,u] routes": refuted under HU_1 by stored s423_ajd_hu1_k2_U7R3, s428_auat_hu1_k2_U7R3 and the
+       five 128 models above.
+Anatomy of the HubInt counterexamples (samples): 23-40 flat a-route witnesses z for u, minimal ones of height 2-3, almost
+none in [d,u]; most have a(z) = top.

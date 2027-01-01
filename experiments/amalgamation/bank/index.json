@@ -3113,5 +3113,33 @@
   "source": "verdict431/b_BU_96.json (bk431w under HU_0 + XE + XDA; HU_1 holds), replayed by vrf431.py",
   "statement": "b-route at the hub refuted at 96: HU_1, J_C = top, b(u) not in R_1, u in R_2 by the a-route (h(u) = 5, h(d) = 2)",
   "world": "HU_1"
+ },
+ {
+  "file": "s432_hubint_hu1_k2_U7R8.json",
+  "section": "§34.3z⁴³²",
+  "source": "direct432/t_HI_96.json (enc432 HIN), replayed by direct432/vrf432.py",
+  "statement": "HubInt refuted: HU_1, single cycle, J_C = top, no flat z with F(bot,u) <= z <= u has u <= a(z) or F(z,u) <= z; u in R_2 by the a-route through a flat z outside the interval (h(u) = 4, h(d) = 2)",
+  "world": "HU_1"
+ },
+ {
+  "file": "s432_hubint_hu1_k2_U7R8b.json",
+  "section": "§34.3z⁴³²",
+  "source": "direct432/b_HI_96.json (bk432 HIX), replayed by direct432/vrf432.py",
+  "statement": "HubInt refuted (element encoding): HU_1, J_C = top, h(u) = 5, h(d) = 2, no routing flat z in [d,u]",
+  "world": "HU_1"
+ },
+ {
+  "file": "s432_hubint_hu1_k2_U7R5_B.json",
+  "section": "§34.3z⁴³²",
+  "source": "direct432/t_HI_B.json (enc432 HIN, cube B'), replayed by direct432/vrf432.py",
+  "statement": "HubInt refuted on 2^7: HU_1, J_C = top, h(u) = 4, d an atom, no routing flat z in [d,u]",
+  "world": "HU_1"
+ },
+ {
+  "file": "s432_hibroute_hu1_k2_U7R3.json",
+  "section": "§34.3z⁴³²",
+  "source": "direct432/t_HIB_72.json (enc432 HIB), replayed by direct432/vrf432.py",
+  "statement": "b-route inside [d,u] refuted: HU_1, J_C = top, no flat z in [d,u] with F(z,u) <= z (u in R_2 by the a-route)",
+  "world": "HU_1"
  }
 ]

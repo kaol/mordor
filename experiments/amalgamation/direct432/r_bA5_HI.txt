@@ -1,0 +1,9 @@
+  SYMV cycle prefix (indices): [8, 14, 19, 9]
+bk417 K=2 gl_U7_R5_s5.json n=128 H=7 JI=7 rows=[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28] col=HIX flags=HU0+XE+XDA cube=[] neg=[] FIX=False
+  SAT = a simple cycle with J_C = top and no flat z in [F(bot,u), u] routes u into R_2
+  vars=125964 clauses=1094161 build 1.4s
+RESULT HIX HU0+XE+XDA cube=[] neg=[]: SAT 74.7s
+  cycle successor map: {8: 14, 9: 21, 11: 27, 14: 19, 18: 8, 19: 9, 21: 26, 26: 11, 27: 18}
+  replay: monotone ok; lam = {8: 29, 9: 36, 11: 42, 12: 41, 13: 33, 14: 44, 18: 33, 19: 34, 20: 57, 21: 57, 23: 61, 26: 41, 27: 52} S = [8, 9, 11, 14, 18, 19, 21, 26, 27]
+  R1 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]  maxh R2 = 7  maxh R3 = 7  a(bot) = 0  top in R2: True
+  model -> b_HI_A5.json

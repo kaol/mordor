@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴³¹
+# Frontier — kaol/mordor @ §34.3z⁴³²
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴³¹, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴³², rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(445 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(449 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -661,6 +661,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                            under XDA with h(u) ≥ 4 the pin F(d,u) ≤ d never holds (HT at d, B = u): the pin lemma hub_mem_two_of_pin does not apply
                         ~~HubStage_e (no HT at d)~~ [R s431_hubstage_hu0xe_k2_U7R5_*]   ~~TopCore_d (TopCore from HU_0 + XE + HT at d)~~ [R s431_topcore_d_hu0xe_k2_U7R5_B]
                         ~~HubOrCore, TopCore_XD~~ [R s431_huborcore_*]   ~~b-route at u alone~~ [R s431_bu_hu1_k2_U7R3, _U7R8]
+                        ~~HubInt: a routing flat z with d ≤ z ≤ u~~ [R s432_hubint_hu1_k2_U7R8, _U7R8b, _U7R5_B; §⁴³²]   ~~either route alone inside [d, u]; every maximal flat z in [d, u]~~ [R s432_hibroute_*, stored s423_*, s425_hj2a_*]
                         **CGS⊤_e** (P2): HU_0 ∧ edge-atom HT ⟹ some y ∈ R_2 with F(y,⊤) = ⊤ [O, 2 enc 72, 96, cube B′ (1 enc other cubes); ~~XE alone~~ R s431_cgstop_xe_k2_U7R8]
                      canonical columns: ~~JointDom (T* = jointBound)~~ [R s428_jsa_* 128]  ~~JBridge-A (J_C)~~ [R s428_jpa_* 72, 96, 128]  ~~AU, AUR~~ [R s428_au*_* 72]   ~~every (rising) maximal flat z~~ [R s426_hdu_*, s426_hdw_*]   ~~every atom dominated~~ [R s423_dma_* stored]
                   ⟸ RowGfp(2) ⟸ FlatRowGfp(2) ⟸ LineGfpRow(2) (anatomy: no lemma consumes the extra conjunct): a witness z with λ_c ≤ a(z), c a flat row of C
@@ -1236,21 +1237,21 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴³¹ (verdict on brief run 70: the hub with its route left open)
+## 8. NEXT — after §34.3z⁴³² (direct round: the hub's witness is not in [d, u])
 
 - C1 (world) at k = 2 holds on every generic lattice of the corpus by search plus proved lemmas, and on ten
   non-distributive 47-element lattices (one encoding); a proof is what remains.
 - Off J_C = ⊤: HDX [2 enc, power] ⟹ TY [P] ⟹ rising CGA [P] ⟹ CGS ⟹ C1 (world).
-- On J_C = ⊤: C1 (world) ⟸ UStage2⊤ [P c1World_of_uStage2top; UF proved inside, uf_of_cycle_hu] ⟸ HubStage_d
-  (HU_0 ∧ edge-atom HT ∧ HT at the atom d = F(⊥,u) ⟹ u ∈ R_2) [4 enc, 72–128, power]. TopJoin(2) is refuted (bank), and
-  every route-fixed form (TopCore_d, b-route alone, a-route alone in HU_1) is refuted: the certificate is one canonical
-  point, u, with its route into R_2 left open.
-- Signature (as brief run 70 restated it): fixing the route fails; a canonical point works once the route is open.
+- On J_C = ⊤: C1 (world) ⟸ UStage2⊤ [P c1World_of_uStage2top] ⟸ HubStage_d (HU_0 ∧ edge-atom HT ∧ HT at the atom
+  d = F(⊥,u) ⟹ u ∈ R_2) [4 enc, 72–128, power].
+- Signature: the hub u is the canonical point, but its route into R_2 cannot be fixed (§⁴³¹) and its witness is not
+  confined to [d, u] (§⁴³²); dozens of flat witnesses exist, most with a(z) = ⊤, and none is named.
 
-Next round: a direct round on HubStage_d. First, exact: with h(u) ≥ 4 and d an atom (the pin excluded), which flat
-points carry u into R_2 — some flat x ≠ d with F(x,u) ≤ x, or some flat z with u ≤ a(z) — and whether the case split
-is on a named point (the pinning columns of d, a(d), b(u)). Then a Lean attempt on the smallest case, h(d) ≥ 2 (XDA
-vacuous). Owed from §⁴²⁹ stands.
+Next round: brief run 71 on HubStage_d (and on HDX off ⊤), since §⁴³² added no rung and the signature repeats. Hand it:
+HubUF.lean (UF proved, c1World_of_uStage2top), HubStage_d and P2 with their evidence, the refuted forms (HubStage_e,
+TopCore_d, HubOrCore, either route alone, HubInt and its halves, every maximal flat point), the worker's pin observation
+(HT at d excludes F(d,u) ≤ d when h(u) ≥ 4), the encoders enc432 / bk432 with the 2⁷ cubes, and the contradiction-mode
+question: if u ∉ R_2, which HT at d fails, at which column, and what does that column force? Owed from §⁴²⁹ stands.
 
 Owed:
 -1. §34.3z⁴²⁹: a second encoding of C1 (world) on the ten non-distributive 47-element lattices; HDX / TY in the element

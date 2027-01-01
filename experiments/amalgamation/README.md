@@ -294,3 +294,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z⁴³²: direct432/ (enc432, bk432, vrf432, anat432, pick432; HubInt refuted at 96 and 2⁷, runs.txt).
 - §34.3z⁴³³: brief433/ (brief run 71: HubStage_R, HAS, HubBelow; HubAtom433.lean) and verdict433/ (enc433w/x, bk433w/x with flags XDR / XDT, vrf433; HubStage_R UNSAT at 72, 96, 2⁷ in both, HubStage_T refuted on A9; runs.txt).
 - §34.3z⁴³⁴: direct434/ (enc434, bk434 with flags XDE / XDO / XD2, vrf434, scan434; HubStage_2 UNSAT at 72, 96, 2⁷ in both, edge-column forms refuted on A9; runs.txt).
+- §34.3z⁴³⁵: direct435/ (enc435 / enc435p, bk435 with flags XDH / XH2 / XHP, vrf435, scan435; HubStage_H2 UNSAT at 72, 96, 2⁷ in both; runs.txt).

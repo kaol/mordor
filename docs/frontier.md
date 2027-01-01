@@ -1,6 +1,6 @@
-# Frontier — kaol/mordor @ §34.3z⁴³⁴
+# Frontier — kaol/mordor @ §34.3z⁴³⁵
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴³⁴, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴³⁵, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
 (455 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
@@ -662,6 +662,9 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                         ⟸ **HubStage_R**: the same with HT at d only on the columns B (h(B) ≥ 4) above λ_c for a σ-row c ∋ d (XDR; XDA ⊋ XDL ⊋ XDR strictly) [O, 4 enc (enc433w / bk433w; brief enc433 ×2 with XDL)
                            72, 96, 2⁷ (5 cubes); power on 2⁷ only: HubStage_e and ~~HubStage_T (HT at d at the column ⊤ only)~~ [R s433_hubstage_xdt_hu0xe_k2_U7R5_A9, _A9b] fail there; HubStage_e holds at 96, so 96 is silent on the localization; §⁴³³]
                         ⟸ **HubStage_2**: XDR imposed only when d lies in two distinct σ-rows [O, 2 enc (enc434 / bk434) 72, 96, 2⁷ (5 cubes); power on 2⁷ only; strictly stronger than HubStage_R (s429_topcore_hu0xe_k2_U7R3); §⁴³⁴]
+                        ⟸ **HubStage_H2**: the HT at d only on the hinge regions λ_c ≤ B ≤ hingeTop(d, λ_c, λ_p) (p the σ-predecessor of c ∋ d), when d lies in two σ-rows [O, 2 enc (enc435 / bk435) 72, 96, 2⁷; power on 2⁷; strictness over HubStage_2 not established; §⁴³⁵]
+                           in a counterexample d is not an edge atom (XE) and the rows through d are pairwise non-adjacent; at a pin F(⊥,B) = d = F(d,B) (HU_0)
+                           hingeK_U at s = d blocked: λ_p is closed under F(d,·) only if d ≤ p (landing_closed); two rows through d have λ_c ⊓ λ_c′ = d of height 1 (no height-2 b)
                            XDR ⟺ XDR on the height-4 columns (F(d,·) monotone); ~~HubStage_E / HubStage_O: HT at d at the edge columns λ_c ⊔ λ_e only~~ [R s434_hubstage_xde_*, s434_hubstage_xdo_*]
                         ~~HAS_e: HU_0 ∧ XE ⟹ some y ∈ R_2 above the edge atoms below u~~ [R s433_hubatomstage_hu0xe_k2_U7R5_A9]   HAS (under HU_1) ⟹ C1 (world) [P c1World_of_hubAtomStage, no UF needed]   ~~HubBelow: a routing flat z ≤ u~~ [R s433_hubbelow_hu1_k2_U7R8]
                         payoff gap: c1World_of_cycleGfpStage uses only two distinct lines below a(y), y ∈ R_2; every J_C = ⊤ rung asks ⊤ ≤ a(y) (no rung in the gap yet; §⁴³³)
@@ -1243,18 +1246,21 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴³⁴ (direct round: HT at d only when d lies in two cycle rows)
+## 8. NEXT — after §34.3z⁴³⁵ (direct round: HT at d only on the hinge regions)
 
 - C1 (world) at k = 2 holds on every generic lattice of the corpus by search plus proved lemmas, and on ten
   non-distributive 47-element lattices (one encoding); a proof is what remains.
 - Off J_C = ⊤: HDX [2 enc, power] ⟹ TY [P] ⟹ rising CGA [P] ⟹ CGS ⟹ C1 (world).
-- On J_C = ⊤: C1 (world) ⟸ UStage2⊤ [P] ⟸ HubStage_d ⟸ HubStage_R ⟸ HubStage_2 [2 enc each at 72, 96, 2⁷; power on 2⁷].
-- Contradiction-mode reading of HubStage_2: HU_0 ∧ XE ∧ u ∉ R_2 ⟹ d is an atom lying in two σ-rows c, c′ with a pin
-  F(d,B) ≤ d at a height-4 column B above λ_c. The canonical edge columns are not where the pins are (refuted on A9).
-- This round added a rung, so one more direct round is allowed: (i) exactly, does the pin column B always have F(⊥,B) an
-  atom, and u ≰ B (both hold on the samples)? (ii) a Lean attempt at the contradiction-mode step: with d ≤ c ⊓ c′ for two
-  σ-rows, d lies below two lines, so the hinge (`hingeK_U` at s = d, lines closed by `landing_closed`) applies on both.
-  If that finds no proof shape, brief run 72 on HubStage_2.
+- On J_C = ⊤: C1 (world) ⟸ UStage2⊤ [P] ⟸ HubStage_d ⟸ HubStage_R ⟸ HubStage_2 ⟸ HubStage_H2 [2 enc each, 72, 96, 2⁷;
+  power on 2⁷].
+- The hypothesis now has exactly the shape of the hinge lemma's hypothesis, but the lemma does not apply: the
+  predecessor's line is not closed under F(d,·) (d ≰ p), and two rows through d have lines meeting only in d (height 1).
+
+Next round: brief run 72 on proving HubStage_H2 (two direct rounds since brief run 71 have narrowed the hypothesis to
+the hinge's shape, and the remaining step is a new hinge variant, not a search). Hand it: hingeK_U / hingeK_gen_U /
+hingeTop (HingeRegion.lean), landing_closed (HingeCover.lean), HubUF.lean and HubAtom.lean, the rung chain with evidence,
+the two obstructions above with the replayed models (s431_hubstage_hu0xe_*, s433_hubstage_xdt_*, s434_hubstage_xde_*),
+and the question: is there a hinge at s = d with a height-1 meet, or with a line closed for d by another route?
 
 Owed:
 -1. §34.3z⁴²⁹: a second encoding of C1 (world) on the ten non-distributive 47-element lattices; HDX / TY in the element

@@ -1,0 +1,30 @@
+§34.3z⁴³⁵ direct round on HubStage_2 (§34.3z⁴³⁴). Testers: enc435.py (= direct434/enc434 + flags XDH, XH2), enc435p.py
+(+ flag XHP), bk435.py (= direct434/bk434 + flag XH2), brute force vrf435.py (= vrf434 + XDH, XH2, XHP, d_edge_atom,
+pair_meet_h), scan435.py (separation scan of the bank and the §434–§435 models).
+Facts (no solver): (a) under HU_0 a pin F(d,B) <= d at h(B) >= 4 has F(bot,B) = d = F(d,B) (F(bot,B) <= F(d,B) <= d,
+F(bot,B) != bot, d an atom); (b) if d is an edge atom, XE gives HT at d everywhere, so XDR holds; so in a counterexample
+d is not an edge atom and the sigma-rows through d are pairwise non-adjacent (adjacent rows meet in their edge atom).
+Flags (d an atom; isd(t) forced TRUE when d = t; escape witnesses wq(t,T) -> F(t,T) <= T, sound for UNSAT):
+  XDH: HT at d only on B, h(B) >= 4, lam_c <= B <= hingeTop(d, lam_c, lam_p), c a sigma-row through d, p its sigma-
+       predecessor (hingeTop = least T >= lam_c v lam_p with F(d,T) <= T): the region hingeK_U consumes at s = d.
+  XH2: XDH imposed only when d lies in two distinct sigma-rows.
+  XHP: HT at d only on lam_c <= B <= hingeTop(d, lam_c, lam_c2) for two distinct sigma-rows c, c2 through d.
+World of every run: simple cycle, J_C = top, HU_0, edge-atom HT on sigma; SAT = u not in R_2.
+
+HubStage_H2 (XH2) | 72, 96, 2^7 (5 cubes) exact
+  72   enc UNSAT 21.9s  | bk UNSAT 18.3s
+  96   enc UNSAT 384.1s | bk UNSAT 436.1s
+  A5   enc UNSAT 233.5s | bk UNSAT 425.0s
+  A9   enc UNSAT 182.7s | bk UNSAT 372.4s
+  A20  enc UNSAT 205.2s | bk UNSAT 194.9s
+  A24  enc UNSAT 258.6s | bk UNSAT 274.9s
+  B'   enc UNSAT 420.5s | bk UNSAT 599.3s
+  mutants failing on A9: HubStage_E, HubStage_O (§⁴³⁴), HubStage_T (§⁴³³), HubStage_e (§⁴³¹) -> holds with power on 2^7.
+HubStage_H (XDH) | enc only: 72 UNSAT 23.5s, A9 UNSAT 194.8s, A5 UNSAT 245.8s.
+HubStage_P (XHP) | enc only: 72 UNSAT 21.0s, A9 UNSAT 228.4s.
+Strictness: scan435 finds no stored model on which XD2, XH2, XHP (or XDR, XDH) differ -> not established.
+Replays (vrf435) of the A9/B' counterexamples of the weaker forms: d an atom, not an edge atom, in 2-3 sigma-rows, XDH,
+XH2, XHP false (the pins lie in the hinge regions), and lam_c meet lam_c2 = d (height 1) for the rows through d.
+Obstruction to applying hingeK_U at s = d: (i) with L1 = lam_p (p the predecessor), the closure of lam_p under F(d,.) comes
+from landing_closed only when d <= p, false when the rows through d are non-adjacent; (ii) with L1 = lam_c2 (c2 a second
+row through d) both lines are closed, but lam_c meet lam_c2 = d has height 1, so there is no height-2 b for the lemma.

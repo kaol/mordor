@@ -1,0 +1,5 @@
+  SYMV cycle prefix (indices): []
+bk417 K=2 gl_U8_R6_s7.json n=128 H=8 JI=8 rows=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] col=EGA flags=HU0+XE cube=[] neg=[] FIX=False
+  SAT = some sigma-edge has no y in R_2 with lam_c v lam_e <= a(y)
+  vars=141936 clauses=6017058 build 18.5s
+RESULT EGA HU0+XE cube=[] neg=[]: UNSAT 6269.0s

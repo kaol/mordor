@@ -298,3 +298,4 @@ Output `out_orbit.txt` (§34.3z¹⁴⁰), `out_orbit2.txt` (§34.3z¹⁴¹). Lea
 - §34.3z⁴³⁶: brief436/ (brief run 72: hinge output, HubStage_HO, HOW, contradiction mode; Hinge436.lean) and verdict436/ (enc436w, bk436w with flag HO2, vrf436; HubStage_HO UNSAT at 72, 96, 2⁷ in both; runs.txt).
 - §34.3z⁴³⁷: direct437/ (enc437 columns UCN/FDN, vrf437, anat437 samples; HubUc refuted at 72; runs.txt).
 - §34.3z⁴³⁸: brief438/ (brief run 73: EGS⊤_XE, CGS⊤ normal form, P3, P4; Brief438.lean) and verdict438/ (bk438w/z/u columns EGX..EGV, vrf438; EGS⊤_XE and EGS_HU0XE on every cycle in two encodings; runs.txt).
+- §34.3z⁴³⁹: direct439/ (bk439 columns EGA/EGR/EGQ, bk439i EGI/EGJ, vrf439, samples; EGA in two encodings 72–128; runs.txt).

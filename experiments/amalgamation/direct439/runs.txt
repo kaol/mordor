@@ -1,0 +1,30 @@
+§34.3z⁴³⁹ direct round on EGS_HU0XE: which edge, which route?
+Worker testers: bk439.py (= verdict438/bk438u + columns EGA, EGR, EGQ), bk439i.py (+ EGI, EGJ), brute force vrf439.py
+(R_1, R_2 direct). Second encoding for EGA: the brief's enc438.py, flag EGA (edge selector -> SCv; G2[j] forced TRUE when
+j <= a(y), y in R_2; every selected edge has no witness), no JTOP.
+  EGA: SAT = some sigma-edge has NO y in R_2 with lam_c v lam_e <= a(y)  (every-edge form fails)
+  EGR: SAT = NO sigma-edge has a witness in R_1 u down a(R_1)  (a-route EGS fails)
+  EGQ: SAT = some sigma-edge has no witness in R_1 u down a(R_1)
+  EGI: SAT = some sigma-edge has NO y in R_2 with m <= y <= lam_c v lam_e <= a(y) (m = c meet e; distributive: y <= J
+       iff every JI of y lies in lam_c or lam_e; escape witnesses one-directional).  EGJ: EGI with y in R_1 (mutant).
+  Aw(y) forced TRUE when y in R_1 or y <= a(z), z in R_1; Aw and stage literals only negative: sound.
+World HU0+XE (HT at bot and at the sigma edge atoms), any J_C.
+
+Samples (anat439.py, anat439b.py; 46 stored HU_0 and XE cycles, 345 edges): SAMPLES ONLY
+  every edge has a witness in 46/46; some edge has an a-route witness in 46/46; a witness in [m, J] at every edge in
+  345/345; J itself a witness at 317/345, lam_c at 312/345, F(m,top) at 198/345; m, c, e, a(m) never.
+Exact:
+  EGR 72  SAT 14.2s -> t_EGR_72 (replayed: J_C = top, EGA true, EGRa false) REFUTED (a-route alone); banked
+          s439_egs_aroute_hu0xe_k2_U7R3
+  EGQ 72  SAT 50.7s -> t_EGQ_72 (replayed: J_C != top, EGQa false) REFUTED (implied)
+  EGI 72  SAT 19.6s -> t_EGI_72 (replayed: J_C != top, EGA true, EGI false; at edge (17,16) no witness <= J, all
+          witnesses >= m) REFUTED; banked s439_egs_interval_hu0xe_k2_U7R3.  EGJ 72 SAT 23.6s (replayed).
+EGA (every edge) | exact | SAT = EGA above
+  72   bk UNSAT 135.7s  | enc UNSAT 47.7s
+  84   bk UNSAT 1061.0s | enc UNSAT 597.3s
+  92   bk UNSAT 1507.8s | enc UNSAT 709.5s
+  96   bk UNSAT 2164.5s | enc UNSAT 888.7s
+  128  bk UNSAT 6269.0s | enc UNSAT 1978.1s
+  mutants: EGQ (every edge, a-route witness) SAT at 72 on J_C != top (this round); every-edge-flat is false on the
+  banked flat-mutant models of §34.3z⁴³⁸ (J_C = top at 72 and A9; J_C != top at 72, 96, 128), so EGA holds with power
+  at 72, 96, 128; 84 and 92 silent.

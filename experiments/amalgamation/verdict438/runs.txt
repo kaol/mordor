@@ -1,0 +1,39 @@
+§34.3z⁴³⁸ verdict on brief run 73 (brief438/). Worker testers written from the statements: bk438w.py (element
+encoding; columns EGX, EGY on J_C = top), bk438z.py (+ EGZ, EGW: any J_C), bk438u.py (+ EGU, EGV: J_C != top);
+brute force vrf438.py (R_1, R_2 computed directly; EGS, EGF). Second encoding for the all-cycles runs: the brief's
+enc438.py (JI bits, exact stages) with flag EGN and no JTOP.
+  EGX: SAT = simple cycle, J_C = top, and NO sigma-edge c->e, y in R_2 with lam_c v lam_e <= a(y) (EGS-top fails).
+  EGY: the same with y in R_1 (mutant EG-flat).   EGZ / EGW: the same for any J_C.   EGU / EGV: J_C != top only.
+  Clause per (y, w >= height 4, sigma-edge): not r_j(y) or not Tc(c,e) or lam_c not<= w or lam_e not<= w or w not
+  post-fixed in row y.  Lm exact; stage literals only negative (upward-forced): sound.
+
+Audit on fixed models: brief cex egs_nowrld_72 (EGS false by vrf438): SC0 SAT, EGX SAT, EGY SAT;
+  brief cex egf_xe_A9 (EGS true, EGF false): SC0 SAT, EGX UNSAT, EGY SAT.
+Replays (vrf438): both brief cex as claimed (egs_nowrld_72: no world, EGS false; egf_xe_A9: XE, EGS true, EGF false).
+
+EGS-top_XE (lead) | 72, 96, 2^7 (5 cubes) exact | SAT = EGX
+  72  UNSAT 40.6s    mutant EGY SAT 14.7s (b_EF_72, replayed: XE, EGS true, EGF false)
+  96  UNSAT 920.7s
+  A9  UNSAT 451.2s   mutant EGY SAT 104.7s (b_EF_A9, replayed)
+  A5  UNSAT 669.2s | A20 UNSAT 462.0s | A24 UNSAT 1020.8s | B' UNSAT 2177.5s
+  -> with the brief's enc438 (UNSAT at 72, 96, all cubes): two encodings, power at 72 and on 2^7.
+
+EGS_XE on every cycle (P3 under XE) | exact | SAT = EGZ
+  72  UNSAT 126.0s (bk438z); mutant EGW SAT 11.1s on a J_C != top cycle (replayed); enc438 SC+XE+EGN UNSAT 104.4s
+  84  SAT 379.4s -> z_EGZ_84 (replayed: XE, J_C != top, EGS false) REFUTED; enc438 SC+XE+EGN SAT 345.0s (sigma
+      reconstructed from S by enumerating row-graph cycles: [8,9,20,19,17,18], XE, EGS false)
+  92  SAT 1065.2s -> z_EGZ_92 (replayed) REFUTED
+  banked s438_egs_xe_anyjc_k2_U8R3, s438_egs_xe_anyjc_k2_U8R5
+
+EGS_HU0XE on every cycle (new: P3 under HU_0 and XE) | exact | SAT = EGZ with HU0+XE (bk) / SC+HU0+XE+EGN (enc)
+  72  bk UNSAT 104.5s | enc UNSAT 62.3s | mutant EGW SAT 12.4s (J_C = top, replayed); EGV (J_C != top) SAT 27.6s
+      (replayed) -> power on both branches
+  84  bk UNSAT 1170.3s | enc UNSAT 965.3s | mutant EGW UNSAT 535.1s -> silent
+  92  bk UNSAT 1008.7s | enc UNSAT 826.7s | mutant EGV UNSAT 826.1s -> silent
+  96  bk UNSAT 1399.9s | enc UNSAT 1114.4s | mutant EGV SAT 56.8s (replayed; banked s438_egflat_hu0xe_nottop_k2_U7R8)
+  128 (gl_U8_R6_s7) bk EGU (J_C != top) UNSAT 5151.9s | enc (all cycles) UNSAT 2752.9s | mutant EGV SAT 819.8s (replayed)
+  2^7: J_C = top covered by EGS-top_XE (weaker hypothesis); J_C != top on 2^7 not run (cubes are for the top branch)
+EGS_HU1 on every cycle: 84 bk UNSAT 842.2s (silent: the HU0+XE mutant already holds there).
+
+Lean (worker): c1World_of_edgeGfpStageXE_all and c1World_of_edgeGfpStageHU0XE_all in lean/Mordor/EdgeGfp.lean (the
+brief's Brief438.lean installed; the two new theorems drop the hypothesis that the rows join to top).

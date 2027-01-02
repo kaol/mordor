@@ -1,0 +1,5 @@
+  SYMV cycle prefix (indices): []
+bk417 K=2 gl_U7_R8_s8.json n=96 H=7 JI=7 rows=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] col=EGZ flags=HU0+XE cube=[] neg=[] FIX=False
+  SAT = a simple cycle (any J_C) with NO sigma-edge c->e, y in R_2, lam_c v lam_e <= a(y)
+  vars=71278 clauses=1655874 build 3.9s
+RESULT EGZ HU0+XE cube=[] neg=[]: UNSAT 1399.9s

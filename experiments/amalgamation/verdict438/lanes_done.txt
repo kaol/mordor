@@ -1,0 +1,40 @@
+b72_EG :: RESULT EGX XE cube=[] neg=[]: UNSAT 40.6s
+b72_EF :: RESULT EGY XE cube=[] neg=[]: SAT 14.7s
+bA9_EF :: RESULT EGY XE cube=[] neg=[]: SAT 104.7s
+bA9_EG :: RESULT EGX XE cube=[] neg=[]: UNSAT 451.2s
+bA5_EG :: RESULT EGX XE cube=[] neg=[]: UNSAT 669.2s
+b96_EG :: RESULT EGX XE cube=[] neg=[]: UNSAT 920.7s
+bA20_EG :: RESULT EGX XE cube=[] neg=[]: UNSAT 462.0s
+LANE L1.txt DONE
+e72_EGN :: RESULT UNSAT 104.4s
+b84_EGZ :: RESULT EGZ XE cube=[] neg=[]: SAT 379.4s
+bA24_EG :: RESULT EGX XE cube=[] neg=[]: UNSAT 1020.8s
+LANE L2.txt DONE
+b84_EGW :: RESULT EGW XE cube=[] neg=[]: SAT 184.9s
+b92_EGZ :: RESULT EGZ XE cube=[] neg=[]: SAT 1065.2s
+bB_EG :: RESULT EGX XE cube=[] neg=[]: UNSAT 2177.5s
+LANE L3.txt DONE
+b84_EGZh0 :: RESULT EGZ HU0+XE cube=[] neg=[]: UNSAT 1170.3s
+b92_EGW :: RESULT EGW XE cube=[] neg=[]: SAT 190.5s
+e84_EGN :: RESULT SAT 345.0s S=[8, 9, 17, 18, 19, 20] replay=ok D2edges=4/6 HU1=False R3tight=False aBot=True EJ2=True JA2=True
+LANE L4.txt DONE
+b84_EGWh0 :: RESULT EGW HU0+XE cube=[] neg=[]: UNSAT 535.1s
+b72_EGZh0 :: RESULT EGZ HU0+XE cube=[] neg=[]: UNSAT 104.5s
+b72_EGWh0 :: RESULT EGW HU0+XE cube=[] neg=[]: SAT 12.4s
+b84_EGZh1 :: RESULT EGZ HU1 cube=[] neg=[]: UNSAT 842.2s
+LANE L5.txt DONE
+e72_EGNh0 :: RESULT UNSAT 62.3s
+b92_EGZh0 :: RESULT EGZ HU0+XE cube=[] neg=[]: UNSAT 1008.7s
+b92_EGVh0 :: RESULT EGV HU0+XE cube=[] neg=[]: UNSAT 826.1s
+b96_EGVh0 :: RESULT EGV HU0+XE cube=[] neg=[]: SAT 56.8s
+e92_EGNh0 :: RESULT UNSAT 826.7s
+b128_EGVh0 :: RESULT EGV HU0+XE cube=[] neg=[]: SAT 819.8s
+e96_EGNh0 :: RESULT UNSAT 1114.4s
+b96_EGZh0 :: RESULT EGZ HU0+XE cube=[] neg=[]: UNSAT 1399.9s
+LANE L6.txt DONE
+e84_EGNh0 :: RESULT UNSAT 965.3s
+LANE L8.txt DONE
+e128_EGNh0 :: RESULT UNSAT 2752.9s
+LANE L9.txt DONE
+b128_EGUh0 :: RESULT EGU HU0+XE cube=[] neg=[]: UNSAT 5151.9s
+LANE L7.txt DONE

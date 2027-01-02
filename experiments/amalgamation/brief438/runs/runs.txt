@@ -1,0 +1,66 @@
+brief438 (brief run 73) — complete run log. Repository /home/user/mordor at c0c5593 (read-only).
+Tester: probes/enc438.py = verdict436/enc436w.py (JI-bit encoding, EXACT stages r[j] both directions, exact ga/pre/pf)
+plus columns EGN / EGF / EGA (see its header) and a lib438 replay of every SAT model. Lattice files copied from
+verdict436/ (gl_U7_R3_s4 = 72, gl_U7_R8_s8 = 96, gl_U7_R5_s5 = 2^7 = 128), brief405/runs/glat/ (gl_U8_R4_s3_downJ = 36),
+brief410/runs/r5/ (gl_U8_R2_s1_down48 = 48), verdict401/ (lat_gen28 = 28, gl_U8_R4_s3 = 48, gl_U8_R2_s1 = 53).
+Cubes (S_7 x rotation split of 2^7, §34.3z⁴²⁵, statement-independent): A5=3,6,12,5 A9=3,6,12,9 A20=3,6,12,20 A24=3,6,12,24 B'=3,6,10 (env SYMW).
+The inherited "SAT means: a cycle set exists ..." line printed by the tester does NOT describe the columns; meanings below.
+
+Statements (sigma = the encoder's simple cycle, flag SC; J_C = join of the lines of sigma; flag JTOP: J_C = top):
+  EGS  (EdgeGfpStage):  some sigma-edge c -> e and some y in R_2 with lam_c v lam_e <= a(y).
+  EGN column: SAT = EGS FAILS on sigma.      EGF column: SAT = the flat relative (y in R_1) FAILS on sigma.
+  CGS column with JTOP: SAT = no y in R_2 with top <= a(y)  (CGS-top fails).
+Worlds: none | HU0 (HT at bot on every column of height >= 4) | XE (HT at sigma's edge atoms on every column of height >= 4 above them).
+
+----------------------------------------------------------------------------------------------------------------------
+COLUMN AUDIT (fixed stored model, FIX/FIXS; not counted)
+  FIX=direct429/t_SC+HU0+XE+JSU_72.json FIXS=1, gl_U7_R3_s4:
+    SC+JTOP+HU0+XE+EGF  SAT 0.2 s (replay ok; lib438: EG2 True, EGflat False)   -> EGF column tests EG-flat
+    SC+JTOP+HU0+XE+EGN  UNSAT 0.2 s  (EG2 holds on that model, every simple sigma on its S)  -> EGN column tests EG2
+    SC+JTOP+HU0+XE+CGS  UNSAT 0.2 s  (CGS-top holds there)
+
+SMOKE / VACUITY RUNS ON LATTICES < 72 ELEMENTS (not counted; size bound = the lattice; UNSAT = statement holds there)
+  gl_U8_R4_s3_downJ (36): SC+JTOP SAT 0.1 s | SC+JTOP+XE SAT 0.6 s | SC+JTOP+HU0 SAT 0.2 s (J_C = top models exist)
+                          SC+JTOP+EGN UNSAT 0.7 s | SC+JTOP+CGS UNSAT 0.8 s | SC+JTOP+EGF SAT 0.5 s (replay ok) | SC+JTOP+EGA UNSAT 1.1 s
+                          SC+JTOP+XE+EGN UNSAT 0.8 s | SC+JTOP+HU0+EGN UNSAT 0.8 s | SC+JTOP+XE+EGF UNSAT 0.5 s
+  gl_U8_R2_s1_down48 (48): SC+JTOP SAT 0.2 s | SC+JTOP+XE SAT 0.8 s | SC+JTOP+HU0 SAT 0.2 s
+                          SC+JTOP+CGS UNSAT 6.3 s | SC+JTOP+EGN UNSAT 7.8 s | SC+JTOP+XE+EGN UNSAT 2.8 s | SC+JTOP+HU0+EGN UNSAT 4.8 s
+                          SC+JTOP+XE+EGF UNSAT 1.9 s
+  lat_gen28 (28): SC+JTOP+CGS UNSAT 0.0 s, SC+JTOP+EGN UNSAT 0.0 s (no J_C = top simple cycle: vacuous)
+  gl_U8_R4_s3 (48): SC+JTOP+CGS / +EGN UNSAT 0.1 s (vacuous)      gl_U8_R2_s1 (53): SC+JTOP alone UNSAT 0.1 s (vacuous)
+  Reading: silent below 72 (the mutants do not fail there under XE / HU0).
+
+----------------------------------------------------------------------------------------------------------------------
+EXACT RUNS ON NAMED LATTICES >= 72 ELEMENTS (budget 5; all background, nohup, cap 7200 s)
+  r1  gl_U7_R5_s5 cube A9   SC+JTOP+EGN (no world)       STOPPED by hand after ~4 min, no result (made uninformative by r2).
+                                                          Not counted here; if the worker counts it, the total is one over.
+  r2  gl_U7_R3_s4 (72)      SC+JTOP+EGN (no world)       SAT 42.3 s, replay ok (vrf405/vrf416 + lib438: simple, J_C = top,
+                                                          EG2 False). EGS world-free REFUTED. cex/egs_nowrld_72.json
+                                                          (check438: HU0=False XE=False EG2=False CGStop=False).
+  r3  gl_U7_R3_s4 (72)      SC+JTOP+HU0+EGN              UNSAT 134.7 s   (EGS holds under HU_0 at 72)
+  r4  gl_U7_R3_s4 (72)      SC+JTOP+XE+EGN               UNSAT 31.6 s    (EGS holds under XE at 72)
+  r5  gl_U7_R5_s5 cube A9   SC+JTOP+XE+EGN   [LEAD]      UNSAT 633.5 s   (EGS holds under XE on cube A9)
+  r6  gl_U7_R5_s5 cube A9   SC+JTOP+XE+EGF   [mutant]    SAT 50.0 s, replay ok (lib438: XE True, EG2 True, EGflat False).
+                                                          EG-flat under XE REFUTED on A9. cex/egf_xe_A9.json (check438 agrees).
+  Counted: r2, r3, r4, r5, r6 = 5.
+
+DECLARED EXTRA RUNS (over budget; pushes of the lead across the rest of 2^7 and to 96)
+  x1  gl_U7_R5_s5 cube A5   SC+JTOP+XE+EGN               UNSAT 294.5 s
+  x2  gl_U7_R5_s5 cube A20  SC+JTOP+XE+EGN               UNSAT 497.9 s
+  x3  gl_U7_R5_s5 cube A24  SC+JTOP+XE+EGN               UNSAT 849.2 s
+  x4  gl_U7_R5_s5 cube B'   SC+JTOP+XE+EGN               UNSAT 1494.5 s
+  x5  gl_U7_R8_s8 (96)      SC+JTOP+XE+EGN               UNSAT 1042.5 s
+  => EGS under XE holds on 72, 96 and every cube of 2^7 (one encoding). Mutants: EG-flat_XE fails at 72 (stored
+     direct429/t_SC+XE+JSU_72) and on cube A9 (r6); CGS-top_XE fails at 96 (stored s431_cgstop_xe_k2_U7R8).
+No background process left running at the end (checked with pgrep).
+
+----------------------------------------------------------------------------------------------------------------------
+STORED-MODEL REPLAYS (not counted; size bound = each stored model; probes/replay438.py + scratch scans via lib438)
+  Every stored model under experiments/amalgamation/ with sets, F, S (dedup by (sets, F)), every simple cycle of the row
+  graph inside S (or the stored sigma), classified by world:
+    J_C = top:  HU1 86 cycles, HU0XE 30, HU0 20, XE 13, none 10.  EGS (y in R_2) fails on none of the 159.
+                EG-flat (y in R_1) fails on 2: direct429/t_SC+HU0+XE+JSU_72.json (HU0+XE) and direct429/t_SC+XE+JSU_72.json (XE), both 72.
+                CGS-top fails on 4: s431_cgstop_xe_k2_U7R8 (XE, 96), verdict431/b_CGxe_96 (XE, 96), brief431/runs/m_URN_HU0_72 (HU0, 72),
+                brief431/runs/m_URN_none_72 (none, 72).
+    J_C != top: EGS fails only on 4 no-world cycles (brief415 g_cal48 x2, brief417 m_AH2_lat_gen28, brief428 g28_noHU_AUA); HU0 198/198, HU1 162/162, XE 5/5 hold.
+  These are stored-model facts, not searches.

@@ -228,3 +228,4 @@ import Mordor.JointDom
 import Mordor.HubUF
 import Mordor.HubAtom
 import Mordor.HingeOut
+import Mordor.EdgeGfp

@@ -1,0 +1,9 @@
+  SYMV cycle prefix (indices): []
+bk417 K=2 gl_U7_R3_s4.json n=72 H=7 JI=7 rows=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] col=EGW flags=HU0+XE cube=[] neg=[] FIX=False
+  SAT = EGZ with y in R_1 (mutant)
+  vars=40310 clauses=632142 build 0.8s
+RESULT EGW HU0+XE cube=[] neg=[]: SAT 12.4s
+  cycle successor map: {8: 9, 9: 12, 10: 8, 11: 13, 12: 11, 13: 17, 17: 10}
+  replay: monotone ok; lam = {6: 20, 7: 22, 8: 25, 9: 20, 10: 26, 11: 30, 12: 29, 13: 32, 14: 29, 15: 34, 16: 33, 17: 28} S = [8, 9, 10, 11, 12, 13, 17]
+  R1 = [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 23, 24, 29, 30, 33]  maxh R2 = 4  maxh R3 = 7  a(bot) = 0  top in R2: False
+  model -> z_EGWh0_72.json

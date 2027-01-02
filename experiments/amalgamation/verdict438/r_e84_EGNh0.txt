@@ -1,0 +1,3 @@
+enc417 gl_U8_R3_s2.json SC+HU0+XE+EGN: n=84 H=8 |JI|=8 vars=104284 clauses=833946
+SAT means: a cycle set exists under the flags (EJS2/AR2: with every internal edge join outside R_2 / outside R_1 u down a(R_1))
+RESULT UNSAT 965.3s

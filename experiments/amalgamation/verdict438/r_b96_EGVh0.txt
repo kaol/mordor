@@ -1,0 +1,9 @@
+  SYMV cycle prefix (indices): []
+bk417 K=2 gl_U7_R8_s8.json n=96 H=7 JI=7 rows=[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] col=EGV flags=HU0+XE cube=[] neg=[] FIX=False
+  SAT = EGU with y in R_1 (mutant)
+  vars=71278 clauses=1655875 build 2.5s
+RESULT EGV HU0+XE cube=[] neg=[]: SAT 56.8s
+  cycle successor map: {7: 9, 9: 11, 11: 22, 14: 7, 16: 14, 22: 16}
+  replay: monotone ok; lam = {7: 24, 8: 28, 9: 33, 11: 37, 13: 38, 14: 25, 16: 42, 18: 46, 22: 43} S = [7, 9, 11, 14, 16, 22]
+  R1 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 28, 29, 30, 31, 32, 36, 38, 39, 40, 43, 44, 45, 46, 47]  maxh R2 = 4  maxh R3 = 7  a(bot) = 0  top in R2: False
+  model -> u_EGVh0_96.json

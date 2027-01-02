@@ -1,8 +1,8 @@
-# Frontier — kaol/mordor @ §34.3z⁴³⁹
+# Frontier — kaol/mordor @ §34.3z⁴⁴⁰
 
-Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴³⁹, rebuilt
+Self-contained frontier for an outside briefer. It is a summary of `docs/rounds/26-v3.7.md` §34.3z³⁴³–§34.3z⁴⁴⁰, rebuilt
 from the log, `README.md`, `lean/README.md`, `experiments/amalgamation/README.md` and `experiments/amalgamation/bank/index.json`
-(463 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
+(466 entries). Check every entry at source. Each one names its section, and each Lean name was found by grep in
 `lean/Mordor/*.lean` with its file given.
 
 ## 0. Build, trust, evidence
@@ -672,7 +672,7 @@ CutMaps F, ∀F, edge-height ≤ H                                   [O at H=6; 
                         ~~HAS_e: HU_0 ∧ XE ⟹ some y ∈ R_2 above the edge atoms below u~~ [R s433_hubatomstage_hu0xe_k2_U7R5_A9]   HAS (under HU_1) ⟹ C1 (world) [P c1World_of_hubAtomStage, no UF needed]   ~~HubBelow: a routing flat z ≤ u~~ [R s433_hubbelow_hu1_k2_U7R8]
                         ⟸ **EGS⊤_XE** (EdgeGfpStage, brief run 73): J_C = ⊤, HT at the edge atoms ⟹ some σ-edge c → e and y ∈ R_2 with λ_c ⊔ λ_e ≤ a(y) [O, 2 enc (enc438 / bk438w) 72, 96, 2⁷; power 72 and 2⁷; payoff P c1World_of_edgeGfpStageXE; hypothesis weaker than HubStage_HO's, which it dominates as a target; §⁴³⁸]
                         ⟸ **EGS_HU0XE on every cycle** (any J_C): HU_0 ∧ XE ⟹ EGS [O, 2 enc (bk438z/u / enc438) 72, 84, 92, 96, 128; power on J_C ≠ ⊤ at 72, 96, 128 and on J_C = ⊤ at 72; 84, 92 silent; J_C ≠ ⊤ on 2⁷ not run; payoff P c1World_of_edgeGfpStageHU0XE_all: C1 (world) at k = 2 on BOTH branches; §⁴³⁸]
-                           ⟸ **EGA_HU0XE**: every σ-edge c → e has y ∈ R_2 with λ_c ⊔ λ_e ≤ a(y) [O, 2 enc (bk439 / enc438) 72, 84, 92, 96, 128; power 72, 96, 128; §⁴³⁹]   ~~a-route only~~ [R 72, s439_egs_aroute_*]   ~~witness in [m, λ_c ⊔ λ_e]~~ [R 72, s439_egs_interval_*]
+                           ⟸ **EGA_HU0XE**: every σ-edge c → e has y ∈ R_2 with λ_c ⊔ λ_e ≤ a(y) [O, 2 enc (bk439 / enc438) 72, 84, 92, 96, 128; power 72, 96, 128; §⁴³⁹]   ~~EGA with HT only at the edge's own atom / own and neighbouring atoms / single edge without a cycle~~ [R 72, s440_*]   ~~a-route only~~ [R 72, s439_egs_aroute_*]   ~~witness in [m, λ_c ⊔ λ_e]~~ [R 72, s439_egs_interval_*]
                            ~~EGS_XE on every cycle~~ [R 84, 92 on J_C ≠ ⊤, s438_egs_xe_anyjc_*]   ~~EGS world-free~~ [R 72]   ~~EG-flat (y ∈ R_1)~~ [R, mutant]   CGS⊤ ⟺ hub cover (cgsTop_iff_hubCover) [P]
                         payoff gap: c1World_of_cycleGfpStage uses only two distinct lines below a(y), y ∈ R_2; every J_C = ⊤ rung asks ⊤ ≤ a(y) (filled by EdgeGfpStage, §⁴³⁸)
                         ~~HubStage_e (no HT at d)~~ [R s431_hubstage_hu0xe_k2_U7R5_*]   ~~TopCore_d (TopCore from HU_0 + XE + HT at d)~~ [R s431_topcore_d_hu0xe_k2_U7R5_B]
@@ -1253,18 +1253,20 @@ The 39 open k = 2 configurations come from direct359/abs3.py, the abstraction us
   brief's sc/sc2 (one-hot on cc2) and edge.py.
 - **Brute-force re-checkers:** verify344 … verify370w.py, verify371.py, ejcheck.py, verify372.py, dom373.py (PEAKs, domination peaks, SINKs, PeakDominator, HT-up at sinks and valleys), verify374.py (flat lines, LH and flat-HT violators of triple-free cycles), one per round with refutations. **ej4.py** (direct374 = ej3 + TQ/TR: HT at t only above flat / non-flat lines; dump names include `_pN`). Brief run 47's ej373 (order lineage, +HY/PS/PM/SW/SV), pointer373 and verify373 are in brief373/probes; ej-family dump names ignore `only`/`part`, so parallel runs on one corpus overwrite each other's models. Brief run 46's ex370 (order lineage, +TG/EG/M1/M1x/M2/M3) and hu370 (abstraction) are in brief370/probes.
 
-## 8. NEXT — after §34.3z⁴³⁹ (direct round: every edge carries a witness)
+## 8. NEXT — after §34.3z⁴⁴⁰ (direct round: EGA does not localize)
 
-- C1 (world) at k = 2 ⟸ EGS_HU0XE ⟸ EGA_HU0XE [P c1World_of_edgeGfpStageHU0XE_all]. EGA: under HU_0 and HT at the
-  edge atoms, every σ-edge c → e has y ∈ R_2 with λ_c ⊔ λ_e ≤ a(y). Two encodings on 72–128, power on both branches.
-- EGA is local to one edge: its hypothesis uses the whole cycle (HU_0, XE at every edge atom), but its conclusion is
-  per edge. A proof may need only the edge atom m = c ⊓ e, the two lines, and HT at m and at ⊥.
-- Refuted: a-route only (the b-route is needed); a witness in [m, λ_c ⊔ λ_e]; canonical witnesses (samples).
+- C1 (world) at k = 2 ⟸ EGS_HU0XE ⟸ EGA_HU0XE [P c1World_of_edgeGfpStageHU0XE_all; both in two encodings, 72–128,
+  power on both branches]. On J_C = ⊤ the XE form suffices (EGS⊤_XE).
+- EGA's per-edge conclusion uses HT at non-adjacent edge atoms and the cycle (§34.3z⁴⁴⁰): no single-edge or
+  neighbour-local form holds. The hinge at one edge atom (hingeK_U at s = m) cannot be the whole proof.
+- Refuted: a-route only; a witness in [m, λ_c ⊔ λ_e]; canonical witnesses (samples); the local forms above.
+- Decisive open step (union-to-single): XE at all edge atoms gives ⊤ ≤ ⨆ F(m_i, ⊤) by points of R_1
+  (phi_top_of_xe); EGS needs one point of R_2 whose gfp holds two consecutive lines.
 
-Next round: a direct round localizing EGA's hypothesis. (i) Exactly: does EGA at an edge need XE at other edges, or only
-HT at its own atom m (and HU_0)? (ii) Is the cycle needed at all: does every row-graph edge c → e (no cycle) with HT at
-m and HU_0 have the witness? If (ii) holds, the statement is about one edge and its hinge (hingeK_U at s = m applies
-there: both lines are closed for m by landing_closed). Then a Lean attempt.
+Next round: brief run 74 on proving EGS_HU0XE (or EGA, or EGS⊤_XE on its branch). Two direct rounds since brief run 73;
+the second added no rung, and the localizations repeat the signature (asking one structure to carry the conclusion).
+The brief gets EdgeGfp.lean, HubUF.lean (phi_top_of_xe, cover_prop), HingeOut.lean, CycleAtom.lean, the testers bk439 /
+bk440 / enc438, and the refuted list.
 
 Owed:
 -1. §34.3z⁴²⁹: a second encoding of C1 (world) on the ten non-distributive 47-element lattices; HDX / TY in the element

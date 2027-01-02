@@ -1,0 +1,18 @@
+§34.3z⁴⁴⁰ direct round: localizing EGA's hypothesis (every sigma-edge has y in R_2 with lam_c v lam_e <= a(y)).
+Worker testers: bk440.py (= direct439/bk439i + columns EG1, EG1F, EGL, EGK), brute force vrf440.py (no sigma needed;
+all row-graph edges with HT at their atom) and vrf439.py; the neighbour check inline (see the log).
+  EG1:  SAT = some row-graph edge c -> e (no cycle; G: rows, e <= lam_c, lam_e != lam_c) with HT at m = c meet e and
+        NO y in R_2 with lam_c v lam_e <= a(y).  EG1F: the same with R_1 (mutant).
+  EGL:  SAT = some sigma-edge with HT at its own atom has no R_2 witness (run without XE).
+  EGK:  SAT = some sigma-edge c -> e with HT at the atoms of p -> c, c -> e, e -> f has no R_2 witness (without XE).
+World HU0 (HT at bot).  Stage literals only negative: sound.
+vrf440 fix: lam() returns None when the descent of a non-row stalls above height 3 (the first version looped).
+
+Exact, gl_U7_R3_s4 (72):
+  EG1   SAT 1.2s  -> t_EG1_72: edge 9 -> 14, HU_0, HT at its atom, no R_2 witness (vrf440)        REFUTED
+  EG1F  SAT 1.4s  (mutant, vrf440: edge 9 -> 8)
+  EGL   SAT 14.2s -> t_EGL_72: 5-cycle, edge 12 -> 6 with HT at its own atom, no R_2 witness; XE fails elsewhere REFUTED
+  EGK   SAT 14.6s -> t_EGK_72: 5-cycle, edge 12 -> 14 with HT at its own and both neighbouring atoms, HU_0, no R_2
+        witness; XE fails at the atom of the edge into 6 (not adjacent to 12 -> 14)                         REFUTED
+Banked s440_eg1_noncycle_hu0_k2_U7R3, s440_egl_ownatom_hu0_k2_U7R3, s440_egk_nbatoms_hu0_k2_U7R3.
+No rung added: EGA's per-edge conclusion uses HT at non-adjacent edge atoms, and the cycle.

@@ -3239,5 +3239,26 @@
   "source": "direct439/t_EGI_72.json",
   "statement": "refutes EGI (every edge has a witness y in R_2 with m <= y <= lam_c v lam_e): HU_0, XE, J_C != top, EGA true; at edge (17,16) no witness lies below the edge column (bk439i EGI; replayed vrf439)",
   "world": "HU0 XE k2 gl_U7_R3_s4"
+ },
+ {
+  "file": "s440_eg1_noncycle_hu0_k2_U7R3.json",
+  "section": "§34.3z⁴⁴⁰",
+  "source": "direct440/t_EG1_72.json",
+  "statement": "refutes the single-edge form of EGA: row-graph edge 9 -> 14 (no cycle), HU_0, HT at its atom, no y in R_2 with lam_c v lam_e <= a(y) (bk440 EG1; replayed vrf440); sigma empty",
+  "world": "HU0 k2 gl_U7_R3_s4"
+ },
+ {
+  "file": "s440_egl_ownatom_hu0_k2_U7R3.json",
+  "section": "§34.3z⁴⁴⁰",
+  "source": "direct440/t_EGL_72.json",
+  "statement": "refutes cycle-local EGA: sigma-edge 12 -> 6 with HT at its own atom, HU_0, no R_2 witness; XE fails at the other edges (bk440 EGL; replayed)",
+  "world": "HU0 k2 gl_U7_R3_s4"
+ },
+ {
+  "file": "s440_egk_nbatoms_hu0_k2_U7R3.json",
+  "section": "§34.3z⁴⁴⁰",
+  "source": "direct440/t_EGK_72.json",
+  "statement": "refutes neighbour-local EGA: on a 5-cycle, sigma-edge 12 -> 14 with HT at its own atom and the atoms of both neighbouring edges, HU_0, no R_2 witness; XE fails only at a non-adjacent edge (bk440 EGK; replayed)",
+  "world": "HU0 k2 gl_U7_R3_s4"
  }
 ]
